@@ -1,6 +1,8 @@
 {
   "start_date": "2026-11-17",
-  "sessions": [],
+  "sessions": [
+    {"date": "2026-11-16", "day": 0, "slot": "morning", "topics": ["exam-overview", "diagnostic"], "file": "sessions/2026-11-16-morning.md"}
+  ],
   "topics": {},
   "weak_points": []
 }
