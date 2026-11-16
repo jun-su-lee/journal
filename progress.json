@@ -1,8 +1,40 @@
 {
   "start_date": "2026-11-17",
   "sessions": [
-    {"date": "2026-11-16", "day": 0, "slot": "morning", "topics": ["exam-overview", "diagnostic"], "file": "sessions/2026-11-16-morning.md"}
+    {
+      "date": "2026-11-16",
+      "day": 0,
+      "slot": "morning",
+      "topics": [
+        "exam-overview",
+        "diagnostic"
+      ],
+      "file": "sessions/2026-11-16-morning.md",
+      "graded": true,
+      "score": "16/20"
+    }
   ],
   "topics": {},
-  "weak_points": []
+  "weak_points": [
+    {
+      "topic": "idempotent-producer-vs-transactions",
+      "source": "2026-11-16-morning Q8",
+      "curriculum_day": 17
+    },
+    {
+      "topic": "isolation-level-default",
+      "source": "2026-11-16-morning Q10",
+      "curriculum_day": 17
+    },
+    {
+      "topic": "schema-registry-backward-compat",
+      "source": "2026-11-16-morning Q17",
+      "curriculum_day": 20
+    },
+    {
+      "topic": "streams-topology-test-driver",
+      "source": "2026-11-16-morning Q19",
+      "curriculum_day": 25
+    }
+  ]
 }
