@@ -38,6 +38,24 @@
       ]
     },
     {
+      "date": "2026-11-16",
+      "day": 0,
+      "slot": "evening",
+      "topics": [
+        "curriculum-overview",
+        "eos-idempotence-vs-transactions-isolation-level",
+        "schema-registry-compatibility-upgrade-order",
+        "kafka-streams-basics",
+        "streams-topologytestdriver"
+      ],
+      "file": "sessions/2026-11-16-evening.md",
+      "graded": true,
+      "score": "6/8",
+      "incomplete": [
+        "진단 테스트 4번째 오답 개념(주제 미확인)"
+      ]
+    },
+    {
       "date": "2026-11-17",
       "day": 1,
       "slot": "evening",
@@ -94,7 +112,8 @@
     {
       "topic": "idempotent-producer-vs-transactions",
       "source": "2026-11-16-morning Q8",
-      "curriculum_day": 17
+      "curriculum_day": 17,
+      "note": "D0 저녁 Q3 오답: read-process-write에서 sendOffsetsToTransaction 필요"
     },
     {
       "topic": "isolation-level-default",
@@ -104,17 +123,19 @@
     {
       "topic": "schema-registry-backward-compat",
       "source": "2026-11-16-morning Q17",
-      "curriculum_day": 20
-    },
-    {
-      "topic": "streams-topology-test-driver",
-      "source": "2026-11-16-morning Q19",
-      "curriculum_day": 25
+      "curriculum_day": 20,
+      "note": "D0 저녁 Q4 오답: BACKWARD에서 필드 추가 시 default 필요"
     },
     {
       "topic": "unclean-leader-election",
       "source": "2026-11-18-evening Q10",
       "curriculum_day": 15
+    },
+    {
+      "topic": "lso-hw-leo-isolation-level",
+      "source": "2026-11-17-evening Q7",
+      "curriculum_day": 17
     }
-  ]
+  ],
+  "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)"
 }
