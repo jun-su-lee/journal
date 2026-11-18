@@ -14,6 +14,30 @@
       "score": "16/20"
     },
     {
+      "date": "2026-11-16",
+      "day": 0,
+      "slot": "lunch",
+      "topics": [
+        "local-env-kraft-single-node",
+        "listeners-advertised-listeners",
+        "kafka-topics-cli",
+        "console-producer-consumer",
+        "consumer-groups-lag",
+        "schema-registry-rest"
+      ],
+      "file": "sessions/2026-11-16-lunch.md",
+      "graded": false,
+      "score": null,
+      "incomplete": [
+        "local-env-kraft-single-node",
+        "listeners-advertised-listeners",
+        "kafka-topics-cli",
+        "console-producer-consumer",
+        "consumer-groups-lag",
+        "schema-registry-rest"
+      ]
+    },
+    {
       "date": "2026-11-17",
       "day": 1,
       "slot": "evening",
