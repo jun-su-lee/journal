@@ -80,6 +80,27 @@
     {
       "date": "2026-11-17",
       "day": 1,
+      "slot": "lunch",
+      "topics": [
+        "cli-hands-on",
+        "key-partitioning",
+        "consumer-group-vs-partitions",
+        "retention-segments"
+      ],
+      "file": "sessions/2026-11-17-lunch.md",
+      "graded": false,
+      "score": null,
+      "incomplete": [
+        "cli-hands-on",
+        "key-partitioning",
+        "consumer-group-vs-partitions",
+        "retention-segments",
+        "시나리오 문제 Q1~Q8"
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "day": 1,
       "slot": "evening",
       "topics": [
         "message-batch",
