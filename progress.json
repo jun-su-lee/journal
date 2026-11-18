@@ -58,9 +58,35 @@
     {
       "date": "2026-11-17",
       "day": 1,
+      "slot": "morning",
+      "topics": [
+        "message-batch",
+        "topic-partition",
+        "producer-consumer",
+        "broker-cluster",
+        "retention"
+      ],
+      "file": "sessions/2026-11-17-morning.md",
+      "graded": true,
+      "score": "14/15",
+      "score_detail": {
+        "check_questions": "5/5",
+        "extra_free_response": "5/5",
+        "extra_multiple_choice": "4/5",
+        "variant": "1/1"
+      },
+      "incomplete": []
+    },
+    {
+      "date": "2026-11-17",
+      "day": 1,
       "slot": "evening",
       "topics": [
-        "kafka-basics"
+        "message-batch",
+        "topic-partition",
+        "producer-consumer",
+        "broker-cluster",
+        "retention"
       ],
       "file": "sessions/2026-11-17-evening.md",
       "graded": true,
@@ -74,7 +100,11 @@
       "day": 2,
       "slot": "evening",
       "topics": [
-        "kafka-basics",
+        "message-batch",
+        "topic-partition",
+        "producer-consumer",
+        "broker-cluster",
+        "retention",
         "broker-topic-config",
         "kraft",
         "lso-hw-leo"
@@ -88,7 +118,35 @@
     }
   ],
   "topics": {
-    "kafka-basics": {
+    "message-batch": {
+      "learned": "2026-11-17",
+      "reviews_done": [
+        "2026-11-17",
+        "2026-11-18"
+      ]
+    },
+    "topic-partition": {
+      "learned": "2026-11-17",
+      "reviews_done": [
+        "2026-11-17",
+        "2026-11-18"
+      ]
+    },
+    "producer-consumer": {
+      "learned": "2026-11-17",
+      "reviews_done": [
+        "2026-11-17",
+        "2026-11-18"
+      ]
+    },
+    "broker-cluster": {
+      "learned": "2026-11-17",
+      "reviews_done": [
+        "2026-11-17",
+        "2026-11-18"
+      ]
+    },
+    "retention": {
       "learned": "2026-11-17",
       "reviews_done": [
         "2026-11-17",
@@ -135,6 +193,12 @@
       "topic": "lso-hw-leo-isolation-level",
       "source": "2026-11-17-evening Q7",
       "curriculum_day": 17
+    },
+    {
+      "topic": "retention-bytes-per-partition",
+      "source": "2026-11-17-morning O1",
+      "curriculum_day": 2,
+      "note": "retention.bytes는 토픽 전체가 아니라 파티션당 한도. D2 저녁 Q3 정답(1회)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)"
