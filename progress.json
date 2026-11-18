@@ -12,9 +12,60 @@
       "file": "sessions/2026-11-16-morning.md",
       "graded": true,
       "score": "16/20"
+    },
+    {
+      "date": "2026-11-17",
+      "day": 1,
+      "slot": "evening",
+      "topics": [
+        "kafka-basics"
+      ],
+      "file": "sessions/2026-11-17-evening.md",
+      "graded": true,
+      "score": "9/10",
+      "score_with_variants": "10/11",
+      "incomplete": [],
+      "note": "push 실패분, 결과 요약으로 재구성"
+    },
+    {
+      "date": "2026-11-18",
+      "day": 2,
+      "slot": "evening",
+      "topics": [
+        "kafka-basics",
+        "broker-topic-config",
+        "kraft",
+        "lso-hw-leo"
+      ],
+      "file": "sessions/2026-11-18-evening.md",
+      "graded": true,
+      "score": "11/12",
+      "score_with_variants": "12/13",
+      "incomplete": [],
+      "note": "D2 점심은 진행하지 않음, 저녁 앞부분에서 보강"
     }
   ],
-  "topics": {},
+  "topics": {
+    "kafka-basics": {
+      "learned": "2026-11-17",
+      "reviews_done": [
+        "2026-11-17",
+        "2026-11-18"
+      ]
+    },
+    "broker-topic-config": {
+      "learned": "2026-11-18",
+      "reviews_done": [
+        "2026-11-18"
+      ]
+    },
+    "kraft": {
+      "learned": "2026-11-18",
+      "reviews_done": [
+        "2026-11-18"
+      ]
+    }
+  },
   "weak_points": [
     {
       "topic": "idempotent-producer-vs-transactions",
@@ -35,6 +86,11 @@
       "topic": "streams-topology-test-driver",
       "source": "2026-11-16-morning Q19",
       "curriculum_day": 25
+    },
+    {
+      "topic": "unclean-leader-election",
+      "source": "2026-11-18-evening Q10",
+      "curriculum_day": 15
     }
   ]
 }
