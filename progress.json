@@ -98,6 +98,23 @@
     {
       "date": "2026-11-18",
       "day": 2,
+      "slot": "morning",
+      "topics": [
+        "broker-listeners",
+        "topic-defaults",
+        "retention-segments",
+        "message-size-limits",
+        "kraft"
+      ],
+      "file": "sessions/2026-11-18-morning.md",
+      "graded": true,
+      "score": "8/8",
+      "score_with_bonus": "9/9",
+      "incomplete": []
+    },
+    {
+      "date": "2026-11-18",
+      "day": 2,
       "slot": "evening",
       "topics": [
         "message-batch",
@@ -105,9 +122,12 @@
         "producer-consumer",
         "broker-cluster",
         "retention",
-        "broker-topic-config",
-        "kraft",
-        "lso-hw-leo"
+        "lso-hw-leo",
+        "broker-listeners",
+        "topic-defaults",
+        "retention-segments",
+        "message-size-limits",
+        "kraft"
       ],
       "file": "sessions/2026-11-18-evening.md",
       "graded": true,
@@ -153,7 +173,25 @@
         "2026-11-18"
       ]
     },
-    "broker-topic-config": {
+    "broker-listeners": {
+      "learned": "2026-11-18",
+      "reviews_done": [
+        "2026-11-18"
+      ]
+    },
+    "topic-defaults": {
+      "learned": "2026-11-18",
+      "reviews_done": [
+        "2026-11-18"
+      ]
+    },
+    "retention-segments": {
+      "learned": "2026-11-18",
+      "reviews_done": [
+        "2026-11-18"
+      ]
+    },
+    "message-size-limits": {
       "learned": "2026-11-18",
       "reviews_done": [
         "2026-11-18"
