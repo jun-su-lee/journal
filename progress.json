@@ -209,6 +209,22 @@
       "score_with_variants": "12/16",
       "incomplete": [],
       "note": "D3 점심 미참여분은 핵심 함정만 압축해 보강"
+    },
+    {
+      "date": "2026-11-20",
+      "day": 4,
+      "slot": "morning",
+      "topics": [
+        "producer-idempotence",
+        "producer-batching",
+        "producer-buffer-memory",
+        "producer-compression"
+      ],
+      "file": "sessions/2026-11-20-morning.md",
+      "graded": true,
+      "score": "3/4",
+      "score_with_variants": "4/5",
+      "incomplete": []
     }
   ],
   "topics": {
@@ -317,6 +333,22 @@
       "reviews_done": [
         "2026-11-19"
       ]
+    },
+    "producer-idempotence": {
+      "learned": "2026-11-20",
+      "reviews_done": []
+    },
+    "producer-batching": {
+      "learned": "2026-11-20",
+      "reviews_done": []
+    },
+    "producer-buffer-memory": {
+      "learned": "2026-11-20",
+      "reviews_done": []
+    },
+    "producer-compression": {
+      "learned": "2026-11-20",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -347,7 +379,7 @@
       "topic": "linger-ms-tradeoff",
       "source": "2026-11-19-morning 보충 LQ2",
       "curriculum_day": 4,
-      "note": "저트래픽에서 linger는 지연만 늘림(배치 커지지 않음). 사용자가 개념이 불명확하다고 직접 요청 / D3 저녁 Q7 정답, Q8 오답(고트래픽에서 linger는 최대 대기라 배치가 차면 먼저 전송), 변형 정답"
+      "note": "저트래픽에서 linger는 지연만 늘림(배치 커지지 않음). 사용자가 개념이 불명확하다고 직접 요청 / D3 저녁 Q7 정답, Q8 오답(고트래픽에서 linger는 최대 대기라 배치가 차면 먼저 전송), 변형 정답 / D4 아침 Q2 오답(10ms 동안 20KB 유입을 '레코드마다 즉시'로 선택, linger 시계 시작점·단일 대형 레코드 혼동), 변형 Q2' 정답"
     },
     {
       "topic": "acks-minisr-notenoughreplicas",
