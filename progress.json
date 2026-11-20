@@ -244,6 +244,24 @@
         "L1~L4 실습",
         "시나리오 S1~S7"
       ]
+    },
+    {
+      "date": "2026-11-20",
+      "day": 4,
+      "slot": "evening",
+      "topics": [
+        "lunch-catchup-d4-labs",
+        "review-d4-producer",
+        "review-d3-producer",
+        "review-d1-basics"
+      ],
+      "file": "sessions/2026-11-20-evening.md",
+      "graded": false,
+      "score": null,
+      "incomplete": [
+        "점심 압축",
+        "Q1~Q12"
+      ]
     }
   ],
   "topics": {
