@@ -225,6 +225,25 @@
       "score": "3/4",
       "score_with_variants": "4/5",
       "incomplete": []
+    },
+    {
+      "date": "2026-11-20",
+      "day": 4,
+      "slot": "lunch",
+      "topics": [
+        "producer-idempotence-lab",
+        "producer-batching-lab",
+        "producer-buffer-lab",
+        "producer-compression-lab",
+        "producer-d4-traps"
+      ],
+      "file": "sessions/2026-11-20-lunch.md",
+      "graded": false,
+      "score": null,
+      "incomplete": [
+        "L1~L4 실습",
+        "시나리오 S1~S7"
+      ]
     }
   ],
   "topics": {
