@@ -243,7 +243,8 @@
       "incomplete": [
         "L1~L4 실습",
         "시나리오 S1~S7"
-      ]
+      ],
+      "note": "미참여, 저녁 앞부분에서 핵심 압축"
     },
     {
       "date": "2026-11-20",
@@ -256,12 +257,11 @@
         "review-d1-basics"
       ],
       "file": "sessions/2026-11-20-evening.md",
-      "graded": false,
-      "score": null,
-      "incomplete": [
-        "점심 압축",
-        "Q1~Q12"
-      ]
+      "graded": true,
+      "score": "11/12",
+      "incomplete": [],
+      "score_with_variants": "12/13",
+      "note": "D4 점심 미참여분은 저녁 앞부분에서 압축 보강"
     }
   ],
   "topics": {
@@ -269,35 +269,40 @@
       "learned": "2026-11-17",
       "reviews_done": [
         "2026-11-17",
-        "2026-11-18"
+        "2026-11-18",
+        "2026-11-20"
       ]
     },
     "topic-partition": {
       "learned": "2026-11-17",
       "reviews_done": [
         "2026-11-17",
-        "2026-11-18"
+        "2026-11-18",
+        "2026-11-20"
       ]
     },
     "producer-consumer": {
       "learned": "2026-11-17",
       "reviews_done": [
         "2026-11-17",
-        "2026-11-18"
+        "2026-11-18",
+        "2026-11-20"
       ]
     },
     "broker-cluster": {
       "learned": "2026-11-17",
       "reviews_done": [
         "2026-11-17",
-        "2026-11-18"
+        "2026-11-18",
+        "2026-11-20"
       ]
     },
     "retention": {
       "learned": "2026-11-17",
       "reviews_done": [
         "2026-11-17",
-        "2026-11-18"
+        "2026-11-18",
+        "2026-11-20"
       ]
     },
     "broker-listeners": {
@@ -338,54 +343,68 @@
     "producer-send-flow": {
       "learned": "2026-11-19",
       "reviews_done": [
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-20"
       ]
     },
     "producer-send-modes": {
       "learned": "2026-11-19",
       "reviews_done": [
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-20"
       ]
     },
     "producer-acks": {
       "learned": "2026-11-19",
       "reviews_done": [
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-20"
       ]
     },
     "producer-retries-timeouts": {
       "learned": "2026-11-19",
       "reviews_done": [
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-20"
       ]
     },
     "producer-inflight-ordering": {
       "learned": "2026-11-19",
       "reviews_done": [
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-20"
       ]
     },
     "producer-linger-ms": {
       "learned": "2026-11-19",
       "reviews_done": [
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-20"
       ]
     },
     "producer-idempotence": {
       "learned": "2026-11-20",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-20"
+      ]
     },
     "producer-batching": {
       "learned": "2026-11-20",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-20"
+      ]
     },
     "producer-buffer-memory": {
       "learned": "2026-11-20",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-20"
+      ]
     },
     "producer-compression": {
       "learned": "2026-11-20",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-20"
+      ]
     }
   },
   "weak_points": [
@@ -416,19 +435,25 @@
       "topic": "linger-ms-tradeoff",
       "source": "2026-11-19-morning 보충 LQ2",
       "curriculum_day": 4,
-      "note": "저트래픽에서 linger는 지연만 늘림(배치 커지지 않음). 사용자가 개념이 불명확하다고 직접 요청 / D3 저녁 Q7 정답, Q8 오답(고트래픽에서 linger는 최대 대기라 배치가 차면 먼저 전송), 변형 정답 / D4 아침 Q2 오답(10ms 동안 20KB 유입을 '레코드마다 즉시'로 선택, linger 시계 시작점·단일 대형 레코드 혼동), 변형 Q2' 정답"
+      "note": "저트래픽에서 linger는 지연만 늘림(배치 커지지 않음). 사용자가 개념이 불명확하다고 직접 요청 / D3 저녁 Q7 정답, Q8 오답(고트래픽에서 linger는 최대 대기라 배치가 차면 먼저 전송), 변형 정답 / D4 아침 Q2 오답(10ms 동안 20KB 유입을 '레코드마다 즉시'로 선택, linger 시계 시작점·단일 대형 레코드 혼동), 변형 Q2' 정답 / D4 저녁 전부 정답(연속 1회)"
     },
     {
       "topic": "acks-minisr-notenoughreplicas",
       "source": "2026-11-19-evening Q1,Q3",
       "curriculum_day": 15,
-      "note": "NotEnoughReplicas는 재시도 가능 에러(delivery.timeout까지 재시도), minISR은 acks=all에서만 검사. 변형 2개 정답"
+      "note": "NotEnoughReplicas는 재시도 가능 에러(delivery.timeout까지 재시도), minISR은 acks=all에서만 검사. 변형 2개 정답 / D4 저녁 전부 정답(연속 1회)"
     },
     {
       "topic": "idempotence-explicit-vs-default",
       "source": "2026-11-19-evening Q6",
       "curriculum_day": 4,
-      "note": "enable.idempotence=true 명시 + 충돌 설정 → ConfigException, 미설정이면 조용히 OFF. 변형 정답"
+      "note": "enable.idempotence=true 명시 + 충돌 설정 → ConfigException, 미설정이면 조용히 OFF. 변형 정답 / D4 저녁 전부 정답(연속 1회)"
+    },
+    {
+      "topic": "compression-who-decompresses",
+      "source": "2026-11-20-evening Q4",
+      "curriculum_day": 4,
+      "note": "토픽 compression.type=producer(기본)에서 압축 해제는 컨슈머(브로커로 오답). 코덱 다를 때만 브로커 재압축 — 변형 정답"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)"
