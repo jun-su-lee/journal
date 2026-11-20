@@ -1,0 +1,9 @@
+# StarRocks 학습 기록
+
+- 교재: StarRocks 공식 문서 (https://docs.starrocks.io) — Claude가 문서를 읽고 대화로 설명
+- 방식: 모바일 대화형, 개념 하나씩 설명 → 이해 체크 → 확인 문제
+- 일정: CCDAK와 병행, 매일 08:47 / 14:47 / 19:47 (KST), 2026-11-21 시작
+- 진도: 아침 회차가 `progress.json`의 `next_unit`부터 새 단원을 가르침 (놓친 회차는 밀려서 이어감)
+- 복습: 에빙하우스 (+0, +1, +3, +7, +14, +30일)
+
+> `healingpaper-owl/starrocks` 저장소가 생기면 이 폴더 내용을 옮겨서 이어감.

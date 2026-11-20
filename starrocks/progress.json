@@ -1,0 +1,12 @@
+{
+  "start_date": "2026-11-21",
+  "next_unit": "S2",
+  "sessions": [
+    {"date": "2026-11-21", "unit": "S1", "slot": "morning", "score": "6/6", "graded": true, "file": "starrocks/sessions/2026-11-21-s1-morning.md"}
+  ],
+  "topics": {
+    "S1-architecture": {"learned": "2026-11-21", "reviews_done": []}
+  },
+  "weak_points": [],
+  "watch": ["FE Observer vs Follower (1회 재설명)"]
+}
