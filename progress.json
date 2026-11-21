@@ -297,6 +297,23 @@
       "score": "9.5/12",
       "incomplete": [],
       "score_with_variants": "11.5/14"
+    },
+    {
+      "date": "2026-11-21",
+      "day": 5,
+      "slot": "evening",
+      "topics": [
+        "review-d5-partitioner-serializer",
+        "review-d4-producer",
+        "review-d2-broker-topic"
+      ],
+      "file": "sessions/2026-11-21-evening.md",
+      "graded": false,
+      "score": null,
+      "incomplete": [
+        "Q1~Q12 전체"
+      ],
+      "note": "진행 중(사용자 응답 대기) — 응답 없으면 미참여"
     }
   ],
   "topics": {
