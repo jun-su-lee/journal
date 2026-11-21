@@ -314,6 +314,22 @@
       "incomplete": [],
       "note": "사용자 요청으로 30문항 확장(주관식 10)",
       "score_with_variants": "31/37"
+    },
+    {
+      "date": "2026-11-21",
+      "day": 5,
+      "slot": "bonus",
+      "topics": [
+        "producer-avro-schema-registry",
+        "producer-client-id",
+        "producer-socket-buffers",
+        "producer-quotas-throttling"
+      ],
+      "file": "sessions/2026-11-21-bonus-ch3.md",
+      "graded": true,
+      "score": "4.5/5",
+      "incomplete": [],
+      "note": "사용자 요청으로 원서 3장 남은 항목을 D6 아침에서 앞당겨 진행 → 3장 완료. D6 아침은 4장 컨슈머부터 시작(커리큘럼 하루 앞당김), Avro 스키마 진화는 D20에서"
     }
   ],
   "topics": {
@@ -496,6 +512,30 @@
       "reviews_done": [
         "2026-11-21"
       ]
+    },
+    "producer-avro-schema-registry": {
+      "learned": "2026-11-21",
+      "reviews_done": [
+        "2026-11-21"
+      ]
+    },
+    "producer-client-id": {
+      "learned": "2026-11-21",
+      "reviews_done": [
+        "2026-11-21"
+      ]
+    },
+    "producer-socket-buffers": {
+      "learned": "2026-11-21",
+      "reviews_done": [
+        "2026-11-21"
+      ]
+    },
+    "producer-quotas-throttling": {
+      "learned": "2026-11-21",
+      "reviews_done": [
+        "2026-11-21"
+      ]
     }
   },
   "weak_points": [
@@ -588,7 +628,28 @@
       "source": "2026-11-21-evening 질문",
       "curriculum_day": 5,
       "note": "UniformStickyPartitioner를 기본으로 오해. 3.3+ 기본은 null(내장), UniformSticky는 키 무시·4.0 제거, 명시 가능한 내장은 RoundRobin"
+    },
+    {
+      "topic": "socket-buffer-bdp",
+      "source": "2026-11-21-bonus",
+      "curriculum_day": 5,
+      "note": "send/receive.buffer.bytes가 왜 지연 큰 링크에서 중요한지 4회 재설명 후 스스로 정리. Q4 정답. 시험용 결론: 크로스 리전→키움, -1=OS 기본"
+    },
+    {
+      "topic": "client-id-default",
+      "source": "2026-11-21-bonus Q3",
+      "curriculum_day": 5,
+      "note": "client.id 이름은 맞힘, 빈 값이면 producer-N 자동 생성 누락(부분 정답)"
     }
   ],
-  "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)"
+  "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
+  "book_progress": {
+    "source": "O'Reilly Kafka: The Definitive Guide 2nd ed. TOC (https://www.oreilly.com/library/view/kafka-the-definitive/9781492043072/)",
+    "done": [
+      "ch1",
+      "ch2 (broker params, topic defaults + KRaft; hardware/cloud/cluster sizing deferred to D22)",
+      "ch3"
+    ],
+    "next": "ch4 Kafka Consumers"
+  }
 }
