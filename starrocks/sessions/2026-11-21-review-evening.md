@@ -46,3 +46,19 @@ S2 점심 회차는 사용자가 들어오지 않아 graded=false. 오늘 저녁
 - https://docs.starrocks.io/docs/sql-reference/sql-statements/cluster-management/storage_volume/DROP_STORAGE_VOLUME.md
 
 ## 결과
+- 점수: **7/9** (graded=true). Q4는 Claude가 진행 요약에 정답을 노출해 무효(점수 제외, run_mode 약점 카운트 안 함). Q8은 놓친 S2 점심 내용이라 '처음 배움'으로 점수 제외.
+- Q1 (주관식) Follower vs Observer → 투표권/쿼럼, 쿼리 처리량 ✅ (보충: 쓰기 성능 영향 없음)
+- Q2 (객관식) 메타 변경 기록 = Leader ✅
+- Q3 (주관식) CN stateless → 원본은 리모트, 스케일 자유 ✅ (보충: 로컬 디스크는 캐시)
+- Q4 (주관식) run_mode → 정답이지만 스포로 무효
+- Q5 (객관식) cold 파티션 → S3 읽고 캐시 ✅
+- Q6 (객관식) 통계 노후 ✅
+- Q7 (객관식) 키 교체 = ALTER ✅
+- Q8 (객관식) LOCATIONS ALTER → 모름 (제외) → 변형(TYPE 변경 불가) ✅
+- Q9 (주관식) endpoint 오변경 → SHOW TABLES 됨, SELECT 안 됨, 메타는 FE ✅ (보충: 빈 결과가 아니라 에러, 되돌리면 복구)
+- Q10 (객관식) --location-trusted → TLS ❌ → 변형(resolve host = 리다이렉트 대상 못 찾음) ✅
+- Q11 (객관식) DROP 실패 이유 → CN 꺼짐 ❌ → 변형(참조 중 DB 있으면?) "된다" ❌
+- 받은 질문: 과반만 기다리나 전체 Follower 기다리나(과반 쿼럼, Observer 제외) / Stream Load 데이터는 클라이언트→CN 직접인가(예, FE는 라우팅만) / tablet이 뭔가(파티션×버킷 조각, Kafka 파티션 비유; S4에서 본격)
+- 사용자 피드백: 진행 요약에 미풀이 문제 정답 노출 = 스포. "스토리지 배운 적 있나?" → S2 점심 미참여로 ALTER/DROP 규칙은 미학습이었음.
+- 약점: DROP STORAGE VOLUME 조건(기본 볼륨/참조 중), Stream Load 리다이렉트·--location-trusted
+- 못 끝낸 개념: 없음

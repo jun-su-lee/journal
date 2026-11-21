@@ -30,29 +30,37 @@
       "date": "2026-11-21",
       "unit": "review",
       "slot": "evening",
-      "score": null,
-      "graded": false,
+      "score": "7/9",
+      "graded": true,
       "file": "starrocks/sessions/2026-11-21-review-evening.md"
     }
   ],
   "topics": {
     "S1-architecture": {
       "learned": "2026-11-21",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-21"
+      ]
     },
     "S2-deployment": {
       "learned": "2026-11-21",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-21"
+      ]
     }
   },
   "weak_points": [
-    "run_mode = shared_data (fe.conf 설정 키워드)"
+    "run_mode = shared_data (fe.conf 설정 키워드) — 11-21 저녁은 스포로 무효, 다음 복습에서 힌트 없이 확인",
+    "DROP STORAGE VOLUME 불가 조건(기본 볼륨 / DB·테이블 참조 중 / builtin)",
+    "Stream Load: FE 307 리다이렉트 → 클라이언트가 CN에 직접 전송, --location-trusted = 인증 유지"
   ],
   "watch": [
-    "FE Observer vs Follower (1회 재설명)"
+    "FE Observer vs Follower (11-21 저녁 주관식 정답, 1회 더 확인)",
+    "Storage Volume ALTER 가능/불가(TYPE·LOCATIONS 불가) — S2 점심 미참여로 처음 배움"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
-    "로컬 실행 방법(Docker 명령 등)은 짧게"
+    "로컬 실행 방법(Docker 명령 등)은 짧게",
+    "진행 요약/턴 끝 메시지에 아직 안 푼 문제의 정답을 쓰지 않는다(스포 금지)"
   ]
 }
