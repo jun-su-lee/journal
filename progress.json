@@ -305,15 +305,15 @@
       "topics": [
         "review-d5-partitioner-serializer",
         "review-d4-producer",
-        "review-d2-broker-topic"
+        "review-d2-broker-topic",
+        "review-d1-d3-and-diagnostic-weak"
       ],
       "file": "sessions/2026-11-21-evening.md",
-      "graded": false,
-      "score": null,
-      "incomplete": [
-        "Q1~Q12 전체"
-      ],
-      "note": "진행 중(사용자 응답 대기) — 응답 없으면 미참여"
+      "graded": true,
+      "score": "25/30",
+      "incomplete": [],
+      "note": "사용자 요청으로 30문항 확장(주관식 10)",
+      "score_with_variants": "31/37"
     }
   ],
   "topics": {
@@ -361,35 +361,40 @@
       "learned": "2026-11-18",
       "reviews_done": [
         "2026-11-18",
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-21"
       ]
     },
     "topic-defaults": {
       "learned": "2026-11-18",
       "reviews_done": [
         "2026-11-18",
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-21"
       ]
     },
     "retention-segments": {
       "learned": "2026-11-18",
       "reviews_done": [
         "2026-11-18",
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-21"
       ]
     },
     "message-size-limits": {
       "learned": "2026-11-18",
       "reviews_done": [
         "2026-11-18",
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-21"
       ]
     },
     "kraft": {
       "learned": "2026-11-18",
       "reviews_done": [
         "2026-11-18",
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-21"
       ]
     },
     "producer-send-flow": {
@@ -437,46 +442,60 @@
     "producer-idempotence": {
       "learned": "2026-11-20",
       "reviews_done": [
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-21"
       ]
     },
     "producer-batching": {
       "learned": "2026-11-20",
       "reviews_done": [
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-21"
       ]
     },
     "producer-buffer-memory": {
       "learned": "2026-11-20",
       "reviews_done": [
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-21"
       ]
     },
     "producer-compression": {
       "learned": "2026-11-20",
       "reviews_done": [
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-21"
       ]
     },
     "producer-key-partitioning": {
       "learned": "2026-11-21",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-21"
+      ]
     },
     "producer-sticky-partitioner": {
       "learned": "2026-11-21",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-21"
+      ]
     },
     "producer-partition-selection-order": {
       "learned": "2026-11-21",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-21"
+      ]
     },
     "producer-serializers": {
       "learned": "2026-11-21",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-21"
+      ]
     },
     "producer-headers-interceptors": {
       "learned": "2026-11-21",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-21"
+      ]
     }
   },
   "weak_points": [
@@ -489,73 +508,86 @@
     {
       "topic": "isolation-level-default",
       "source": "2026-11-16-morning Q10",
-      "curriculum_day": 17
+      "curriculum_day": 17,
+      "note": " / D5 저녁 Q26 정답(연속 1회)"
     },
     {
       "topic": "schema-registry-backward-compat",
       "source": "2026-11-16-morning Q17",
       "curriculum_day": 20,
-      "note": "D0 저녁 Q4 오답: BACKWARD에서 필드 추가 시 default 필요"
-    },
-    {
-      "topic": "unclean-leader-election",
-      "source": "2026-11-18-evening Q10",
-      "curriculum_day": 15,
-      "note": "D3 저녁 Q12 정답(1회)"
-    },
-    {
-      "topic": "linger-ms-tradeoff",
-      "source": "2026-11-19-morning 보충 LQ2",
-      "curriculum_day": 4,
-      "note": "저트래픽에서 linger는 지연만 늘림(배치 커지지 않음). 사용자가 개념이 불명확하다고 직접 요청 / D3 저녁 Q7 정답, Q8 오답(고트래픽에서 linger는 최대 대기라 배치가 차면 먼저 전송), 변형 정답 / D4 아침 Q2 오답(10ms 동안 20KB 유입을 '레코드마다 즉시'로 선택, linger 시계 시작점·단일 대형 레코드 혼동), 변형 Q2' 정답 / D4 저녁 전부 정답(연속 1회)"
-    },
-    {
-      "topic": "acks-minisr-notenoughreplicas",
-      "source": "2026-11-19-evening Q1,Q3",
-      "curriculum_day": 15,
-      "note": "NotEnoughReplicas는 재시도 가능 에러(delivery.timeout까지 재시도), minISR은 acks=all에서만 검사. 변형 2개 정답 / D4 저녁 전부 정답(연속 1회)"
-    },
-    {
-      "topic": "idempotence-explicit-vs-default",
-      "source": "2026-11-19-evening Q6",
-      "curriculum_day": 4,
-      "note": "enable.idempotence=true 명시 + 충돌 설정 → ConfigException, 미설정이면 조용히 OFF. 변형 정답 / D4 저녁 전부 정답(연속 1회)"
+      "note": "D0 저녁 Q4 오답: BACKWARD에서 필드 추가 시 default 필요 / D5 저녁 Q29 정답(연속 1회)"
     },
     {
       "topic": "compression-who-decompresses",
       "source": "2026-11-20-evening Q4",
       "curriculum_day": 4,
-      "note": "토픽 compression.type=producer(기본)에서 압축 해제는 컨슈머(브로커로 오답). 코덱 다를 때만 브로커 재압축 — 변형 정답"
+      "note": "토픽 compression.type=producer(기본)에서 압축 해제는 컨슈머(브로커로 오답). 코덱 다를 때만 브로커 재압축 — 변형 정답 / D5 저녁 Q6(토픽 lz4, 브로커 압축) 정답(연속 1회)"
     },
     {
       "topic": "explicit-partition-overrides-key",
       "source": "2026-11-21-morning Q3",
       "curriculum_day": 5,
-      "note": "ProducerRecord에 partition 지정 시 파티셔너 미호출 — 키 해시(P1) 선택 오답, 변형(커스텀 파티셔너 + 지정) 정답"
+      "note": "ProducerRecord에 partition 지정 시 파티셔너 미호출 — 키 해시(P1) 선택 오답, 변형(커스텀 파티셔너 + 지정) 정답 / D5 저녁 Q1 정답(연속 1회)"
     },
     {
       "topic": "sticky-partitioner-2.4-vs-3.3",
       "source": "2026-11-21-morning 보너스",
       "curriculum_day": 5,
-      "note": "2.4는 배치가 나갈 때 전환 → 느린 브로커에 더 몰림, 3.3은 batch.size 바이트마다 전환(균등) + adaptive로 느린 곳에 덜. 2.4를 'Exactly equal'로 오답, 4.x 변형 정답 / D5 점심 Q3 정답(4.x 저트래픽 바이트 기준 전환, 연속 1회)"
+      "note": "2.4는 배치가 나갈 때 전환 → 느린 브로커에 더 몰림, 3.3은 batch.size 바이트마다 전환(균등) + adaptive로 느린 곳에 덜. 2.4를 'Exactly equal'로 오답, 4.x 변형 정답 / D5 점심 Q3 정답(4.x 저트래픽 바이트 기준 전환, 연속 1회) / D5 저녁 Q5 또 'Exactly equal' 오답(3회째 혼동), 변형(2.8 vs 4.1) 정답 — '2.4=배치 나갈 때 전환→느린 쪽 몰림, 3.3=바이트 기준' 반복 필요"
     },
     {
       "topic": "custom-partitioner-ignores-builtin-options",
       "source": "2026-11-21-lunch Q4",
       "curriculum_day": 5,
-      "note": "커스텀 partitioner.class 사용 시 partitioner.ignore.keys·adaptive 무효 — Sticky로 오답, 내장 로직 변형 Q4' 정답"
+      "note": "커스텀 partitioner.class 사용 시 partitioner.ignore.keys·adaptive 무효 — Sticky로 오답, 내장 로직 변형 Q4' 정답 / D5 저녁 Q3 정답(연속 1회)"
     },
     {
       "topic": "partitioner-interceptor-config-names",
       "source": "2026-11-21-lunch Q7",
       "curriculum_day": 5,
-      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답"
+      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지"
     },
     {
       "topic": "partition-increase-breaks-ordering",
       "source": "2026-11-21-lunch Q2",
       "curriculum_day": 5,
-      "note": "서술형 부분 정답: hash%N 변경은 말했으나 '파티션 간 순서 보장 없음' 고리 누락"
+      "note": "서술형 부분 정답: hash%N 변경은 말했으나 '파티션 간 순서 보장 없음' 고리 누락 / D5 저녁 Q4 두 요소 모두 서술 ✅(연속 1회)"
+    },
+    {
+      "topic": "kraft-process-roles",
+      "source": "2026-11-21-evening Q14",
+      "curriculum_day": 12,
+      "note": "process.roles(broker/controller/broker,controller) 주관식 모름, 설명 직후 변형도 모름, 두 번째 변형 정답"
+    },
+    {
+      "topic": "max-block-ms",
+      "source": "2026-11-21-evening Q17",
+      "curriculum_day": 4,
+      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답"
+    },
+    {
+      "topic": "lso-hw-leo-isolation",
+      "source": "2026-11-21-evening Q27",
+      "curriculum_day": 17,
+      "note": "D1 저녁에 이어 2회째: read_committed는 LSO(Last Stable Offset)까지. 주관식 모름, 숫자 변형 정답"
+    },
+    {
+      "topic": "advertised-listeners-name",
+      "source": "2026-11-21-evening Q11",
+      "curriculum_day": 2,
+      "note": "advertisement.servers로 답(부분 정답) — bootstrap.servers와 섞임"
+    },
+    {
+      "topic": "interceptor-onack-thread",
+      "source": "2026-11-21-evening Q7",
+      "curriculum_day": 5,
+      "note": "onAcknowledgement 이름·I/O 스레드 이유 누락(부분 정답), 변형 정답"
+    },
+    {
+      "topic": "partitioner-classes-by-version",
+      "source": "2026-11-21-evening 질문",
+      "curriculum_day": 5,
+      "note": "UniformStickyPartitioner를 기본으로 오해. 3.3+ 기본은 null(내장), UniformSticky는 키 무시·4.0 제거, 명시 가능한 내장은 RoundRobin"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)"
