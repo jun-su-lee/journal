@@ -262,6 +262,23 @@
       "incomplete": [],
       "score_with_variants": "12/13",
       "note": "D4 점심 미참여분은 저녁 앞부분에서 압축 보강"
+    },
+    {
+      "date": "2026-11-21",
+      "day": 5,
+      "slot": "morning",
+      "topics": [
+        "producer-key-partitioning",
+        "producer-sticky-partitioner",
+        "producer-partition-selection-order",
+        "producer-serializers",
+        "producer-headers-interceptors"
+      ],
+      "file": "sessions/2026-11-21-morning.md",
+      "graded": true,
+      "score": "4/5",
+      "score_with_variants": "6/7",
+      "incomplete": []
     }
   ],
   "topics": {
@@ -405,6 +422,26 @@
       "reviews_done": [
         "2026-11-20"
       ]
+    },
+    "producer-key-partitioning": {
+      "learned": "2026-11-21",
+      "reviews_done": []
+    },
+    "producer-sticky-partitioner": {
+      "learned": "2026-11-21",
+      "reviews_done": []
+    },
+    "producer-partition-selection-order": {
+      "learned": "2026-11-21",
+      "reviews_done": []
+    },
+    "producer-serializers": {
+      "learned": "2026-11-21",
+      "reviews_done": []
+    },
+    "producer-headers-interceptors": {
+      "learned": "2026-11-21",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -454,6 +491,12 @@
       "source": "2026-11-20-evening Q4",
       "curriculum_day": 4,
       "note": "토픽 compression.type=producer(기본)에서 압축 해제는 컨슈머(브로커로 오답). 코덱 다를 때만 브로커 재압축 — 변형 정답"
+    },
+    {
+      "topic": "explicit-partition-overrides-key",
+      "source": "2026-11-21-morning Q3",
+      "curriculum_day": 5,
+      "note": "ProducerRecord에 partition 지정 시 파티셔너 미호출 — 키 해시(P1) 선택 오답, 변형(커스텀 파티셔너 + 지정) 정답"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)"
