@@ -278,7 +278,8 @@
       "graded": true,
       "score": "4/5",
       "score_with_variants": "6/7",
-      "incomplete": []
+      "incomplete": [],
+      "bonus": "1/2 (2.4 sticky 쏠림 오답, 4.x adaptive 정답)"
     }
   ],
   "topics": {
@@ -497,6 +498,12 @@
       "source": "2026-11-21-morning Q3",
       "curriculum_day": 5,
       "note": "ProducerRecord에 partition 지정 시 파티셔너 미호출 — 키 해시(P1) 선택 오답, 변형(커스텀 파티셔너 + 지정) 정답"
+    },
+    {
+      "topic": "sticky-partitioner-2.4-vs-3.3",
+      "source": "2026-11-21-morning 보너스",
+      "curriculum_day": 5,
+      "note": "2.4는 배치가 나갈 때 전환 → 느린 브로커에 더 몰림, 3.3은 batch.size 바이트마다 전환(균등) + adaptive로 느린 곳에 덜. 2.4를 'Exactly equal'로 오답, 4.x 변형 정답"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)"
