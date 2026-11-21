@@ -293,12 +293,10 @@
         "producer-d5-traps"
       ],
       "file": "sessions/2026-11-21-lunch.md",
-      "graded": false,
-      "score": null,
-      "incomplete": [
-        "L1~L4 실습",
-        "시나리오 S1~S8"
-      ]
+      "graded": true,
+      "score": "9.5/12",
+      "incomplete": [],
+      "score_with_variants": "11.5/14"
     }
   ],
   "topics": {
@@ -522,7 +520,25 @@
       "topic": "sticky-partitioner-2.4-vs-3.3",
       "source": "2026-11-21-morning 보너스",
       "curriculum_day": 5,
-      "note": "2.4는 배치가 나갈 때 전환 → 느린 브로커에 더 몰림, 3.3은 batch.size 바이트마다 전환(균등) + adaptive로 느린 곳에 덜. 2.4를 'Exactly equal'로 오답, 4.x 변형 정답"
+      "note": "2.4는 배치가 나갈 때 전환 → 느린 브로커에 더 몰림, 3.3은 batch.size 바이트마다 전환(균등) + adaptive로 느린 곳에 덜. 2.4를 'Exactly equal'로 오답, 4.x 변형 정답 / D5 점심 Q3 정답(4.x 저트래픽 바이트 기준 전환, 연속 1회)"
+    },
+    {
+      "topic": "custom-partitioner-ignores-builtin-options",
+      "source": "2026-11-21-lunch Q4",
+      "curriculum_day": 5,
+      "note": "커스텀 partitioner.class 사용 시 partitioner.ignore.keys·adaptive 무효 — Sticky로 오답, 내장 로직 변형 Q4' 정답"
+    },
+    {
+      "topic": "partitioner-interceptor-config-names",
+      "source": "2026-11-21-lunch Q7",
+      "curriculum_day": 5,
+      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답"
+    },
+    {
+      "topic": "partition-increase-breaks-ordering",
+      "source": "2026-11-21-lunch Q2",
+      "curriculum_day": 5,
+      "note": "서술형 부분 정답: hash%N 변경은 말했으나 '파티션 간 순서 보장 없음' 고리 누락"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)"
