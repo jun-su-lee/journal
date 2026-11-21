@@ -1,12 +1,42 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S2",
+  "next_unit": "S3",
   "sessions": [
-    {"date": "2026-11-21", "unit": "S1", "slot": "morning", "score": "6/6", "graded": true, "file": "starrocks/sessions/2026-11-21-s1-morning.md"}
+    {
+      "date": "2026-11-21",
+      "unit": "S1",
+      "slot": "morning",
+      "score": "6/6",
+      "graded": true,
+      "file": "starrocks/sessions/2026-11-21-s1-morning.md"
+    },
+    {
+      "date": "2026-11-21",
+      "unit": "S2",
+      "slot": "morning",
+      "score": "3/4",
+      "graded": true,
+      "file": "starrocks/sessions/2026-11-21-s2-morning.md"
+    }
   ],
   "topics": {
-    "S1-architecture": {"learned": "2026-11-21", "reviews_done": []}
+    "S1-architecture": {
+      "learned": "2026-11-21",
+      "reviews_done": []
+    },
+    "S2-deployment": {
+      "learned": "2026-11-21",
+      "reviews_done": []
+    }
   },
-  "weak_points": [],
-  "watch": ["FE Observer vs Follower (1회 재설명)"]
+  "weak_points": [
+    "run_mode = shared_data (fe.conf 설정 키워드)"
+  ],
+  "watch": [
+    "FE Observer vs Follower (1회 재설명)"
+  ],
+  "preferences": [
+    "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
+    "로컬 실행 방법(Docker 명령 등)은 짧게"
+  ]
 }

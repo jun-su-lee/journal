@@ -3,7 +3,7 @@
 | 단원 | 주제 |
 |---|---|
 | S1 | 개요와 아키텍처 (FE/BE/CN, FE 역할, shared-nothing vs shared-data, 캐시, 벡터화·CBO) ✅ 2026-11-21 |
-| S2 | 배포 방식(Docker, Helm/Operator), shared-data + MinIO, MySQL 프로토콜 접속 |
+| S2 | 배포 방식(Docker, Helm/Operator), shared-data + MinIO, MySQL 프로토콜 접속 ✅ 2026-11-21 |
 | S3 | 테이블 타입: Duplicate Key, Aggregate, Unique Key, Primary Key와 선택 기준 |
 | S4 | 파티셔닝(expression/range/list, 동적 파티션)과 버킷팅(hash/random), 정렬 키 |
 | S5 | 데이터 타입과 인덱스(prefix, bitmap, bloom filter, N-gram 등) |
