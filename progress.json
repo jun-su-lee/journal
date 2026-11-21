@@ -280,6 +280,25 @@
       "score_with_variants": "6/7",
       "incomplete": [],
       "bonus": "1/2 (2.4 sticky 쏠림 오답, 4.x adaptive 정답)"
+    },
+    {
+      "date": "2026-11-21",
+      "day": 5,
+      "slot": "lunch",
+      "topics": [
+        "partitioning-cli-lab",
+        "partition-increase-lab",
+        "sticky-distribution-lab",
+        "custom-partitioner-interceptor-code",
+        "producer-d5-traps"
+      ],
+      "file": "sessions/2026-11-21-lunch.md",
+      "graded": false,
+      "score": null,
+      "incomplete": [
+        "L1~L4 실습",
+        "시나리오 S1~S8"
+      ]
     }
   ],
   "topics": {
