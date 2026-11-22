@@ -1,0 +1,64 @@
+# CCDAK 설정·기본값 치트시트 (D0~D6, Kafka 4.x 기준)
+
+## 브로커·토픽 (D2)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| num.partitions | 1 | 자동 생성 토픽 파티션 수. 파티션은 늘리기만 가능 |
+| default.replication.factor | 1 | MSK는 3(3AZ) |
+| auto.create.topics.enable | true | MSK·운영은 보통 false |
+| min.insync.replicas | 1 | acks=all과 짝 |
+| unclean.leader.election.enable | false | |
+| offsets.topic.replication.factor | 3 | __consumer_offsets |
+| log.retention.hours (retention.ms) | 168 (7일) | 삭제는 세그먼트 단위 |
+| retention.bytes | -1 (무제한) | 파티션 단위 |
+| log.segment.bytes | 1GB | 활성 세그먼트는 삭제 안 됨 |
+| delete.retention.ms | 1일 | 컴팩션 tombstone 보존 |
+| compression.type (토픽/브로커) | producer | 다른 코덱 지정 시 브로커 재압축 |
+| message.max.bytes / max.message.bytes(토픽) | ~1MB | 압축 후 배치 크기 기준 |
+| listeners / advertised.listeners | - | advertised = 클라이언트에 알려줄 주소 |
+| process.roles | - | broker / controller / broker,controller (KRaft) |
+
+## 프로듀서 (D3~D5)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| key.serializer / value.serializer | 없음(필수) | 빠지면 ConfigException |
+| acks | all (3.0+) | |
+| enable.idempotence | true (3.0+) | 충돌 설정만 넣으면 조용히 OFF, 명시 true+충돌 → ConfigException |
+| retries | 2147483647 | 실제 상한은 delivery.timeout.ms |
+| retry.backoff.ms | 100 | |
+| max.in.flight.requests.per.connection | 5 | 멱등성은 ≤5에서 순서 보장 |
+| request.timeout.ms | 30000 (30초) | 요청 하나 응답 대기 |
+| max.block.ms | 60000 (60초) | send() 호출 스레드 블록(버퍼 가득·메타데이터) |
+| delivery.timeout.ms | 120000 (120초) | ≥ linger.ms + request.timeout.ms, 명시 위반 시 ConfigException |
+| linger.ms | 5 (4.0+, 이전 0) | |
+| batch.size | 16384 (16KB) | 파티션별 배치 |
+| buffer.memory | 33554432 (32MB) | |
+| compression.type (프로듀서) | none | gzip/snappy/lz4/zstd, 배치 단위 |
+| max.request.size | 1048576 (1MB) | 큰 레코드는 여기서 먼저 막힘 |
+| partitioner.class | null(내장) | 단수. 지정하면 아래 두 옵션 무효 |
+| partitioner.ignore.keys | false | |
+| partitioner.adaptive.partitioning.enable | true | 느린 브로커에 덜 보냄 |
+| interceptor.classes | "" | 복수, 쉼표 리스트, 순서대로 실행 |
+| client.id | "" | 비우면 producer-N 자동 |
+| send.buffer.bytes / receive.buffer.bytes | 128KB / 32KB | -1 = OS 기본 |
+| auto.register.schemas (SR) | true | subject 기본 `<topic>-value` |
+| transaction.timeout.ms | 60000 | 브로커 transaction.max.timeout.ms 900000(15분) |
+
+## 컨슈머 (D6)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| group.protocol | classic | consumer = KIP-848(브로커가 배정) |
+| partition.assignment.strategy | [RangeAssignor, CooperativeStickyAssignor] | Range 우선 → eager로 동작 |
+| session.timeout.ms | 45000 (45초) | KIP-848이면 브로커 group.consumer.session.timeout.ms |
+| heartbeat.interval.ms | 3000 (3초) | |
+| max.poll.interval.ms | 300000 (5분) | poll 간격 초과 → 그룹 이탈 |
+| max.poll.records | 500 | |
+| group.instance.id | null | 정적 멤버십 |
+| receive.buffer.bytes | 64KB | |
+| auto.offset.reset | latest | D7에서 자세히 |
+| isolation.level | read_uncommitted | read_committed는 LSO까지 |
+
+## 외우기
+- 타임아웃 30 → 60 → 120: request → max.block → delivery
+- 심판 1명 = partitioner.class / 검색대 여러 개 = interceptor.classes
+- 하트비트 45초·3초 vs 처리 5분·500건
