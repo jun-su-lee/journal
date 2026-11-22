@@ -54,3 +54,4 @@ watch: [Observer vs Follower, PK ⊂ 파티션·버킷 규칙]
 - Q10 (객관식) CN 1대 내림 = 복사 없이 가능 ✅
 - 재설명 요청: 없음 / 받은 질문: 없음 / 못 끝낸 개념: 없음
 - 남은 약점: run_mode 기본값, Stream Load 307 경로, PK index 설정 키워드, DROP STORAGE VOLUME(1회 회복)
+- 회차 후 질문: "Stream Load?" → 흐름 4단계(FE 307 → 클라이언트가 BE/CN 직접 전송 → 코디네이터 커밋), FE가 안 받는 이유(Kafka bootstrap 비유), Routine Load와 구분 재설명 → 이해함. 로드맵 요청 → S1~S30 진도표 안내
