@@ -41,3 +41,16 @@ watch: [Observer vs Follower, PK ⊂ 파티션·버킷 규칙]
 - https://docs.starrocks.io/docs/table_design/table_types/primary_key_table/
 
 ## 결과
+- 점수: **8.5/10** (graded=true, 부분 정답 0.5점)
+- Q1 (주관식·weak) run_mode → `run_mode=shared_data` 🔺 — 키 정확(힌트 없이 첫 정답), 기본값 shared_nothing 누락
+- Q2 (객관식·watch) Observer 추가 ✅ — watch 2회 연속 정답 → 해제
+- Q3 (객관식·weak) DROP 가능 = 미참조 비기본 볼륨 ✅ (1회 회복)
+- Q4 (주관식·weak) Stream Load 경로 🔺 — ② 인증 유지 정확 / ① "BE로 간다"만, FE 307 리다이렉트·클라이언트 직접 전송·shared-data면 CN 누락
+- Q5 (객관식·weak) Aggregate 전 버전 집계 (1,5,3,'A') ✅ — 점심 Q1에 이어 연속 2회 → 약점 해제
+- Q6 (주관식·weak) PK 대가 🔺 — 쓰기 시 index 비용 + 메모리 자원 정확(index 자원 첫 언급), 설정 이름(enable_persistent_index / CLOUD_NATIVE) 누락
+- Q7 (객관식·weak) Aggregate DELETE 키 컬럼만 ✅ — 점심 변형에 이어 연속 2회 → 약점 해제
+- Q8 (객관식·watch) 파티션 컬럼 PK 미포함 → 생성 실패 ✅ — 3회 연속 → watch 해제
+- Q9 (주관식) CDC → PK, 최신 값 유지 + 읽기 비용 ✅ (보충: delete `__op`·partial update, "쓸 때 고른다")
+- Q10 (객관식) CN 1대 내림 = 복사 없이 가능 ✅
+- 재설명 요청: 없음 / 받은 질문: 없음 / 못 끝낸 개념: 없음
+- 남은 약점: run_mode 기본값, Stream Load 307 경로, PK index 설정 키워드, DROP STORAGE VOLUME(1회 회복)

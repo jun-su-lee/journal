@@ -49,39 +49,48 @@
       "score": "6.5/8",
       "graded": true,
       "file": "starrocks/sessions/2026-11-22-s3-lunch.md"
+    },
+    {
+      "date": "2026-11-22",
+      "unit": "review",
+      "slot": "evening",
+      "score": "8.5/10",
+      "graded": true,
+      "file": "starrocks/sessions/2026-11-22-review-evening.md"
     }
   ],
   "topics": {
     "S1-architecture": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "S2-deployment": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "S3-table-types": {
       "learned": "2026-11-22",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-22"
+      ]
     }
   },
   "weak_points": [
-    "run_mode = shared_data (fe.conf 설정 키워드) — 11-21 저녁은 스포로 무효, 다음 복습에서 힌트 없이 확인",
-    "DROP STORAGE VOLUME 불가 조건(기본 볼륨 / DB·테이블 참조 중 / builtin)",
-    "Stream Load: FE 307 리다이렉트 → 클라이언트가 CN에 직접 전송, --location-trusted = 인증 유지",
-    "Aggregate: 쿼리 시 남은 모든 버전에 집계 함수 적용(Unique의 '최신 버전 선택'과 혼동) — 11-22 아침 Q2 / 11-22 점심 Q1 정답(연속 1회)",
-    "PK 테이블의 대가: 쓰기 시 PK index 조회 비용 + index 메모리/디스크(enable_persistent_index, shared-data CLOUD_NATIVE) — 11-22 아침 Q4·점심 Q3 연속 index 자원 누락",
-    "Aggregate DELETE는 키 컬럼 조건만(값 컬럼은 버전 합산 전이라 모호) — 11-22 점심 Q6, 변형은 정답"
+    "run_mode = shared_data (fe.conf) — 11-22 저녁 키는 힌트 없이 정답(1회), 기본값 shared_nothing 누락",
+    "DROP STORAGE VOLUME 불가 조건(기본 볼륨 / DB·테이블 참조 중 / builtin) — 11-22 저녁 정답(연속 1회)",
+    "Stream Load: FE 307 리다이렉트 → 클라이언트가 BE/CN:8040에 직접 전송, --location-trusted = 인증 유지 — 11-22 저녁 🔺(인증 유지는 정답, 307·직접 전송 경로 누락)",
+    "PK 테이블의 대가: 쓰기 시 PK index 조회 비용 + index 메모리/디스크 — 11-22 저녁 비용 두 가지는 정답, 설정 키워드(enable_persistent_index, shared-data는 persistent_index_type = CLOUD_NATIVE) 누락"
   ],
   "watch": [
-    "FE Observer vs Follower (11-21 저녁 주관식 정답, 1회 더 확인)",
-    "Storage Volume ALTER 가능/불가(TYPE·LOCATIONS 불가) — S2 점심 미참여로 처음 배움",
-    "PK 규칙: 파티션·버킷 컬럼 ⊂ PK (같은 키=같은 tablet) — 1회 재설명 후 Q5 정답 / 11-22 점심 Q4(버킷 컬럼) 정답",
-    "파티션×버킷=tablet, 버킷=병렬 단위 — S3에서 질문으로 맛보기, S4에서 본격"
+    "Storage Volume ALTER 가능/불가(TYPE·LOCATIONS 불가)",
+    "파티션×버킷=tablet, 버킷=병렬 단위 — S4에서 본격",
+    "CDC에서 PK를 고르는 결정적 이유: 쓸 때 대체 + delete(__op) 지원 — 11-22 저녁 보충, S10에서 확인"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
