@@ -330,6 +330,25 @@
       "score": "4.5/5",
       "incomplete": [],
       "note": "사용자 요청으로 원서 3장 남은 항목을 D6 아침에서 앞당겨 진행 → 3장 완료. D6 아침은 4장 컨슈머부터 시작(커리큘럼 하루 앞당김), Avro 스키마 진화는 D20에서"
+    },
+    {
+      "date": "2026-11-22",
+      "day": 6,
+      "slot": "morning",
+      "topics": [
+        "consumer-group-ownership",
+        "rebalance-eager-vs-cooperative",
+        "consumer-liveness-timeouts",
+        "static-membership",
+        "consumer-subscribe-vs-assign",
+        "poll-loop-basics"
+      ],
+      "file": "sessions/2026-11-22-morning.md",
+      "graded": true,
+      "score": "3/6",
+      "score_with_variants": "5/9",
+      "incomplete": [],
+      "note": "3장 완료로 4장 컨슈머를 D6부터 시작"
     }
   ],
   "topics": {
@@ -536,6 +555,30 @@
       "reviews_done": [
         "2026-11-21"
       ]
+    },
+    "consumer-group-ownership": {
+      "learned": "2026-11-22",
+      "reviews_done": []
+    },
+    "rebalance-eager-vs-cooperative": {
+      "learned": "2026-11-22",
+      "reviews_done": []
+    },
+    "consumer-liveness-timeouts": {
+      "learned": "2026-11-22",
+      "reviews_done": []
+    },
+    "static-membership": {
+      "learned": "2026-11-22",
+      "reviews_done": []
+    },
+    "consumer-subscribe-vs-assign": {
+      "learned": "2026-11-22",
+      "reviews_done": []
+    },
+    "poll-loop-basics": {
+      "learned": "2026-11-22",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -640,6 +683,30 @@
       "source": "2026-11-21-bonus Q3",
       "curriculum_day": 5,
       "note": "client.id 이름은 맞힘, 빈 값이면 producer-N 자동 생성 누락(부분 정답)"
+    },
+    {
+      "topic": "consumer-subscribe-vs-assign",
+      "source": "2026-11-22-morning Q5",
+      "curriculum_day": 7,
+      "note": "subscribe+assign 혼용=IllegalStateException 모름, 변형(assign 컨슈머는 리밸런스 무관 → Nothing changes)에서 IllegalStateException 오답, 두 번째 변형 정답"
+    },
+    {
+      "topic": "consumer-wakeup-close",
+      "source": "2026-11-22-morning Q6",
+      "curriculum_day": 8,
+      "note": "주관식 모름: 다른 스레드에서 wakeup() → WakeupException → finally close(). 객관식 변형 정답"
+    },
+    {
+      "topic": "static-membership-session-timeout-condition",
+      "source": "2026-11-22-morning Q4",
+      "curriculum_day": 7,
+      "note": "group.instance.id는 맞힘, session.timeout.ms 안에 재합류 조건 누락(부분 정답)"
+    },
+    {
+      "topic": "rebalance-eager-revoke-all",
+      "source": "2026-11-22-morning Q2",
+      "curriculum_day": 7,
+      "note": "'eager로 동작'만 쓰고 결과(모든 컨슈머가 전 파티션 revoke·전원 정지) 누락. 개념 2에서 질문 5개 — Range 우선순위/classic vs consumer 프로토콜 설정 위치 헷갈림"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -650,6 +717,6 @@
       "ch2 (broker params, topic defaults + KRaft; hardware/cloud/cluster sizing deferred to D22)",
       "ch3"
     ],
-    "next": "ch4 Kafka Consumers"
+    "next": "ch4 Kafka Consumers (D6 아침: 그룹·리밸런스·생존 타임아웃·정적 멤버십·subscribe/assign·poll 루프 완료 → 다음: 커밋·auto.offset.reset·리밸런스 리스너·standalone·디시리얼라이저)"
   }
 }
