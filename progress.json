@@ -370,6 +370,24 @@
         "시나리오 S1~S8"
       ],
       "note": "시작 메시지 발송, 응답 대기 중(응답 시 갱신)"
+    },
+    {
+      "date": "2026-11-22",
+      "day": 6,
+      "slot": "evening",
+      "topics": [
+        "review-d6-consumer",
+        "lunch-catchup-d6",
+        "review-d5-partitioner-serializer",
+        "review-d3-producer"
+      ],
+      "file": "sessions/2026-11-22-evening.md",
+      "graded": false,
+      "score": null,
+      "incomplete": [
+        "Q1~Q12"
+      ],
+      "note": "시작 메시지 발송, 응답 대기 중"
     }
   ],
   "topics": {
