@@ -46,8 +46,8 @@
       "date": "2026-11-22",
       "unit": "S3",
       "slot": "lunch",
-      "score": null,
-      "graded": false,
+      "score": "6.5/8",
+      "graded": true,
       "file": "starrocks/sessions/2026-11-22-s3-lunch.md"
     }
   ],
@@ -73,13 +73,14 @@
     "run_mode = shared_data (fe.conf 설정 키워드) — 11-21 저녁은 스포로 무효, 다음 복습에서 힌트 없이 확인",
     "DROP STORAGE VOLUME 불가 조건(기본 볼륨 / DB·테이블 참조 중 / builtin)",
     "Stream Load: FE 307 리다이렉트 → 클라이언트가 CN에 직접 전송, --location-trusted = 인증 유지",
-    "Aggregate: 쿼리 시 남은 모든 버전에 집계 함수 적용(Unique의 '최신 버전 선택'과 혼동) — 11-22 아침 Q2",
-    "PK 테이블의 대가: 쓰기 시 PK index 조회 비용 + index 메모리/디스크 (읽기 비용을 쓰기로 옮김) — 11-22 아침 Q4"
+    "Aggregate: 쿼리 시 남은 모든 버전에 집계 함수 적용(Unique의 '최신 버전 선택'과 혼동) — 11-22 아침 Q2 / 11-22 점심 Q1 정답(연속 1회)",
+    "PK 테이블의 대가: 쓰기 시 PK index 조회 비용 + index 메모리/디스크(enable_persistent_index, shared-data CLOUD_NATIVE) — 11-22 아침 Q4·점심 Q3 연속 index 자원 누락",
+    "Aggregate DELETE는 키 컬럼 조건만(값 컬럼은 버전 합산 전이라 모호) — 11-22 점심 Q6, 변형은 정답"
   ],
   "watch": [
     "FE Observer vs Follower (11-21 저녁 주관식 정답, 1회 더 확인)",
     "Storage Volume ALTER 가능/불가(TYPE·LOCATIONS 불가) — S2 점심 미참여로 처음 배움",
-    "PK 규칙: 파티션·버킷 컬럼 ⊂ PK (같은 키=같은 tablet) — 1회 재설명 후 Q5 정답",
+    "PK 규칙: 파티션·버킷 컬럼 ⊂ PK (같은 키=같은 tablet) — 1회 재설명 후 Q5 정답 / 11-22 점심 Q4(버킷 컬럼) 정답",
     "파티션×버킷=tablet, 버킷=병렬 단위 — S3에서 질문으로 맛보기, S4에서 본격"
   ],
   "preferences": [
