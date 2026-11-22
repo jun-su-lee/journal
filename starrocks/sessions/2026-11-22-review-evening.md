@@ -56,3 +56,4 @@ watch: [Observer vs Follower, PK ⊂ 파티션·버킷 규칙]
 - 남은 약점: run_mode 기본값, Stream Load 307 경로, PK index 설정 키워드, DROP STORAGE VOLUME(1회 회복)
 - 회차 후 질문: "Stream Load?" → 흐름 4단계(FE 307 → 클라이언트가 BE/CN 직접 전송 → 코디네이터 커밋), FE가 안 받는 이유(Kafka bootstrap 비유), Routine Load와 구분 재설명 → 이해함. 로드맵 요청 → S1~S30 진도표 안내
 - 질문: "BE 파드를 교체하면 생기는 현상?" → PVC 유지 시 같은 BE로 복귀+빠진 버전 따라잡기 / PVC 유실 시 FE가 다른 replica에서 clone(I/O 부하, replication_num=1이면 유실) / 진행 중 적재 실패·재시도 / CN과 대비. (S24 운영에서 다시 다룸)
+- 질문: ARM→AMD64 노드 교체(shared-nothing BE, Operator) → Operator 롤링(nodeSelector 변경, PVC 재부착) + 업그레이드 문서의 tablet clone 비활성 절차, 대안 새 클러스터+BACKUP/RESTORE. 같은 디스크를 다른 아키텍처에서 읽는 것은 문서 근거 없음 → 스테이징 리허설 권고
