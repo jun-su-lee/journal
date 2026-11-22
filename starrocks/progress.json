@@ -33,6 +33,22 @@
       "score": "7/9",
       "graded": true,
       "file": "starrocks/sessions/2026-11-21-review-evening.md"
+    },
+    {
+      "date": "2026-11-22",
+      "unit": "S3",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "file": "starrocks/sessions/2026-11-22-s3-morning.md"
+    },
+    {
+      "date": "2026-11-22",
+      "unit": "S3",
+      "slot": "lunch",
+      "score": null,
+      "graded": false,
+      "file": "starrocks/sessions/2026-11-22-s3-lunch.md"
     }
   ],
   "topics": {
