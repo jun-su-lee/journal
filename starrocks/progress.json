@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S3",
+  "next_unit": "S4",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -38,8 +38,8 @@
       "date": "2026-11-22",
       "unit": "S3",
       "slot": "morning",
-      "score": null,
-      "graded": false,
+      "score": "4.5/6",
+      "graded": true,
       "file": "starrocks/sessions/2026-11-22-s3-morning.md"
     },
     {
@@ -63,16 +63,24 @@
       "reviews_done": [
         "2026-11-21"
       ]
+    },
+    "S3-table-types": {
+      "learned": "2026-11-22",
+      "reviews_done": []
     }
   },
   "weak_points": [
     "run_mode = shared_data (fe.conf 설정 키워드) — 11-21 저녁은 스포로 무효, 다음 복습에서 힌트 없이 확인",
     "DROP STORAGE VOLUME 불가 조건(기본 볼륨 / DB·테이블 참조 중 / builtin)",
-    "Stream Load: FE 307 리다이렉트 → 클라이언트가 CN에 직접 전송, --location-trusted = 인증 유지"
+    "Stream Load: FE 307 리다이렉트 → 클라이언트가 CN에 직접 전송, --location-trusted = 인증 유지",
+    "Aggregate: 쿼리 시 남은 모든 버전에 집계 함수 적용(Unique의 '최신 버전 선택'과 혼동) — 11-22 아침 Q2",
+    "PK 테이블의 대가: 쓰기 시 PK index 조회 비용 + index 메모리/디스크 (읽기 비용을 쓰기로 옮김) — 11-22 아침 Q4"
   ],
   "watch": [
     "FE Observer vs Follower (11-21 저녁 주관식 정답, 1회 더 확인)",
-    "Storage Volume ALTER 가능/불가(TYPE·LOCATIONS 불가) — S2 점심 미참여로 처음 배움"
+    "Storage Volume ALTER 가능/불가(TYPE·LOCATIONS 불가) — S2 점심 미참여로 처음 배움",
+    "PK 규칙: 파티션·버킷 컬럼 ⊂ PK (같은 키=같은 tablet) — 1회 재설명 후 Q5 정답",
+    "파티션×버킷=tablet, 버킷=병렬 단위 — S3에서 질문으로 맛보기, S4에서 본격"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
