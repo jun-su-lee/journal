@@ -363,13 +363,11 @@
         "consumer-d6-traps"
       ],
       "file": "sessions/2026-11-22-lunch.md",
-      "graded": false,
-      "score": null,
-      "incomplete": [
-        "L1~L5 실습",
-        "시나리오 S1~S8"
-      ],
-      "note": "시작 메시지 발송, 응답 대기 중(응답 시 갱신)"
+      "graded": true,
+      "score": "6/8",
+      "incomplete": [],
+      "note": "노트 미검증 사실 2개 웹 검증 후 시작. 실습별 확인 문제로 진행",
+      "score_with_variants": "8/11"
     },
     {
       "date": "2026-11-22",
@@ -727,25 +725,37 @@
       "topic": "consumer-subscribe-vs-assign",
       "source": "2026-11-22-morning Q5",
       "curriculum_day": 7,
-      "note": "subscribe+assign 혼용=IllegalStateException 모름, 변형(assign 컨슈머는 리밸런스 무관 → Nothing changes)에서 IllegalStateException 오답, 두 번째 변형 정답"
+      "note": "subscribe+assign 혼용=IllegalStateException 모름, 변형(assign 컨슈머는 리밸런스 무관 → Nothing changes)에서 IllegalStateException 오답, 두 번째 변형 정답 / D6 점심 Q6(assign 컨슈머는 리밸런스 무관) 정답(연속 1회)"
     },
     {
       "topic": "consumer-wakeup-close",
       "source": "2026-11-22-morning Q6",
       "curriculum_day": 8,
-      "note": "주관식 모름: 다른 스레드에서 wakeup() → WakeupException → finally close(). 객관식 변형 정답"
+      "note": "주관식 모름: 다른 스레드에서 wakeup() → WakeupException → finally close(). 객관식 변형 정답 / D6 점심 Q5 WakeupException 이름 누락(부분), Q5' 정답"
     },
     {
       "topic": "static-membership-session-timeout-condition",
       "source": "2026-11-22-morning Q4",
       "curriculum_day": 7,
-      "note": "group.instance.id는 맞힘, session.timeout.ms 안에 재합류 조건 누락(부분 정답)"
+      "note": "group.instance.id는 맞힘, session.timeout.ms 안에 재합류 조건 누락(부분 정답) / D6 점심 Q4(90초 복귀→45초에 리밸런스) 정답(연속 1회)"
     },
     {
       "topic": "rebalance-eager-revoke-all",
       "source": "2026-11-22-morning Q2",
       "curriculum_day": 7,
-      "note": "'eager로 동작'만 쓰고 결과(모든 컨슈머가 전 파티션 revoke·전원 정지) 누락. 개념 2에서 질문 5개 — Range 우선순위/classic vs consumer 프로토콜 설정 위치 헷갈림"
+      "note": "'eager로 동작'만 쓰고 결과(모든 컨슈머가 전 파티션 revoke·전원 정지) 누락. 개념 2에서 질문 5개 — Range 우선순위/classic vs consumer 프로토콜 설정 위치 헷갈림 / D6 점심 Q2·Q2' StickyAssignor를 cooperative로 오답, Q2'' 정답"
+    },
+    {
+      "topic": "sticky-vs-cooperative-sticky-assignor",
+      "source": "2026-11-22-lunch Q2",
+      "curriculum_day": 7,
+      "note": "StickyAssignor(eager, 결과만 유지)를 cooperative로 2회 오답. 'during이면 Cooperative', Sticky=결과·Cooperative=과정"
+    },
+    {
+      "topic": "eager-to-cooperative-rolling-migration",
+      "source": "2026-11-22-lunch Q8",
+      "curriculum_day": 7,
+      "note": "Range 제거는 말했으나 무중단 핵심인 롤링 재시작(공통 지원 assignor 선택) 누락, 철자 CooperativeStickyAssignor"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
