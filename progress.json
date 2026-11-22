@@ -364,9 +364,12 @@
       ],
       "file": "sessions/2026-11-22-lunch.md",
       "graded": true,
-      "score": "6/8",
-      "incomplete": [],
-      "note": "노트 미검증 사실 2개 웹 검증 후 시작. 실습별 확인 문제로 진행",
+      "score": "3/4",
+      "incomplete": [
+        "S8 eager→cooperative 롤링 전환(다음 복습)",
+        "L1~L5 실습 직접 실행"
+      ],
+      "note": "Q1~Q4 진행, S5~S7은 저녁 Q4~Q6로 대체",
       "score_with_variants": "8/11"
     },
     {
@@ -380,12 +383,11 @@
         "review-d3-producer"
       ],
       "file": "sessions/2026-11-22-evening.md",
-      "graded": false,
-      "score": null,
-      "incomplete": [
-        "Q1~Q12"
-      ],
-      "note": "시작 메시지 발송, 응답 대기 중"
+      "graded": true,
+      "score": "10.5/12",
+      "incomplete": [],
+      "note": "점심 S5~S7을 Q4~Q6로 대체 복습",
+      "score_with_variants": "11.5/13"
     }
   ],
   "topics": {
@@ -473,42 +475,48 @@
       "learned": "2026-11-19",
       "reviews_done": [
         "2026-11-19",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-22"
       ]
     },
     "producer-send-modes": {
       "learned": "2026-11-19",
       "reviews_done": [
         "2026-11-19",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-22"
       ]
     },
     "producer-acks": {
       "learned": "2026-11-19",
       "reviews_done": [
         "2026-11-19",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-22"
       ]
     },
     "producer-retries-timeouts": {
       "learned": "2026-11-19",
       "reviews_done": [
         "2026-11-19",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-22"
       ]
     },
     "producer-inflight-ordering": {
       "learned": "2026-11-19",
       "reviews_done": [
         "2026-11-19",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-22"
       ]
     },
     "producer-linger-ms": {
       "learned": "2026-11-19",
       "reviews_done": [
         "2026-11-19",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-22"
       ]
     },
     "producer-idempotence": {
@@ -542,80 +550,101 @@
     "producer-key-partitioning": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "producer-sticky-partitioner": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "producer-partition-selection-order": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "producer-serializers": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "producer-headers-interceptors": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "producer-avro-schema-registry": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "producer-client-id": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "producer-socket-buffers": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "producer-quotas-throttling": {
       "learned": "2026-11-21",
       "reviews_done": [
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-22"
       ]
     },
     "consumer-group-ownership": {
       "learned": "2026-11-22",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-22"
+      ]
     },
     "rebalance-eager-vs-cooperative": {
       "learned": "2026-11-22",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-22"
+      ]
     },
     "consumer-liveness-timeouts": {
       "learned": "2026-11-22",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-22"
+      ]
     },
     "static-membership": {
       "learned": "2026-11-22",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-22"
+      ]
     },
     "consumer-subscribe-vs-assign": {
       "learned": "2026-11-22",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-22"
+      ]
     },
     "poll-loop-basics": {
       "learned": "2026-11-22",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-22"
+      ]
     }
   },
   "weak_points": [
@@ -644,16 +673,10 @@
       "note": "토픽 compression.type=producer(기본)에서 압축 해제는 컨슈머(브로커로 오답). 코덱 다를 때만 브로커 재압축 — 변형 정답 / D5 저녁 Q6(토픽 lz4, 브로커 압축) 정답(연속 1회)"
     },
     {
-      "topic": "explicit-partition-overrides-key",
-      "source": "2026-11-21-morning Q3",
-      "curriculum_day": 5,
-      "note": "ProducerRecord에 partition 지정 시 파티셔너 미호출 — 키 해시(P1) 선택 오답, 변형(커스텀 파티셔너 + 지정) 정답 / D5 저녁 Q1 정답(연속 1회)"
-    },
-    {
       "topic": "sticky-partitioner-2.4-vs-3.3",
       "source": "2026-11-21-morning 보너스",
       "curriculum_day": 5,
-      "note": "2.4는 배치가 나갈 때 전환 → 느린 브로커에 더 몰림, 3.3은 batch.size 바이트마다 전환(균등) + adaptive로 느린 곳에 덜. 2.4를 'Exactly equal'로 오답, 4.x 변형 정답 / D5 점심 Q3 정답(4.x 저트래픽 바이트 기준 전환, 연속 1회) / D5 저녁 Q5 또 'Exactly equal' 오답(3회째 혼동), 변형(2.8 vs 4.1) 정답 — '2.4=배치 나갈 때 전환→느린 쪽 몰림, 3.3=바이트 기준' 반복 필요"
+      "note": "2.4는 배치가 나갈 때 전환 → 느린 브로커에 더 몰림, 3.3은 batch.size 바이트마다 전환(균등) + adaptive로 느린 곳에 덜. 2.4를 'Exactly equal'로 오답, 4.x 변형 정답 / D5 점심 Q3 정답(4.x 저트래픽 바이트 기준 전환, 연속 1회) / D5 저녁 Q5 또 'Exactly equal' 오답(3회째 혼동), 변형(2.8 vs 4.1) 정답 — '2.4=배치 나갈 때 전환→느린 쪽 몰림, 3.3=바이트 기준' 반복 필요 / D6 저녁 Q7 2.4→More to P0 정답(연속 1회)"
     },
     {
       "topic": "custom-partitioner-ignores-builtin-options",
@@ -665,7 +688,7 @@
       "topic": "partitioner-interceptor-config-names",
       "source": "2026-11-21-lunch Q7",
       "curriculum_day": 5,
-      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지"
+      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지 / D6 저녁 Q8 주관식 또 모름, 변형 객관식 정답 → 유지(외우기: 심판 1명=class, 검색대 여러 개=classes)"
     },
     {
       "topic": "partition-increase-breaks-ordering",
@@ -683,7 +706,7 @@
       "topic": "max-block-ms",
       "source": "2026-11-21-evening Q17",
       "curriculum_day": 4,
-      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답"
+      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답 / D6 저녁 Q10 이름 정답·기본값 60000 누락(부분) → 유지"
     },
     {
       "topic": "lso-hw-leo-isolation",
@@ -725,25 +748,25 @@
       "topic": "consumer-subscribe-vs-assign",
       "source": "2026-11-22-morning Q5",
       "curriculum_day": 7,
-      "note": "subscribe+assign 혼용=IllegalStateException 모름, 변형(assign 컨슈머는 리밸런스 무관 → Nothing changes)에서 IllegalStateException 오답, 두 번째 변형 정답 / D6 점심 Q6(assign 컨슈머는 리밸런스 무관) 정답(연속 1회)"
+      "note": "subscribe+assign 혼용=IllegalStateException 모름, 변형(assign 컨슈머는 리밸런스 무관 → Nothing changes)에서 IllegalStateException 오답, 두 번째 변형 정답 / D6 점심 Q6(assign 컨슈머는 리밸런스 무관) 정답(연속 1회) / D6 저녁 Q5 정답(연속 1회)"
     },
     {
       "topic": "consumer-wakeup-close",
       "source": "2026-11-22-morning Q6",
       "curriculum_day": 8,
-      "note": "주관식 모름: 다른 스레드에서 wakeup() → WakeupException → finally close(). 객관식 변형 정답 / D6 점심 Q5 WakeupException 이름 누락(부분), Q5' 정답"
+      "note": "주관식 모름: 다른 스레드에서 wakeup() → WakeupException → finally close(). 객관식 변형 정답 / D6 점심 Q5 WakeupException 이름 누락(부분), Q5' 정답 / D6 저녁 Q4 세 요소 ✅(WakeupException 철자 교정, 연속 1회)"
     },
     {
       "topic": "static-membership-session-timeout-condition",
       "source": "2026-11-22-morning Q4",
       "curriculum_day": 7,
-      "note": "group.instance.id는 맞힘, session.timeout.ms 안에 재합류 조건 누락(부분 정답) / D6 점심 Q4(90초 복귀→45초에 리밸런스) 정답(연속 1회)"
+      "note": "group.instance.id는 맞힘, session.timeout.ms 안에 재합류 조건 누락(부분 정답) / D6 점심 Q4(90초 복귀→45초에 리밸런스) 정답(연속 1회) / D6 저녁 Q2 조건 서술 ✅(연속 1회)"
     },
     {
       "topic": "rebalance-eager-revoke-all",
       "source": "2026-11-22-morning Q2",
       "curriculum_day": 7,
-      "note": "'eager로 동작'만 쓰고 결과(모든 컨슈머가 전 파티션 revoke·전원 정지) 누락. 개념 2에서 질문 5개 — Range 우선순위/classic vs consumer 프로토콜 설정 위치 헷갈림 / D6 점심 Q2·Q2' StickyAssignor를 cooperative로 오답, Q2'' 정답"
+      "note": "'eager로 동작'만 쓰고 결과(모든 컨슈머가 전 파티션 revoke·전원 정지) 누락. 개념 2에서 질문 5개 — Range 우선순위/classic vs consumer 프로토콜 설정 위치 헷갈림 / D6 점심 Q2·Q2' StickyAssignor를 cooperative로 오답, Q2'' 정답 / D6 저녁 Q1 정답(연속 1회)"
     },
     {
       "topic": "sticky-vs-cooperative-sticky-assignor",
