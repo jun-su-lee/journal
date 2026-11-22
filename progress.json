@@ -349,6 +349,27 @@
       "score_with_variants": "5/9",
       "incomplete": [],
       "note": "3장 완료로 4장 컨슈머를 D6부터 시작"
+    },
+    {
+      "date": "2026-11-22",
+      "day": 6,
+      "slot": "lunch",
+      "topics": [
+        "consumer-group-cli-lab",
+        "rebalance-observe-lab",
+        "max-poll-interval-lab",
+        "static-membership-lab",
+        "poll-loop-wakeup-code",
+        "consumer-d6-traps"
+      ],
+      "file": "sessions/2026-11-22-lunch.md",
+      "graded": false,
+      "score": null,
+      "incomplete": [
+        "L1~L5 실습",
+        "시나리오 S1~S8"
+      ],
+      "note": "시작 메시지 발송, 응답 대기 중(응답 시 갱신)"
     }
   ],
   "topics": {
