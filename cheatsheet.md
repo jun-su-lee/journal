@@ -71,6 +71,7 @@
 | --reset-offsets --to-earliest/--to-latest/--to-offset N/--shift-by ±N/--to-datetime/--by-duration PT1H | 기본 --dry-run(미리보기), 적용은 --execute. 그룹이 비활성이어야 함 |
 | seek(TopicPartition, long offset) | seekToBeginning/seekToEnd(Collection<TopicPartition>) |
 | commitSync()/commitAsync(cb) / commit*(Map<TopicPartition, OffsetAndMetadata>) | async는 재시도 X → 재시도하려면 시퀀스 번호 비교 |
+| onPartitionsLost vs onPartitionsRevoked | 세션 타임아웃·쫓겨남=Lost(커밋 금지, 이미 남의 것) / 정상 리밸런스 반납=Revoked(커밋 OK) |
 | subscribe(topics) 리스너 생략 | NoOpConsumerRebalanceListener. onPartitionsLost는 default로 onPartitionsRevoked 호출 |
 
 ## 외우기
@@ -85,3 +86,7 @@
 - 브로커 설정 = log. + 토픽 이름(log.retention.ms ↔ retention.ms). 예외: 브로커 M-M-B(message.max.bytes) ↔ 토픽 뒤집기(max.message.bytes)
 - seek = 어디서(파티션) + 어디로(오프셋)
 - 범위 밖: latest=끝으로 점프(조용한 유실) / earliest=남은 처음 / none=예외
+- 주차장: buffer.memory = 주차장 크기 32MB / max.block.ms = 만차 때 입구 대기 60초 (크기는 memory, 기다림은 block)
+- fetch 대기 짝: "바이트는 min, 시간은 max" — fetch.min.bytes=1 / fetch.max.wait.ms=500 (시간 설정에만 wait). fetch.max.bytes는 크기 상한
+- 이사 비유: Revoked = 열쇠 건네며 정리(커밋) / Lost = 자물쇠 이미 바뀜(커밋 불가)
+- seek 책갈피: 어느 책·몇 권(TopicPartition) + 몇 쪽(long) → seek(new TopicPartition("orders",0), 42L)

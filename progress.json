@@ -429,6 +429,23 @@
       "config_drill": "2.5/3",
       "incomplete": [],
       "note": "시나리오 S1~S8 대신 실습마다 확인 문제. fetch 개념에서 다시 쉽게 1회. 질문: 커밋 오프셋 vs LEO, 기본 리스너, 1MB/50MB 비절대 상한, message.max.bytes 이름 규칙, Debezium은 에러?"
+    },
+    {
+      "date": "2026-11-23",
+      "day": 7,
+      "slot": "evening",
+      "topics": [
+        "review-d7-consumer-commit",
+        "review-d6-consumer-group",
+        "review-d4-producer-idempotence-batching"
+      ],
+      "file": "sessions/2026-11-23-evening.md",
+      "graded": true,
+      "score": "9/12",
+      "score_with_variants": "12/15",
+      "config_drill": "2/3",
+      "incomplete": [],
+      "note": "자정 넘어(03시대 KST) 완료. 변형 Q2'·Q4'·Q5' 모두 정답"
     }
   ],
   "topics": {
@@ -564,28 +581,32 @@
       "learned": "2026-11-20",
       "reviews_done": [
         "2026-11-20",
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-23"
       ]
     },
     "producer-batching": {
       "learned": "2026-11-20",
       "reviews_done": [
         "2026-11-20",
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-23"
       ]
     },
     "producer-buffer-memory": {
       "learned": "2026-11-20",
       "reviews_done": [
         "2026-11-20",
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-23"
       ]
     },
     "producer-compression": {
       "learned": "2026-11-20",
       "reviews_done": [
         "2026-11-20",
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-23"
       ]
     },
     "producer-key-partitioning": {
@@ -654,62 +675,80 @@
     "consumer-group-ownership": {
       "learned": "2026-11-22",
       "reviews_done": [
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-23"
       ]
     },
     "rebalance-eager-vs-cooperative": {
       "learned": "2026-11-22",
       "reviews_done": [
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-23"
       ]
     },
     "consumer-liveness-timeouts": {
       "learned": "2026-11-22",
       "reviews_done": [
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-23"
       ]
     },
     "static-membership": {
       "learned": "2026-11-22",
       "reviews_done": [
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-23"
       ]
     },
     "consumer-subscribe-vs-assign": {
       "learned": "2026-11-22",
       "reviews_done": [
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-23"
       ]
     },
     "poll-loop-basics": {
       "learned": "2026-11-22",
       "reviews_done": [
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-23"
       ]
     },
     "offset-commit-basics": {
       "learned": "2026-11-23",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-23"
+      ]
     },
     "auto-commit": {
       "learned": "2026-11-23",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-23"
+      ]
     },
     "commitsync-vs-commitasync": {
       "learned": "2026-11-23",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-23"
+      ]
     },
     "auto-offset-reset": {
       "learned": "2026-11-23",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-23"
+      ]
     },
     "rebalance-listener-seek": {
       "learned": "2026-11-23",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-23"
+      ]
     },
     "standalone-consumer-deserializer-fetch": {
       "learned": "2026-11-23",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-23"
+      ]
     }
   },
   "weak_points": [
@@ -730,12 +769,6 @@
       "source": "2026-11-16-morning Q17",
       "curriculum_day": 20,
       "note": "D0 저녁 Q4 오답: BACKWARD에서 필드 추가 시 default 필요 / D5 저녁 Q29 정답(연속 1회)"
-    },
-    {
-      "topic": "compression-who-decompresses",
-      "source": "2026-11-20-evening Q4",
-      "curriculum_day": 4,
-      "note": "토픽 compression.type=producer(기본)에서 압축 해제는 컨슈머(브로커로 오답). 코덱 다를 때만 브로커 재압축 — 변형 정답 / D5 저녁 Q6(토픽 lz4, 브로커 압축) 정답(연속 1회)"
     },
     {
       "topic": "sticky-partitioner-2.4-vs-3.3",
@@ -771,7 +804,7 @@
       "topic": "max-block-ms",
       "source": "2026-11-21-evening Q17",
       "curriculum_day": 4,
-      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답 / D6 저녁 Q10 이름 정답·기본값 60000 누락(부분) → 유지"
+      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답 / D6 저녁 Q10 이름 정답·기본값 60000 누락(부분) → 유지 / D7 저녁 설정 카드 buffer.memory 문항에 max.block.ms로 답함 — 크기(memory) vs 대기(block) 혼동"
     },
     {
       "topic": "lso-hw-leo-isolation",
@@ -822,64 +855,46 @@
       "note": "주관식 모름: 다른 스레드에서 wakeup() → WakeupException → finally close(). 객관식 변형 정답 / D6 점심 Q5 WakeupException 이름 누락(부분), Q5' 정답 / D6 저녁 Q4 세 요소 ✅(WakeupException 철자 교정, 연속 1회)"
     },
     {
-      "topic": "static-membership-session-timeout-condition",
-      "source": "2026-11-22-morning Q4",
-      "curriculum_day": 7,
-      "note": "group.instance.id는 맞힘, session.timeout.ms 안에 재합류 조건 누락(부분 정답) / D6 점심 Q4(90초 복귀→45초에 리밸런스) 정답(연속 1회) / D6 저녁 Q2 조건 서술 ✅(연속 1회)"
-    },
-    {
-      "topic": "rebalance-eager-revoke-all",
-      "source": "2026-11-22-morning Q2",
-      "curriculum_day": 7,
-      "note": "'eager로 동작'만 쓰고 결과(모든 컨슈머가 전 파티션 revoke·전원 정지) 누락. 개념 2에서 질문 5개 — Range 우선순위/classic vs consumer 프로토콜 설정 위치 헷갈림 / D6 점심 Q2·Q2' StickyAssignor를 cooperative로 오답, Q2'' 정답 / D6 저녁 Q1 정답(연속 1회)"
-    },
-    {
       "topic": "sticky-vs-cooperative-sticky-assignor",
       "source": "2026-11-22-lunch Q2",
       "curriculum_day": 7,
-      "note": "StickyAssignor(eager, 결과만 유지)를 cooperative로 2회 오답. 'during이면 Cooperative', Sticky=결과·Cooperative=과정"
+      "note": "StickyAssignor(eager, 결과만 유지)를 cooperative로 2회 오답. 'during이면 Cooperative', Sticky=결과·Cooperative=과정 / D7 저녁 Q7 서술 ✅(eager 전원 정지 vs 옮길 파티션만, 연속 1회)"
     },
     {
       "topic": "eager-to-cooperative-rolling-migration",
       "source": "2026-11-22-lunch Q8",
       "curriculum_day": 7,
-      "note": "Range 제거는 말했으나 무중단 핵심인 롤링 재시작(공통 지원 assignor 선택) 누락, 철자 CooperativeStickyAssignor"
+      "note": "Range 제거는 말했으나 무중단 핵심인 롤링 재시작(공통 지원 assignor 선택) 누락, 철자 CooperativeStickyAssignor / D7 저녁 Q9 롤링 1회 정답(연속 1회)"
     },
     {
       "topic": "rebalance-listener-method-names",
       "source": "2026-11-23-morning Q5",
       "curriculum_day": 8,
-      "note": "revoked 시점 커밋 개념은 맞음, 이름을 onProcessesRevoke로 씀(정답 onPartitionsRevoked) — 부분. 변형(Lost, no commit) 정답 / D7 점심: 기본 리스너 질문(NoOp, Lost default→Revoked 호출) 후 이해"
+      "note": "revoked 시점 커밋 개념은 맞음, 이름을 onProcessesRevoke로 씀(정답 onPartitionsRevoked) — 부분. 변형(Lost, no commit) 정답 / D7 점심: 기본 리스너 질문(NoOp, Lost default→Revoked 호출) 후 이해 / D7 저녁 Q5 세션 타임아웃인데 Revoked+커밋으로 오답(Lost, 커밋 금지). 열쇠 건넴 vs 자물쇠 바뀜 비유 후 변형(정상 리밸런스→Revoked) 정답 → 유지"
     },
     {
       "topic": "fetch-min-bytes-max-wait-pair",
       "source": "2026-11-23-morning Q6",
       "curriculum_day": 8,
-      "note": "fetch.min.bytes=1만 쓰고 fetch.max.wait.ms=500 누락(부분). 변형(1MB 설정·10KB→~500ms) 정답 / D7 점심 Q7 주관식 모름(다시 쉽게 1회 후에도), 버스 비유 후 변형(1MB·2초·10KB/s→~2초) 정답 → 유지"
-    },
-    {
-      "topic": "auto-commit-timing",
-      "source": "2026-11-23-morning 개념 2",
-      "curriculum_day": 8,
-      "note": "다시 쉽게 1회+질문 4개: poll 호출 주체, '직전 poll 반환분까지' 커밋, 5초 미경과 시 건너뜀, 다른 스레드로 넘기면 유실. 표·코드로 이해 후 Q2 정답 / D7 점심 Q2(kill -9 시 100-199 재처리) 정답(연속 1회)"
+      "note": "fetch.min.bytes=1만 쓰고 fetch.max.wait.ms=500 누락(부분). 변형(1MB 설정·10KB→~500ms) 정답 / D7 점심 Q7 주관식 모름(다시 쉽게 1회 후에도), 버스 비유 후 변형(1MB·2초·10KB/s→~2초) 정답 → 유지 / D7 저녁 Q2 fetch.max.bytes·fetch.max.interval.ms로 오답(3회째), '바이트는 min, 시간은 max(wait)' 요령 후 변형(기본값이면 거의 즉시) 정답 → 유지"
     },
     {
       "topic": "commit-async-in-loop-reason",
       "source": "2026-11-23-lunch Q3",
       "curriculum_day": 8,
-      "note": "종료 시 commitSync 이유는 맞음, 루프에서 async를 쓰는 이유(블록 X·처리량, 실패해도 다음 커밋이 덮음) 누락 — 부분"
+      "note": "종료 시 commitSync 이유는 맞음, 루프에서 async를 쓰는 이유(블록 X·처리량, 실패해도 다음 커밋이 덮음) 누락 — 부분 / D7 저녁 Q3(재시도 안 하는 이유=새 커밋 덮어씀) 정답(연속 1회)"
     },
     {
       "topic": "seek-signature",
       "source": "2026-11-23-lunch Q5",
       "curriculum_day": 8,
-      "note": "seek() 이름만, 인자 (TopicPartition, long offset) 누락 — 부분"
+      "note": "seek() 이름만, 인자 (TopicPartition, long offset) 누락 — 부분 / D7 저녁 Q4 주관식 모름, 변형 객관식 seek(new TopicPartition(t,p), long) 정답 → 유지"
     },
     {
       "topic": "auto-offset-reset-out-of-range-latest",
       "source": "2026-11-23-lunch Q8",
       "curriculum_day": 8,
-      "note": "범위 밖+latest → 로그 끝 점프(조용한 유실)를 예외로 오답(none일 때 동작). Debezium 소스(binlog 사라지면 에러)와 sink 컨슈머 혼동 질문 후 변형(none) 정답"
+      "note": "범위 밖+latest → 로그 끝 점프(조용한 유실)를 예외로 오답(none일 때 동작). Debezium 소스(binlog 사라지면 에러)와 sink 컨슈머 혼동 질문 후 변형(none) 정답 / D7 저녁 Q1(범위 밖+latest→1200) 정답(연속 1회)"
     },
     {
       "topic": "broker-vs-topic-config-names",
@@ -1015,10 +1030,16 @@
       ]
     },
     "buffer.memory": {
-      "learned": "2026-11-20",
-      "stage": 2,
-      "next_due": "2026-11-23",
-      "history": []
+      "learned": "2026-11-23",
+      "stage": 0,
+      "next_due": "2026-11-24",
+      "history": [
+        {
+          "date": "2026-11-23",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "max.block.ms": {
       "learned": "2026-11-22",
@@ -1039,9 +1060,15 @@
     },
     "compression.type": {
       "learned": "2026-11-20",
-      "stage": 2,
-      "next_due": "2026-11-23",
-      "history": []
+      "stage": 3,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-11-23",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "max.request.size": {
       "learned": "2026-11-20",
@@ -1080,8 +1107,8 @@
     },
     "interceptor.classes": {
       "learned": "2026-11-23",
-      "stage": 0,
-      "next_due": "2026-11-23",
+      "stage": 1,
+      "next_due": "2026-11-24",
       "history": [
         {
           "date": "2026-11-22",
@@ -1097,6 +1124,11 @@
           "date": "2026-11-23",
           "slot": "lunch",
           "result": "🔺"
+        },
+        {
+          "date": "2026-11-23",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
