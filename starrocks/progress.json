@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S4",
+  "next_unit": "S5",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -57,6 +57,14 @@
       "score": "8.5/10",
       "graded": true,
       "file": "starrocks/sessions/2026-11-22-review-evening.md"
+    },
+    {
+      "date": "2026-11-23",
+      "unit": "S4",
+      "slot": "morning",
+      "score": "5.5/6",
+      "graded": true,
+      "file": "starrocks/sessions/2026-11-23-s4-morning.md"
     }
   ],
   "topics": {
@@ -79,17 +87,23 @@
       "reviews_done": [
         "2026-11-22"
       ]
+    },
+    "S4-partition-bucket-sortkey": {
+      "learned": "2026-11-23",
+      "reviews_done": []
     }
   },
   "weak_points": [
     "run_mode = shared_data (fe.conf) — 11-22 저녁 키는 힌트 없이 정답(1회), 기본값 shared_nothing 누락",
     "DROP STORAGE VOLUME 불가 조건(기본 볼륨 / DB·테이블 참조 중 / builtin) — 11-22 저녁 정답(연속 1회)",
     "Stream Load: FE 307 리다이렉트 → 클라이언트가 BE/CN:8040에 직접 전송, --location-trusted = 인증 유지 — 11-22 저녁 🔺(인증 유지는 정답, 307·직접 전송 경로 누락)",
-    "PK 테이블의 대가: 쓰기 시 PK index 조회 비용 + index 메모리/디스크 — 11-22 저녁 비용 두 가지는 정답, 설정 키워드(enable_persistent_index, shared-data는 persistent_index_type = CLOUD_NATIVE) 누락"
+    "PK 테이블의 대가: 쓰기 시 PK index 조회 비용 + index 메모리/디스크 — 11-22 저녁 비용 두 가지는 정답, 설정 키워드(enable_persistent_index, shared-data는 persistent_index_type = CLOUD_NATIVE) 누락",
+    "expression partitioning 동작(적재 시 행 값으로 파티션 이름 계산 → 없으면 생성, 식 3종) — 11-23 아침 재설명 2회, Q2는 정답",
+    "설계 문제에서 보관 기간 → 날짜 파티션 통째 삭제(partition_live_number) 연결 누락 — 11-23 아침 Q6",
+    "정렬 키 순서: 파티션 안 거의 상수인 날짜를 앞에 둠 → 자주 거는 등치 필터(store_id) 먼저 — 11-23 아침 Q6"
   ],
   "watch": [
     "Storage Volume ALTER 가능/불가(TYPE·LOCATIONS 불가)",
-    "파티션×버킷=tablet, 버킷=병렬 단위 — S4에서 본격",
     "CDC에서 PK를 고르는 결정적 이유: 쓸 때 대체 + delete(__op) 지원 — 11-22 저녁 보충, S10에서 확인"
   ],
   "preferences": [
