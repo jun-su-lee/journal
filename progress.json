@@ -408,6 +408,27 @@
       "config_drill": "2.5/3",
       "incomplete": [],
       "note": "자동 커밋 개념에서 다시 쉽게 1회 + 질문 5개(poll 호출 주체, 5초 규칙, save, 스레드 넘김 유실)"
+    },
+    {
+      "date": "2026-11-23",
+      "day": 7,
+      "slot": "lunch",
+      "topics": [
+        "offset-commit-lab",
+        "auto-commit-duplicate-lab",
+        "commit-async-sync-pattern-code",
+        "reset-offsets-cli-lab",
+        "rebalance-listener-code",
+        "fetch-tuning-lab",
+        "consumer-d7-traps"
+      ],
+      "file": "sessions/2026-11-23-lunch.md",
+      "graded": true,
+      "score": "5/8",
+      "score_with_variants": "7/10",
+      "config_drill": "2.5/3",
+      "incomplete": [],
+      "note": "시나리오 S1~S8 대신 실습마다 확인 문제. fetch 개념에서 다시 쉽게 1회. 질문: 커밋 오프셋 vs LEO, 기본 리스너, 1MB/50MB 비절대 상한, message.max.bytes 이름 규칙, Debezium은 에러?"
     }
   ],
   "topics": {
@@ -828,19 +849,43 @@
       "topic": "rebalance-listener-method-names",
       "source": "2026-11-23-morning Q5",
       "curriculum_day": 8,
-      "note": "revoked 시점 커밋 개념은 맞음, 이름을 onProcessesRevoke로 씀(정답 onPartitionsRevoked) — 부분. 변형(Lost, no commit) 정답"
+      "note": "revoked 시점 커밋 개념은 맞음, 이름을 onProcessesRevoke로 씀(정답 onPartitionsRevoked) — 부분. 변형(Lost, no commit) 정답 / D7 점심: 기본 리스너 질문(NoOp, Lost default→Revoked 호출) 후 이해"
     },
     {
       "topic": "fetch-min-bytes-max-wait-pair",
       "source": "2026-11-23-morning Q6",
       "curriculum_day": 8,
-      "note": "fetch.min.bytes=1만 쓰고 fetch.max.wait.ms=500 누락(부분). 변형(1MB 설정·10KB→~500ms) 정답"
+      "note": "fetch.min.bytes=1만 쓰고 fetch.max.wait.ms=500 누락(부분). 변형(1MB 설정·10KB→~500ms) 정답 / D7 점심 Q7 주관식 모름(다시 쉽게 1회 후에도), 버스 비유 후 변형(1MB·2초·10KB/s→~2초) 정답 → 유지"
     },
     {
       "topic": "auto-commit-timing",
       "source": "2026-11-23-morning 개념 2",
       "curriculum_day": 8,
-      "note": "다시 쉽게 1회+질문 4개: poll 호출 주체, '직전 poll 반환분까지' 커밋, 5초 미경과 시 건너뜀, 다른 스레드로 넘기면 유실. 표·코드로 이해 후 Q2 정답"
+      "note": "다시 쉽게 1회+질문 4개: poll 호출 주체, '직전 poll 반환분까지' 커밋, 5초 미경과 시 건너뜀, 다른 스레드로 넘기면 유실. 표·코드로 이해 후 Q2 정답 / D7 점심 Q2(kill -9 시 100-199 재처리) 정답(연속 1회)"
+    },
+    {
+      "topic": "commit-async-in-loop-reason",
+      "source": "2026-11-23-lunch Q3",
+      "curriculum_day": 8,
+      "note": "종료 시 commitSync 이유는 맞음, 루프에서 async를 쓰는 이유(블록 X·처리량, 실패해도 다음 커밋이 덮음) 누락 — 부분"
+    },
+    {
+      "topic": "seek-signature",
+      "source": "2026-11-23-lunch Q5",
+      "curriculum_day": 8,
+      "note": "seek() 이름만, 인자 (TopicPartition, long offset) 누락 — 부분"
+    },
+    {
+      "topic": "auto-offset-reset-out-of-range-latest",
+      "source": "2026-11-23-lunch Q8",
+      "curriculum_day": 8,
+      "note": "범위 밖+latest → 로그 끝 점프(조용한 유실)를 예외로 오답(none일 때 동작). Debezium 소스(binlog 사라지면 에러)와 sink 컨슈머 혼동 질문 후 변형(none) 정답"
+    },
+    {
+      "topic": "broker-vs-topic-config-names",
+      "source": "2026-11-23-lunch 질문",
+      "curriculum_day": 2,
+      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -852,7 +897,7 @@
       "ch3",
       "ch4"
     ],
-    "next": "ch4 Kafka Consumers 완료(D7 아침: 커밋·auto.offset.reset·리스너·standalone·디시리얼라이저·fetch) → 다음: ch5 Managing Apache Kafka Programmatically(AdminClient), D7 점심은 컨슈머 커밋 실습"
+    "next": "ch4 Kafka Consumers 완료(D7 아침 이론 + D7 점심 실습) → 다음: ch5 Managing Apache Kafka Programmatically(AdminClient), D8 아침"
   },
   "config_cards": {
     "num.partitions": {
@@ -947,15 +992,27 @@
     },
     "enable.idempotence": {
       "learned": "2026-11-20",
-      "stage": 2,
-      "next_due": "2026-11-23",
-      "history": []
+      "stage": 3,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-11-23",
+          "slot": "lunch",
+          "result": "✅"
+        }
+      ]
     },
     "batch.size": {
       "learned": "2026-11-20",
-      "stage": 2,
-      "next_due": "2026-11-23",
-      "history": []
+      "stage": 3,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-11-23",
+          "slot": "lunch",
+          "result": "✅"
+        }
+      ]
     },
     "buffer.memory": {
       "learned": "2026-11-20",
@@ -1034,6 +1091,11 @@
         {
           "date": "2026-11-23",
           "slot": "morning",
+          "result": "🔺"
+        },
+        {
+          "date": "2026-11-23",
+          "slot": "lunch",
           "result": "🔺"
         }
       ]
@@ -1153,5 +1215,8 @@
       "history": []
     }
   },
-  "config_cards_rule": "회차마다 설정 주관식 3문항. 우선순위: ①직전 오답·부분 카드 ②next_due<=오늘(오래 밀린 순) ③그날 새로 배운 설정. 정답→stage+1, next_due=learned+[0,1,3,7,14,30][stage]. 오답·부분→stage=0, learned=오늘, next_due=다음 회차(같은 날 다음 슬롯 또는 다음날)"
+  "config_cards_rule": "회차마다 설정 주관식 3문항. 우선순위: ①직전 오답·부분 카드 ②next_due<=오늘(오래 밀린 순) ③그날 새로 배운 설정. 정답→stage+1, next_due=learned+[0,1,3,7,14,30][stage]. 오답·부분→stage=0, learned=오늘, next_due=다음 회차(같은 날 다음 슬롯 또는 다음날)",
+  "tutor_rules": [
+    "(사용자 요청 2026-11-23) 턴을 끝낼 때 쓰는 최종 텍스트(요약)에는 문제 번호만 쓰고 문제 내용·주제·설정 이름·정답 힌트를 절대 쓰지 않는다. 예: 'Q7/8을 보냈고 답장을 기다리고 있어요.' (최종 텍스트가 사용자에게 보여 스포일러가 됨)"
+  ]
 }

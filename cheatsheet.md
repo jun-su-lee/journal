@@ -14,7 +14,7 @@
 | log.segment.bytes | 1GB | 활성 세그먼트는 삭제 안 됨 |
 | delete.retention.ms | 1일 | 컴팩션 tombstone 보존 |
 | compression.type (토픽/브로커) | producer | 다른 코덱 지정 시 브로커 재압축 |
-| message.max.bytes / max.message.bytes(토픽) | ~1MB | 압축 후 배치 크기 기준 |
+| message.max.bytes / max.message.bytes(토픽) | 1048588 (~1MB) | 압축 후 배치 크기 기준. 메시지 크기의 진짜 상한 |
 | listeners / advertised.listeners | - | advertised = 클라이언트에 알려줄 주소 |
 | process.roles | - | broker / controller / broker,controller (KRaft) |
 
@@ -60,9 +60,18 @@
 | auto.commit.interval.ms | 5000 (5초) | |
 | fetch.min.bytes | 1 | 이만큼 모이면 응답 |
 | fetch.max.wait.ms | 500 | 못 모여도 이 시간 지나면 응답 |
-| max.partition.fetch.bytes | 1048576 (1MB) | 파티션당 |
-| fetch.max.bytes | 52428800 (50MB) | 요청 전체 |
+| max.partition.fetch.bytes | 1048576 (1MB) | 파티션당. 절대 상한 아님(첫 배치가 더 크면 그대로 줌) |
+| fetch.max.bytes | 52428800 (50MB) | 요청 전체. 절대 상한 아님 |
 | isolation.level | read_uncommitted | read_committed는 LSO까지 |
+
+## CLI·API (D7)
+| 명령·메서드 | 메모 |
+|---|---|
+| kafka-consumer-groups --describe --group G | CURRENT-OFFSET(커밋=다음 읽을 위치), LOG-END-OFFSET, LAG=LEO−CURRENT |
+| --reset-offsets --to-earliest/--to-latest/--to-offset N/--shift-by ±N/--to-datetime/--by-duration PT1H | 기본 --dry-run(미리보기), 적용은 --execute. 그룹이 비활성이어야 함 |
+| seek(TopicPartition, long offset) | seekToBeginning/seekToEnd(Collection<TopicPartition>) |
+| commitSync()/commitAsync(cb) / commit*(Map<TopicPartition, OffsetAndMetadata>) | async는 재시도 X → 재시도하려면 시퀀스 번호 비교 |
+| subscribe(topics) 리스너 생략 | NoOpConsumerRebalanceListener. onPartitionsLost는 default로 onPartitionsRevoked 호출 |
 
 ## 외우기
 - 타임아웃 30 → 60 → 120: request → max.block → delivery
@@ -72,3 +81,7 @@
 - commitAsync는 재시도 안 함(옛 커밋이 새 커밋 덮음) → 루프 async, finally sync
 - 리스너 = onPartitions + 과거분사: Revoked(커밋) / Assigned(seek) / Lost(커밋 금지)
 - 프로듀서 batch.size+linger.ms ↔ 컨슈머 fetch.min.bytes+fetch.max.wait.ms = "1바이트, 반 초"
+- fetch = 버스 출발 규칙: "1명(1바이트) 타면 출발, 아무리 안 차도 0.5초 뒤 출발" — 먼저 오는 쪽
+- 브로커 설정 = log. + 토픽 이름(log.retention.ms ↔ retention.ms). 예외: 브로커 M-M-B(message.max.bytes) ↔ 토픽 뒤집기(max.message.bytes)
+- seek = 어디서(파티션) + 어디로(오프셋)
+- 범위 밖: latest=끝으로 점프(조용한 유실) / earliest=남은 처음 / none=예외
