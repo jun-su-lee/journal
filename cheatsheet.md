@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D6, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D7, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -44,7 +44,7 @@
 | auto.register.schemas (SR) | true | subject 기본 `<topic>-value` |
 | transaction.timeout.ms | 60000 | 브로커 transaction.max.timeout.ms 900000(15분) |
 
-## 컨슈머 (D6)
+## 컨슈머 (D6~D7)
 | 설정 | 기본값 | 메모 |
 |---|---|---|
 | group.protocol | classic | consumer = KIP-848(브로커가 배정) |
@@ -55,10 +55,20 @@
 | max.poll.records | 500 | |
 | group.instance.id | null | 정적 멤버십 |
 | receive.buffer.bytes | 64KB | |
-| auto.offset.reset | latest | D7에서 자세히 |
+| auto.offset.reset | latest | earliest / none(예외) / by_duration:PT1H(4.0+). 커밋 있으면 무시 |
+| enable.auto.commit | true | poll() 안에서 직전 poll 반환분까지 커밋 → 크래시 시 중복 |
+| auto.commit.interval.ms | 5000 (5초) | |
+| fetch.min.bytes | 1 | 이만큼 모이면 응답 |
+| fetch.max.wait.ms | 500 | 못 모여도 이 시간 지나면 응답 |
+| max.partition.fetch.bytes | 1048576 (1MB) | 파티션당 |
+| fetch.max.bytes | 52428800 (50MB) | 요청 전체 |
 | isolation.level | read_uncommitted | read_committed는 LSO까지 |
 
 ## 외우기
 - 타임아웃 30 → 60 → 120: request → max.block → delivery
 - 심판 1명 = partitioner.class / 검색대 여러 개 = interceptor.classes
 - 하트비트 45초·3초 vs 처리 5분·500건
+- 커밋 값 = 마지막 처리 +1 (책갈피는 다음에 펼 쪽에)
+- commitAsync는 재시도 안 함(옛 커밋이 새 커밋 덮음) → 루프 async, finally sync
+- 리스너 = onPartitions + 과거분사: Revoked(커밋) / Assigned(seek) / Lost(커밋 금지)
+- 프로듀서 batch.size+linger.ms ↔ 컨슈머 fetch.min.bytes+fetch.max.wait.ms = "1바이트, 반 초"
