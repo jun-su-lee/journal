@@ -81,6 +81,15 @@
       "score": "7.5/10",
       "graded": true,
       "file": "starrocks/sessions/2026-11-23-review-evening.md"
+    },
+    {
+      "date": "2026-11-24",
+      "unit": "S5",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "개념 1(데이터 타입)만 보냄, 사용자가 저녁에 확인하겠다고 함. next_unit S5 유지",
+      "file": "starrocks/sessions/2026-11-24-s5-morning.md"
     }
   ],
   "topics": {
