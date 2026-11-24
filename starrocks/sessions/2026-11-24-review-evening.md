@@ -54,3 +54,9 @@ Bitmap index 문서(Latest) 내용 → **아침·점심 설명 정정 필요**:
 - 이전 회차 출처: architecture, deploy_shared_data_manually, StreamLoad, expression_partitioning, bucketing, Prefix_index_sort_key, primary_key_table
 
 ## 결과
+- 점수: **12/12** (graded=true). 사용자 요청("오늘 좀 귀찮아서 객관식으로")으로 Q1부터 전부 객관식으로 전환(주관식 0, 오늘만인지 지속인지는 언급 없음 → 다음 회차는 원래 규칙대로 주관식 섞음)
+- S5 압축 → "다시 쉽게"(창고 비유로 재설명) → 질문: "1/1000 이하일 때만 이득? 아니라매" → 999/1000 걸러냄 = 1/1000 이하와 같은 말, 카디널리티 비율 규칙, 예전 '저카디널리티용' 설명과의 차이 설명 → 이해
+- Q1 Observer(객관식) ✅ / Q2 CN cold cache ✅ / Q3 run_mode ✅ / Q4 Stream Load 307·직접 전송 ✅ / Q5 DROP STORAGE VOLUME ✅ / Q6 partition_live_number ✅ / Q7 CLOUD_NATIVE ✅ / Q8 random=Duplicate ✅ / Q9 expression 자동 생성 ✅ / Q10 정렬 키 (user_id, ts) ✅ / Q11 ALTER 불가 LOCATIONS ✅ / Q12 Bitmap LIKE 불가 ✅
+- weak 제거(연속 2회): run_mode, DROP STORAGE VOLUME, expression 동작, 정렬 키 순서, random bucketing. watch 제거: Storage Volume ALTER
+- 남은 weak: Stream Load·PK index·보관 키(오늘 객관식 정답 = 연속 1회, 키워드 회상은 주관식으로 재확인)
+- 못 끝낸 개념: 없음. (정정: S5 아침 회차가 별도 세션에서 5.5/6으로 완료돼 next_unit=S6. S5 +0 복습으로 오늘 저녁 압축·Q12 반영.) 다음 회차에서 Bloom filter 문서 재확인

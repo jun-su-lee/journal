@@ -106,6 +106,24 @@
       "score": null,
       "graded": false,
       "file": "starrocks/sessions/2026-11-24-review-evening.md"
+    },
+    {
+      "date": "2026-11-24",
+      "unit": "S5",
+      "slot": "lunch",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 저녁 시작에 S5 압축",
+      "file": "starrocks/sessions/2026-11-24-s5-lunch.md"
+    },
+    {
+      "date": "2026-11-24",
+      "unit": "review",
+      "slot": "evening",
+      "score": "12/12",
+      "graded": true,
+      "note": "사용자 요청으로 오늘은 전부 객관식(Q1부터 전환)",
+      "file": "starrocks/sessions/2026-11-24-review-evening.md"
     }
   ],
   "topics": {
@@ -113,14 +131,16 @@
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "S2-deployment": {
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "S3-table-types": {
@@ -133,30 +153,27 @@
     "S4-partition-bucket-sortkey": {
       "learned": "2026-11-23",
       "reviews_done": [
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-24"
       ]
     },
     "S5-types-indexes": {
       "learned": "2026-11-24",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-24"
+      ]
     }
   },
   "weak_points": [
-    "run_mode = shared_data (fe.conf), 기본 shared_nothing — 11-22 키 정답, 11-23 저녁 기본값 정답(연속 1회)",
-    "DROP STORAGE VOLUME 불가 조건(기본 볼륨 / DB·테이블 참조 중 / builtin) — 11-22 저녁 정답(연속 1회)",
-    "Stream Load: FE 307 리다이렉트 → 클라이언트가 BE/CN:8040에 직접 전송, --location-trusted = 인증 유지 — 11-23 저녁 🔺(이유·목적지 정답, 307·직접 전송 3회째 누락)",
-    "PK index 설정: enable_persistent_index(철자 주의, 기본 true) + shared-data persistent_index_type = CLOUD_NATIVE — 11-23 저녁 🔺(키·이유 정답, CLOUD_NATIVE 누락)",
-    "expression partitioning 동작(행 값으로 파티션 이름 계산 → 없으면 생성) — 11-23 저녁 정답(연속 1회)",
-    "보관 기간 → partition_live_number(v3.5+ partition_retention_condition) 자동 정리 — 11-23 저녁 🔺(파티션 DROP·메타데이터 이유 정답, 속성 키 누락)",
-    "정렬 키 순서: 파티션이 날짜 해결 → 등치 필터(store_id) 먼저 — 11-23 저녁 정답(연속 1회)",
-    "random bucketing = Duplicate Key 전용(PK는 같은 키 같은 tablet 필요) — 11-23 저녁 Q8 모름, 변형 정답",
+    "Stream Load: FE 307 리다이렉트 → 클라이언트가 BE/CN:8040에 직접 전송, --location-trusted = 인증 유지 — 11-24 저녁 객관식 정답(연속 1회, 주관식으로 재확인 필요)",
+    "PK index 설정: enable_persistent_index(철자 주의, 기본 true) + shared-data persistent_index_type = CLOUD_NATIVE — 11-24 저녁 객관식 정답(연속 1회)",
+    "보관 기간 → partition_live_number(v3.5+ partition_retention_condition) 자동 정리 — 11-24 저녁 객관식 정답(연속 1회, 키 회상은 주관식으로 재확인)",
     "ZoneMap 무력 원인=값이 흩어져 블록별 min/max 범위가 넓음(카디널리티가 아니라 정렬·분포 문제), 처방=정렬 키 앞쪽/그 순서로 적재 — 11-24 아침 Q2 🔺(처방 누락)"
   ],
   "watch": [
-    "Storage Volume ALTER 가능/불가(TYPE·LOCATIONS 불가)",
     "CDC에서 PK를 고르는 결정적 이유: 쓸 때 대체 + delete(__op) 지원 — 11-22 저녁 보충, S10에서 확인",
-    "Bitmap index 동작(값별 행 번호 비트맵, AND/OR 결합, 대부분 통과 조건엔 무용) — 11-24 아침 재설명 1회, 변형 정답",
-    "문서 재확인 필요: bitmap index 권장 카디널리티, GIN(역인덱스) shared-data 지원 버전 — 11-24 web-fetch 실패"
+    "Bitmap index(문서 확인 11-24 저녁, 이전 설명 정정): 고카디널리티 또는 저카디널리티 다중 조합, 999/1000 이상 걸러낼 때, =/IN/범위/IS NULL 가속·LIKE/!= 불가, bitmap_max_filter_ratio(be.conf 기본 1) — 11-24 아침 재설명 1회 + 저녁 '다시 쉽게'+질문 1회",
+    "문서 재확인 필요: Bloom filter(기본 fpp·지원 테이블·연산자), GIN(역인덱스) shared-data 지원 버전 — 11-24 저녁 bloom 조회 실패"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
