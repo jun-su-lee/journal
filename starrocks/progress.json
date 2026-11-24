@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S5",
+  "next_unit": "S6",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -86,9 +86,8 @@
       "date": "2026-11-24",
       "unit": "S5",
       "slot": "morning",
-      "score": null,
-      "graded": false,
-      "note": "개념 1(데이터 타입)만 보냄, 사용자가 저녁에 확인하겠다고 함. next_unit S5 유지",
+      "score": "5.5/6",
+      "graded": true,
       "file": "starrocks/sessions/2026-11-24-s5-morning.md"
     },
     {
@@ -136,6 +135,10 @@
       "reviews_done": [
         "2026-11-23"
       ]
+    },
+    "S5-types-indexes": {
+      "learned": "2026-11-24",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -146,11 +149,14 @@
     "expression partitioning 동작(행 값으로 파티션 이름 계산 → 없으면 생성) — 11-23 저녁 정답(연속 1회)",
     "보관 기간 → partition_live_number(v3.5+ partition_retention_condition) 자동 정리 — 11-23 저녁 🔺(파티션 DROP·메타데이터 이유 정답, 속성 키 누락)",
     "정렬 키 순서: 파티션이 날짜 해결 → 등치 필터(store_id) 먼저 — 11-23 저녁 정답(연속 1회)",
-    "random bucketing = Duplicate Key 전용(PK는 같은 키 같은 tablet 필요) — 11-23 저녁 Q8 모름, 변형 정답"
+    "random bucketing = Duplicate Key 전용(PK는 같은 키 같은 tablet 필요) — 11-23 저녁 Q8 모름, 변형 정답",
+    "ZoneMap 무력 원인=값이 흩어져 블록별 min/max 범위가 넓음(카디널리티가 아니라 정렬·분포 문제), 처방=정렬 키 앞쪽/그 순서로 적재 — 11-24 아침 Q2 🔺(처방 누락)"
   ],
   "watch": [
     "Storage Volume ALTER 가능/불가(TYPE·LOCATIONS 불가)",
-    "CDC에서 PK를 고르는 결정적 이유: 쓸 때 대체 + delete(__op) 지원 — 11-22 저녁 보충, S10에서 확인"
+    "CDC에서 PK를 고르는 결정적 이유: 쓸 때 대체 + delete(__op) 지원 — 11-22 저녁 보충, S10에서 확인",
+    "Bitmap index 동작(값별 행 번호 비트맵, AND/OR 결합, 대부분 통과 조건엔 무용) — 11-24 아침 재설명 1회, 변형 정답",
+    "문서 재확인 필요: bitmap index 권장 카디널리티, GIN(역인덱스) shared-data 지원 버전 — 11-24 web-fetch 실패"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
