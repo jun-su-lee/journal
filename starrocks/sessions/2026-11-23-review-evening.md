@@ -49,3 +49,17 @@ S1·S2 다음 복습일은 11-24(+3일).
 - https://docs.starrocks.io/docs/deployment/deploy_shared_data_manually.md
 
 ## 결과
+- 점수: **7.5/10** (graded=true, 부분 정답 0.5점). 진행은 11-23 저녁 시작, 사용자 답장은 11-24에 이어짐
+- 시작 전 점심 압축 4개(보관=파티션 삭제 / small tablet / skew / 정렬 키 순서) → "이해함"
+- Q1 (객관식·weak expression) dynamic만 에러 ✅
+- Q2 (주관식·weak 보관) 🔺 — DROP PARTITION + 메타데이터만 수정(행 단위 삭제 흔적 없음) 정확 / 자동화 속성 `partition_live_number`(v3.5+ `partition_retention_condition`) 누락. 보충: DELETE 흔적은 Duplicate/Aggregate/Unique = delete 조건, PK = DelVector
+- Q3 (객관식) small tablet 폭증 ✅
+- Q4 (주관식·weak 정렬 키) (store_id, ts), dt는 파티션이 처리 ✅ — 아침 오답 회복(1회)
+- Q5 (객관식) 같은 키로 BUCKETS만 늘리면 효과 없음 ✅
+- Q6 (객관식·S3) Unique Key merge-on-read로 값 조건 pushdown 어려움 ✅
+- Q7 (주관식·weak PK index) 🔺 — `enable_persistence_index`(철자 → `enable_persistent_index`), 기본 true, 이유(필요한 부분만 메모리) 정확 / shared-data `persistent_index_type = CLOUD_NATIVE` 누락
+- Q8 (객관식) PK + RANDOM → 모름 ❌ → 재설명(같은 키 = 같은 tablet 필요, Kafka compacted 토픽 비유) → 변형 "random 가능한 타입" Duplicate Key ✅
+- Q9 (주관식·weak Stream Load) 🔺 — 목적지 BE/CN + FE가 끼면 불필요한 홉(계획·메타 담당) 정확 / 307 리다이렉트·클라이언트 직접 전송·location-trusted 누락(3회째)
+- Q10 (객관식·weak run_mode) 기본값 shared_nothing ✅
+- 받은 질문: "Duplicate Key 테이블 기본값?" → 문서 확인(Latest-4.1): DISTRIBUTED BY 생략 시 random(v3.1.0+, 이전엔 hash 필수), BUCKETS 생략 시 자동(v2.5.7+), ORDER BY/DUPLICATE KEY 생략 시 앞 3컬럼 정렬 키, 둘 다 쓰면 DUPLICATE KEY 무시
+- 재설명 요청: 없음(Q8 오답 재설명) / 못 끝낸 개념: 없음
