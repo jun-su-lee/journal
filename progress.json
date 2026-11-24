@@ -481,6 +481,24 @@
       "incomplete": [
         "all (미참여 → 저녁에 압축 보충)"
       ]
+    },
+    {
+      "date": "2026-11-24",
+      "day": 8,
+      "slot": "evening",
+      "topics": [
+        "catchup-d8-adminclient",
+        "review-d7-consumer-commit",
+        "review-d5-partitioner-serializer",
+        "review-d1-basics"
+      ],
+      "file": "sessions/2026-11-24-evening.md",
+      "graded": true,
+      "score": "9.5/12",
+      "score_with_variants": "12.5/16",
+      "config_drill": "2/3",
+      "incomplete": [],
+      "note": "아침·점심 미참여 → AdminClient 압축 2개 메시지로 보충. createTopics 코드 읽기 질문(NewTopic 인자 의미) 받음. KIP 번호로 묻는지 질문 → 시험은 번호보다 동작 설명형이라고 답함"
     }
   ],
   "topics": {
@@ -489,7 +507,8 @@
       "reviews_done": [
         "2026-11-17",
         "2026-11-18",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-24"
       ]
     },
     "topic-partition": {
@@ -497,7 +516,8 @@
       "reviews_done": [
         "2026-11-17",
         "2026-11-18",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-24"
       ]
     },
     "producer-consumer": {
@@ -505,7 +525,8 @@
       "reviews_done": [
         "2026-11-17",
         "2026-11-18",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-24"
       ]
     },
     "broker-cluster": {
@@ -513,7 +534,8 @@
       "reviews_done": [
         "2026-11-17",
         "2026-11-18",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-24"
       ]
     },
     "retention": {
@@ -521,7 +543,8 @@
       "reviews_done": [
         "2026-11-17",
         "2026-11-18",
-        "2026-11-20"
+        "2026-11-20",
+        "2026-11-24"
       ]
     },
     "broker-listeners": {
@@ -648,63 +671,72 @@
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "producer-sticky-partitioner": {
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "producer-partition-selection-order": {
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "producer-serializers": {
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "producer-headers-interceptors": {
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "producer-avro-schema-registry": {
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "producer-client-id": {
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "producer-socket-buffers": {
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "producer-quotas-throttling": {
       "learned": "2026-11-21",
       "reviews_done": [
         "2026-11-21",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-11-24"
       ]
     },
     "consumer-group-ownership": {
@@ -752,37 +784,73 @@
     "offset-commit-basics": {
       "learned": "2026-11-23",
       "reviews_done": [
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-24"
       ]
     },
     "auto-commit": {
       "learned": "2026-11-23",
       "reviews_done": [
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-24"
       ]
     },
     "commitsync-vs-commitasync": {
       "learned": "2026-11-23",
       "reviews_done": [
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-24"
       ]
     },
     "auto-offset-reset": {
       "learned": "2026-11-23",
       "reviews_done": [
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-24"
       ]
     },
     "rebalance-listener-seek": {
       "learned": "2026-11-23",
       "reviews_done": [
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-24"
       ]
     },
     "standalone-consumer-deserializer-fetch": {
       "learned": "2026-11-23",
       "reviews_done": [
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-24"
+      ]
+    },
+    "admin-client-basics": {
+      "learned": "2026-11-24",
+      "reviews_done": [
+        "2026-11-24"
+      ]
+    },
+    "admin-topic-management": {
+      "learned": "2026-11-24",
+      "reviews_done": [
+        "2026-11-24"
+      ]
+    },
+    "admin-config-management": {
+      "learned": "2026-11-24",
+      "reviews_done": [
+        "2026-11-24"
+      ]
+    },
+    "admin-consumer-group-management": {
+      "learned": "2026-11-24",
+      "reviews_done": [
+        "2026-11-24"
+      ]
+    },
+    "admin-cluster-metadata-advanced": {
+      "learned": "2026-11-24",
+      "reviews_done": [
+        "2026-11-24"
       ]
     }
   },
@@ -806,12 +874,6 @@
       "note": "D0 저녁 Q4 오답: BACKWARD에서 필드 추가 시 default 필요 / D5 저녁 Q29 정답(연속 1회)"
     },
     {
-      "topic": "sticky-partitioner-2.4-vs-3.3",
-      "source": "2026-11-21-morning 보너스",
-      "curriculum_day": 5,
-      "note": "2.4는 배치가 나갈 때 전환 → 느린 브로커에 더 몰림, 3.3은 batch.size 바이트마다 전환(균등) + adaptive로 느린 곳에 덜. 2.4를 'Exactly equal'로 오답, 4.x 변형 정답 / D5 점심 Q3 정답(4.x 저트래픽 바이트 기준 전환, 연속 1회) / D5 저녁 Q5 또 'Exactly equal' 오답(3회째 혼동), 변형(2.8 vs 4.1) 정답 — '2.4=배치 나갈 때 전환→느린 쪽 몰림, 3.3=바이트 기준' 반복 필요 / D6 저녁 Q7 2.4→More to P0 정답(연속 1회)"
-    },
-    {
       "topic": "custom-partitioner-ignores-builtin-options",
       "source": "2026-11-21-lunch Q4",
       "curriculum_day": 5,
@@ -821,7 +883,7 @@
       "topic": "partitioner-interceptor-config-names",
       "source": "2026-11-21-lunch Q7",
       "curriculum_day": 5,
-      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지 / D6 저녁 Q8 주관식 또 모름, 변형 객관식 정답 → 유지(외우기: 심판 1명=class, 검색대 여러 개=classes)"
+      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지 / D6 저녁 Q8 주관식 또 모름, 변형 객관식 정답 → 유지(외우기: 심판 1명=class, 검색대 여러 개=classes) / D8 저녁 Q9 주관식 둘 다 ✅(연속 1회)"
     },
     {
       "topic": "partition-increase-breaks-ordering",
@@ -833,13 +895,13 @@
       "topic": "kraft-process-roles",
       "source": "2026-11-21-evening Q14",
       "curriculum_day": 12,
-      "note": "process.roles(broker/controller/broker,controller) 주관식 모름, 설명 직후 변형도 모름, 두 번째 변형 정답"
+      "note": "process.roles(broker/controller/broker,controller) 주관식 모름, 설명 직후 변형도 모름, 두 번째 변형 정답 / D8 저녁 Q12 broker,controller ✅(연속 1회)"
     },
     {
       "topic": "max-block-ms",
       "source": "2026-11-21-evening Q17",
       "curriculum_day": 4,
-      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답 / D6 저녁 Q10 이름 정답·기본값 60000 누락(부분) → 유지 / D7 저녁 설정 카드 buffer.memory 문항에 max.block.ms로 답함 — 크기(memory) vs 대기(block) 혼동"
+      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답 / D6 저녁 Q10 이름 정답·기본값 60000 누락(부분) → 유지 / D7 저녁 설정 카드 buffer.memory 문항에 max.block.ms로 답함 — 크기(memory) vs 대기(block) 혼동 / D8 저녁 카드 buffer.memory 정답 — 혼동 해소 중"
     },
     {
       "topic": "lso-hw-leo-isolation",
@@ -905,37 +967,43 @@
       "topic": "rebalance-listener-method-names",
       "source": "2026-11-23-morning Q5",
       "curriculum_day": 8,
-      "note": "revoked 시점 커밋 개념은 맞음, 이름을 onProcessesRevoke로 씀(정답 onPartitionsRevoked) — 부분. 변형(Lost, no commit) 정답 / D7 점심: 기본 리스너 질문(NoOp, Lost default→Revoked 호출) 후 이해 / D7 저녁 Q5 세션 타임아웃인데 Revoked+커밋으로 오답(Lost, 커밋 금지). 열쇠 건넴 vs 자물쇠 바뀜 비유 후 변형(정상 리밸런스→Revoked) 정답 → 유지"
+      "note": "revoked 시점 커밋 개념은 맞음, 이름을 onProcessesRevoke로 씀(정답 onPartitionsRevoked) — 부분. 변형(Lost, no commit) 정답 / D7 점심: 기본 리스너 질문(NoOp, Lost default→Revoked 호출) 후 이해 / D7 저녁 Q5 세션 타임아웃인데 Revoked+커밋으로 오답(Lost, 커밋 금지). 열쇠 건넴 vs 자물쇠 바뀜 비유 후 변형(정상 리밸런스→Revoked) 정답 → 유지 / D8 저녁 Q4 세션 타임아웃→Lost·커밋 금지 ✅(연속 1회)"
     },
     {
       "topic": "fetch-min-bytes-max-wait-pair",
       "source": "2026-11-23-morning Q6",
       "curriculum_day": 8,
-      "note": "fetch.min.bytes=1만 쓰고 fetch.max.wait.ms=500 누락(부분). 변형(1MB 설정·10KB→~500ms) 정답 / D7 점심 Q7 주관식 모름(다시 쉽게 1회 후에도), 버스 비유 후 변형(1MB·2초·10KB/s→~2초) 정답 → 유지 / D7 저녁 Q2 fetch.max.bytes·fetch.max.interval.ms로 오답(3회째), '바이트는 min, 시간은 max(wait)' 요령 후 변형(기본값이면 거의 즉시) 정답 → 유지"
-    },
-    {
-      "topic": "commit-async-in-loop-reason",
-      "source": "2026-11-23-lunch Q3",
-      "curriculum_day": 8,
-      "note": "종료 시 commitSync 이유는 맞음, 루프에서 async를 쓰는 이유(블록 X·처리량, 실패해도 다음 커밋이 덮음) 누락 — 부분 / D7 저녁 Q3(재시도 안 하는 이유=새 커밋 덮어씀) 정답(연속 1회)"
+      "note": "fetch.min.bytes=1만 쓰고 fetch.max.wait.ms=500 누락(부분). 변형(1MB 설정·10KB→~500ms) 정답 / D7 점심 Q7 주관식 모름(다시 쉽게 1회 후에도), 버스 비유 후 변형(1MB·2초·10KB/s→~2초) 정답 → 유지 / D7 저녁 Q2 fetch.max.bytes·fetch.max.interval.ms로 오답(3회째), '바이트는 min, 시간은 max(wait)' 요령 후 변형(기본값이면 거의 즉시) 정답 → 유지 / D8 저녁 Q3 주관식 이름+기본값 ✅(연속 1회)"
     },
     {
       "topic": "seek-signature",
       "source": "2026-11-23-lunch Q5",
       "curriculum_day": 8,
-      "note": "seek() 이름만, 인자 (TopicPartition, long offset) 누락 — 부분 / D7 저녁 Q4 주관식 모름, 변형 객관식 seek(new TopicPartition(t,p), long) 정답 → 유지"
-    },
-    {
-      "topic": "auto-offset-reset-out-of-range-latest",
-      "source": "2026-11-23-lunch Q8",
-      "curriculum_day": 8,
-      "note": "범위 밖+latest → 로그 끝 점프(조용한 유실)를 예외로 오답(none일 때 동작). Debezium 소스(binlog 사라지면 에러)와 sink 컨슈머 혼동 질문 후 변형(none) 정답 / D7 저녁 Q1(범위 밖+latest→1200) 정답(연속 1회)"
+      "note": "seek() 이름만, 인자 (TopicPartition, long offset) 누락 — 부분 / D7 저녁 Q4 주관식 모름, 변형 객관식 seek(new TopicPartition(t,p), long) 정답 → 유지 / D8 저녁 Q5 seek(orders, 2, 1000) 인자 3개로 씀(부분) — TopicPartition 묶기 누락, 변형 객관식 정답 → 유지"
     },
     {
       "topic": "broker-vs-topic-config-names",
       "source": "2026-11-23-lunch 질문",
       "curriculum_day": 2,
       "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B)"
+    },
+    {
+      "topic": "admin-incremental-alter-configs-delete",
+      "source": "2026-11-24-evening Q2",
+      "curriculum_day": 11,
+      "note": "주관식 모름, 변형에서 SET \"\"로 오답, 포스트잇 비유 후 DELETE 정답 — incrementalAlterConfigs(조금씩 바꾸기)+DELETE(포스트잇 떼기)"
+    },
+    {
+      "topic": "admin-execution-exception",
+      "source": "2026-11-24-evening Q1",
+      "curriculum_day": 11,
+      "note": "RF>브로커 수 createTopics 결과 모름(코드 읽기 어려움: NewTopic(name, partitions, (short) rf) 설명), 변형(TopicExists→ExecutionException.getCause) 정답"
+    },
+    {
+      "topic": "max-request-size-default",
+      "source": "2026-11-24-evening 설정 카드",
+      "curriculum_day": 4,
+      "note": "기본값 4MB로 오답, 의미 누락 — 1MB 3형제(max.request.size / message.max.bytes / max.partition.fetch.bytes)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1066,13 +1134,18 @@
     },
     "buffer.memory": {
       "learned": "2026-11-23",
-      "stage": 0,
-      "next_due": "2026-11-24",
+      "stage": 1,
+      "next_due": "2026-11-25",
       "history": [
         {
           "date": "2026-11-23",
           "slot": "evening",
           "result": "❌"
+        },
+        {
+          "date": "2026-11-24",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -1106,10 +1179,16 @@
       ]
     },
     "max.request.size": {
-      "learned": "2026-11-20",
-      "stage": 2,
-      "next_due": "2026-11-23",
-      "history": []
+      "learned": "2026-11-24",
+      "stage": 0,
+      "next_due": "2026-11-25",
+      "history": [
+        {
+          "date": "2026-11-24",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "partitioner.class": {
       "learned": "2026-11-22",
@@ -1193,9 +1272,15 @@
     },
     "group.protocol": {
       "learned": "2026-11-22",
-      "stage": 1,
-      "next_due": "2026-11-23",
-      "history": []
+      "stage": 2,
+      "next_due": "2026-11-25",
+      "history": [
+        {
+          "date": "2026-11-24",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "partition.assignment.strategy": {
       "learned": "2026-11-22",

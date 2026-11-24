@@ -102,5 +102,8 @@
 - 주차장: buffer.memory = 주차장 크기 32MB / max.block.ms = 만차 때 입구 대기 60초 (크기는 memory, 기다림은 block)
 - fetch 대기 짝: "바이트는 min, 시간은 max" — fetch.min.bytes=1 / fetch.max.wait.ms=500 (시간 설정에만 wait). fetch.max.bytes는 크기 상한
 - 이사 비유: Revoked = 열쇠 건네며 정리(커밋) / Lost = 자물쇠 이미 바뀜(커밋 불가)
+- 1MB 3형제: max.request.size(프로듀서) / message.max.bytes(브로커) / max.partition.fetch.bytes(컨슈머) — 키울 땐 같이
+- 토픽 설정 = 브로커 기본값 위 포스트잇: 떼기 = OpType.DELETE (SET "" 아님), incremental = 조금씩 바꾸기
+- NewTopic(이름, 파티션 수, (short) RF) = kafka-topics --create --topic --partitions --replication-factor
 - Admin = 리모컨, 버튼 누르면 영수증(Future)만 받음 → .get()에서야 결과·에러
 - seek 책갈피: 어느 책·몇 권(TopicPartition) + 몇 쪽(long) → seek(new TopicPartition("orders",0), 42L)
