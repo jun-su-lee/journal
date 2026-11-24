@@ -90,6 +90,23 @@
       "graded": false,
       "note": "개념 1(데이터 타입)만 보냄, 사용자가 저녁에 확인하겠다고 함. next_unit S5 유지",
       "file": "starrocks/sessions/2026-11-24-s5-morning.md"
+    },
+    {
+      "date": "2026-11-24",
+      "unit": "S5",
+      "slot": "lunch",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 저녁 시작에 S5 압축",
+      "file": "starrocks/sessions/2026-11-24-s5-lunch.md"
+    },
+    {
+      "date": "2026-11-24",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "file": "starrocks/sessions/2026-11-24-review-evening.md"
     }
   ],
   "topics": {
