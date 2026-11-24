@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D7, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D8, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -74,6 +74,19 @@
 | onPartitionsLost vs onPartitionsRevoked | 세션 타임아웃·쫓겨남=Lost(커밋 금지, 이미 남의 것) / 정상 리밸런스 반납=Revoked(커밋 OK) |
 | subscribe(topics) 리스너 생략 | NoOpConsumerRebalanceListener. onPartitionsLost는 default로 onPartitionsRevoked 호출 |
 
+## AdminClient (D8)
+| 메서드 | 메모 |
+|---|---|
+| Admin.create(props) | 모든 호출 비동기: XxxResult → KafkaFuture → .all().get(). 에러는 ExecutionException(getCause()) |
+| createTopics(NewTopic(name, parts, (short) rf)) | 브로커 수 < RF → InvalidReplicationFactorException. 이미 있음 → TopicExistsException. validateOnly 옵션 |
+| createPartitions(NewPartitions.increaseTo(n)) | 늘리기만(줄이면 InvalidPartitionsException). RF 변경은 alterPartitionReassignments |
+| incrementalAlterConfigs(ConfigResource, AlterConfigOp SET/DELETE/APPEND/SUBTRACT) | DELETE = 오버라이드 제거 → 기본값. alterConfigs(전체 덮어쓰기)는 4.0에서 제거 |
+| listConsumerGroupOffsets + listOffsets(OffsetSpec.latest()) | lag = latest − committed. forTimestamp(ts)로 시각 기준 위치 |
+| alterConsumerGroupOffsets | 그룹이 비어 있어야(활성 멤버 있으면 실패) |
+| deleteRecords(beforeOffset(n)) | log start offset을 n으로 이동 |
+| electLeaders(PREFERRED / UNCLEAN) | PREFERRED = 복제본 리스트 첫 번째로 / UNCLEAN = ISR 밖도 허용(유실 위험) |
+| MockAdminClient | 브로커 없이 단위 테스트 |
+
 ## 외우기
 - 타임아웃 30 → 60 → 120: request → max.block → delivery
 - 심판 1명 = partitioner.class / 검색대 여러 개 = interceptor.classes
@@ -89,4 +102,5 @@
 - 주차장: buffer.memory = 주차장 크기 32MB / max.block.ms = 만차 때 입구 대기 60초 (크기는 memory, 기다림은 block)
 - fetch 대기 짝: "바이트는 min, 시간은 max" — fetch.min.bytes=1 / fetch.max.wait.ms=500 (시간 설정에만 wait). fetch.max.bytes는 크기 상한
 - 이사 비유: Revoked = 열쇠 건네며 정리(커밋) / Lost = 자물쇠 이미 바뀜(커밋 불가)
+- Admin = 리모컨, 버튼 누르면 영수증(Future)만 받음 → .get()에서야 결과·에러
 - seek 책갈피: 어느 책·몇 권(TopicPartition) + 몇 쪽(long) → seek(new TopicPartition("orders",0), 42L)
