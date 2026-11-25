@@ -538,6 +538,24 @@
       "config_drill": "2/3",
       "incomplete": [],
       "note": "질문 다수(max vs timeout 이름 규칙, 스냅샷↔URP 지표, 선호 리더 기본값, LEO/HW 재정리, LSO). CLI 도구 구분(S1·S6) 변형까지 오답"
+    },
+    {
+      "date": "2026-11-25",
+      "day": 9,
+      "slot": "evening",
+      "topics": [
+        "review-d9-internals-1",
+        "review-d8-adminclient",
+        "review-d6-consumer-group",
+        "review-d2-broker-topic-config"
+      ],
+      "file": "sessions/2026-11-25-evening.md",
+      "graded": true,
+      "score": "10.5/12",
+      "score_with_variants": "12.5/14",
+      "config_drill": "1.5/3",
+      "incomplete": [],
+      "note": "자정 넘어(00시대 KST) 완료. Q7 원인 설정을 session.timeout.ms로 씀(부분), Q12 토픽용 이름 오답 → 변형 둘 다 정답"
     }
   ],
   "topics": {
@@ -591,7 +609,8 @@
       "reviews_done": [
         "2026-11-18",
         "2026-11-19",
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-25"
       ]
     },
     "topic-defaults": {
@@ -599,7 +618,8 @@
       "reviews_done": [
         "2026-11-18",
         "2026-11-19",
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-25"
       ]
     },
     "retention-segments": {
@@ -607,7 +627,8 @@
       "reviews_done": [
         "2026-11-18",
         "2026-11-19",
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-25"
       ]
     },
     "message-size-limits": {
@@ -615,7 +636,8 @@
       "reviews_done": [
         "2026-11-18",
         "2026-11-19",
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-25"
       ]
     },
     "kraft": {
@@ -623,7 +645,8 @@
       "reviews_done": [
         "2026-11-18",
         "2026-11-19",
-        "2026-11-21"
+        "2026-11-21",
+        "2026-11-25"
       ]
     },
     "producer-send-flow": {
@@ -782,42 +805,48 @@
       "learned": "2026-11-22",
       "reviews_done": [
         "2026-11-22",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-25"
       ]
     },
     "rebalance-eager-vs-cooperative": {
       "learned": "2026-11-22",
       "reviews_done": [
         "2026-11-22",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-25"
       ]
     },
     "consumer-liveness-timeouts": {
       "learned": "2026-11-22",
       "reviews_done": [
         "2026-11-22",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-25"
       ]
     },
     "static-membership": {
       "learned": "2026-11-22",
       "reviews_done": [
         "2026-11-22",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-25"
       ]
     },
     "consumer-subscribe-vs-assign": {
       "learned": "2026-11-22",
       "reviews_done": [
         "2026-11-22",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-25"
       ]
     },
     "poll-loop-basics": {
       "learned": "2026-11-22",
       "reviews_done": [
         "2026-11-22",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-25"
       ]
     },
     "offset-commit-basics": {
@@ -865,52 +894,67 @@
     "admin-client-basics": {
       "learned": "2026-11-24",
       "reviews_done": [
-        "2026-11-24"
+        "2026-11-24",
+        "2026-11-25"
       ]
     },
     "admin-topic-management": {
       "learned": "2026-11-24",
       "reviews_done": [
-        "2026-11-24"
+        "2026-11-24",
+        "2026-11-25"
       ]
     },
     "admin-config-management": {
       "learned": "2026-11-24",
       "reviews_done": [
-        "2026-11-24"
+        "2026-11-24",
+        "2026-11-25"
       ]
     },
     "admin-consumer-group-management": {
       "learned": "2026-11-24",
       "reviews_done": [
-        "2026-11-24"
+        "2026-11-24",
+        "2026-11-25"
       ]
     },
     "admin-cluster-metadata-advanced": {
       "learned": "2026-11-24",
       "reviews_done": [
-        "2026-11-24"
+        "2026-11-24",
+        "2026-11-25"
       ]
     },
     "kraft-controller-metadata": {
       "learned": "2026-11-25",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-25"
+      ]
     },
     "replication-leader-follower": {
       "learned": "2026-11-25",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-25"
+      ]
     },
     "isr-replica-lag": {
       "learned": "2026-11-25",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-25"
+      ]
     },
     "hw-leo": {
       "learned": "2026-11-25",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-25"
+      ]
     },
     "follower-fetching-rack": {
       "learned": "2026-11-25",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-25"
+      ]
     }
   },
   "weak_points": [
@@ -960,7 +1004,7 @@
       "topic": "max-block-ms",
       "source": "2026-11-21-evening Q17",
       "curriculum_day": 4,
-      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답 / D6 저녁 Q10 이름 정답·기본값 60000 누락(부분) → 유지 / D7 저녁 설정 카드 buffer.memory 문항에 max.block.ms로 답함 — 크기(memory) vs 대기(block) 혼동 / D8 저녁 카드 buffer.memory 정답 — 혼동 해소 중"
+      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답 / D6 저녁 Q10 이름 정답·기본값 60000 누락(부분) → 유지 / D7 저녁 설정 카드 buffer.memory 문항에 max.block.ms로 답함 — 크기(memory) vs 대기(block) 혼동 / D8 저녁 카드 buffer.memory 정답 — 혼동 해소 중 / D9 저녁 카드 이름 ✅(max.block.wait.ms 철자 교정, 연속 1회)"
     },
     {
       "topic": "lso-hw-leo-isolation",
@@ -972,7 +1016,7 @@
       "topic": "advertised-listeners-name",
       "source": "2026-11-21-evening Q11",
       "curriculum_day": 2,
-      "note": "advertisement.servers로 답(부분 정답) — bootstrap.servers와 섞임"
+      "note": "advertisement.servers로 답(부분 정답) — bootstrap.servers와 섞임 / D9 저녁 Q11 주관식 ✅(listerners 철자 교정, 연속 1회)"
     },
     {
       "topic": "interceptor-onack-thread",
@@ -999,12 +1043,6 @@
       "note": "client.id 이름은 맞힘, 빈 값이면 producer-N 자동 생성 누락(부분 정답)"
     },
     {
-      "topic": "consumer-subscribe-vs-assign",
-      "source": "2026-11-22-morning Q5",
-      "curriculum_day": 7,
-      "note": "subscribe+assign 혼용=IllegalStateException 모름, 변형(assign 컨슈머는 리밸런스 무관 → Nothing changes)에서 IllegalStateException 오답, 두 번째 변형 정답 / D6 점심 Q6(assign 컨슈머는 리밸런스 무관) 정답(연속 1회) / D6 저녁 Q5 정답(연속 1회)"
-    },
-    {
       "topic": "consumer-wakeup-close",
       "source": "2026-11-22-morning Q6",
       "curriculum_day": 8,
@@ -1014,7 +1052,7 @@
       "topic": "sticky-vs-cooperative-sticky-assignor",
       "source": "2026-11-22-lunch Q2",
       "curriculum_day": 7,
-      "note": "StickyAssignor(eager, 결과만 유지)를 cooperative로 2회 오답. 'during이면 Cooperative', Sticky=결과·Cooperative=과정 / D7 저녁 Q7 서술 ✅(eager 전원 정지 vs 옮길 파티션만, 연속 1회)"
+      "note": "StickyAssignor(eager, 결과만 유지)를 cooperative로 2회 오답. 'during이면 Cooperative', Sticky=결과·Cooperative=과정 / D7 저녁 Q7 서술 ✅(eager 전원 정지 vs 옮길 파티션만, 연속 1회) / D9 저녁 Q10 cooperative 반납 범위 ✅(관련 문항)"
     },
     {
       "topic": "eager-to-cooperative-rolling-migration",
@@ -1044,19 +1082,19 @@
       "topic": "broker-vs-topic-config-names",
       "source": "2026-11-23-lunch 질문",
       "curriculum_day": 2,
-      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B)"
+      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지"
     },
     {
       "topic": "admin-incremental-alter-configs-delete",
       "source": "2026-11-24-evening Q2",
       "curriculum_day": 11,
-      "note": "주관식 모름, 변형에서 SET \"\"로 오답, 포스트잇 비유 후 DELETE 정답 — incrementalAlterConfigs(조금씩 바꾸기)+DELETE(포스트잇 떼기)"
+      "note": "주관식 모름, 변형에서 SET \"\"로 오답, 포스트잇 비유 후 DELETE 정답 — incrementalAlterConfigs(조금씩 바꾸기)+DELETE(포스트잇 떼기) / D9 저녁 Q5 주관식 ✅(연속 1회)"
     },
     {
       "topic": "admin-execution-exception",
       "source": "2026-11-24-evening Q1",
       "curriculum_day": 11,
-      "note": "RF>브로커 수 createTopics 결과 모름(코드 읽기 어려움: NewTopic(name, partitions, (short) rf) 설명), 변형(TopicExists→ExecutionException.getCause) 정답"
+      "note": "RF>브로커 수 createTopics 결과 모름(코드 읽기 어려움: NewTopic(name, partitions, (short) rf) 설명), 변형(TopicExists→ExecutionException.getCause) 정답 / D9 저녁 Q6 ✅(연속 1회)"
     },
     {
       "topic": "max-request-size-default",
@@ -1068,25 +1106,25 @@
       "topic": "consumer-timeout-trio",
       "source": "2026-11-25-morning 설정 카드",
       "curriculum_day": 7,
-      "note": "session.timeout.ms 기본값 30으로 오답(의미 누락), max.poll.interval.ms를 max.session.timeout으로 씀 — 3·45·300 요령 / D9 점심 카드 session.timeout.ms ✅(정정), max.poll.interval.ms를 max.interval.ms 45초로 ❌"
+      "note": "session.timeout.ms 기본값 30으로 오답(의미 누락), max.poll.interval.ms를 max.session.timeout으로 씀 — 3·45·300 요령 / D9 점심 카드 session.timeout.ms ✅(정정), max.poll.interval.ms를 max.interval.ms 45초로 ❌ / D9 저녁 카드 max.poll.interval.ms 의미를 \"폴링 간격\"으로(부분, 기본 5분은 맞음), Q7 처리 7분 원인을 session.timeout.ms로 씀(부분) → 변형 Q7' 정답. 환자 비유: 맥박=session, 말 없음=max.poll.interval → 유지"
     },
     {
       "topic": "broker-session-vs-heartbeat",
       "source": "2026-11-25-morning Q2",
       "curriculum_day": 12,
-      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정"
+      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회)"
     },
     {
       "topic": "hw-min-isr-leo",
       "source": "2026-11-25-morning Q6",
       "curriculum_day": 12,
-      "note": "두 번째로 느린 LEO(109) 선택 후 99로 정정, 변형(ISR 제외 복제본) 정답 — HW=ISR 가장 느린 LEO / D9 점심 S4 주관식 HW 480·마지막 479 ✅(ISR 밖 제외)"
+      "note": "두 번째로 느린 LEO(109) 선택 후 99로 정정, 변형(ISR 제외 복제본) 정답 — HW=ISR 가장 느린 LEO / D9 점심 S4 주관식 HW 480·마지막 479 ✅(ISR 밖 제외) / D9 저녁 Q1 ✅(연속 1회)"
     },
     {
       "topic": "rack-aware-fetch-vs-assignor",
       "source": "2026-11-25-morning Q8",
       "curriculum_day": 12,
-      "note": "같은 AZ 팔로워 읽기를 rack-aware assignor로 오답, 변형(selector 기본→리더) 정답 — rack 개념 자체 질문 있었음 / D9 점심 S5 팔로워 HW 지연 ✅"
+      "note": "같은 AZ 팔로워 읽기를 rack-aware assignor로 오답, 변형(selector 기본→리더) 정답 — rack 개념 자체 질문 있었음 / D9 점심 S5 팔로워 HW 지연 ✅ / D9 저녁 Q3 ✅(연속 1회)"
     },
     {
       "topic": "kafka-topics-describe-filters",
@@ -1105,6 +1143,12 @@
       "source": "2026-11-25-lunch S7",
       "curriculum_day": 12,
       "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락"
+    },
+    {
+      "topic": "group-protocol-vs-assignment-strategy",
+      "source": "2026-11-25-evening 설정 카드",
+      "curriculum_day": 7,
+      "note": "assignor 고르는 설정을 group.protocol(classic)로 답함 — 정답 partition.assignment.strategy [RangeAssignor, CooperativeStickyAssignor]. 프로토콜=규칙서 종류, strategy=나눠주는 방법"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1117,7 +1161,7 @@
       "ch4",
       "ch5 (AdminClient, D8 저녁 압축)"
     ],
-    "next": "ch6 Kafka Internals 1부(KRaft 컨트롤러·복제·ISR·HW/LEO·rack fetch) D9 아침 완료 → D9 점심 실습, 다음: ch6 2부(요청 처리, 세그먼트·인덱스, 로그 컴팩션) D10 아침"
+    "next": "ch6 Kafka Internals 1부 D9 완료(아침·점심·저녁) → 다음: ch6 2부(요청 처리, 세그먼트·인덱스, 로그 컴팩션) D10 아침"
   },
   "config_cards": {
     "num.partitions": {
@@ -1253,8 +1297,8 @@
     },
     "max.block.ms": {
       "learned": "2026-11-22",
-      "stage": 1,
-      "next_due": "2026-11-23",
+      "stage": 2,
+      "next_due": "2026-11-25",
       "history": [
         {
           "date": "2026-11-22",
@@ -1264,6 +1308,11 @@
         {
           "date": "2026-11-23",
           "slot": "morning",
+          "result": "✅"
+        },
+        {
+          "date": "2026-11-25",
+          "slot": "evening",
           "result": "✅"
         }
       ]
@@ -1395,10 +1444,16 @@
       ]
     },
     "partition.assignment.strategy": {
-      "learned": "2026-11-22",
-      "stage": 1,
-      "next_due": "2026-11-23",
-      "history": []
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": [
+        {
+          "date": "2026-11-25",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "session.timeout.ms": {
       "learned": "2026-11-25",
@@ -1426,7 +1481,7 @@
     "max.poll.interval.ms": {
       "learned": "2026-11-25",
       "stage": 0,
-      "next_due": "2026-11-25",
+      "next_due": "2026-11-26",
       "history": [
         {
           "date": "2026-11-25",
@@ -1437,6 +1492,11 @@
           "date": "2026-11-25",
           "slot": "lunch",
           "result": "❌"
+        },
+        {
+          "date": "2026-11-25",
+          "slot": "evening",
+          "result": "🔺"
         }
       ]
     },

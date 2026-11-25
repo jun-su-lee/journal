@@ -135,3 +135,7 @@
 - max.request.size 철자: max가 맨 앞, size가 맨 뒤 (프로듀서 크기 설정은 bytes 아니라 size)
 - HW = 마라톤 ISR 그룹에서 가장 느린 사람 위치, 그룹에서 빠진 사람은 안 셈
 - "누가 맡나"(assignor) vs "어디서 읽나"(rack 3종: client.rack + broker.rack + RackAwareReplicaSelector) — 위치 둘 + 규칙 하나
+- 환자 비유(D9 저녁): 맥박(하트비트, 백그라운드 스레드)이 45초 안 잡힘 = session.timeout.ms / 5분 동안 말(poll) 없음 = max.poll.interval.ms. "heartbeat keeps running + 처리 느림" → 항상 max.poll.interval.ms. 해결: 값 늘리기 or max.poll.records 줄이기
+- max.poll.interval.ms는 poll 주기가 아니라 poll 사이 **최대 허용** 간격(상한)
+- group.protocol = 규칙서 종류(classic/consumer) / partition.assignment.strategy = 나눠주는 방법(assignor). 둘 다 컨슈머 설정
+- 시험에서 "per topic / topic-level / --entity-type topics" 보이면 → max.message.bytes (브로커 message.max.bytes와 순서 뒤집힘)
