@@ -42,3 +42,8 @@ topics: [S6-compressed, S3-table-types(+3), S5-types-indexes(+1), weak_points, w
 - https://docs.starrocks.io/docs/loading/StreamLoad/
 
 ## 결과
+- 점수: **10/11** (graded=true). Q1에서 사용자 요청("객관식만. 졸려서")으로 주관식 Q2~Q5를 객관식으로 전환 → 주관식 0
+- Q1 Aggregate ✅ / Q2 PK 쓸 때 병합 ✅ / Q3 ZoneMap 흩어진 분포 ✅ / Q4 partition_live_number ✅ (보기 정정: dynamic_partition.start도 오래된 파티션 삭제 가능해 보기가 애매했음을 알림) / Q5 location-trusted 빼면 인증 실패 ✅ / Q6 PK에 파티션 컬럼 미포함 → 생성 실패 ✅ / Q7 버킷 1~10GB ✅ / Q8 ALTER ORDER BY ✅ / Q9 __op delete ❌(0 선택, 정답 1) / Q10 N-gram BF ✅ / Q11 CLOUD_NATIVE ✅
+- 받은 질문: "점심은 하지 않았나" → 점심 결과 pull 전에 노트를 써서 미참여로 오판했음을 인정, S6 압축 설명은 건너뛰고 정렬 키 ALTER 가능으로 재정정
+- weak 추가: __op 값(0 = upsert, 1 = delete). weak 3개(Stream Load·보관 키·ZoneMap)는 객관식 정답 연속 1회 → 다음 복습에서 한 번 더
+- 다음: 11-26 아침 S7(적재 개요, Stream Load, INSERT INTO / FILES())
