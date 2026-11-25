@@ -1076,9 +1076,10 @@
       "ch1",
       "ch2 (broker params, topic defaults + KRaft; hardware/cloud/cluster sizing deferred to D22)",
       "ch3",
-      "ch4"
+      "ch4",
+      "ch5 (AdminClient, D8 저녁 압축)"
     ],
-    "next": "ch4 Kafka Consumers 완료(D7 아침 이론 + D7 점심 실습) → 다음: ch5 Managing Apache Kafka Programmatically(AdminClient), D8 아침"
+    "next": "ch6 Kafka Internals 1부(KRaft 컨트롤러·복제·ISR·HW/LEO·rack fetch) D9 아침 완료 → D9 점심 실습, 다음: ch6 2부(요청 처리, 세그먼트·인덱스, 로그 컴팩션) D10 아침"
   },
   "config_cards": {
     "num.partitions": {
