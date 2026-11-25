@@ -114,24 +114,6 @@
       "slot": "morning",
       "score": null,
       "graded": false,
-      "note": "미참여",
-      "file": "starrocks/sessions/2026-11-25-s6-morning.md"
-    },
-    {
-      "date": "2026-11-25",
-      "unit": "S6",
-      "slot": "lunch",
-      "score": null,
-      "graded": false,
-      "note": "미참여. 저녁 시작에 S6 압축",
-      "file": "starrocks/sessions/2026-11-25-s6-lunch.md"
-    },
-    {
-      "date": "2026-11-25",
-      "unit": "S6",
-      "slot": "morning",
-      "score": null,
-      "graded": false,
       "note": "미참여. 점심에 S6 압축+실습으로 대체",
       "file": "starrocks/sessions/2026-11-25-s6-morning.md"
     },
