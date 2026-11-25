@@ -108,6 +108,9 @@
 - KRaft 메타데이터 = `__cluster_metadata` 로그(컨트롤러 quorum이 Raft로 복제), epoch로 옛 리더·컨트롤러 무시
 
 ## 외우기
+- 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)
+- describe 필터 신호등: 🟡`--under-replicated-partitions`(ISR<Replicas) 🟠`--under-min-isr-partitions` 🔴`--unavailable-partitions`(리더 없음)
+- 층 구분: 데이터(파티션·ISR)=kafka-topics.sh / 메타데이터(controller·quorum·voter)=kafka-metadata-quorum.sh
 - 타임아웃 30 → 60 → 120: request → max.block → delivery
 - 심판 1명 = partitioner.class / 검색대 여러 개 = interceptor.classes
 - 하트비트 45초·3초 vs 처리 5분·500건

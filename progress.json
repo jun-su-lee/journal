@@ -518,6 +518,26 @@
       "config_drill": "0/3",
       "incomplete": [],
       "note": "K5에서 rack이 뭔지 질문 + 팔로워 HW 지연·rack 복제본 배치 추가 설명 요청(다시 쉽게 성격 1회). Q6는 109 선택 후 바로 99로 정정"
+    },
+    {
+      "date": "2026-11-25",
+      "day": 9,
+      "slot": "lunch",
+      "topics": [
+        "kraft-quorum-lab",
+        "isr-shrink-leader-failover-lab",
+        "preferred-leader-election-lab",
+        "hw-offsets-lab",
+        "rack-fetch-lab",
+        "internals-1-traps"
+      ],
+      "file": "sessions/2026-11-25-lunch.md",
+      "graded": true,
+      "score": "5.5/8",
+      "score_with_variants": "5.5/10",
+      "config_drill": "2/3",
+      "incomplete": [],
+      "note": "질문 다수(max vs timeout 이름 규칙, 스냅샷↔URP 지표, 선호 리더 기본값, LEO/HW 재정리, LSO). CLI 도구 구분(S1·S6) 변형까지 오답"
     }
   ],
   "topics": {
@@ -1042,13 +1062,13 @@
       "topic": "max-request-size-default",
       "source": "2026-11-24-evening 설정 카드",
       "curriculum_day": 4,
-      "note": "기본값 4MB로 오답, 의미 누락 — 1MB 3형제(max.request.size / message.max.bytes / max.partition.fetch.bytes) / D9 아침 카드 request.max.bytes로 오답(이름 순서·size/bytes 혼동) → 유지"
+      "note": "기본값 4MB로 오답, 의미 누락 — 1MB 3형제(max.request.size / message.max.bytes / max.partition.fetch.bytes) / D9 아침 카드 request.max.bytes로 오답(이름 순서·size/bytes 혼동) → 유지 / D9 점심 카드 의미+1MB ✅"
     },
     {
       "topic": "consumer-timeout-trio",
       "source": "2026-11-25-morning 설정 카드",
       "curriculum_day": 7,
-      "note": "session.timeout.ms 기본값 30으로 오답(의미 누락), max.poll.interval.ms를 max.session.timeout으로 씀 — 3·45·300 요령"
+      "note": "session.timeout.ms 기본값 30으로 오답(의미 누락), max.poll.interval.ms를 max.session.timeout으로 씀 — 3·45·300 요령 / D9 점심 카드 session.timeout.ms ✅(정정), max.poll.interval.ms를 max.interval.ms 45초로 ❌"
     },
     {
       "topic": "broker-session-vs-heartbeat",
@@ -1060,13 +1080,31 @@
       "topic": "hw-min-isr-leo",
       "source": "2026-11-25-morning Q6",
       "curriculum_day": 12,
-      "note": "두 번째로 느린 LEO(109) 선택 후 99로 정정, 변형(ISR 제외 복제본) 정답 — HW=ISR 가장 느린 LEO"
+      "note": "두 번째로 느린 LEO(109) 선택 후 99로 정정, 변형(ISR 제외 복제본) 정답 — HW=ISR 가장 느린 LEO / D9 점심 S4 주관식 HW 480·마지막 479 ✅(ISR 밖 제외)"
     },
     {
       "topic": "rack-aware-fetch-vs-assignor",
       "source": "2026-11-25-morning Q8",
       "curriculum_day": 12,
-      "note": "같은 AZ 팔로워 읽기를 rack-aware assignor로 오답, 변형(selector 기본→리더) 정답 — rack 개념 자체 질문 있었음"
+      "note": "같은 AZ 팔로워 읽기를 rack-aware assignor로 오답, 변형(selector 기본→리더) 정답 — rack 개념 자체 질문 있었음 / D9 점심 S5 팔로워 HW 지연 ✅"
+    },
+    {
+      "topic": "kafka-topics-describe-filters",
+      "source": "2026-11-25-lunch S1",
+      "curriculum_day": 12,
+      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable"
+    },
+    {
+      "topic": "metadata-quorum-tool-vs-kafka-topics",
+      "source": "2026-11-25-lunch S6",
+      "curriculum_day": 12,
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication"
+    },
+    {
+      "topic": "isr-time-based-reason",
+      "source": "2026-11-25-lunch S7",
+      "curriculum_day": 12,
+      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1244,8 +1282,8 @@
     },
     "max.request.size": {
       "learned": "2026-11-25",
-      "stage": 0,
-      "next_due": "2026-11-25",
+      "stage": 1,
+      "next_due": "2026-11-26",
       "history": [
         {
           "date": "2026-11-24",
@@ -1256,6 +1294,11 @@
           "date": "2026-11-25",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-11-25",
+          "slot": "lunch",
+          "result": "✅"
         }
       ]
     },
@@ -1359,13 +1402,18 @@
     },
     "session.timeout.ms": {
       "learned": "2026-11-25",
-      "stage": 0,
-      "next_due": "2026-11-25",
+      "stage": 1,
+      "next_due": "2026-11-26",
       "history": [
         {
           "date": "2026-11-25",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-11-25",
+          "slot": "lunch",
+          "result": "✅"
         }
       ]
     },
@@ -1383,6 +1431,11 @@
         {
           "date": "2026-11-25",
           "slot": "morning",
+          "result": "❌"
+        },
+        {
+          "date": "2026-11-25",
+          "slot": "lunch",
           "result": "❌"
         }
       ]
