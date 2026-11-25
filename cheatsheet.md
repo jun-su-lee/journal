@@ -95,6 +95,7 @@
 | replica.lag.time.max.ms | 30000 (30초) | 이 시간 안에 리더 LEO까지 못 따라오면 ISR 제외. 개수 아닌 시간 기준 |
 | auto.leader.rebalance.enable | true | 선호 리더(복제본 목록 첫 번째)로 자동 복귀 |
 | leader.imbalance.check.interval.seconds | 300 (5분) | 리더 쏠림 점검 주기 |
+| leader.imbalance.per.broker.percentage | 10 (%) | 브로커별 불균형이 이 비율 넘을 때만 자동 선호 리더 선출 |
 | replica.fetch.max.bytes | 1048576 (1MB) | 팔로워 복제 fetch 파티션당 크기(절대 상한 아님) |
 | num.replica.fetchers | 1 | 소스 브로커별 복제 스레드 수 |
 | unclean.leader.election.enable | false | ISR 밖 복제본 리더 허용(유실 위험) |
@@ -103,6 +104,7 @@
 | replica.selector.class | null (=리더에서 읽기) | RackAwareReplicaSelector면 같은 rack 팔로워에서 읽기 |
 
 - HW = ISR 복제본 LEO의 최솟값(ISR 밖은 제외), 컨슈머는 HW 직전까지만 읽음. 팔로워는 HW를 리더의 Fetch 응답으로 한 박자 늦게 받음
+- CLI: `kafka-topics.sh --describe --under-replicated-partitions | --under-min-isr-partitions | --unavailable-partitions`, `kafka-leader-election.sh --election-type PREFERRED --all-topic-partitions`, `kafka-metadata-quorum.sh describe --status|--replication`, `kafka-get-offsets.sh --time -1`(=HW)
 - KRaft 메타데이터 = `__cluster_metadata` 로그(컨트롤러 quorum이 Raft로 복제), epoch로 옛 리더·컨트롤러 무시
 
 ## 외우기
