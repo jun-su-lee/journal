@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D8, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D9, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -87,6 +87,24 @@
 | electLeaders(PREFERRED / UNCLEAN) | PREFERRED = 복제본 리스트 첫 번째로 / UNCLEAN = ISR 밖도 허용(유실 위험) |
 | MockAdminClient | 브로커 없이 단위 테스트 |
 
+## 내부 메커니즘 — 컨트롤러·복제 (D9)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| broker.heartbeat.interval.ms | 2000 (2초) | 브로커 → active controller 하트비트 간격 (KRaft) |
+| broker.session.timeout.ms | 9000 (9초) | 하트비트 없이 이 시간 지나면 브로커 fenced → 리더 이동 |
+| replica.lag.time.max.ms | 30000 (30초) | 이 시간 안에 리더 LEO까지 못 따라오면 ISR 제외. 개수 아닌 시간 기준 |
+| auto.leader.rebalance.enable | true | 선호 리더(복제본 목록 첫 번째)로 자동 복귀 |
+| leader.imbalance.check.interval.seconds | 300 (5분) | 리더 쏠림 점검 주기 |
+| replica.fetch.max.bytes | 1048576 (1MB) | 팔로워 복제 fetch 파티션당 크기(절대 상한 아님) |
+| num.replica.fetchers | 1 | 소스 브로커별 복제 스레드 수 |
+| unclean.leader.election.enable | false | ISR 밖 복제본 리더 허용(유실 위험) |
+| broker.rack | null | 브로커 위치(AZ). 복제본을 rack마다 분산 배치 |
+| client.rack (컨슈머) | "" | 컨슈머 위치(AZ). 팔로워 읽기용 |
+| replica.selector.class | null (=리더에서 읽기) | RackAwareReplicaSelector면 같은 rack 팔로워에서 읽기 |
+
+- HW = ISR 복제본 LEO의 최솟값(ISR 밖은 제외), 컨슈머는 HW 직전까지만 읽음. 팔로워는 HW를 리더의 Fetch 응답으로 한 박자 늦게 받음
+- KRaft 메타데이터 = `__cluster_metadata` 로그(컨트롤러 quorum이 Raft로 복제), epoch로 옛 리더·컨트롤러 무시
+
 ## 외우기
 - 타임아웃 30 → 60 → 120: request → max.block → delivery
 - 심판 1명 = partitioner.class / 검색대 여러 개 = interceptor.classes
@@ -107,3 +125,8 @@
 - NewTopic(이름, 파티션 수, (short) RF) = kafka-topics --create --topic --partitions --replication-factor
 - Admin = 리모컨, 버튼 누르면 영수증(Future)만 받음 → .get()에서야 결과·에러
 - seek 책갈피: 어느 책·몇 권(TopicPartition) + 몇 쪽(long) → seek(new TopicPartition("orders",0), 42L)
+- 컨슈머 시간 3형제 3·45·300: heartbeat.interval 3초(연락 간격) / session.timeout 45초(연락 끊김 판정) / max.poll.interval 5분(일 안 함 판정)
+- "보내는 간격 = interval, 끊기는 기준 = session.timeout" — 컨슈머 3초/45초, 브로커(KRaft) 2초/9초
+- max.request.size 철자: max가 맨 앞, size가 맨 뒤 (프로듀서 크기 설정은 bytes 아니라 size)
+- HW = 마라톤 ISR 그룹에서 가장 느린 사람 위치, 그룹에서 빠진 사람은 안 셈
+- "누가 맡나"(assignor) vs "어디서 읽나"(rack 3종: client.rack + broker.rack + RackAwareReplicaSelector) — 위치 둘 + 규칙 하나

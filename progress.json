@@ -499,6 +499,25 @@
       "config_drill": "2/3",
       "incomplete": [],
       "note": "아침·점심 미참여 → AdminClient 압축 2개 메시지로 보충. createTopics 코드 읽기 질문(NewTopic 인자 의미) 받음. KIP 번호로 묻는지 질문 → 시험은 번호보다 동작 설명형이라고 답함"
+    },
+    {
+      "date": "2026-11-25",
+      "day": 9,
+      "slot": "morning",
+      "topics": [
+        "kraft-controller-metadata",
+        "replication-leader-follower",
+        "isr-replica-lag",
+        "hw-leo",
+        "follower-fetching-rack"
+      ],
+      "file": "sessions/2026-11-25-morning.md",
+      "graded": true,
+      "score": "5.5/8",
+      "score_with_variants": "7.5/10",
+      "config_drill": "0/3",
+      "incomplete": [],
+      "note": "K5에서 rack이 뭔지 질문 + 팔로워 HW 지연·rack 복제본 배치 추가 설명 요청(다시 쉽게 성격 1회). Q6는 109 선택 후 바로 99로 정정"
     }
   ],
   "topics": {
@@ -852,6 +871,26 @@
       "reviews_done": [
         "2026-11-24"
       ]
+    },
+    "kraft-controller-metadata": {
+      "learned": "2026-11-25",
+      "reviews_done": []
+    },
+    "replication-leader-follower": {
+      "learned": "2026-11-25",
+      "reviews_done": []
+    },
+    "isr-replica-lag": {
+      "learned": "2026-11-25",
+      "reviews_done": []
+    },
+    "hw-leo": {
+      "learned": "2026-11-25",
+      "reviews_done": []
+    },
+    "follower-fetching-rack": {
+      "learned": "2026-11-25",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -1003,7 +1042,31 @@
       "topic": "max-request-size-default",
       "source": "2026-11-24-evening 설정 카드",
       "curriculum_day": 4,
-      "note": "기본값 4MB로 오답, 의미 누락 — 1MB 3형제(max.request.size / message.max.bytes / max.partition.fetch.bytes)"
+      "note": "기본값 4MB로 오답, 의미 누락 — 1MB 3형제(max.request.size / message.max.bytes / max.partition.fetch.bytes) / D9 아침 카드 request.max.bytes로 오답(이름 순서·size/bytes 혼동) → 유지"
+    },
+    {
+      "topic": "consumer-timeout-trio",
+      "source": "2026-11-25-morning 설정 카드",
+      "curriculum_day": 7,
+      "note": "session.timeout.ms 기본값 30으로 오답(의미 누락), max.poll.interval.ms를 max.session.timeout으로 씀 — 3·45·300 요령"
+    },
+    {
+      "topic": "broker-session-vs-heartbeat",
+      "source": "2026-11-25-morning Q2",
+      "curriculum_day": 12,
+      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정"
+    },
+    {
+      "topic": "hw-min-isr-leo",
+      "source": "2026-11-25-morning Q6",
+      "curriculum_day": 12,
+      "note": "두 번째로 느린 LEO(109) 선택 후 99로 정정, 변형(ISR 제외 복제본) 정답 — HW=ISR 가장 느린 LEO"
+    },
+    {
+      "topic": "rack-aware-fetch-vs-assignor",
+      "source": "2026-11-25-morning Q8",
+      "curriculum_day": 12,
+      "note": "같은 AZ 팔로워 읽기를 rack-aware assignor로 오답, 변형(selector 기본→리더) 정답 — rack 개념 자체 질문 있었음"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1179,13 +1242,18 @@
       ]
     },
     "max.request.size": {
-      "learned": "2026-11-24",
+      "learned": "2026-11-25",
       "stage": 0,
       "next_due": "2026-11-25",
       "history": [
         {
           "date": "2026-11-24",
           "slot": "evening",
+          "result": "❌"
+        },
+        {
+          "date": "2026-11-25",
+          "slot": "morning",
           "result": "❌"
         }
       ]
@@ -1289,10 +1357,16 @@
       "history": []
     },
     "session.timeout.ms": {
-      "learned": "2026-11-22",
-      "stage": 1,
-      "next_due": "2026-11-23",
-      "history": []
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-25",
+      "history": [
+        {
+          "date": "2026-11-25",
+          "slot": "morning",
+          "result": "❌"
+        }
+      ]
     },
     "heartbeat.interval.ms": {
       "learned": "2026-11-22",
@@ -1301,10 +1375,16 @@
       "history": []
     },
     "max.poll.interval.ms": {
-      "learned": "2026-11-22",
-      "stage": 1,
-      "next_due": "2026-11-23",
-      "history": []
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-25",
+      "history": [
+        {
+          "date": "2026-11-25",
+          "slot": "morning",
+          "result": "❌"
+        }
+      ]
     },
     "max.poll.records": {
       "learned": "2026-11-22",
@@ -1364,6 +1444,48 @@
       "learned": "2026-11-23",
       "stage": 0,
       "next_due": "2026-11-23",
+      "history": []
+    },
+    "broker.session.timeout.ms": {
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-25",
+      "history": []
+    },
+    "broker.heartbeat.interval.ms": {
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-25",
+      "history": []
+    },
+    "replica.lag.time.max.ms": {
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-25",
+      "history": []
+    },
+    "auto.leader.rebalance.enable": {
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-25",
+      "history": []
+    },
+    "replica.selector.class": {
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-25",
+      "history": []
+    },
+    "client.rack": {
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-25",
+      "history": []
+    },
+    "broker.rack": {
+      "learned": "2026-11-25",
+      "stage": 0,
+      "next_due": "2026-11-25",
       "history": []
     }
   },
