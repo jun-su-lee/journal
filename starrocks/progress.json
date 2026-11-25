@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S6",
+  "next_unit": "S7",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -103,23 +103,6 @@
       "date": "2026-11-24",
       "unit": "review",
       "slot": "evening",
-      "score": null,
-      "graded": false,
-      "file": "starrocks/sessions/2026-11-24-review-evening.md"
-    },
-    {
-      "date": "2026-11-24",
-      "unit": "S5",
-      "slot": "lunch",
-      "score": null,
-      "graded": false,
-      "note": "미참여. 저녁 시작에 S5 압축",
-      "file": "starrocks/sessions/2026-11-24-s5-lunch.md"
-    },
-    {
-      "date": "2026-11-24",
-      "unit": "review",
-      "slot": "evening",
       "score": "12/12",
       "graded": true,
       "note": "사용자 요청으로 오늘은 전부 객관식(Q1부터 전환)",
@@ -141,6 +124,24 @@
       "score": null,
       "graded": false,
       "note": "미참여. 저녁 시작에 S6 압축",
+      "file": "starrocks/sessions/2026-11-25-s6-lunch.md"
+    },
+    {
+      "date": "2026-11-25",
+      "unit": "S6",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 점심에 S6 압축+실습으로 대체",
+      "file": "starrocks/sessions/2026-11-25-s6-morning.md"
+    },
+    {
+      "date": "2026-11-25",
+      "unit": "S6",
+      "slot": "lunch",
+      "score": "5.5/7",
+      "graded": true,
+      "note": "S6 압축 강의+설계 실습. 문서 조회 성공(4.1 문서)",
       "file": "starrocks/sessions/2026-11-25-s6-lunch.md"
     }
   ],
@@ -180,18 +181,23 @@
       "reviews_done": [
         "2026-11-24"
       ]
+    },
+    "S6-table-design-synthesis": {
+      "learned": "2026-11-25",
+      "reviews_done": []
     }
   },
   "weak_points": [
-    "Stream Load: FE 307 리다이렉트 → 클라이언트가 BE/CN:8040에 직접 전송, --location-trusted = 인증 유지 — 11-24 저녁 객관식 정답(연속 1회, 주관식으로 재확인 필요)",
-    "PK index 설정: enable_persistent_index(철자 주의, 기본 true) + shared-data persistent_index_type = CLOUD_NATIVE — 11-24 저녁 객관식 정답(연속 1회)",
-    "보관 기간 → partition_live_number(v3.5+ partition_retention_condition) 자동 정리 — 11-24 저녁 객관식 정답(연속 1회, 키 회상은 주관식으로 재확인)",
-    "ZoneMap 무력 원인=값이 흩어져 블록별 min/max 범위가 넓음(카디널리티가 아니라 정렬·분포 문제), 처방=정렬 키 앞쪽/그 순서로 적재 — 11-24 아침 Q2 🔺(처방 누락)"
+    "Stream Load: FE 307 → BE/CN:8040 직접 전송(11-25 주관식 ✅), --location-trusted 이유 = curl이 다른 호스트로 리다이렉트 시 인증 정보를 떼므로 다시 실어 보냄 — 11-25 점심 🔺(이유 누락)",
+    "보관 기간 → partition_live_number(v3.5+ partition_retention_condition) — 11-25 점심 주관식 🔺(키 이름 까먹음, 이점=DelVector 없이 메타데이터 drop은 정답)",
+    "ZoneMap 무력 원인=흩어진 컬럼은 블록별 min/max 범위가 넓음(카디널리티 아닌 정렬·분포 문제), 처방=정렬 키 앞쪽(+bloom 보조) — 11-25 점심 🔺(처방 OK, 흩어진 쪽 메커니즘 누락; 예시 데이터로 재설명 1회)"
   ],
   "watch": [
-    "CDC에서 PK를 고르는 결정적 이유: 쓸 때 대체 + delete(__op) 지원 — 11-22 저녁 보충, S10에서 확인",
-    "Bitmap index(문서 확인 11-24 저녁, 이전 설명 정정): 고카디널리티 또는 저카디널리티 다중 조합, 999/1000 이상 걸러낼 때, =/IN/범위/IS NULL 가속·LIKE/!= 불가, bitmap_max_filter_ratio(be.conf 기본 1) — 11-24 아침 재설명 1회 + 저녁 '다시 쉽게'+질문 1회",
-    "문서 재확인 필요: Bloom filter(기본 fpp·지원 테이블·연산자), GIN(역인덱스) shared-data 지원 버전 — 11-24 저녁 bloom 조회 실패"
+    "CDC에서 PK를 고르는 결정적 이유: 쓸 때 대체 + delete(__op=1) 지원 — S10에서 확인",
+    "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
+    "문서 재확인 필요: Bloom filter(기본 fpp·지원 테이블·연산자), GIN(역인덱스) shared-data 지원 버전",
+    "PK index: enable_persistent_index(기본 true) + shared-data persistent_index_type=CLOUD_NATIVE(v3.3.2+) — 11-24·11-25 객관식 연속 정답 → weak 해제, 주관식 한 번만 확인",
+    "정정 이력(11-25): PK 테이블 정렬 키는 v3.0+ PK와 분리, ALTER TABLE ... ORDER BY로 변경 가능(PK 자체는 불가)"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
