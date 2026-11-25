@@ -124,6 +124,24 @@
       "graded": true,
       "note": "사용자 요청으로 오늘은 전부 객관식(Q1부터 전환)",
       "file": "starrocks/sessions/2026-11-24-review-evening.md"
+    },
+    {
+      "date": "2026-11-25",
+      "unit": "S6",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "미참여",
+      "file": "starrocks/sessions/2026-11-25-s6-morning.md"
+    },
+    {
+      "date": "2026-11-25",
+      "unit": "S6",
+      "slot": "lunch",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 저녁 시작에 S6 압축",
+      "file": "starrocks/sessions/2026-11-25-s6-lunch.md"
     }
   ],
   "topics": {
