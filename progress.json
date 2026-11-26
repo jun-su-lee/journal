@@ -556,6 +556,25 @@
       "config_drill": "1.5/3",
       "incomplete": [],
       "note": "자정 넘어(00시대 KST) 완료. Q7 원인 설정을 session.timeout.ms로 씀(부분), Q12 토픽용 이름 오답 → 변형 둘 다 정답"
+    },
+    {
+      "date": "2026-11-26",
+      "day": 10,
+      "slot": "morning",
+      "topics": [
+        "request-processing",
+        "metadata-requests-zero-copy",
+        "physical-storage-segments",
+        "indexes",
+        "log-compaction"
+      ],
+      "file": "sessions/2026-11-26-morning.md",
+      "graded": true,
+      "score": "6.5/8",
+      "score_with_variants": "8.5/10",
+      "config_drill": "1.5/3",
+      "incomplete": [],
+      "note": "K5에서 min/max.compaction.lag.ms 이해 못함 → 브레이크/마감일 비유로 재설명 후 이해"
     }
   ],
   "topics": {
@@ -955,6 +974,26 @@
       "reviews_done": [
         "2026-11-25"
       ]
+    },
+    "request-processing": {
+      "learned": "2026-11-26",
+      "reviews_done": []
+    },
+    "metadata-requests-zero-copy": {
+      "learned": "2026-11-26",
+      "reviews_done": []
+    },
+    "physical-storage-segments": {
+      "learned": "2026-11-26",
+      "reviews_done": []
+    },
+    "indexes": {
+      "learned": "2026-11-26",
+      "reviews_done": []
+    },
+    "log-compaction": {
+      "learned": "2026-11-26",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -986,7 +1025,7 @@
       "topic": "partitioner-interceptor-config-names",
       "source": "2026-11-21-lunch Q7",
       "curriculum_day": 5,
-      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지 / D6 저녁 Q8 주관식 또 모름, 변형 객관식 정답 → 유지(외우기: 심판 1명=class, 검색대 여러 개=classes) / D8 저녁 Q9 주관식 둘 다 ✅(연속 1회)"
+      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지 / D6 저녁 Q8 주관식 또 모름, 변형 객관식 정답 → 유지(외우기: 심판 1명=class, 검색대 여러 개=classes) / D8 저녁 Q9 주관식 둘 다 ✅(연속 1회) / D10 아침 카드 partitioner.class 이름 모름(기본값 null은 정답, 부분) → 연속 끊김"
     },
     {
       "topic": "partition-increase-breaks-ordering",
@@ -1082,7 +1121,7 @@
       "topic": "broker-vs-topic-config-names",
       "source": "2026-11-23-lunch 질문",
       "curriculum_day": 2,
-      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지"
+      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간)"
     },
     {
       "topic": "admin-incremental-alter-configs-delete",
@@ -1106,7 +1145,7 @@
       "topic": "consumer-timeout-trio",
       "source": "2026-11-25-morning 설정 카드",
       "curriculum_day": 7,
-      "note": "session.timeout.ms 기본값 30으로 오답(의미 누락), max.poll.interval.ms를 max.session.timeout으로 씀 — 3·45·300 요령 / D9 점심 카드 session.timeout.ms ✅(정정), max.poll.interval.ms를 max.interval.ms 45초로 ❌ / D9 저녁 카드 max.poll.interval.ms 의미를 \"폴링 간격\"으로(부분, 기본 5분은 맞음), Q7 처리 7분 원인을 session.timeout.ms로 씀(부분) → 변형 Q7' 정답. 환자 비유: 맥박=session, 말 없음=max.poll.interval → 유지"
+      "note": "session.timeout.ms 기본값 30으로 오답(의미 누락), max.poll.interval.ms를 max.session.timeout으로 씀 — 3·45·300 요령 / D9 점심 카드 session.timeout.ms ✅(정정), max.poll.interval.ms를 max.interval.ms 45초로 ❌ / D9 저녁 카드 max.poll.interval.ms 의미를 \"폴링 간격\"으로(부분, 기본 5분은 맞음), Q7 처리 7분 원인을 session.timeout.ms로 씀(부분) → 변형 Q7' 정답. 환자 비유: 맥박=session, 말 없음=max.poll.interval → 유지 / D10 아침 카드 max.poll.interval.ms \"최대 간격, 5분\" ✅(연속 1회)"
     },
     {
       "topic": "broker-session-vs-heartbeat",
@@ -1148,7 +1187,19 @@
       "topic": "group-protocol-vs-assignment-strategy",
       "source": "2026-11-25-evening 설정 카드",
       "curriculum_day": 7,
-      "note": "assignor 고르는 설정을 group.protocol(classic)로 답함 — 정답 partition.assignment.strategy [RangeAssignor, CooperativeStickyAssignor]. 프로토콜=규칙서 종류, strategy=나눠주는 방법"
+      "note": "assignor 고르는 설정을 group.protocol(classic)로 답함 — 정답 partition.assignment.strategy [RangeAssignor, CooperativeStickyAssignor]. 프로토콜=규칙서 종류, strategy=나눠주는 방법 / D10 아침 카드 이름을 group.assignor로 오답(기본값 Range·Cooperative는 거의 맞음) → 유지. 요령: \"파티션 할당 전략\" 직역"
+    },
+    {
+      "topic": "io-vs-network-threads",
+      "source": "2026-11-26-morning Q2",
+      "curriculum_day": 13,
+      "note": "요청 처리 스레드 설정에 num.network.threads·num.io.threads 둘 다 쓰고 기본값 누락(부분). 변형(RequestHandlerAvgIdlePercent 낮음→num.io.threads) 정답. 식당 비유: 홀 직원 3 / 주방장 8"
+    },
+    {
+      "topic": "tombstone-delete-retention-ms",
+      "source": "2026-11-26-morning Q7",
+      "curriculum_day": 14,
+      "note": "툼스톤(null 값) 전송은 정답, 보존 설정 delete.retention.ms(24h) 모름(부분). 변형(3일 오프라인 컨슈머는 툼스톤도 못 봄) 정답"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1159,9 +1210,10 @@
       "ch2 (broker params, topic defaults + KRaft; hardware/cloud/cluster sizing deferred to D22)",
       "ch3",
       "ch4",
-      "ch5 (AdminClient, D8 저녁 압축)"
+      "ch5 (AdminClient, D8 저녁 압축)",
+      "ch6 (Kafka Internals 1부 D9 + 2부 D10 아침: 요청 처리, 세그먼트·인덱스, 컴팩션)"
     ],
-    "next": "ch6 Kafka Internals 1부 D9 완료(아침·점심·저녁) → 다음: ch6 2부(요청 처리, 세그먼트·인덱스, 로그 컴팩션) D10 아침"
+    "next": "ch6 2부 D10 아침 완료 → D10 점심 실습(요청 처리·세그먼트·인덱스·컴팩션) → 다음 새 진도: ch7 Reliable Data Delivery D11 아침"
   },
   "config_cards": {
     "num.partitions": {
@@ -1352,9 +1404,9 @@
       ]
     },
     "partitioner.class": {
-      "learned": "2026-11-22",
-      "stage": 1,
-      "next_due": "2026-11-23",
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
       "history": [
         {
           "date": "2026-11-22",
@@ -1365,6 +1417,11 @@
           "date": "2026-11-23",
           "slot": "morning",
           "result": "✅"
+        },
+        {
+          "date": "2026-11-26",
+          "slot": "morning",
+          "result": "🔺"
         }
       ]
     },
@@ -1444,13 +1501,18 @@
       ]
     },
     "partition.assignment.strategy": {
-      "learned": "2026-11-25",
+      "learned": "2026-11-26",
       "stage": 0,
       "next_due": "2026-11-26",
       "history": [
         {
           "date": "2026-11-25",
           "slot": "evening",
+          "result": "❌"
+        },
+        {
+          "date": "2026-11-26",
+          "slot": "morning",
           "result": "❌"
         }
       ]
@@ -1480,7 +1542,7 @@
     },
     "max.poll.interval.ms": {
       "learned": "2026-11-25",
-      "stage": 0,
+      "stage": 1,
       "next_due": "2026-11-26",
       "history": [
         {
@@ -1497,6 +1559,11 @@
           "date": "2026-11-25",
           "slot": "evening",
           "result": "🔺"
+        },
+        {
+          "date": "2026-11-26",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
@@ -1606,6 +1673,84 @@
       "learned": "2026-11-25",
       "stage": 0,
       "next_due": "2026-11-25",
+      "history": []
+    },
+    "num.io.threads": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "num.network.threads": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "queued.max.requests": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "metadata.max.age.ms": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "log.roll.hours": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "segment.ms": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "log.index.interval.bytes": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "log.index.size.max.bytes": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "cleanup.policy": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "min.cleanable.dirty.ratio": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "delete.retention.ms": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "min.compaction.lag.ms": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
+      "history": []
+    },
+    "max.compaction.lag.ms": {
+      "learned": "2026-11-26",
+      "stage": 0,
+      "next_due": "2026-11-26",
       "history": []
     }
   },

@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D9, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D10, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -107,6 +107,29 @@
 - CLI: `kafka-topics.sh --describe --under-replicated-partitions | --under-min-isr-partitions | --unavailable-partitions`, `kafka-leader-election.sh --election-type PREFERRED --all-topic-partitions`, `kafka-metadata-quorum.sh describe --status|--replication`, `kafka-get-offsets.sh --time -1`(=HW)
 - KRaft 메타데이터 = `__cluster_metadata` 로그(컨트롤러 quorum이 Raft로 복제), epoch로 옛 리더·컨트롤러 무시
 
+## 내부 메커니즘 2 — 요청 처리·저장소·컴팩션 (D10)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| num.network.threads | 3 | 소켓에서 요청 받고 응답 보내는 스레드 (홀 직원) |
+| num.io.threads | 8 | 요청 실제 처리·디스크 I/O (주방장). RequestHandlerAvgIdlePercent 낮으면 ↑ |
+| queued.max.requests | 500 | 요청 큐 크기 |
+| metadata.max.age.ms (클라이언트) | 300000 (5분) | 메타데이터 강제 갱신 주기. NOT_LEADER_OR_FOLLOWER 시 즉시 갱신 |
+| log.roll.hours / segment.ms(토픽) | 168 (7일) | 세그먼트 롤링 시간 기준. 크기 기준 log.segment.bytes / segment.bytes 1GB 중 먼저 오는 쪽 |
+| log.index.interval.bytes | 4096 | 이 바이트마다 인덱스 한 칸 (sparse) |
+| log.index.size.max.bytes | 10485760 (10MB) | 인덱스 파일 최대 크기 |
+| cleanup.policy | delete | compact / compact,delete |
+| min.cleanable.dirty.ratio | 0.5 | dirty 비율이 이 이상이면 컴팩션 |
+| min.compaction.lag.ms | 0 | 브레이크: 쓴 뒤 최소 이 시간은 정리 안 함 |
+| max.compaction.lag.ms | 무한 (Long.MAX) | 마감일: 이 시간 지나면 비율 무관 정리 |
+| delete.retention.ms | 86400000 (24시간) | 툼스톤(null 값) 보존 시간. 그 안에 컨슈머가 읽어야 삭제를 앎 |
+
+- 요청 흐름: acceptor → 네트워크 스레드 → 요청 큐 → I/O 스레드 → 응답 큐. acks=all·fetch.min.bytes 대기 요청은 purgatory
+- Produce/Fetch는 리더에게만(아니면 NOT_LEADER_OR_FOLLOWER → 메타데이터 갱신·재시도). Metadata는 아무 브로커에서나
+- zero-copy(sendfile): 페이지 캐시 → 소켓 그대로. 브로커는 압축 안 풂(토픽 compression.type이 다르면 예외)
+- 세그먼트 파일 이름 = base offset. 리텐션·컴팩션은 닫힌 세그먼트만 → 저트래픽 토픽은 segment.ms 낮추기
+- .index(오프셋→파일 위치) / .timeindex(시간→오프셋, offsetsForTimes·--to-datetime)
+- 컴팩션: 키별 최신값만, 오프셋 불변, null 키 불가. 쓰임: __consumer_offsets, Connect 내부 토픽, KTable 체인지로그. Debezium tombstones.on.delete=true
+
 ## 외우기
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)
 - describe 필터 신호등: 🟡`--under-replicated-partitions`(ISR<Replicas) 🟠`--under-min-isr-partitions` 🔴`--unavailable-partitions`(리더 없음)
@@ -139,3 +162,8 @@
 - max.poll.interval.ms는 poll 주기가 아니라 poll 사이 **최대 허용** 간격(상한)
 - group.protocol = 규칙서 종류(classic/consumer) / partition.assignment.strategy = 나눠주는 방법(assignor). 둘 다 컨슈머 설정
 - 시험에서 "per topic / topic-level / --entity-type topics" 보이면 → max.message.bytes (브로커 message.max.bytes와 순서 뒤집힘)
+- 식당 비유(D10): 홀 직원 num.network.threads 3 / 주방장 num.io.threads 8 / 대기 선반 purgatory — I/O = 디스크 일이라 사람 더 많음
+- 저트래픽 토픽 리텐션 안 먹힘 → 토픽 segment.ms 낮추기 (브로커=log. 붙음, 토픽=log. 없음)
+- 컴팩션 지연: min = 브레이크("너무 빨리 지우지 마", 0) / max = 마감일("너무 늦게 지우지 마", 무한)
+- delete.retention.ms = 삭제 메모(delete)를 보관(retention)하는 하루(24h)
+- partition.assignment.strategy = "파티션 할당 전략" 직역
