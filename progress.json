@@ -575,6 +575,35 @@
       "config_drill": "1.5/3",
       "incomplete": [],
       "note": "K5에서 min/max.compaction.lag.ms 이해 못함 → 브레이크/마감일 비유로 재설명 후 이해"
+    },
+    {
+      "date": "2026-11-26",
+      "day": 10,
+      "slot": "lunch",
+      "topics": [
+        "internals-2-lab"
+      ],
+      "file": "sessions/2026-11-26-lunch.md",
+      "graded": false,
+      "incomplete": [
+        "all (미참여 → D11 아침에 압축 보충)"
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "day": 10,
+      "slot": "evening",
+      "topics": [
+        "review-d10-internals-2",
+        "review-d9-internals-1",
+        "review-d7-offset-commit",
+        "review-d3-producer-send"
+      ],
+      "file": "sessions/2026-11-26-evening.md",
+      "graded": false,
+      "incomplete": [
+        "all (미참여 → D11 아침에 압축 보충)"
+      ]
     }
   ],
   "topics": {
@@ -1213,7 +1242,7 @@
       "ch5 (AdminClient, D8 저녁 압축)",
       "ch6 (Kafka Internals 1부 D9 + 2부 D10 아침: 요청 처리, 세그먼트·인덱스, 컴팩션)"
     ],
-    "next": "ch6 2부 D10 아침 완료 → D10 점심 실습(요청 처리·세그먼트·인덱스·컴팩션) → 다음 새 진도: ch7 Reliable Data Delivery D11 아침"
+    "next": "ch7 1부 D11 아침(신뢰성 보장·RF·unclean·min.isr·flush) → D11 점심 실습 → 다음 새 진도: ch7 2부(신뢰성 있는 프로듀서·컨슈머, 신뢰성 검증) D12 아침"
   },
   "config_cards": {
     "num.partitions": {
