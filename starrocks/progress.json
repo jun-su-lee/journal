@@ -134,6 +134,42 @@
       "graded": true,
       "note": "사용자 요청('졸려서')으로 전부 객관식. 처음엔 점심 결과 pull 전이라 S6 미참여로 오판 → 정정 후 문제 재구성",
       "file": "starrocks/sessions/2026-11-25-review-evening.md"
+    },
+    {
+      "date": "2026-11-26",
+      "unit": "S7",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "미참여",
+      "file": "starrocks/sessions/2026-11-26-s7-morning.md"
+    },
+    {
+      "date": "2026-11-26",
+      "unit": "S7",
+      "slot": "lunch",
+      "score": null,
+      "graded": false,
+      "note": "미참여",
+      "file": "starrocks/sessions/2026-11-26-s7-lunch.md"
+    },
+    {
+      "date": "2026-11-26",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "note": "미참여(S7 압축+S4·S6 복습 노트만)",
+      "file": "starrocks/sessions/2026-11-26-review-evening.md"
+    },
+    {
+      "date": "2026-11-27",
+      "unit": "S7",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "S7 재시도(11-26 전부 미참여). 문서 조회 실패 → 11-26 조회분 재사용",
+      "file": "starrocks/sessions/2026-11-27-s7-morning.md"
     }
   ],
   "topics": {
