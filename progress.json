@@ -656,6 +656,23 @@
       "config_drill": "3/3",
       "incomplete": [],
       "note": "사용자 요청(졸림)으로 이번 회차 전부 객관식. 00시대 KST 완료. 진행 실수: Q1 답 확인 전에 Q2를 '✅ 정답' 머리말과 함께 보내 정정함"
+    },
+    {
+      "date": "2026-11-28",
+      "day": 12,
+      "slot": "morning",
+      "topics": [
+        "reliable-producer-config",
+        "producer-error-handling",
+        "reliable-consumer-commit",
+        "consumer-retry-patterns",
+        "validating-reliability"
+      ],
+      "file": "sessions/2026-11-28-morning.md",
+      "graded": false,
+      "incomplete": [
+        "all (진행 중)"
+      ]
     }
   ],
   "topics": {
