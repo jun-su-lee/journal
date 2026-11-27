@@ -604,6 +604,24 @@
       "incomplete": [
         "all (미참여 → D11 아침에 압축 보충)"
       ]
+    },
+    {
+      "date": "2026-11-27",
+      "day": 11,
+      "slot": "morning",
+      "topics": [
+        "reliability-guarantees",
+        "replication-factor-rack",
+        "unclean-leader-election",
+        "min-insync-replicas",
+        "flush-persistence"
+      ],
+      "file": "sessions/2026-11-27-morning.md",
+      "graded": true,
+      "score": "8/8",
+      "config_drill": "1.5/3",
+      "incomplete": [],
+      "note": "전 문항 정답. 질문: partitioner.class vs partition.assignment.strategy, fsync의 f. 카드3은 사용자가 partitioner.class를 직접 언급해 enable.auto.commit으로 교체"
     }
   ],
   "topics": {
@@ -1023,6 +1041,26 @@
     "log-compaction": {
       "learned": "2026-11-26",
       "reviews_done": []
+    },
+    "reliability-guarantees": {
+      "learned": "2026-11-27",
+      "reviews_done": []
+    },
+    "replication-factor-rack": {
+      "learned": "2026-11-27",
+      "reviews_done": []
+    },
+    "unclean-leader-election": {
+      "learned": "2026-11-27",
+      "reviews_done": []
+    },
+    "min-insync-replicas": {
+      "learned": "2026-11-27",
+      "reviews_done": []
+    },
+    "flush-persistence": {
+      "learned": "2026-11-27",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -1216,7 +1254,7 @@
       "topic": "group-protocol-vs-assignment-strategy",
       "source": "2026-11-25-evening 설정 카드",
       "curriculum_day": 7,
-      "note": "assignor 고르는 설정을 group.protocol(classic)로 답함 — 정답 partition.assignment.strategy [RangeAssignor, CooperativeStickyAssignor]. 프로토콜=규칙서 종류, strategy=나눠주는 방법 / D10 아침 카드 이름을 group.assignor로 오답(기본값 Range·Cooperative는 거의 맞음) → 유지. 요령: \"파티션 할당 전략\" 직역"
+      "note": "assignor 고르는 설정을 group.protocol(classic)로 답함 — 정답 partition.assignment.strategy [RangeAssignor, CooperativeStickyAssignor]. 프로토콜=규칙서 종류, strategy=나눠주는 방법 / D10 아침 카드 이름을 group.assignor로 오답(기본값 Range·Cooperative는 거의 맞음) → 유지. 요령: \"파티션 할당 전략\" 직역 / D11 아침 카드 assignor.classes로 오답(3회째) — partitioner.class와 혼동 질문 → 보낼 때 partitioner / 나눠 가질 때 assignment"
     },
     {
       "topic": "io-vs-network-threads",
@@ -1530,9 +1568,9 @@
       ]
     },
     "partition.assignment.strategy": {
-      "learned": "2026-11-26",
+      "learned": "2026-11-27",
       "stage": 0,
-      "next_due": "2026-11-26",
+      "next_due": "2026-11-27",
       "history": [
         {
           "date": "2026-11-25",
@@ -1541,6 +1579,11 @@
         },
         {
           "date": "2026-11-26",
+          "slot": "morning",
+          "result": "❌"
+        },
+        {
+          "date": "2026-11-27",
           "slot": "morning",
           "result": "❌"
         }
@@ -1615,10 +1658,16 @@
       "history": []
     },
     "enable.auto.commit": {
-      "learned": "2026-11-23",
+      "learned": "2026-11-27",
       "stage": 0,
-      "next_due": "2026-11-23",
-      "history": []
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-11-27",
+          "slot": "morning",
+          "result": "🔺"
+        }
+      ]
     },
     "auto.commit.interval.ms": {
       "learned": "2026-11-23",
@@ -1628,9 +1677,15 @@
     },
     "auto.offset.reset": {
       "learned": "2026-11-23",
-      "stage": 0,
-      "next_due": "2026-11-23",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-27",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "fetch.min.bytes": {
       "learned": "2026-11-23",
@@ -1780,6 +1835,30 @@
       "learned": "2026-11-26",
       "stage": 0,
       "next_due": "2026-11-26",
+      "history": []
+    },
+    "unclean.leader.election.enable": {
+      "learned": "2026-11-27",
+      "stage": 0,
+      "next_due": "2026-11-27",
+      "history": []
+    },
+    "min.insync.replicas": {
+      "learned": "2026-11-27",
+      "stage": 0,
+      "next_due": "2026-11-27",
+      "history": []
+    },
+    "log.flush.interval.messages": {
+      "learned": "2026-11-27",
+      "stage": 0,
+      "next_due": "2026-11-27",
+      "history": []
+    },
+    "log.flush.interval.ms": {
+      "learned": "2026-11-27",
+      "stage": 0,
+      "next_due": "2026-11-27",
       "history": []
     }
   },

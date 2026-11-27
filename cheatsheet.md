@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D10, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D11, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -130,6 +130,22 @@
 - .index(오프셋→파일 위치) / .timeindex(시간→오프셋, offsetsForTimes·--to-datetime)
 - 컴팩션: 키별 최신값만, 오프셋 불변, null 키 불가. 쓰임: __consumer_offsets, Connect 내부 토픽, KTable 체인지로그. Debezium tombstones.on.delete=true
 
+## 신뢰성 1부 — 브로커 쪽 (D11)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| default.replication.factor | 1 | 자동 생성 토픽 RF. 운영은 3 권장 |
+| broker.rack | null | AZ 지정 → 복제본을 서로 다른 랙에 배치(MSK 자동) |
+| unclean.leader.election.enable (브로커·토픽) | false | ISR 없으면 오프라인(일관성). true = 가용성↑, 커밋 메시지 유실·불일치 |
+| min.insync.replicas (브로커·토픽) | 1 | acks=all일 때만 적용. ISR < 값이면 NotEnoughReplicasException(재시도 가능) |
+| log.flush.interval.messages / flush.messages(토픽) | Long.MAX (사실상 무한) | 강제 fsync 안 함 → 지속성은 복제로 |
+| log.flush.interval.ms / flush.ms(토픽) | null → 무한(토픽 Long.MAX) | 위와 같음 |
+
+- 보장 4가지: 파티션 내 순서 / 커밋 = ISR 전체 기록 / ISR 하나라도 살면 커밋 메시지 보존 / 컨슈머는 커밋된 것만(HW 미만)
+- 쓰기 가능한 장애 수 = RF − min.insync.replicas (RF3·min2 → 1대, 2대 죽으면 읽기 전용)
+- 기록 뒤 ISR 줄면 NotEnoughReplicasAfterAppendException
+- acks=all 성공 = ISR 페이지 캐시에 있음(fsync 아님) → 랙 분산이 진짜 지속성
+- 4.x: KIP-966 ELR(Eligible Leader Replicas) — 4.1부터 새 클러스터 기본 활성. 시험 핵심은 "기본 false = 일관성"
+
 ## 외우기
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)
 - describe 필터 신호등: 🟡`--under-replicated-partitions`(ISR<Replicas) 🟠`--under-min-isr-partitions` 🔴`--unavailable-partitions`(리더 없음)
@@ -167,3 +183,7 @@
 - 컴팩션 지연: min = 브레이크("너무 빨리 지우지 마", 0) / max = 마감일("너무 늦게 지우지 마", 무한)
 - delete.retention.ms = 삭제 메모(delete)를 보관(retention)하는 하루(24h)
 - partition.assignment.strategy = "파티션 할당 전략" 직역
+- 접수 도장 비유: min.insync.replicas = 접수 완료로 인정할 최소 도장 수, 부족하면 접수 거절. acks=all일 때만 도장 검사
+- unclean = 회의록 뒤처진 사람을 의장으로(가용성) vs 기다림(일관성, 기본)
+- on/off 스위치는 enable.로 시작: enable.idempotence, enable.auto.commit, unclean.leader.election.enable(예외적으로 끝에)
+- fsync = file synchronize: 메모장(페이지 캐시)→일기장(디스크) 강제 동기화. 카프카는 기본으로 안 함
