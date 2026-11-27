@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S7",
+  "next_unit": "S8",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -166,9 +166,9 @@
       "date": "2026-11-27",
       "unit": "S7",
       "slot": "morning",
-      "score": null,
-      "graded": false,
-      "note": "S7 재시도(11-26 전부 미참여). 문서 조회 실패 → 11-26 조회분 재사용",
+      "score": "5/5",
+      "graded": true,
+      "note": "S7 재시도 완료. Q1 채점 제외(문서 확인 요청). 문서 재조회 성공(사용자 승인)",
       "file": "starrocks/sessions/2026-11-27-s7-morning.md"
     }
   ],
@@ -216,10 +216,13 @@
       "reviews_done": [
         "2026-11-25"
       ]
+    },
+    "S7-loading-streamload-insert-files": {
+      "learned": "2026-11-27",
+      "reviews_done": []
     }
   },
   "weak_points": [
-    "Stream Load: FE 307 → BE/CN:8040 직접 전송(11-25 주관식 ✅), --location-trusted 이유 = curl이 다른 호스트로 리다이렉트 시 인증 정보를 떼므로 다시 실어 보냄 — 11-25 점심 🔺(이유 누락) / 11-25 저녁 객관식 ✅(연속 1회)",
     "보관 기간 → partition_live_number(v3.5+ partition_retention_condition) — 11-25 점심 주관식 🔺(키 이름 까먹음, 이점=DelVector 없이 메타데이터 drop은 정답) / 11-25 저녁 객관식 ✅(연속 1회)",
     "ZoneMap 무력 원인=흩어진 컬럼은 블록별 min/max 범위가 넓음(카디널리티 아닌 정렬·분포 문제), 처방=정렬 키 앞쪽(+bloom 보조) — 11-25 점심 🔺(처방 OK, 흩어진 쪽 메커니즘 누락; 예시 데이터로 재설명 1회) / 11-25 저녁 객관식 ✅(연속 1회)",
     "CDC __op 값: 0 = upsert, 1 = delete — 11-25 저녁 Q9 ❌(0 선택)"
@@ -228,11 +231,14 @@
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
     "문서 재확인 필요: Bloom filter(기본 fpp·지원 테이블·연산자), GIN(역인덱스) shared-data 지원 버전",
     "PK index: enable_persistent_index(기본 true) + shared-data persistent_index_type=CLOUD_NATIVE(v3.3.2+) — 11-24·11-25 객관식 연속 정답 → weak 해제, 주관식 한 번만 확인",
-    "정정 이력(11-25): PK 테이블 정렬 키는 v3.0+ PK와 분리, ALTER TABLE ... ORDER BY로 변경 가능(PK 자체는 불가)"
+    "정정 이력(11-25): PK 테이블 정렬 키는 v3.0+ PK와 분리, ALTER TABLE ... ORDER BY로 변경 가능(PK 자체는 불가)",
+    "Stream Load --location-trusted: 11-25 저녁·11-27 아침 연속 정답으로 weak 해제(이유=curl이 리다이렉트된 다른 호스트엔 인증 정보를 안 보냄, StarRocks 문서엔 이유 설명 없음)",
+    "S8에서 확인: Routine Load 배치 주기·행 수 파라미터 기본값, exactly-once(offset 커밋) 여부 — 11-27 사용자 질문"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
     "로컬 실행 방법(Docker 명령 등)은 짧게",
-    "진행 요약/턴 끝 메시지에 아직 안 푼 문제의 정답을 쓰지 않는다(스포 금지)"
+    "진행 요약/턴 끝 메시지에 아직 안 푼 문제의 정답을 쓰지 않는다(스포 금지)",
+    "사용자가 '공식 문서 확인'을 요구함 — 문서 미조회 상태로 단정하지 말고 조회 성공 여부를 밝힌다. 문서 조회 시 승인 창 응답 필요(자동 승인 안내함)"
   ]
 }
