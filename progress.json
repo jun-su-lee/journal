@@ -622,6 +622,22 @@
       "config_drill": "1.5/3",
       "incomplete": [],
       "note": "전 문항 정답. 질문: partitioner.class vs partition.assignment.strategy, fsync의 f. 카드3은 사용자가 partitioner.class를 직접 언급해 enable.auto.commit으로 교체"
+    },
+    {
+      "date": "2026-11-27",
+      "day": 11,
+      "slot": "lunch",
+      "topics": [
+        "reliability-broker-lab",
+        "min-isr-lab",
+        "unclean-election-lab",
+        "reliability-1-traps"
+      ],
+      "file": "sessions/2026-11-27-lunch.md",
+      "graded": false,
+      "incomplete": [
+        "all (미참여 → D11 저녁 복습에 압축)"
+      ]
     }
   ],
   "topics": {
