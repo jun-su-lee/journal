@@ -170,6 +170,24 @@
       "graded": true,
       "note": "S7 재시도 완료. Q1 채점 제외(문서 확인 요청). 문서 재조회 성공(사용자 승인)",
       "file": "starrocks/sessions/2026-11-27-s7-morning.md"
+    },
+    {
+      "date": "2026-11-27",
+      "unit": "S7",
+      "slot": "lunch",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 저녁 시작에 점심 핵심 압축",
+      "file": "starrocks/sessions/2026-11-27-s7-lunch.md"
+    },
+    {
+      "date": "2026-11-27",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "note": "진행 중",
+      "file": "starrocks/sessions/2026-11-27-review-evening.md"
     }
   ],
   "topics": {
