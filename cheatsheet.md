@@ -187,3 +187,6 @@
 - unclean = 회의록 뒤처진 사람을 의장으로(가용성) vs 기다림(일관성, 기본)
 - on/off 스위치는 enable.로 시작: enable.idempotence, enable.auto.commit, unclean.leader.election.enable(예외적으로 끝에)
 - fsync = file synchronize: 메모장(페이지 캐시)→일기장(디스크) 강제 동기화. 카프카는 기본으로 안 함
+- 리더 쏠림 복구 = `kafka-leader-election.sh --election-type preferred`(반장에게 완장 돌려주기, 데이터 이동 없음) / 복제본을 다른 브로커로 옮김 = `kafka-reassign-partitions.sh`(전학, 데이터 복사) / unclean = 유실 감수 비상 수단
+- 멱등성 충돌: 미설정+acks=1 → 조용히 off(부탁 안 한 덤은 빼줌) / 명시 true+acks=1 → ConfigException(주문한 메뉴 못 만들면 주문 거절)
+- 컴팩션 토픽 툼스톤은 retention.ms가 아니라 delete.retention.ms(1일). retention.ms는 delete 정책용

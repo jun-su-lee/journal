@@ -638,6 +638,24 @@
       "incomplete": [
         "all (미참여 → D11 저녁 복습에 압축)"
       ]
+    },
+    {
+      "date": "2026-11-27",
+      "day": 11,
+      "slot": "evening",
+      "topics": [
+        "review-d11-reliability-1",
+        "review-d10-internals-2",
+        "review-d8-adminclient",
+        "review-d4-producer-idempotence-batching"
+      ],
+      "file": "sessions/2026-11-27-evening.md",
+      "graded": true,
+      "score": "8/12",
+      "score_with_variants": "12/16",
+      "config_drill": "3/3",
+      "incomplete": [],
+      "note": "사용자 요청(졸림)으로 이번 회차 전부 객관식. 00시대 KST 완료. 진행 실수: Q1 답 확인 전에 Q2를 '✅ 정답' 머리말과 함께 보내 정정함"
     }
   ],
   "topics": {
@@ -784,7 +802,8 @@
       "reviews_done": [
         "2026-11-20",
         "2026-11-21",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-27"
       ]
     },
     "producer-batching": {
@@ -792,7 +811,8 @@
       "reviews_done": [
         "2026-11-20",
         "2026-11-21",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-27"
       ]
     },
     "producer-buffer-memory": {
@@ -800,7 +820,8 @@
       "reviews_done": [
         "2026-11-20",
         "2026-11-21",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-27"
       ]
     },
     "producer-compression": {
@@ -808,7 +829,8 @@
       "reviews_done": [
         "2026-11-20",
         "2026-11-21",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-27"
       ]
     },
     "producer-key-partitioning": {
@@ -977,35 +999,40 @@
       "learned": "2026-11-24",
       "reviews_done": [
         "2026-11-24",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-11-27"
       ]
     },
     "admin-topic-management": {
       "learned": "2026-11-24",
       "reviews_done": [
         "2026-11-24",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-11-27"
       ]
     },
     "admin-config-management": {
       "learned": "2026-11-24",
       "reviews_done": [
         "2026-11-24",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-11-27"
       ]
     },
     "admin-consumer-group-management": {
       "learned": "2026-11-24",
       "reviews_done": [
         "2026-11-24",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-11-27"
       ]
     },
     "admin-cluster-metadata-advanced": {
       "learned": "2026-11-24",
       "reviews_done": [
         "2026-11-24",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-11-27"
       ]
     },
     "kraft-controller-metadata": {
@@ -1040,43 +1067,63 @@
     },
     "request-processing": {
       "learned": "2026-11-26",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     },
     "metadata-requests-zero-copy": {
       "learned": "2026-11-26",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     },
     "physical-storage-segments": {
       "learned": "2026-11-26",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     },
     "indexes": {
       "learned": "2026-11-26",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     },
     "log-compaction": {
       "learned": "2026-11-26",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     },
     "reliability-guarantees": {
       "learned": "2026-11-27",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     },
     "replication-factor-rack": {
       "learned": "2026-11-27",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     },
     "unclean-leader-election": {
       "learned": "2026-11-27",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     },
     "min-insync-replicas": {
       "learned": "2026-11-27",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     },
     "flush-persistence": {
       "learned": "2026-11-27",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-11-27"
+      ]
     }
   },
   "weak_points": [
@@ -1108,7 +1155,7 @@
       "topic": "partitioner-interceptor-config-names",
       "source": "2026-11-21-lunch Q7",
       "curriculum_day": 5,
-      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지 / D6 저녁 Q8 주관식 또 모름, 변형 객관식 정답 → 유지(외우기: 심판 1명=class, 검색대 여러 개=classes) / D8 저녁 Q9 주관식 둘 다 ✅(연속 1회) / D10 아침 카드 partitioner.class 이름 모름(기본값 null은 정답, 부분) → 연속 끊김"
+      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지 / D6 저녁 Q8 주관식 또 모름, 변형 객관식 정답 → 유지(외우기: 심판 1명=class, 검색대 여러 개=classes) / D8 저녁 Q9 주관식 둘 다 ✅(연속 1회) / D10 아침 카드 partitioner.class 이름 모름(기본값 null은 정답, 부분) → 연속 끊김 / D11 저녁 카드(객관식) partitioner.class 기본 null→내장 ✅(연속 1회)"
     },
     {
       "topic": "partition-increase-breaks-ordering",
@@ -1121,12 +1168,6 @@
       "source": "2026-11-21-evening Q14",
       "curriculum_day": 12,
       "note": "process.roles(broker/controller/broker,controller) 주관식 모름, 설명 직후 변형도 모름, 두 번째 변형 정답 / D8 저녁 Q12 broker,controller ✅(연속 1회)"
-    },
-    {
-      "topic": "max-block-ms",
-      "source": "2026-11-21-evening Q17",
-      "curriculum_day": 4,
-      "note": "buffer 가득·메타데이터 대기 시 send() 블록 상한 max.block.ms(60초) 이름 못 씀, 변형 정답 / D6 저녁 Q10 이름 정답·기본값 60000 누락(부분) → 유지 / D7 저녁 설정 카드 buffer.memory 문항에 max.block.ms로 답함 — 크기(memory) vs 대기(block) 혼동 / D8 저녁 카드 buffer.memory 정답 — 혼동 해소 중 / D9 저녁 카드 이름 ✅(max.block.wait.ms 철자 교정, 연속 1회)"
     },
     {
       "topic": "lso-hw-leo-isolation",
@@ -1207,18 +1248,6 @@
       "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간)"
     },
     {
-      "topic": "admin-incremental-alter-configs-delete",
-      "source": "2026-11-24-evening Q2",
-      "curriculum_day": 11,
-      "note": "주관식 모름, 변형에서 SET \"\"로 오답, 포스트잇 비유 후 DELETE 정답 — incrementalAlterConfigs(조금씩 바꾸기)+DELETE(포스트잇 떼기) / D9 저녁 Q5 주관식 ✅(연속 1회)"
-    },
-    {
-      "topic": "admin-execution-exception",
-      "source": "2026-11-24-evening Q1",
-      "curriculum_day": 11,
-      "note": "RF>브로커 수 createTopics 결과 모름(코드 읽기 어려움: NewTopic(name, partitions, (short) rf) 설명), 변형(TopicExists→ExecutionException.getCause) 정답 / D9 저녁 Q6 ✅(연속 1회)"
-    },
-    {
       "topic": "max-request-size-default",
       "source": "2026-11-24-evening 설정 카드",
       "curriculum_day": 4,
@@ -1252,7 +1281,7 @@
       "topic": "kafka-topics-describe-filters",
       "source": "2026-11-25-lunch S1",
       "curriculum_day": 12,
-      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable"
+      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지"
     },
     {
       "topic": "metadata-quorum-tool-vs-kafka-topics",
@@ -1270,19 +1299,31 @@
       "topic": "group-protocol-vs-assignment-strategy",
       "source": "2026-11-25-evening 설정 카드",
       "curriculum_day": 7,
-      "note": "assignor 고르는 설정을 group.protocol(classic)로 답함 — 정답 partition.assignment.strategy [RangeAssignor, CooperativeStickyAssignor]. 프로토콜=규칙서 종류, strategy=나눠주는 방법 / D10 아침 카드 이름을 group.assignor로 오답(기본값 Range·Cooperative는 거의 맞음) → 유지. 요령: \"파티션 할당 전략\" 직역 / D11 아침 카드 assignor.classes로 오답(3회째) — partitioner.class와 혼동 질문 → 보낼 때 partitioner / 나눠 가질 때 assignment"
+      "note": "assignor 고르는 설정을 group.protocol(classic)로 답함 — 정답 partition.assignment.strategy [RangeAssignor, CooperativeStickyAssignor]. 프로토콜=규칙서 종류, strategy=나눠주는 방법 / D10 아침 카드 이름을 group.assignor로 오답(기본값 Range·Cooperative는 거의 맞음) → 유지. 요령: \"파티션 할당 전략\" 직역 / D11 아침 카드 assignor.classes로 오답(3회째) — partitioner.class와 혼동 질문 → 보낼 때 partitioner / 나눠 가질 때 assignment / D11 저녁 카드(객관식) partition.assignment.strategy ✅(연속 1회)"
     },
     {
       "topic": "io-vs-network-threads",
       "source": "2026-11-26-morning Q2",
       "curriculum_day": 13,
-      "note": "요청 처리 스레드 설정에 num.network.threads·num.io.threads 둘 다 쓰고 기본값 누락(부분). 변형(RequestHandlerAvgIdlePercent 낮음→num.io.threads) 정답. 식당 비유: 홀 직원 3 / 주방장 8"
+      "note": "요청 처리 스레드 설정에 num.network.threads·num.io.threads 둘 다 쓰고 기본값 누락(부분). 변형(RequestHandlerAvgIdlePercent 낮음→num.io.threads) 정답. 식당 비유: 홀 직원 3 / 주방장 8 / D11 저녁 Q5 num.io.threads 8 ✅(객관식, 연속 1회)"
     },
     {
       "topic": "tombstone-delete-retention-ms",
       "source": "2026-11-26-morning Q7",
       "curriculum_day": 14,
-      "note": "툼스톤(null 값) 전송은 정답, 보존 설정 delete.retention.ms(24h) 모름(부분). 변형(3일 오프라인 컨슈머는 툼스톤도 못 봄) 정답"
+      "note": "툼스톤(null 값) 전송은 정답, 보존 설정 delete.retention.ms(24h) 모름(부분). 변형(3일 오프라인 컨슈머는 툼스톤도 못 봄) 정답 / D11 저녁 Q6 retention.ms/7d로 오답(객관식) → 변형(3일 오프라인→툼스톤 못 봄) 정답 → 유지"
+    },
+    {
+      "topic": "preferred-election-vs-reassign",
+      "source": "2026-11-27-evening Q4",
+      "curriculum_day": 22,
+      "note": "리더 쏠림 복구를 kafka-reassign-partitions로 오답 → preferred election(완장 돌려주기) vs reassign(전학, 데이터 복사). 변형 정답"
+    },
+    {
+      "topic": "idempotence-explicit-vs-implicit-conflict",
+      "source": "2026-11-27-evening Q11",
+      "curriculum_day": 17,
+      "note": "명시 enable.idempotence=true + acks=1을 '조용히 off'로 오답 → 명시면 ConfigException, 미설정이면 조용히 off. 변형 정답"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1488,8 +1529,8 @@
     },
     "partitioner.class": {
       "learned": "2026-11-26",
-      "stage": 0,
-      "next_due": "2026-11-26",
+      "stage": 1,
+      "next_due": "2026-11-28",
       "history": [
         {
           "date": "2026-11-22",
@@ -1505,6 +1546,11 @@
           "date": "2026-11-26",
           "slot": "morning",
           "result": "🔺"
+        },
+        {
+          "date": "2026-11-27",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -1585,8 +1631,8 @@
     },
     "partition.assignment.strategy": {
       "learned": "2026-11-27",
-      "stage": 0,
-      "next_due": "2026-11-27",
+      "stage": 1,
+      "next_due": "2026-11-28",
       "history": [
         {
           "date": "2026-11-25",
@@ -1602,6 +1648,11 @@
           "date": "2026-11-27",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-11-27",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -1675,13 +1726,18 @@
     },
     "enable.auto.commit": {
       "learned": "2026-11-27",
-      "stage": 0,
-      "next_due": "2026-11-27",
+      "stage": 1,
+      "next_due": "2026-11-28",
       "history": [
         {
           "date": "2026-11-27",
           "slot": "morning",
           "result": "🔺"
+        },
+        {
+          "date": "2026-11-27",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
