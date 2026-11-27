@@ -42,3 +42,24 @@ S7 점심(11-27) 미참여 → 시작에 점심 핵심(INSERT strict, "Success�
 - https://docs.starrocks.io/docs/table_design/data_distribution/expression_partitioning/
 
 ## 결과
+- 진행: 사용자가 Q1 직후 "객관식으로만 부탁해 졸려서" → 주관식 Q2·Q3·Q5·Q10을 객관식으로 바꿔 진행(답이 이어진 건 11-28 0시 이후).
+  - Q2 → "원인으로 틀린 것은?" A max_filter_ratio>0 B WHERE 제외 C 키 병합 D 일부만 커밋 → **D**
+  - Q3 → A INSERT INTO B OVERWRITE + PARTITION C OVERWRITE(파티션 미지정) → **B**
+  - Q5 → 키 이름 A partition_live_number B partition_ttl_days C dynamic_partition.keep → **A** (이유는 해설로 전달)
+  - Q10 → A 같은 키→같은 tablet B 저장 공간 C 정렬 키 때문 → **A**
+
+| 문항 | 유형 | 결과 |
+|---|---|---|
+| Q1 INSERT strict 기본 | 객관식 | ✅ |
+| Q2 Success인데 행 적음(틀린 원인) | 객관식(주관식→전환) | ✅ |
+| Q3 재처리 멱등 | 객관식(주관식→전환) | ✅ |
+| Q4 __op 매핑(weak) | 객관식 | ✅ |
+| Q5 보관 키(weak) | 객관식(주관식→전환) | ✅ |
+| Q6 ZoneMap 흩어짐(weak) | 객관식 | ✅ |
+| Q7 bloom 오탐 | 객관식 | ✅ |
+| Q8 bitmap 불가 조건 | 객관식 | ✅ |
+| Q9 정렬 키 앞 컬럼 | 객관식 | ✅ |
+| Q10 PK에 파티션·버킷 컬럼 | 객관식(주관식→전환) | ✅ |
+
+점수: 10/10. 재설명 요청: 없음. 받은 질문: 없음. 못 끝낸 개념: 없음.
+약점 변화: partition_live_number·ZoneMap 연속 2회 정답 → 해제. __op 연속 1회.
