@@ -213,8 +213,17 @@
       "slot": "evening",
       "score": null,
       "graded": false,
-      "note": "진행 전. S8 압축+S1·S2·S6·S7 복습. 문서 조회 실패(PROVENANCE_REQUIRED)",
+      "note": "미참여. S8 압축+S1·S2·S6·S7 복습 노트만",
       "file": "starrocks/sessions/2026-11-28-review-evening.md"
+    },
+    {
+      "date": "2026-11-29",
+      "unit": "S8",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "진행 전. 11-28 미참여분 재시도. 문서 조회 실패(PROVENANCE_REQUIRED)",
+      "file": "starrocks/sessions/2026-11-29-s8-morning.md"
     }
   ],
   "topics": {
