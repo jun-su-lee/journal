@@ -188,6 +188,15 @@
       "graded": true,
       "note": "사용자 요청('졸려서')으로 Q2부터 전부 객관식(주관식 4개 전환). 문서 조회 실패(PROVENANCE_REQUIRED)",
       "file": "starrocks/sessions/2026-11-27-review-evening.md"
+    },
+    {
+      "date": "2026-11-28",
+      "unit": "S8",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 점심에 S8 압축+실습으로 대체. 문서 조회 실패(PROVENANCE_REQUIRED)",
+      "file": "starrocks/sessions/2026-11-28-s8-morning.md"
     }
   ],
   "topics": {
