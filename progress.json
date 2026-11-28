@@ -671,6 +671,25 @@
       "file": "sessions/2026-11-28-morning.md",
       "graded": false,
       "incomplete": [
+        "all (미참여 → D12 점심에 압축)"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "day": 12,
+      "slot": "lunch",
+      "topics": [
+        "reliable-producer-config",
+        "producer-error-handling",
+        "reliable-consumer-commit",
+        "consumer-retry-patterns",
+        "validating-reliability",
+        "reliability-2-lab",
+        "reliability-2-traps"
+      ],
+      "file": "sessions/2026-11-28-lunch.md",
+      "graded": false,
+      "incomplete": [
         "all (진행 중)"
       ]
     }
