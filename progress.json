@@ -690,6 +690,40 @@
       "file": "sessions/2026-11-28-lunch.md",
       "graded": false,
       "incomplete": [
+        "all (미참여 → D13 아침에 압축 보충)"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "day": 12,
+      "slot": "evening",
+      "topics": [
+        "review-d12-reliability-2",
+        "review-d11-reliability-1",
+        "review-d9-internals-1",
+        "review-d5-partitioner"
+      ],
+      "file": "sessions/2026-11-28-evening.md",
+      "graded": false,
+      "incomplete": [
+        "all (미참여 → D13 아침에 압축 보충)"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "day": 13,
+      "slot": "morning",
+      "topics": [
+        "d12-catchup-reliability-2",
+        "eos-idempotent-producer-limits",
+        "eos-why-transactions",
+        "eos-transactional-id-fencing",
+        "eos-transaction-api-flow",
+        "eos-read-committed-lso"
+      ],
+      "file": "sessions/2026-11-29-morning.md",
+      "graded": false,
+      "incomplete": [
         "all (진행 중)"
       ]
     }
@@ -1371,9 +1405,10 @@
       "ch3",
       "ch4",
       "ch5 (AdminClient, D8 저녁 압축)",
-      "ch6 (Kafka Internals 1부 D9 + 2부 D10 아침: 요청 처리, 세그먼트·인덱스, 컴팩션)"
+      "ch6 (Kafka Internals 1부 D9 + 2부 D10 아침: 요청 처리, 세그먼트·인덱스, 컴팩션)",
+      "ch7 (신뢰성 1부 D11, 2부는 D12 미참여 → D13 아침 압축)"
     ],
-    "next": "ch7 1부 D11 아침(신뢰성 보장·RF·unclean·min.isr·flush) → D11 점심 실습 → 다음 새 진도: ch7 2부(신뢰성 있는 프로듀서·컨슈머, 신뢰성 검증) D12 아침"
+    "next": "ch8 정확히 한 번 1부 D13 아침(멱등성 한계·트랜잭션·펜싱·API·read_committed) → D13 점심 실습 → 다음 새 진도: ch8 2부(트랜잭션 내부: 코디네이터·__transaction_state·마커, 성능·한계, Streams EOS) D14 아침"
   },
   "config_cards": {
     "num.partitions": {
@@ -1967,6 +2002,24 @@
       "learned": "2026-11-27",
       "stage": 0,
       "next_due": "2026-11-27",
+      "history": []
+    },
+    "transactional.id": {
+      "learned": "2026-11-29",
+      "stage": 0,
+      "next_due": "2026-11-29",
+      "history": []
+    },
+    "transaction.timeout.ms": {
+      "learned": "2026-11-29",
+      "stage": 0,
+      "next_due": "2026-11-29",
+      "history": []
+    },
+    "isolation.level": {
+      "learned": "2026-11-29",
+      "stage": 0,
+      "next_due": "2026-11-29",
       "history": []
     }
   },
