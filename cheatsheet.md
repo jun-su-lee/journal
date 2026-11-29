@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D11, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D13, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -146,6 +146,12 @@
 - acks=all 성공 = ISR 페이지 캐시에 있음(fsync 아님) → 랙 분산이 진짜 지속성
 - 4.x: KIP-966 ELR(Eligible Leader Replicas) — 4.1부터 새 클러스터 기본 활성. 시험 핵심은 "기본 false = 일관성"
 
+## 신뢰성 2부 — 클라이언트 쪽 (D12, D13 저녁 정착)
+- 커밋 시점이 시멘틱을 정함: 처리 **전** 커밋 = **at-most-once**(0~1번, 유실) / 처리 **후** 커밋 = **at-least-once**(중복 → 멱등 처리·upsert)
+- 일시 장애(다운스트림 DB 다운): sleep 금지(max.poll.interval.ms 초과) → `pause(partitions)` 후 poll 계속 → `resume()`
+- 영구 실패 메시지: 재시도 토픽·DLQ로 보내고 다음 진행
+- 검증 도구: kafka-verifiable-producer.sh / kafka-verifiable-consumer.sh (성능은 kafka-producer-perf-test.sh)
+
 ## 정확히 한 번 1부 — 트랜잭션 (D13)
 | 설정 | 기본값 | 메모 |
 |---|---|---|
@@ -208,3 +214,9 @@
 - sendOffsetsToTransaction = "보내기+오프셋+트랜잭션으로" 직역, 짝꿍은 그룹 이름표 consumer.groupMetadata()
 - fetch.max.wait.ms(브로커가 0.5초 기다림) ≠ max.poll.interval.ms(컨슈머가 5분 안에 poll) — fetch는 버스(브로커), poll은 손님(컨슈머)
 - 정적 멤버십 = group.instance.id(고정 사원증) / group.protocol = 규칙서 종류(classic·consumer)
+- 묘비는 하루 세워 둔다: 툼스톤(value=null) 보존 = delete.retention.ms 24h (일반 데이터 retention.ms 7일과 구분)
+- 쓰레기봉투 = 세그먼트: 꽉 차거나(segment.bytes 1GB) 수거일(segment.ms 7일)에 묶음. 쓰는 중인 봉투(활성 세그먼트)는 수거 안 함 → 저트래픽 토픽은 segment.ms
+- 토픽 하나만 고치라면 log. 없는 토픽 설정(kafka-configs --entity-type topics)
+- 책장 vs 쪽: assign(파티션 배정) / seek(TopicPartition, long) = 그 안의 몇 번으로 이동
+- 트랜잭션: 오프셋은 보내고(sendOffsetsToTransaction) 확정은 마지막에 한 번(commitTransaction)
+- ~.interval.ms = 주기: auto.commit.interval.ms 5초 = 스위치(enable.auto.commit)가 켜졌을 때 커밋 주기
