@@ -224,6 +224,15 @@
       "graded": false,
       "note": "진행 전. 11-28 미참여분 재시도. 문서 조회 실패(PROVENANCE_REQUIRED)",
       "file": "starrocks/sessions/2026-11-29-s8-morning.md"
+    },
+    {
+      "date": "2026-11-29",
+      "unit": "S8",
+      "slot": "lunch",
+      "score": null,
+      "graded": false,
+      "note": "진행 전. S8 압축+실습(11-28 점심 노트 재사용). 문서 조회 실패(PROVENANCE_REQUIRED)",
+      "file": "starrocks/sessions/2026-11-29-s8-lunch.md"
     }
   ],
   "topics": {
