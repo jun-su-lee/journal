@@ -146,6 +146,20 @@
 - acks=all 성공 = ISR 페이지 캐시에 있음(fsync 아님) → 랙 분산이 진짜 지속성
 - 4.x: KIP-966 ELR(Eligible Leader Replicas) — 4.1부터 새 클러스터 기본 활성. 시험 핵심은 "기본 false = 일관성"
 
+## 정확히 한 번 1부 — 트랜잭션 (D13)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| transactional.id (프로듀서) | null | 직접 적는 고정 이름(재시작해도 같게). 설정 시 멱등성 자동 on, idempotence=false 명시하면 ConfigException |
+| transaction.timeout.ms (프로듀서) | 60000 | 이 안에 commit 안 하면 코디네이터가 abort |
+| transaction.max.timeout.ms (브로커) | 900000 (15분) | 프로듀서 값이 이보다 크면 initTransactions 실패 |
+| isolation.level (컨슈머) | read_uncommitted | read_committed = LSO까지, abort된 것 숨김 |
+
+- API: initTransactions(1번) → beginTransaction → send → sendOffsetsToTransaction(offsets, consumer.groupMetadata()) → commitTransaction / 실패 시 abortTransaction
+- ProducerFencedException = 치명적 → close() / 일반 KafkaException → abort 후 재시도
+- 멱등성(PID+시퀀스) = 재시도 중복만. 재시작(새 PID)·외부 DB는 못 막음
+- 커밋/abort 마커(컨트롤 레코드)가 오프셋 한 칸 차지 → 오프셋 빈칸
+- 걸린 트랜잭션: kafka-transactions.sh list / describe --transactional-id / find-hanging / abort
+
 ## 외우기
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)
 - describe 필터 신호등: 🟡`--under-replicated-partitions`(ISR<Replicas) 🟠`--under-min-isr-partitions` 🔴`--unavailable-partitions`(리더 없음)
@@ -190,3 +204,7 @@
 - 리더 쏠림 복구 = `kafka-leader-election.sh --election-type preferred`(반장에게 완장 돌려주기, 데이터 이동 없음) / 복제본을 다른 브로커로 옮김 = `kafka-reassign-partitions.sh`(전학, 데이터 복사) / unclean = 유실 감수 비상 수단
 - 멱등성 충돌: 미설정+acks=1 → 조용히 off(부탁 안 한 덤은 빼줌) / 명시 true+acks=1 → ConfigException(주문한 메뉴 못 만들면 주문 거절)
 - 컴팩션 토픽 툼스톤은 retention.ms가 아니라 delete.retention.ms(1일). retention.ms는 delete 정책용
+- 식당 비유 EOS: 멱등성 = 같은 서버의 재주문 중복 체크(교대하면 번호 리셋) / transactional.id = 서버 명찰(사람이 바뀌어도 그대로, epoch로 옛 사람 거절) / 트랜잭션 = 음식 내기 + 주문서 도장을 한 번에 / read_committed = 완성된 접시만
+- sendOffsetsToTransaction = "보내기+오프셋+트랜잭션으로" 직역, 짝꿍은 그룹 이름표 consumer.groupMetadata()
+- fetch.max.wait.ms(브로커가 0.5초 기다림) ≠ max.poll.interval.ms(컨슈머가 5분 안에 poll) — fetch는 버스(브로커), poll은 손님(컨슈머)
+- 정적 멤버십 = group.instance.id(고정 사원증) / group.protocol = 규칙서 종류(classic·consumer)

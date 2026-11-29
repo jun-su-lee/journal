@@ -724,7 +724,7 @@
       "file": "sessions/2026-11-29-morning.md",
       "graded": false,
       "incomplete": [
-        "all (미참여 → D13 점심에 압축)"
+        "all (미참여 → D13 점심에 압축 진행 완료)"
       ]
     },
     {
@@ -741,10 +741,12 @@
         "eos-1-traps"
       ],
       "file": "sessions/2026-11-29-lunch.md",
-      "graded": false,
-      "incomplete": [
-        "all (진행 중)"
-      ]
+      "graded": true,
+      "incomplete": [],
+      "score": "9/10",
+      "score_with_variants": "10/11",
+      "config_drill": "0.5/3",
+      "note": "아침 미참여분 압축으로 진행. 다시 쉽게: R1(멱등성 한계·트랜잭션), R2(펜싱·API·read_committed) 각 1회 + transactional.id 정체 질문. Q7 sendOffsetsToTransaction 모름 → 전체 흐름 설명 후 변형 정답"
     }
   ],
   "topics": {
@@ -1213,6 +1215,26 @@
       "reviews_done": [
         "2026-11-27"
       ]
+    },
+    "eos-idempotent-producer-limits": {
+      "learned": "2026-11-29",
+      "reviews_done": []
+    },
+    "eos-why-transactions": {
+      "learned": "2026-11-29",
+      "reviews_done": []
+    },
+    "eos-transactional-id-fencing": {
+      "learned": "2026-11-29",
+      "reviews_done": []
+    },
+    "eos-transaction-api-flow": {
+      "learned": "2026-11-29",
+      "reviews_done": []
+    },
+    "eos-read-committed-lso": {
+      "learned": "2026-11-29",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -1220,13 +1242,7 @@
       "topic": "idempotent-producer-vs-transactions",
       "source": "2026-11-16-morning Q8",
       "curriculum_day": 17,
-      "note": "D0 저녁 Q3 오답: read-process-write에서 sendOffsetsToTransaction 필요"
-    },
-    {
-      "topic": "isolation-level-default",
-      "source": "2026-11-16-morning Q10",
-      "curriculum_day": 17,
-      "note": " / D5 저녁 Q26 정답(연속 1회)"
+      "note": "D0 저녁 Q3 오답: read-process-write에서 sendOffsetsToTransaction 필요 / D13 점심 Q7 주관식 sendOffsetsToTransaction(offsets, consumer.groupMetadata()) 모름 → 0~6단계 전체 흐름 설명 후 변형 객관식 정답 → 유지"
     },
     {
       "topic": "schema-registry-backward-compat",
@@ -1262,7 +1278,7 @@
       "topic": "lso-hw-leo-isolation",
       "source": "2026-11-21-evening Q27",
       "curriculum_day": 17,
-      "note": "D1 저녁에 이어 2회째: read_committed는 LSO(Last Stable Offset)까지. 주관식 모름, 숫자 변형 정답"
+      "note": "D1 저녁에 이어 2회째: read_committed는 LSO(Last Stable Offset)까지. 주관식 모름, 숫자 변형 정답 / D13 점심 Q4 열린 트랜잭션이 LSO 붙잡음 ✅(연속 1회)"
     },
     {
       "topic": "advertised-listeners-name",
@@ -1322,7 +1338,7 @@
       "topic": "fetch-min-bytes-max-wait-pair",
       "source": "2026-11-23-morning Q6",
       "curriculum_day": 8,
-      "note": "fetch.min.bytes=1만 쓰고 fetch.max.wait.ms=500 누락(부분). 변형(1MB 설정·10KB→~500ms) 정답 / D7 점심 Q7 주관식 모름(다시 쉽게 1회 후에도), 버스 비유 후 변형(1MB·2초·10KB/s→~2초) 정답 → 유지 / D7 저녁 Q2 fetch.max.bytes·fetch.max.interval.ms로 오답(3회째), '바이트는 min, 시간은 max(wait)' 요령 후 변형(기본값이면 거의 즉시) 정답 → 유지 / D8 저녁 Q3 주관식 이름+기본값 ✅(연속 1회)"
+      "note": "fetch.min.bytes=1만 쓰고 fetch.max.wait.ms=500 누락(부분). 변형(1MB 설정·10KB→~500ms) 정답 / D7 점심 Q7 주관식 모름(다시 쉽게 1회 후에도), 버스 비유 후 변형(1MB·2초·10KB/s→~2초) 정답 → 유지 / D7 저녁 Q2 fetch.max.bytes·fetch.max.interval.ms로 오답(3회째), '바이트는 min, 시간은 max(wait)' 요령 후 변형(기본값이면 거의 즉시) 정답 → 유지 / D8 저녁 Q3 주관식 이름+기본값 ✅(연속 1회) / D13 점심 카드 fetch.max.wait.ms를 '다음 fetch까지 최대 시간, 5분'으로 오답(max.poll.interval.ms와 혼동) → 기다리는 쪽은 브로커, 500ms → 유지"
     },
     {
       "topic": "seek-signature",
@@ -1412,7 +1428,25 @@
       "topic": "idempotence-explicit-vs-implicit-conflict",
       "source": "2026-11-27-evening Q11",
       "curriculum_day": 17,
-      "note": "명시 enable.idempotence=true + acks=1을 '조용히 off'로 오답 → 명시면 ConfigException, 미설정이면 조용히 off. 변형 정답"
+      "note": "명시 enable.idempotence=true + acks=1을 '조용히 off'로 오답 → 명시면 ConfigException, 미설정이면 조용히 off. 변형 정답 / D13 점심 Q6 transactional.id+명시 idempotence=false → ConfigException ✅(연속 1회)"
+    },
+    {
+      "topic": "static-membership-group-instance-id",
+      "source": "2026-11-29-lunch 설정 카드",
+      "curriculum_day": 7,
+      "note": "정적 멤버십 설정을 group.protocol=consumer로 오답 → group.instance.id(고정 사원증). protocol=규칙서, instance.id=내 이름표"
+    },
+    {
+      "topic": "transactional-id-vs-pid",
+      "source": "2026-11-29-lunch R2",
+      "curriculum_day": 17,
+      "note": "R1·R2 다시 쉽게 + 'transactional.id??' 질문 — 내가 적는 고정 이름(재시작해도 같음) vs PID(브로커 발급, 재시작마다 바뀜) 표로 설명 후 이해"
+    },
+    {
+      "topic": "auto-commit-interval-default",
+      "source": "2026-11-29-lunch 설정 카드",
+      "curriculum_day": 7,
+      "note": "auto.commit.interval.ms 이름 ✅, 기본값 1분으로 오답(정답 5초)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1427,7 +1461,7 @@
       "ch6 (Kafka Internals 1부 D9 + 2부 D10 아침: 요청 처리, 세그먼트·인덱스, 컴팩션)",
       "ch7 (신뢰성 1부 D11, 2부는 D12 미참여 → D13 아침 압축)"
     ],
-    "next": "ch8 정확히 한 번 1부 D13 아침(멱등성 한계·트랜잭션·펜싱·API·read_committed) → D13 점심 실습 → 다음 새 진도: ch8 2부(트랜잭션 내부: 코디네이터·__transaction_state·마커, 성능·한계, Streams EOS) D14 아침"
+    "next": "ch8 정확히 한 번 1부는 D13 점심에 압축 완료 → 다음 새 진도: ch8 2부(트랜잭션 내부: 코디네이터·__transaction_state·마커, 성능·한계, Streams EOS) D14 아침"
   },
   "config_cards": {
     "num.partitions": {
@@ -1803,10 +1837,16 @@
       "history": []
     },
     "group.instance.id": {
-      "learned": "2026-11-22",
-      "stage": 1,
-      "next_due": "2026-11-23",
-      "history": []
+      "learned": "2026-11-29",
+      "stage": 0,
+      "next_due": "2026-11-29",
+      "history": [
+        {
+          "date": "2026-11-29",
+          "slot": "lunch",
+          "result": "❌"
+        }
+      ]
     },
     "group.consumer.session.timeout.ms": {
       "learned": "2026-11-22",
@@ -1832,10 +1872,16 @@
       ]
     },
     "auto.commit.interval.ms": {
-      "learned": "2026-11-23",
+      "learned": "2026-11-29",
       "stage": 0,
-      "next_due": "2026-11-23",
-      "history": []
+      "next_due": "2026-11-29",
+      "history": [
+        {
+          "date": "2026-11-29",
+          "slot": "lunch",
+          "result": "🔺"
+        }
+      ]
     },
     "auto.offset.reset": {
       "learned": "2026-11-23",
@@ -1856,10 +1902,16 @@
       "history": []
     },
     "fetch.max.wait.ms": {
-      "learned": "2026-11-23",
+      "learned": "2026-11-29",
       "stage": 0,
-      "next_due": "2026-11-23",
-      "history": []
+      "next_due": "2026-11-29",
+      "history": [
+        {
+          "date": "2026-11-29",
+          "slot": "lunch",
+          "result": "❌"
+        }
+      ]
     },
     "max.partition.fetch.bytes": {
       "learned": "2026-11-23",
