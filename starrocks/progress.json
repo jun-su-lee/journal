@@ -233,6 +233,24 @@
       "graded": true,
       "note": "S8 압축+실습으로 S8 완료. 사용자 승인 후 문서 조회 성공(4.1). max_batch_rows 정정.",
       "file": "starrocks/sessions/2026-11-29-s8-lunch.md"
+    },
+    {
+      "date": "2026-11-29",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 11-30 아침 시작에 한 줄 압축",
+      "file": "starrocks/sessions/2026-11-29-review-evening.md"
+    },
+    {
+      "date": "2026-11-30",
+      "unit": "S9",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "진행 전. 문서 조회 실패(PROVENANCE_REQUIRED)",
+      "file": "starrocks/sessions/2026-11-30-s9-morning.md"
     }
   ],
   "topics": {
