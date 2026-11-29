@@ -724,6 +724,25 @@
       "file": "sessions/2026-11-29-morning.md",
       "graded": false,
       "incomplete": [
+        "all (미참여 → D13 점심에 압축)"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "day": 13,
+      "slot": "lunch",
+      "topics": [
+        "eos-idempotent-producer-limits",
+        "eos-why-transactions",
+        "eos-transactional-id-fencing",
+        "eos-transaction-api-flow",
+        "eos-read-committed-lso",
+        "eos-1-lab",
+        "eos-1-traps"
+      ],
+      "file": "sessions/2026-11-29-lunch.md",
+      "graded": false,
+      "incomplete": [
         "all (진행 중)"
       ]
     }
@@ -2017,6 +2036,12 @@
       "history": []
     },
     "isolation.level": {
+      "learned": "2026-11-29",
+      "stage": 0,
+      "next_due": "2026-11-29",
+      "history": []
+    },
+    "transaction.max.timeout.ms": {
       "learned": "2026-11-29",
       "stage": 0,
       "next_due": "2026-11-29",
