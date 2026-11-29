@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S8",
+  "next_unit": "S9",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -229,9 +229,9 @@
       "date": "2026-11-29",
       "unit": "S8",
       "slot": "lunch",
-      "score": null,
-      "graded": false,
-      "note": "진행 전. S8 압축+실습(11-28 점심 노트 재사용). 문서 조회 실패(PROVENANCE_REQUIRED)",
+      "score": "6.5/7",
+      "graded": true,
+      "note": "S8 압축+실습으로 S8 완료. 사용자 승인 후 문서 조회 성공(4.1). max_batch_rows 정정.",
       "file": "starrocks/sessions/2026-11-29-s8-lunch.md"
     }
   ],
@@ -288,10 +288,15 @@
       "reviews_done": [
         "2026-11-27"
       ]
+    },
+    "S8-routine-load": {
+      "learned": "2026-11-29",
+      "reviews_done": []
     }
   },
   "weak_points": [
-    "CDC __op 값: 0 = upsert, 1 = delete — 11-25 저녁 Q9 ❌(0 선택) / 11-27 저녁 객관식 ✅(연속 1회)"
+    "CDC __op 값: 0 = upsert, 1 = delete — 11-25 저녁 Q9 ❌(0 선택) / 11-27 저녁 객관식 ✅(연속 1회)",
+    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -299,8 +304,8 @@
     "PK index: enable_persistent_index(기본 true) + shared-data persistent_index_type=CLOUD_NATIVE(v3.3.2+) — 11-24·11-25 객관식 연속 정답 → weak 해제, 주관식 한 번만 확인",
     "정정 이력(11-25): PK 테이블 정렬 키는 v3.0+ PK와 분리, ALTER TABLE ... ORDER BY로 변경 가능(PK 자체는 불가)",
     "Stream Load --location-trusted: 11-25 저녁·11-27 아침 연속 정답으로 weak 해제(이유=curl이 리다이렉트된 다른 호스트엔 인증 정보를 안 보냄, StarRocks 문서엔 이유 설명 없음)",
-    "S8에서 확인: Routine Load 배치 주기·행 수 파라미터 기본값, exactly-once(offset 커밋) 여부 — 11-27 사용자 질문",
-    "11-27 저녁 해제: partition_live_number·ZoneMap 흩어짐(연속 2회 정답, 둘 다 객관식이라 주관식 한 번 확인하면 좋음)"
+    "11-27 저녁 해제: partition_live_number·ZoneMap 흩어짐(연속 2회 정답, 둘 다 객관식이라 주관식 한 번 확인하면 좋음)",
+    "Routine Load 커밋 조건 정정: max_routine_load_batch_size/routine_load_task_consume_second, max_batch_rows는 오류 검출 윈도우 — 11-29 정정 사항, 복습 때 확인"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
