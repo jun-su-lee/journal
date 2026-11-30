@@ -784,6 +784,22 @@
       "config_drill": "2/3",
       "incomplete": [],
       "note": "다시 쉽게 3회: K4 KIP-447 groupMetadata 펜싱(옛 방식 vs 지금). 질문 3개(transactional.id 소유자, 옛 방식, 등록처)"
+    },
+    {
+      "date": "2026-11-30",
+      "day": 14,
+      "slot": "lunch",
+      "topics": [
+        "eos-2-lab-transaction-state",
+        "eos-2-lab-kafka-transactions-cli",
+        "eos-2-lab-streams-eos-v2",
+        "eos-2-traps"
+      ],
+      "file": "sessions/2026-11-30-lunch.md",
+      "graded": false,
+      "incomplete": [
+        "all (미참여 → D14 저녁에 압축 보충)"
+      ]
     }
   ],
   "topics": {
