@@ -251,6 +251,33 @@
       "graded": false,
       "note": "문서 조회: 예약 직후 실패 → 사용자 요청 후 llms.txt 경유로 성공",
       "file": "starrocks/sessions/2026-11-30-s9-morning.md"
+    },
+    {
+      "date": "2026-11-30",
+      "unit": "S9",
+      "slot": "lunch",
+      "score": null,
+      "graded": false,
+      "note": "미참여",
+      "file": "starrocks/sessions/2026-11-30-s9-lunch.md"
+    },
+    {
+      "date": "2026-11-30",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "note": "미참여",
+      "file": "starrocks/sessions/2026-11-30-review-evening.md"
+    },
+    {
+      "date": "2026-12-01",
+      "unit": "S9",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "S9 재시도. 11-30 조회분(4.1) 사용, 새 조회 없음",
+      "file": "starrocks/sessions/2026-12-01-s9-morning.md"
     }
   ],
   "topics": {
