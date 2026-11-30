@@ -765,6 +765,25 @@
       "config_drill": "2.5/3",
       "incomplete": [],
       "note": "11-30 00시대 KST 완료. 약점 4개 해소(lso-hw-leo-isolation, io-vs-network-threads, consumer-timeout-trio, sticky-vs-cooperative-sticky-assignor)"
+    },
+    {
+      "date": "2026-11-30",
+      "day": 14,
+      "slot": "morning",
+      "topics": [
+        "eos-transaction-coordinator",
+        "eos-two-phase-commit-markers",
+        "eos-performance-limits",
+        "eos-kafka4-changes",
+        "streams-eos-v2"
+      ],
+      "file": "sessions/2026-11-30-morning.md",
+      "graded": true,
+      "score": "5/6",
+      "score_with_variants": "6/7",
+      "config_drill": "2/3",
+      "incomplete": [],
+      "note": "다시 쉽게 3회: K4 KIP-447 groupMetadata 펜싱(옛 방식 vs 지금). 질문 3개(transactional.id 소유자, 옛 방식, 등록처)"
     }
   ],
   "topics": {
@@ -1304,6 +1323,26 @@
       "reviews_done": [
         "2026-11-29"
       ]
+    },
+    "eos-transaction-coordinator": {
+      "learned": "2026-11-30",
+      "reviews_done": []
+    },
+    "eos-two-phase-commit-markers": {
+      "learned": "2026-11-30",
+      "reviews_done": []
+    },
+    "eos-performance-limits": {
+      "learned": "2026-11-30",
+      "reviews_done": []
+    },
+    "eos-kafka4-changes": {
+      "learned": "2026-11-30",
+      "reviews_done": []
+    },
+    "streams-eos-v2": {
+      "learned": "2026-11-30",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -1311,7 +1350,7 @@
       "topic": "idempotent-producer-vs-transactions",
       "source": "2026-11-16-morning Q8",
       "curriculum_day": 17,
-      "note": "D0 저녁 Q3 오답: read-process-write에서 sendOffsetsToTransaction 필요 / D13 점심 Q7 주관식 sendOffsetsToTransaction(offsets, consumer.groupMetadata()) 모름 → 0~6단계 전체 흐름 설명 후 변형 객관식 정답 → 유지 / D13 저녁 Q2 주관식 인자(offsets, groupMetadata)는 맞고 이름을 commitOffsetToTransaction으로(부분) → 변형(실제 확정은 commitTransaction) 정답 → 유지. 요령: 보내고(send) 커밋은 마지막에 한 번"
+      "note": "D0 저녁 Q3 오답: read-process-write에서 sendOffsetsToTransaction 필요 / D13 점심 Q7 주관식 sendOffsetsToTransaction(offsets, consumer.groupMetadata()) 모름 → 0~6단계 전체 흐름 설명 후 변형 객관식 정답 → 유지 / D13 저녁 Q2 주관식 인자(offsets, groupMetadata)는 맞고 이름을 commitOffsetToTransaction으로(부분) → 변형(실제 확정은 commitTransaction) 정답 → 유지. 요령: 보내고(send) 커밋은 마지막에 한 번 / D14 아침 Q5'(sendOffsetsToTransaction(offsets, consumer.groupMetadata()) 객관식) ✅ — 관련 약점 kip447-groupmetadata-fencing 신규"
     },
     {
       "topic": "schema-registry-backward-compat",
@@ -1498,6 +1537,12 @@
       "source": "2026-11-29-evening Q12",
       "curriculum_day": 16,
       "note": "poll→commit→process 크래시 해결(처리 후 커밋)은 맞고 시멘틱 이름을 \"아무 시멘틱 아님\"으로(부분) → at-most-once(0~1번, 유실) vs at-least-once(중복→멱등). 책갈피 비유"
+    },
+    {
+      "topic": "kip447-groupmetadata-fencing",
+      "source": "2026-11-30-morning Q5",
+      "curriculum_day": 17,
+      "note": "Q5 주관식 모름 + '다시 쉽게' 3회(옛 방식 파티션별 transactional.id vs 지금 인스턴스당 id + groupMetadata 세대 펜싱). 질문: transactional.id는 컨슈머 것인가?(아님, 프로듀서) / 번호판 등록처는?(코디네이터 initTransactions epoch+1). 택배 비유(번호판=transactional.id, 배차표 버전=groupMetadata) 후 Q5' 객관식 ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1510,9 +1555,10 @@
       "ch4",
       "ch5 (AdminClient, D8 저녁 압축)",
       "ch6 (Kafka Internals 1부 D9 + 2부 D10 아침: 요청 처리, 세그먼트·인덱스, 컴팩션)",
-      "ch7 (신뢰성 1부 D11, 2부는 D12 미참여 → D13 아침 압축)"
+      "ch7 (신뢰성 1부 D11, 2부는 D12 미참여 → D13 아침 압축)",
+      "ch8 (정확히 한 번 1부 D13, 2부 D14 아침: 코디네이터·2단계 커밋·성능·KIP-447/890·Streams EOS)"
     ],
-    "next": "ch8 정확히 한 번 1부는 D13 점심에 압축 완료 → 다음 새 진도: ch8 2부(트랜잭션 내부: 코디네이터·__transaction_state·마커, 성능·한계, Streams EOS) D14 아침"
+    "next": "8장 끝. D14 점심: 8장 2부 실습(__transaction_state 보기, kafka-transactions.sh, Streams exactly_once_v2)·함정·시나리오 → 다음 새 진도 D15 아침: 9장 데이터 파이프라인 구축 + Kafka Connect 1부(커리큘럼 D18 범위를 앞당김)"
   },
   "config_cards": {
     "num.partitions": {
@@ -1849,10 +1895,16 @@
       ]
     },
     "heartbeat.interval.ms": {
-      "learned": "2026-11-22",
-      "stage": 1,
-      "next_due": "2026-11-23",
-      "history": []
+      "learned": "2026-11-30",
+      "stage": 0,
+      "next_due": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "slot": "morning",
+          "result": "🔺"
+        }
+      ]
     },
     "max.poll.interval.ms": {
       "learned": "2026-11-25",
@@ -1928,7 +1980,7 @@
       ]
     },
     "auto.commit.interval.ms": {
-      "learned": "2026-11-29",
+      "learned": "2026-11-30",
       "stage": 0,
       "next_due": "2026-11-30",
       "history": [
@@ -1940,6 +1992,11 @@
         {
           "date": "2026-11-29",
           "slot": "evening",
+          "result": "🔺"
+        },
+        {
+          "date": "2026-11-30",
+          "slot": "morning",
           "result": "🔺"
         }
       ]
@@ -1958,9 +2015,15 @@
     },
     "fetch.min.bytes": {
       "learned": "2026-11-23",
-      "stage": 0,
-      "next_due": "2026-11-23",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-12-01",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "fetch.max.wait.ms": {
       "learned": "2026-11-29",
@@ -2163,6 +2226,42 @@
       "learned": "2026-11-29",
       "stage": 0,
       "next_due": "2026-11-29",
+      "history": []
+    },
+    "transaction.state.log.num.partitions": {
+      "learned": "2026-11-30",
+      "stage": 0,
+      "next_due": "2026-11-30",
+      "history": []
+    },
+    "transaction.state.log.replication.factor": {
+      "learned": "2026-11-30",
+      "stage": 0,
+      "next_due": "2026-11-30",
+      "history": []
+    },
+    "transaction.state.log.min.isr": {
+      "learned": "2026-11-30",
+      "stage": 0,
+      "next_due": "2026-11-30",
+      "history": []
+    },
+    "transactional.id.expiration.ms": {
+      "learned": "2026-11-30",
+      "stage": 0,
+      "next_due": "2026-11-30",
+      "history": []
+    },
+    "processing.guarantee": {
+      "learned": "2026-11-30",
+      "stage": 0,
+      "next_due": "2026-11-30",
+      "history": []
+    },
+    "commit.interval.ms": {
+      "learned": "2026-11-30",
+      "stage": 0,
+      "next_due": "2026-11-30",
       "history": []
     }
   },

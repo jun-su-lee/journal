@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D13, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D14, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -166,6 +166,23 @@
 - 커밋/abort 마커(컨트롤 레코드)가 오프셋 한 칸 차지 → 오프셋 빈칸
 - 걸린 트랜잭션: kafka-transactions.sh list / describe --transactional-id / find-hanging / abort
 
+## 정확히 한 번 2부 — 트랜잭션 내부·Streams EOS (D14)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| transaction.state.log.num.partitions (브로커) | 50 | transactional.id 해시 → 이 토픽 파티션 리더 = 트랜잭션 코디네이터 |
+| transaction.state.log.replication.factor (브로커) | 3 | 브로커 3대 미만이면 트랜잭션 초기화 실패 → 개발용은 낮춤 |
+| transaction.state.log.min.isr (브로커) | 2 | "50·3·2" = __consumer_offsets와 같은 패턴 |
+| transactional.id.expiration.ms (브로커) | 604800000 (7일) | 오래 안 쓴 transactional.id를 코디네이터가 삭제 |
+| processing.guarantee (Streams) | at_least_once | exactly_once_v2 (exactly_once·exactly_once_beta는 4.0에서 제거) |
+| commit.interval.ms (Streams) | 30000 | EOS 켜면 100 |
+
+- 커밋 2단계: PrepareCommit 기록(=확정) → 참여 파티션(+__consumer_offsets)에 커밋 마커 → CompleteCommit. 중간에 코디네이터 죽어도 새 코디네이터가 마무리
+- 비용은 메시지 수 아닌 **트랜잭션 수** 비례 → 크게 묶으면 처리량↑, read_committed 지연↑
+- 프로듀서당 동시 트랜잭션 1개. 외부 DB 미포함
+- KIP-447: sendOffsetsToTransaction(offsets, **consumer.groupMetadata()**) → 그룹 세대로 좀비 펜싱 → 인스턴스당 transactional.id 1개 (옛날: 입력 파티션마다 1개)
+- KIP-890(4.0): 트랜잭션마다 epoch 증가, 서버 측 hanging 트랜잭션 방어 — 자동
+- Connect 소스 EOS는 exactly.once.source.support(KIP-618) ≠ Streams processing.guarantee
+
 ## 외우기
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)
 - describe 필터 신호등: 🟡`--under-replicated-partitions`(ISR<Replicas) 🟠`--under-min-isr-partitions` 🔴`--unavailable-partitions`(리더 없음)
@@ -220,3 +237,6 @@
 - 책장 vs 쪽: assign(파티션 배정) / seek(TopicPartition, long) = 그 안의 몇 번으로 이동
 - 트랜잭션: 오프셋은 보내고(sendOffsetsToTransaction) 확정은 마지막에 한 번(commitTransaction)
 - ~.interval.ms = 주기: auto.commit.interval.ms 5초 = 스위치(enable.auto.commit)가 켜졌을 때 커밋 주기
+- "책갈피는 5초, 버스는 반 초": auto.commit.interval.ms 5000 / fetch.max.wait.ms 500
+- 펜싱 두 신분증: 번호판 = transactional.id(프로듀서, 코디네이터에 initTransactions로 등록·epoch+1, 재시작 좀비) / 배차표 버전 = consumer.groupMetadata()(컨슈머 그룹 세대, 리밸런스 좀비). 옛날엔 번호판뿐이라 번호판을 구역(파티션) 이름으로 달았음
+- 트랜잭션 커밋 = 결혼식: 혼인신고(PrepareCommit) 순간 확정 → 테이블마다 팻말(마커) → 식 완료
