@@ -800,6 +800,24 @@
       "incomplete": [
         "all (미참여 → D14 저녁에 압축 보충)"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "day": 14,
+      "slot": "evening",
+      "topics": [
+        "catchup-d14-lunch-eos-2-lab",
+        "review-d14-eos-2",
+        "review-d13-eos-1",
+        "review-d12-reliability-2",
+        "review-d11-reliability-1",
+        "review-d7-offset-commit"
+      ],
+      "file": "sessions/2026-11-30-evening.md",
+      "graded": false,
+      "incomplete": [
+        "all (미참여 → D15 아침 앞부분에 3줄 압축)"
+      ]
     }
   ],
   "topics": {
