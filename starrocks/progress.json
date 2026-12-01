@@ -287,6 +287,24 @@
       "graded": false,
       "note": "미참여. 저녁 시작에 점심 함정 압축",
       "file": "starrocks/sessions/2026-12-01-s9-lunch.md"
+    },
+    {
+      "date": "2026-12-01",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 12-02 아침에 한 줄 압축, 문제는 12-02 저녁으로",
+      "file": "starrocks/sessions/2026-12-01-review-evening.md"
+    },
+    {
+      "date": "2026-12-02",
+      "unit": "S10",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "진행 중. 문서 조회 성공(Load_to_Primary_Key_tables, Etl_in_loading)",
+      "file": "starrocks/sessions/2026-12-02-s10-morning.md"
     }
   ],
   "topics": {
