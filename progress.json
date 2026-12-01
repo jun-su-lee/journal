@@ -818,6 +818,25 @@
       "incomplete": [
         "all (미참여 → D15 아침 앞부분에 3줄 압축)"
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "day": 15,
+      "slot": "morning",
+      "topics": [
+        "pipeline-considerations",
+        "connect-worker-connector-task",
+        "connect-standalone-vs-distributed",
+        "connect-converters",
+        "connect-rest-api"
+      ],
+      "file": "sessions/2026-12-01-morning.md",
+      "graded": true,
+      "score": "4.5/5",
+      "score_with_variants": "5.5/6",
+      "config_drill": "2/3",
+      "incomplete": [],
+      "note": "D14 저녁 미참여분 3줄 압축 후 진행. 다시 쉽게 0회, 질문 0개. Q2 주관식 부분(태스크 수 결정 주체 누락) → 변형 정답"
     }
   ],
   "topics": {
@@ -1377,6 +1396,26 @@
     "streams-eos-v2": {
       "learned": "2026-11-30",
       "reviews_done": []
+    },
+    "pipeline-considerations": {
+      "learned": "2026-12-01",
+      "reviews_done": []
+    },
+    "connect-worker-connector-task": {
+      "learned": "2026-12-01",
+      "reviews_done": []
+    },
+    "connect-standalone-vs-distributed": {
+      "learned": "2026-12-01",
+      "reviews_done": []
+    },
+    "connect-converters": {
+      "learned": "2026-12-01",
+      "reviews_done": []
+    },
+    "connect-rest-api": {
+      "learned": "2026-12-01",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -1577,6 +1616,24 @@
       "source": "2026-11-30-morning Q5",
       "curriculum_day": 17,
       "note": "Q5 주관식 모름 + '다시 쉽게' 3회(옛 방식 파티션별 transactional.id vs 지금 인스턴스당 id + groupMetadata 세대 펜싱). 질문: transactional.id는 컨슈머 것인가?(아님, 프로듀서) / 번호판 등록처는?(코디네이터 initTransactions epoch+1). 택배 비유(번호판=transactional.id, 배차표 버전=groupMetadata) 후 Q5' 객관식 ✅"
+    },
+    {
+      "topic": "connector-decides-task-count",
+      "source": "2026-12-01-morning Q2",
+      "curriculum_day": 18,
+      "note": "태스크 3개는 맞고 결정 주체를 '사람이 tasks.max 지정'으로(부분) → Connector 인스턴스가 일을 나눠 tasks.max 이하로 생성(상한). 변형(Debezium binlog → 여전히 1개) 정답. 철자 tasks.max"
+    },
+    {
+      "topic": "consumer-heartbeat-default",
+      "source": "2026-12-01-morning 설정 카드",
+      "curriculum_day": 7,
+      "note": "heartbeat.interval.ms 이름 ✅, 기본값을 0.5초(fetch.max.wait.ms와 혼동)로 오답 — D14 아침에 이어 2회 연속 부분. 요령 3·45·300 / 버스 0.5초"
+    },
+    {
+      "topic": "max-poll-records-name",
+      "source": "2026-12-01-morning 설정 카드",
+      "curriculum_day": 7,
+      "note": "poll.max.record로 씀(순서·s), 500 ✅ — max.poll.records / max.poll.interval.ms 짝으로 '맥스 폴'"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1590,9 +1647,10 @@
       "ch5 (AdminClient, D8 저녁 압축)",
       "ch6 (Kafka Internals 1부 D9 + 2부 D10 아침: 요청 처리, 세그먼트·인덱스, 컴팩션)",
       "ch7 (신뢰성 1부 D11, 2부는 D12 미참여 → D13 아침 압축)",
-      "ch8 (정확히 한 번 1부 D13, 2부 D14 아침: 코디네이터·2단계 커밋·성능·KIP-447/890·Streams EOS)"
+      "ch8 (정확히 한 번 1부 D13, 2부 D14 아침: 코디네이터·2단계 커밋·성능·KIP-447/890·Streams EOS)",
+      "ch9 1부 (D15 아침: 파이프라인 고려사항, Worker·Connector·Task, standalone/distributed·내부 토픽, Converter, REST API)"
     ],
-    "next": "8장 끝. D14 점심: 8장 2부 실습(__transaction_state 보기, kafka-transactions.sh, Streams exactly_once_v2)·함정·시나리오 → 다음 새 진도 D15 아침: 9장 데이터 파이프라인 구축 + Kafka Connect 1부(커리큘럼 D18 범위를 앞당김)"
+    "next": "D15 점심: Connect 1부 실습(Docker Connect 워커, REST로 FileStream/Datagen 커넥터, 내부 토픽 보기, schemas.enable 함정)·시나리오 → D16 아침: Connect 2부(SMT, 에러 처리·DLQ, 오프셋 관리 REST, exactly.once.source.support, 커넥터 개발 API) → 이후 9장 끝나면 10장 MirrorMaker 2"
   },
   "config_cards": {
     "num.partitions": {
@@ -1929,12 +1987,17 @@
       ]
     },
     "heartbeat.interval.ms": {
-      "learned": "2026-11-30",
+      "learned": "2026-12-01",
       "stage": 0,
-      "next_due": "2026-11-30",
+      "next_due": "2026-12-01",
       "history": [
         {
           "date": "2026-11-30",
+          "slot": "morning",
+          "result": "🔺"
+        },
+        {
+          "date": "2026-12-01",
           "slot": "morning",
           "result": "🔺"
         }
@@ -1968,10 +2031,16 @@
       ]
     },
     "max.poll.records": {
-      "learned": "2026-11-22",
-      "stage": 1,
-      "next_due": "2026-11-23",
-      "history": []
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "slot": "morning",
+          "result": "🔺"
+        }
+      ]
     },
     "group.instance.id": {
       "learned": "2026-11-29",
@@ -2015,8 +2084,8 @@
     },
     "auto.commit.interval.ms": {
       "learned": "2026-11-30",
-      "stage": 0,
-      "next_due": "2026-11-30",
+      "stage": 1,
+      "next_due": "2026-12-02",
       "history": [
         {
           "date": "2026-11-29",
@@ -2032,6 +2101,11 @@
           "date": "2026-11-30",
           "slot": "morning",
           "result": "🔺"
+        },
+        {
+          "date": "2026-12-01",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
@@ -2296,6 +2370,66 @@
       "learned": "2026-11-30",
       "stage": 0,
       "next_due": "2026-11-30",
+      "history": []
+    },
+    "tasks.max": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": []
+    },
+    "config.storage.topic": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": []
+    },
+    "offset.storage.topic": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": []
+    },
+    "status.storage.topic": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": []
+    },
+    "offset.storage.partitions": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": []
+    },
+    "status.storage.partitions": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": []
+    },
+    "value.converter": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": []
+    },
+    "value.converter.schemas.enable": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": []
+    },
+    "offset.flush.interval.ms": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
+      "history": []
+    },
+    "offset.storage.file.filename": {
+      "learned": "2026-12-01",
+      "stage": 0,
+      "next_due": "2026-12-01",
       "history": []
     }
   },

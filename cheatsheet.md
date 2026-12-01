@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D14, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D15, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -183,6 +183,27 @@
 - KIP-890(4.0): 트랜잭션마다 epoch 증가, 서버 측 hanging 트랜잭션 방어 — 자동
 - Connect 소스 EOS는 exactly.once.source.support(KIP-618) ≠ Streams processing.guarantee
 
+## Kafka Connect 1부 — 구조·모드·컨버터·REST (D15)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| tasks.max (커넥터) | 1 | **상한**. 실제 태스크 수는 Connector가 일을 나눠 결정 (테이블 3개면 3, Debezium MySQL은 1) |
+| group.id (distributed 워커) | 없음(필수) | 같은 값 = 같은 Connect 클러스터 |
+| config.storage.topic | 없음(필수) | 커넥터·태스크 설정, **파티션 1개 필수**, compact |
+| offset.storage.topic | 없음(필수) | **소스** 오프셋. offset.storage.partitions 기본 **25** |
+| status.storage.topic | 없음(필수) | 상태. status.storage.partitions 기본 **5** |
+| *.storage.replication.factor | 3 | -1 = 브로커 기본값 |
+| offset.storage.file.filename (standalone) | — | 소스 오프셋을 로컬 파일에 |
+| offset.flush.interval.ms | 60000 | 소스 오프셋 저장 주기 → 크래시 시 재전송(at-least-once) |
+| key.converter / value.converter | — | 워커 기본, 커넥터에서 덮어쓰기 가능 |
+| value.converter.schemas.enable (JsonConverter) | true | schema+payload 봉투. 평범한 JSON이면 false |
+| value.converter.schema.registry.url | — | Avro/Protobuf/JsonSchema 컨버터에 필요 |
+| REST 포트 (listeners) | 8083 | distributed는 REST로만 커넥터 관리 |
+
+- Worker(프로세스) > Connector(일 나누기, 직접 복사 X) > Task(실제 복사)
+- 싱크 오프셋 = __consumer_offsets (그룹 connect-<이름>) / 소스 오프셋 = offset.storage.topic
+- REST: POST /connectors(생성) · **PUT /connectors/{n}/config(생성·수정, 멱등)** · GET .../status · PUT .../pause|resume · POST .../restart?includeTasks=true&onlyFailed=true · POST .../tasks/{id}/restart · DELETE · GET /connector-plugins · (3.5+) PUT .../stop, GET|PATCH|DELETE .../offsets
+- 태스크 FAILED여도 커넥터는 RUNNING일 수 있음, 자동 재시작 없음
+
 ## 외우기
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)
 - describe 필터 신호등: 🟡`--under-replicated-partitions`(ISR<Replicas) 🟠`--under-min-isr-partitions` 🔴`--unavailable-partitions`(리더 없음)
@@ -240,3 +261,6 @@
 - "책갈피는 5초, 버스는 반 초": auto.commit.interval.ms 5000 / fetch.max.wait.ms 500
 - 펜싱 두 신분증: 번호판 = transactional.id(프로듀서, 코디네이터에 initTransactions로 등록·epoch+1, 재시작 좀비) / 배차표 버전 = consumer.groupMetadata()(컨슈머 그룹 세대, 리밸런스 좀비). 옛날엔 번호판뿐이라 번호판을 구역(파티션) 이름으로 달았음
 - 트랜잭션 커밋 = 결혼식: 혼인신고(PrepareCommit) 순간 확정 → 테이블마다 팻말(마커) → 식 완료
+- 3·45·300: heartbeat 3초 / session.timeout 45초 / max.poll.interval 300초 (0.5초는 fetch.max.wait.ms — 버스)
+- "맥스 폴" 형제: max.poll.records(500) / max.poll.interval.ms(5분) — 둘 다 max.poll.로 시작
+- Connect 내부 토픽 숫자 1 · 25 · 5 (config는 순서 때문에 1파티션 / offset / status)
