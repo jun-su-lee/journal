@@ -268,3 +268,9 @@
 - 3·45·300: heartbeat 3초 / session.timeout 45초 / max.poll.interval 300초 (0.5초는 fetch.max.wait.ms — 버스)
 - "맥스 폴" 형제: max.poll.records(500) / max.poll.interval.ms(5분) — 둘 다 max.poll.로 시작
 - Connect 내부 토픽 숫자 1 · 25 · 5 (config는 순서 때문에 1파티션 / offset / status)
+- (D15 저녁) kafka-topics --describe 신호등: 🟡--under-replicated-partitions 🟠--under-min-isr-partitions(min.insync에서 'min-isr') 🔴--unavailable-partitions / --at-min-isr-partitions = 딱 최소치
+- (D15 저녁) 툼스톤 보존 = **delete**.retention.ms(삭제 표시의 retention), 1일 — 컴팩션 토픽에서 retention.ms(7일)는 무관
+- (D15 저녁) 저트래픽 토픽이 안 지워짐 → "토픽이면 log. 빼고, 한가하면 ms" → 토픽 segment.ms
+- (D15 저녁) 트랜잭션 커밋 = 각 파티션에 commit marker(control record) 도장 — 오프셋 1개 차지, 앱엔 안 보임(41→43 구멍)
+- (D15 저녁) 사망 판정 45초는 옛(session.timeout.ms)·새(브로커 group.consumer.session.timeout.ms) 둘 다 같음. 새 방식 하트비트만 5초
+- (D15 저녁) seek(TopicPartition 봉투, long 쪽번호) — 인자 2개. assign=책 꽂기(오프셋 없음)
