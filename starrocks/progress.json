@@ -278,6 +278,15 @@
       "graded": true,
       "note": "S9 재시도 완료. 11-30 조회분(4.1) 사용, 새 조회 없음",
       "file": "starrocks/sessions/2026-12-01-s9-morning.md"
+    },
+    {
+      "date": "2026-12-01",
+      "unit": "S9",
+      "slot": "lunch",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 저녁 시작에 점심 함정 압축",
+      "file": "starrocks/sessions/2026-12-01-s9-lunch.md"
     }
   ],
   "topics": {
