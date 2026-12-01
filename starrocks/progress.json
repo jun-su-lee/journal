@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S9",
+  "next_unit": "S10",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -274,9 +274,9 @@
       "date": "2026-12-01",
       "unit": "S9",
       "slot": "morning",
-      "score": null,
-      "graded": false,
-      "note": "S9 재시도. 11-30 조회분(4.1) 사용, 새 조회 없음",
+      "score": "5/6",
+      "graded": true,
+      "note": "S9 재시도 완료. 11-30 조회분(4.1) 사용, 새 조회 없음",
       "file": "starrocks/sessions/2026-12-01-s9-morning.md"
     }
   ],
@@ -337,11 +337,17 @@
     "S8-routine-load": {
       "learned": "2026-11-29",
       "reviews_done": []
+    },
+    "S9-broker-pipe-flink-spark": {
+      "learned": "2026-12-01",
+      "reviews_done": []
     }
   },
   "weak_points": [
     "CDC __op 값: 0 = upsert, 1 = delete — 11-25 저녁 Q9 ❌(0 선택) / 11-27 저녁 객관식 ✅(연속 1회)",
-    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅"
+    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅",
+    "Pipe 장점: 파일명+digest 추적(중복 방지·자동 감지) + 실패 파일만 RETRY FILE. '모아서 커밋해 버전 적다'는 오해(Pipe는 여러 트랜잭션으로 쪼갬) — 12-01 아침 Q2 🔺",
+    "적재 도구 선택 시 트레이드오프 말하기: Flink=클러스터 운영·checkpoint 지연, Routine Load=변환 제한 — 12-01 아침 Q5 🔺"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
