@@ -1,32 +1,40 @@
-# StarRocks 30단원 커리큘럼 (전반 균형)
+# StarRocks 32단원 커리큘럼 (2026-12-02 재설계)
+
+처음 30단원은 핵심 흐름만 골랐고 문서 전체를 다루지 않았다(사용자 지적, 12-02). 공식 문서 목차(llms.txt)와 대조해서 빠진 기능을 넣고 S10 이후를 다시 짰다.
+- 대조 완료: Using StarRocks, Loading, Unloading, Administration, Quick start, Introduction 섹션
+- **대조 못 함**: Table design, Data source, Deployment, Best practices. 섹션 인덱스 URL 조회 실패(client_error). 다음 회차 준비 때 llms.txt에서 링크를 다시 찾아 대조하고, 빠진 게 있으면 이 표에 넣는다. Table design 쪽은 S1–S6(완료)과 겹치므로 점심·저녁 복습에 보충한다.
+- 일부러 뺀 것(중요도 낮음, 필요할 때 질문): SQL 레퍼런스 문법 페이지 778개, StarGo, Static Extensions, FQDN, HTTP Interface, File manager, 벤치마크, 기타 클라우드 오브젝트 스토리지별 페이지, Claude MCP 연동
+- ★ = 재설계 때 새로 들어간 항목
 
 | 단원 | 주제 |
 |---|---|
-| S1 | 개요와 아키텍처 (FE/BE/CN, FE 역할, shared-nothing vs shared-data, 캐시, 벡터화·CBO) ✅ 2026-11-21 |
-| S2 | 배포 방식(Docker, Helm/Operator), shared-data + MinIO, MySQL 프로토콜 접속 ✅ 2026-11-21 |
-| S3 | 테이블 타입: Duplicate Key, Aggregate, Unique Key, Primary Key와 선택 기준 ✅ 2026-11-22 |
-| S4 | 파티셔닝(expression/range/list, 동적 파티션)과 버킷팅(hash/random), 정렬 키 |
-| S5 | 데이터 타입과 인덱스(prefix, bitmap, bloom filter, N-gram 등) |
-| S6 | 테이블 설계 종합 + 복습 |
-| S7 | 적재 개요, Stream Load, INSERT INTO / FILES() |
-| S8 | Routine Load (Kafka 연동) |
-| S9 | Broker Load, Pipe, Spark/Flink 커넥터 |
-| S10 | Primary Key 테이블로 CDC (upsert, delete, partial update, 조건부 업데이트) |
-| S11 | 데이터 내보내기(EXPORT, INSERT INTO FILES), 적재 트러블슈팅 |
-| S12 | 적재 종합 + 복습 |
-| S13 | 쿼리 실행 구조, EXPLAIN, Query Profile |
-| S14 | 조인 전략(broadcast, shuffle, bucket shuffle, colocate), runtime filter |
-| S15 | 동기 MV(rollup)와 비동기 MV, 자동 쿼리 리라이트 |
-| S16 | 비동기 MV 심화(파티션 리프레시, 외부 카탈로그 위 MV) |
-| S17 | 캐시 계층(Data Cache, Query Cache), 성능 튜닝 기본 |
-| S18 | 함수·분석(window, JSON, array, bitmap/HLL count distinct) |
-| S19 | External Catalog와 Iceberg 카탈로그 |
-| S20 | Hive/Hudi/Delta/JDBC 카탈로그, unified catalog, 레이크하우스 베스트 프랙티스 |
-| S21 | 쿼리·카탈로그 종합 + 복습 |
-| S22 | 리소스 관리(리소스 그룹, 쿼리 큐, spill) |
-| S23 | 사용자·권한(RBAC), 보안 |
-| S24 | 운영(모니터링, 스케일링, 백업·복원, 업그레이드) |
-| S25 | Shared-data 심화(오브젝트 스토리지, 캐시, compaction) |
-| S26 | E2E 실습: Kafka → Routine Load → PK 테이블 → MV + Iceberg 조인 |
-| S27–S29 | 종합 문제 + 약점 재설명, SRCA 범위 점검 |
-| S30 | 최종 정리 + 실무 도입 체크리스트 |
+| S1 | 개요와 아키텍처 (FE/BE/CN, FE 역할, shared-nothing vs shared-data, 캐시, 벡터화·CBO) ✅ 11-21 |
+| S2 | 배포 방식(Docker, Helm/Operator), shared-data + MinIO, MySQL 프로토콜 접속 ✅ 11-21 |
+| S3 | 테이블 타입: Duplicate Key, Aggregate, Unique Key, Primary Key와 선택 기준 ✅ 11-22 |
+| S4 | 파티셔닝(expression/range/list, 동적 파티션)과 버킷팅(hash/random), 정렬 키 ✅ 11-23 |
+| S5 | 데이터 타입과 인덱스(prefix, bitmap, bloom filter, N-gram 등) ✅ 11-24 |
+| S6 | 테이블 설계 종합 + 복습 ✅ 11-25 |
+| S7 | 적재 개요, Stream Load, INSERT INTO / FILES() ✅ 11-27 |
+| S8 | Routine Load (Kafka 연동) ✅ 11-29 |
+| S9 | Broker Load, Pipe, Spark/Flink 커넥터 ✅ 12-01 |
+| S10 | Primary Key 테이블로 CDC (upsert, delete, partial update, 조건부 업데이트) + ★적재 중 변환(컬럼 매핑·필터·파생 컬럼) |
+| S11 | ★CDC·Kafka 생태계 연결: Kafka Connect 커넥터(at-least-once) vs Routine Load vs Flink CDC(MySQL/PostgreSQL, 멀티 테이블 트랜잭션), ★SQL Transaction(여러 DML을 하나의 트랜잭션으로) |
+| S12 | 내보내기(EXPORT, INSERT INTO FILES), ★Arrow Flight SQL(빠른 결과 읽기), 적재 트러블슈팅 + ★적재 고려사항(메모리·동시성·타임아웃), ★Spark Load(짧게) |
+| S13 | 적재 종합 + 복습 |
+| S14 | 쿼리 실행 구조, EXPLAIN, Query Profile + ★CBO 통계 수집 |
+| S15 | 조인 전략(broadcast, shuffle, bucket shuffle, colocate), runtime filter + ★Skew Join V2, ★조인 테이블 프루닝 |
+| S16 | 동기 MV(rollup)와 비동기 MV, 자동 쿼리 리라이트 |
+| S17 | 비동기 MV 심화(파티션 리프레시, 외부 카탈로그 위 MV) |
+| S18 | 캐시(Data Cache, Query Cache), 튜닝 기본 + ★Query Feedback, ★SQL Plan Manager, ★JIT 컴파일·Sorted streaming aggregate(짧게) |
+| S19 | ★반정형 데이터: JSON 타입 + ★Flat JSON(JSON 자동 컬럼화, Beta) + ARRAY/MAP/STRUCT + ★Lateral Join(unnest) |
+| S20 | 함수·분석(window, bitmap/HLL count distinct) + ★AUTO INCREMENT·Global Dictionary |
+| S21 | External Catalog와 Iceberg 카탈로그 |
+| S22 | Hive/Hudi/Delta/JDBC 카탈로그, unified catalog, 레이크하우스 베스트 프랙티스 |
+| S23 | 쿼리·카탈로그 종합 + 복습 |
+| S24 | 리소스 관리(리소스 그룹, 쿼리 큐, spill) + ★Memory Management, ★큰 쿼리 감시, ★SQL Digest, ★Query Management(사용자별 제한) |
+| S25 | 사용자·권한(RBAC), 인증(LDAP/JWT/OAuth), 보안 |
+| S26 | 운영(모니터링·알림, ★AuditLoader, 스케일링, 백업·복원, ★Metadata Recovery, ★BE/CN Blacklist, ★시간대 설정, ★클러스터 간 데이터 이전, 업그레이드) |
+| S27 | Shared-data 심화(오브젝트 스토리지, 캐시, compaction, 클러스터 스냅샷) |
+| S28 | E2E 실습: Kafka → Routine Load → PK 테이블 → MV + Iceberg 조인 |
+| S29–S31 | 종합 문제 + 약점 재설명, SRCA 범위 점검 |
+| S32 | 최종 정리 + 실무 도입 체크리스트 |
