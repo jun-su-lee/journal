@@ -203,6 +203,10 @@
 - 싱크 오프셋 = __consumer_offsets (그룹 connect-<이름>) / 소스 오프셋 = offset.storage.topic
 - REST: POST /connectors(생성) · **PUT /connectors/{n}/config(생성·수정, 멱등)** · GET .../status · PUT .../pause|resume · POST .../restart?includeTasks=true&onlyFailed=true · POST .../tasks/{id}/restart · DELETE · GET /connector-plugins · (3.5+) PUT .../stop, GET|PATCH|DELETE .../offsets
 - 태스크 FAILED여도 커넥터는 RUNNING일 수 있음, 자동 재시작 없음
+- plugin.path: Kafka 3.2+는 FileStream 커넥터 jar가 기본 클래스패스에서 빠짐 → plugin.path에 직접 추가
+- 소스 설정 `topic`(단수) / 싱크 설정 `topics`(복수) 또는 `topics.regex`
+- 싱크 그룹 이름 바꾸기: 커넥터에 `consumer.override.group.id` (워커 connector.client.config.override.policy가 허용할 때)
+- 단일 브로커 실습: *.storage.replication.factor=1로 안 바꾸면 내부 토픽 생성 실패
 
 ## 외우기
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)

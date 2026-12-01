@@ -837,6 +837,22 @@
       "config_drill": "2/3",
       "incomplete": [],
       "note": "D14 저녁 미참여분 3줄 압축 후 진행. 다시 쉽게 0회, 질문 0개. Q2 주관식 부분(태스크 수 결정 주체 누락) → 변형 정답"
+    },
+    {
+      "date": "2026-12-01",
+      "day": 15,
+      "slot": "lunch",
+      "topics": [
+        "connect-1-lab-distributed-worker",
+        "connect-1-lab-rest-filestream",
+        "connect-1-lab-internal-topics",
+        "connect-1-traps"
+      ],
+      "file": "sessions/2026-12-01-lunch.md",
+      "graded": false,
+      "incomplete": [
+        "all (미참여 → D15 저녁 앞부분에 4줄 압축)"
+      ]
     }
   ],
   "topics": {
