@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S10",
+  "next_unit": "S11",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -301,9 +301,9 @@
       "date": "2026-12-02",
       "unit": "S10",
       "slot": "morning",
-      "score": null,
-      "graded": false,
-      "note": "진행 중. 문서 조회 성공(Load_to_Primary_Key_tables, Etl_in_loading)",
+      "score": "4/6",
+      "graded": true,
+      "note": "S10 완료. 문서 조회 성공. 변형 2/2",
       "file": "starrocks/sessions/2026-12-02-s10-morning.md"
     }
   ],
@@ -368,13 +368,19 @@
     "S9-broker-pipe-flink-spark": {
       "learned": "2026-12-01",
       "reviews_done": []
+    },
+    "S10-pk-cdc-transform": {
+      "learned": "2026-12-02",
+      "reviews_done": []
     }
   },
   "weak_points": [
     "CDC __op 값: 0 = upsert, 1 = delete — 11-25 저녁 Q9 ❌(0 선택) / 11-27 저녁 객관식 ✅(연속 1회)",
     "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅",
     "Pipe 장점: 파일명+digest 추적(중복 방지·자동 감지) + 실패 파일만 RETRY FILE. '모아서 커밋해 버전 적다'는 오해(Pipe는 여러 트랜잭션으로 쪼갬) — 12-01 아침 Q2 🔺",
-    "적재 도구 선택 시 트레이드오프 말하기: Flink=클러스터 운영·checkpoint 지연, Routine Load=변환 제한 — 12-01 아침 Q5 🔺"
+    "적재 도구 선택 시 트레이드오프 말하기: Flink=클러스터 운영·checkpoint 지연, Routine Load=변환 제한 — 12-01 아침 Q5 🔺",
+    "partial update 모드: 기본 row, column은 partial_update_mode=column(대량 행의 몇 컬럼), Routine Load는 row만 — 12-02 아침 Q3 ❌, 변형 ✅",
+    "merge_condition 제약: DELETE엔 조건 미적용(오래된 delete도 그대로 삭제), 조건 컬럼은 비-PK·배치당 하나, 비교는 ≥ — 12-02 아침 Q5 ❌(모름), 변형 ✅"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
