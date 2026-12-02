@@ -891,6 +891,24 @@
       "config_drill": "0.5/3",
       "incomplete": [],
       "note": "다시 쉽게 0회. 질문 1개(EOS 소스 preparing→enabled 2단계 롤링 이유). Q2 부분·Q3 오답 → 변형 모두 정답"
+    },
+    {
+      "date": "2026-12-02",
+      "day": 16,
+      "slot": "evening",
+      "topics": [
+        "review-d16-connect-part2",
+        "review-d15-connect-part1",
+        "review-d13-reliability-eos1",
+        "review-d9-replication-isr-hw",
+        "review-d2-broker-topic"
+      ],
+      "file": "sessions/2026-12-02-evening.md",
+      "graded": true,
+      "score": "9/12",
+      "score_with_variants": "13/17",
+      "config_drill": "1/3",
+      "incomplete": []
     }
   ],
   "topics": {
@@ -950,7 +968,8 @@
         "2026-11-18",
         "2026-11-19",
         "2026-11-21",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "topic-defaults": {
@@ -959,7 +978,8 @@
         "2026-11-18",
         "2026-11-19",
         "2026-11-21",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "retention-segments": {
@@ -968,7 +988,8 @@
         "2026-11-18",
         "2026-11-19",
         "2026-11-21",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "message-size-limits": {
@@ -977,7 +998,8 @@
         "2026-11-18",
         "2026-11-19",
         "2026-11-21",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "kraft": {
@@ -986,7 +1008,8 @@
         "2026-11-18",
         "2026-11-19",
         "2026-11-21",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "producer-send-flow": {
@@ -1289,31 +1312,36 @@
     "kraft-controller-metadata": {
       "learned": "2026-11-25",
       "reviews_done": [
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "replication-leader-follower": {
       "learned": "2026-11-25",
       "reviews_done": [
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "isr-replica-lag": {
       "learned": "2026-11-25",
       "reviews_done": [
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "hw-leo": {
       "learned": "2026-11-25",
       "reviews_done": [
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "follower-fetching-rack": {
       "learned": "2026-11-25",
       "reviews_done": [
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-02"
       ]
     },
     "request-processing": {
@@ -1384,61 +1412,71 @@
     "eos-idempotent-producer-limits": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "eos-why-transactions": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "eos-transactional-id-fencing": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "eos-transaction-api-flow": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "eos-read-committed-lso": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "reliable-producer-config": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "producer-error-handling": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "reliable-consumer-commit": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "consumer-retry-patterns": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "validating-reliability": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-02"
       ]
     },
     "eos-transaction-coordinator": {
@@ -1474,52 +1512,67 @@
     "pipeline-considerations": {
       "learned": "2026-12-01",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ]
     },
     "connect-worker-connector-task": {
       "learned": "2026-12-01",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ]
     },
     "connect-standalone-vs-distributed": {
       "learned": "2026-12-01",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ]
     },
     "connect-converters": {
       "learned": "2026-12-01",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ]
     },
     "connect-rest-api": {
       "learned": "2026-12-01",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ]
     },
     "connect-smt": {
       "learned": "2026-12-02",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-02"
+      ]
     },
     "connect-predicates-filter": {
       "learned": "2026-12-02",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-02"
+      ]
     },
     "connect-error-handling-dlq": {
       "learned": "2026-12-02",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-02"
+      ]
     },
     "connect-offset-management-dev-api": {
       "learned": "2026-12-02",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-02"
+      ]
     },
     "connect-exactly-once-source": {
       "learned": "2026-12-02",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-02"
+      ]
     }
   },
   "weak_points": [
@@ -1558,12 +1611,6 @@
       "source": "2026-11-21-evening Q14",
       "curriculum_day": 12,
       "note": "process.roles(broker/controller/broker,controller) 주관식 모름, 설명 직후 변형도 모름, 두 번째 변형 정답 / D8 저녁 Q12 broker,controller ✅(연속 1회)"
-    },
-    {
-      "topic": "advertised-listeners-name",
-      "source": "2026-11-21-evening Q11",
-      "curriculum_day": 2,
-      "note": "advertisement.servers로 답(부분 정답) — bootstrap.servers와 섞임 / D9 저녁 Q11 주관식 ✅(listerners 철자 교정, 연속 1회)"
     },
     {
       "topic": "interceptor-onack-thread",
@@ -1638,12 +1685,6 @@
       "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회)"
     },
     {
-      "topic": "hw-min-isr-leo",
-      "source": "2026-11-25-morning Q6",
-      "curriculum_day": 12,
-      "note": "두 번째로 느린 LEO(109) 선택 후 99로 정정, 변형(ISR 제외 복제본) 정답 — HW=ISR 가장 느린 LEO / D9 점심 S4 주관식 HW 480·마지막 479 ✅(ISR 밖 제외) / D9 저녁 Q1 ✅(연속 1회)"
-    },
-    {
       "topic": "rack-aware-fetch-vs-assignor",
       "source": "2026-11-25-morning Q8",
       "curriculum_day": 12,
@@ -1659,13 +1700,13 @@
       "topic": "metadata-quorum-tool-vs-kafka-topics",
       "source": "2026-11-25-lunch S6",
       "curriculum_day": 12,
-      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication"
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication"
     },
     {
       "topic": "isr-time-based-reason",
       "source": "2026-11-25-lunch S7",
       "curriculum_day": 12,
-      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락"
+      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지"
     },
     {
       "topic": "group-protocol-vs-assignment-strategy",
@@ -1701,7 +1742,7 @@
       "topic": "transactional-id-vs-pid",
       "source": "2026-11-29-lunch R2",
       "curriculum_day": 17,
-      "note": "R1·R2 다시 쉽게 + 'transactional.id??' 질문 — 내가 적는 고정 이름(재시작해도 같음) vs PID(브로커 발급, 재시작마다 바뀜) 표로 설명 후 이해 / D15 저녁 Q6 주관식 🔺 — 누가 정하나·재시작 유지 누락, '세대 구분'을 PID로(실제 epoch). 번호판 vs 등록번호+버전 비유, 변형 ✅ → 유지"
+      "note": "R1·R2 다시 쉽게 + 'transactional.id??' 질문 — 내가 적는 고정 이름(재시작해도 같음) vs PID(브로커 발급, 재시작마다 바뀜) 표로 설명 후 이해 / D15 저녁 Q6 주관식 🔺 — 누가 정하나·재시작 유지 누락, '세대 구분'을 PID로(실제 epoch). 번호판 vs 등록번호+버전 비유, 변형 ✅ → 유지 / D16 저녁 복습 중 '번호판/epoch 이해 못함' → 실제 순서(initTransactions epoch0 → GC 멈춤 → 새 파드 같은 id epoch1 → 좀비 ProducerFencedException) 설명. 추가 질문: 앱 인스턴스=파드 하나 / 파드마다 다르게? → 동시 생존끼리 다르게·재시작은 같게(StatefulSet) → 이해"
     },
     {
       "topic": "auto-commit-interval-default",
@@ -1713,7 +1754,7 @@
       "topic": "commit-before-process-at-most-once",
       "source": "2026-11-29-evening Q12",
       "curriculum_day": 16,
-      "note": "poll→commit→process 크래시 해결(처리 후 커밋)은 맞고 시멘틱 이름을 \"아무 시멘틱 아님\"으로(부분) → at-most-once(0~1번, 유실) vs at-least-once(중복→멱등). 책갈피 비유"
+      "note": "poll→commit→process 크래시 해결(처리 후 커밋)은 맞고 시멘틱 이름을 \"아무 시멘틱 아님\"으로(부분) → at-most-once(0~1번, 유실) vs at-least-once(중복→멱등). 책갈피 비유 / D16 저녁 Q7 at-most-once ✅(연속 1회). 질문: 일부러 at-most-once 쓰는 경우?(푸시·SMS·위치/시세, auto commit+비동기 스레드 함정)"
     },
     {
       "topic": "kip447-groupmetadata-fencing",
@@ -1725,7 +1766,7 @@
       "topic": "connector-decides-task-count",
       "source": "2026-12-01-morning Q2",
       "curriculum_day": 18,
-      "note": "태스크 3개는 맞고 결정 주체를 '사람이 tasks.max 지정'으로(부분) → Connector 인스턴스가 일을 나눠 tasks.max 이하로 생성(상한). 변형(Debezium binlog → 여전히 1개) 정답. 철자 tasks.max / D15 저녁 Q1 JDBC 3테이블→3 ✅(연속 1회)"
+      "note": "태스크 3개는 맞고 결정 주체를 '사람이 tasks.max 지정'으로(부분) → Connector 인스턴스가 일을 나눠 tasks.max 이하로 생성(상한). 변형(Debezium binlog → 여전히 1개) 정답. 철자 tasks.max / D15 저녁 Q1 JDBC 3테이블→3 ✅(연속 1회) / D16 저녁 질문: Connector 인스턴스=Task 아님?(팀장 1명 vs 직원 N명, status에서 따로 보임) → 설명"
     },
     {
       "topic": "consumer-heartbeat-default",
@@ -1743,31 +1784,43 @@
       "topic": "txn-commit-markers",
       "source": "2026-12-01-evening Q7",
       "curriculum_day": 17,
-      "note": "커밋 시 각 파티션에 commit marker(control record) 기록 — Don't know. 결재 도장 비유(오프셋 1개 차지, 앱엔 안 보임, LSO 전진), 변형(41→43 구멍) ✅"
+      "note": "커밋 시 각 파티션에 commit marker(control record) 기록 — Don't know. 결재 도장 비유(오프셋 1개 차지, 앱엔 안 보임, LSO 전진), 변형(41→43 구멍) ✅ / D16 저녁 Q8 주관식 '트랜잭션 커밋, 실제 메시지 아님' ✅(연속 1회) — 용어 commit marker=control record 보충"
     },
     {
       "topic": "kip848-session-timeout-default",
       "source": "2026-12-01-evening 카드 C3",
       "curriculum_day": 7,
-      "note": "group.consumer.session.timeout.ms 의미 ✅, 기본값 5분으로 오답(정답 45초; 5분은 max.poll.interval.ms). 요령: 사망 판정은 옛·새 프로토콜 모두 45초, 새 방식 하트비트만 5초 / D16 아침 카드 기본값 45초 ✅, 이름을 session.timeout.ms(클라이언트·classic)로 써서 🔺 — 요령: 브로커로 이사하며 group.consumer. 접두사"
+      "note": "group.consumer.session.timeout.ms 의미 ✅, 기본값 5분으로 오답(정답 45초; 5분은 max.poll.interval.ms). 요령: 사망 판정은 옛·새 프로토콜 모두 45초, 새 방식 하트비트만 5초 / D16 아침 카드 기본값 45초 ✅, 이름을 session.timeout.ms(클라이언트·classic)로 써서 🔺 — 요령: 브로커로 이사하며 group.consumer. 접두사 / D16 저녁 카드 group.session.timeout.ms(consumer 누락)·45초 ✅ 🔺 → group.+consumer.+원래 이름 요령 → 유지"
     },
     {
       "topic": "fetch-bytes-partition-vs-total",
       "source": "2026-12-02-morning 설정 카드 C2·C3",
       "curriculum_day": 7,
-      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자"
+      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지"
     },
     {
       "topic": "smt-filter-predicate-pair",
       "source": "2026-12-02-morning Q2",
       "curriculum_day": 18,
-      "note": "툼스톤 버리기 = Filter SMT + RecordIsTombstone predicate — predicate만 답(🔺). 변형 Q2'(TopicNameMatches) ✅. 요령: predicate=누구를, Filter=버린다"
+      "note": "툼스톤 버리기 = Filter SMT + RecordIsTombstone predicate — predicate만 답(🔺). 변형 Q2'(TopicNameMatches) ✅. 요령: predicate=누구를, Filter=버린다 / D16 저녁 Q2 Filter+TopicNameMatches ✅(연속 1회, 철자 Matched→Matches)"
     },
     {
       "topic": "dlq-replication-factor-default",
       "source": "2026-12-02-morning Q3",
       "curriculum_day": 18,
-      "note": "단일 브로커에서 DLQ 생성 실패 = errors.deadletterqueue.topic.replication.factor 기본 3 — errors.log.enable로 오답. 변형 Q3'(tolerance=all+DLQ·로그 없음=조용히 사라짐) ✅. 요령: DLQ도 평범한 토픽 → RF 3 패턴"
+      "note": "단일 브로커에서 DLQ 생성 실패 = errors.deadletterqueue.topic.replication.factor 기본 3 — errors.log.enable로 오답. 변형 Q3'(tolerance=all+DLQ·로그 없음=조용히 사라짐) ✅. 요령: DLQ도 평범한 토픽 → RF 3 패턴 / D16 저녁 Q3 DLQ RF=1 ✅(연속 1회)"
+    },
+    {
+      "topic": "connect-standalone-offset-file",
+      "source": "2026-12-02-evening Q6",
+      "curriculum_day": 18,
+      "note": "standalone 소스 오프셋 저장을 offset.storage.topic으로 ❌ → 로컬 파일 offset.storage.file.filename. 서랍 vs 게시판 비유, 변형 Q6'(디스크 삭제→처음부터) ✅"
+    },
+    {
+      "topic": "connect-offset-reset-stop-rest",
+      "source": "2026-12-02-evening Q5",
+      "curriculum_day": 18,
+      "note": "STOPPED ✅, 요청을 seek으로 🔺 → PUT /connectors/{n}/stop(pause 아님). 리모컨 순서 stop→GET/DELETE offsets→resume, 변형 Q5'(pause 후 DELETE 거부→stop) ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2207,7 +2260,7 @@
     "group.consumer.session.timeout.ms": {
       "learned": "2026-12-02",
       "stage": 0,
-      "next_due": "2026-12-02",
+      "next_due": "2026-12-03",
       "history": [
         {
           "date": "2026-12-01",
@@ -2217,6 +2270,11 @@
         {
           "date": "2026-12-02",
           "slot": "morning",
+          "result": "🔺"
+        },
+        {
+          "date": "2026-12-02",
+          "slot": "evening",
           "result": "🔺"
         }
       ]
@@ -2309,11 +2367,16 @@
     "max.partition.fetch.bytes": {
       "learned": "2026-12-02",
       "stage": 0,
-      "next_due": "2026-12-02",
+      "next_due": "2026-12-03",
       "history": [
         {
           "date": "2026-12-02",
           "slot": "morning",
+          "result": "❌"
+        },
+        {
+          "date": "2026-12-02",
+          "slot": "evening",
           "result": "❌"
         }
       ]
@@ -2321,12 +2384,17 @@
     "fetch.max.bytes": {
       "learned": "2026-12-02",
       "stage": 0,
-      "next_due": "2026-12-02",
+      "next_due": "2026-12-03",
       "history": [
         {
           "date": "2026-12-02",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-02",
+          "slot": "evening",
+          "result": "🔺"
         }
       ]
     },

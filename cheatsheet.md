@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D15, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D16, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -304,3 +304,10 @@
 - (D16 아침) Predicate = "누구를?", Filter = "버린다" — 툼스톤 버리기 = Filter + RecordIsTombstone
 - (D16 아침) DLQ도 평범한 토픽 → 내부 토픽처럼 RF 기본 3 (단일 브로커면 실패). errors.log.enable은 불량 일지일 뿐
 - (D16 아침) EOS 소스 롤링 = 결재 방식 바꾸기: 전원 교육(preparing) → 전원 적용(enabled)
+- (D16 저녁) 소스 오프셋 저장 위치 판단: standalone → 🏠 서랍(로컬 파일 offset.storage.file.filename, 디스크 날아가면 처음부터) / distributed → 🏢 게시판(offset.storage.topic) / 싱크 → __consumer_offsets(connect-<이름>)
+- (D16 저녁) 오프셋 리셋 리모컨: ⏹ PUT .../stop → 👀 GET .../offsets → 🧹 DELETE(또는 PATCH) .../offsets → ▶️ PUT .../resume. ⏸ pause로는 안 됨. seek()는 컨슈머 Java API(Connect 아님)
+- (D16 저녁) 문제에 **controller**가 나오면 → kafka-metadata-quorum.sh ("누가 리더?" --status / "누가 lag?" --replication). kafka-configs=설정값, kafka-topics=파티션
+- (D16 저녁) ISR이 시간 기준인 두 이유: 폭주 땐 건강한 팔로워가 개수로 뒤처져 들락날락(flapping) / 한가할 땐 멈춘 팔로워가 개수 차이가 작아 안 잡힘 (옛 replica.lag.max.messages 폐지)
+- (D16 저녁) transactional.id 규칙: 동시에 살아 있는 인스턴스끼리는 다르게, 같은 자리를 이어받는 재시작은 같게 → K8s StatefulSet 파드 이름(-0,-1,-2) 사용. 재등록마다 epoch+1 → 옛 epoch 좀비 ProducerFencedException
+- (D16 저녁) Connector 인스턴스(팀장 1명, taskConfigs로 일 나눔, 데이터 안 옮김) ≠ Task(직원 N명, poll/put). status에 connector와 tasks가 따로, tasks/{id}/restart 가능
+- (D16 저녁) at-most-once를 일부러 쓰는 곳: 중복이 유실보다 나쁠 때(푸시·SMS), 금방 상하는 데이터(위치·시세). 실수형: auto commit + 다른 스레드 비동기 처리
