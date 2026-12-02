@@ -1821,6 +1821,12 @@
       "source": "2026-12-02-evening Q5",
       "curriculum_day": 18,
       "note": "STOPPED ✅, 요청을 seek으로 🔺 → PUT /connectors/{n}/stop(pause 아님). 리모컨 순서 stop→GET/DELETE offsets→resume, 변형 Q5'(pause 후 DELETE 거부→stop) ✅"
+    },
+    {
+      "topic": "advertised-listeners-name",
+      "source": "2026-11-21-evening Q11",
+      "curriculum_day": 2,
+      "note": "advertisement.servers로 답(부분) — bootstrap.servers와 섞임 / D9 저녁 Q11 ✅(연속 1회) / D16 저녁 Q12 객관식 ✅였으나 직후 사용자가 이름을 'advertisement.listener.address'로 적음 → 이름 미정착, 졸업 취소. 요령: advertis**ed** + listener**s**, 2단어·주소는 값(PLAINTEXT://host:9092)에"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
