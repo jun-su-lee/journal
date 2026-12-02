@@ -208,6 +208,31 @@
 - 싱크 그룹 이름 바꾸기: 커넥터에 `consumer.override.group.id` (워커 connector.client.config.override.policy가 허용할 때)
 - 단일 브로커 실습: *.storage.replication.factor=1로 안 바꾸면 내부 토픽 생성 실패
 
+## Kafka Connect 2부 — SMT·에러 처리·오프셋·EOS 소스 (D16)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| transforms / transforms.<a>.type | — | 나열 순서대로 체인. 소스: Task→SMT→Converter / 싱크: Converter→SMT→Task |
+| predicates / transforms.<a>.predicate / .negate | — / — / false | 내장: TopicNameMatches · HasHeaderKey · RecordIsTombstone |
+| errors.tolerance | **none** | none=태스크 FAILED / all=불량 레코드 건너뜀 |
+| errors.retry.timeout | **0** | 재시도 안 함, -1=무한 |
+| errors.retry.delay.max.ms | 60000 | 재시도 간 최대 대기 |
+| errors.log.enable / errors.log.include.messages | false / false | 불량 일지 |
+| errors.deadletterqueue.topic.name | ""(없음) | **싱크 전용** DLQ |
+| errors.deadletterqueue.topic.replication.factor | **3** | 단일 브로커면 1로 안 바꾸면 생성 실패 |
+| errors.deadletterqueue.context.headers.enable | false | true면 실패 이유를 `__connect.errors.*` 헤더로 |
+| exactly.once.source.support (워커) | **disabled** | disabled / preparing / enabled. 기존 클러스터는 preparing 롤링 → enabled 롤링, 새 클러스터는 바로 enabled. distributed만 |
+| exactly.once.support (소스 커넥터) | requested | required면 커넥터가 지원 못 할 때 생성 실패 |
+| transaction.boundary (소스 커넥터) | **poll** | poll / interval(transaction.boundary.interval.ms) / connector |
+| connector.client.config.override.policy (워커) | All | 3.0+ 기본 All (커넥터가 클라이언트 설정 덮어쓰기 허용) |
+
+- SMT = 1건씩·상태 없음 → 조인·집계 불가(Streams). 대표: InsertField, ReplaceField, MaskField, Cast, ValueToKey+ExtractField, RegexRouter, TimestampRouter, Flatten, Filter, InsertHeader/HeaderFrom/DropHeaders. Debezium unwrap = ExtractNewRecordState
+- Filter는 predicate와 함께(없으면 전부 버림). 툼스톤 버리기 = Filter + RecordIsTombstone
+- DLQ 범위 = Converter·SMT 단계 실패. put() 실패는 기본 FAILED(커넥터가 ErrantRecordReporter 쓰면 DLQ 가능). tolerance=all인데 DLQ·로그 없으면 조용히 사라짐
+- 소스 오프셋 = sourcePartition + sourceOffset, 커넥터 **이름** 기준 저장 → 커넥터 DELETE해도 남음, 같은 이름 재생성 시 이어 읽음
+- 오프셋 REST: PUT .../stop(STOPPED에서만, PAUSED 아님) → GET(3.5+) | PATCH | DELETE(3.6+) .../offsets → PUT .../resume
+- 개발 API: Connector.taskConfigs(maxTasks) / SourceTask.poll() → SourceRecord / SinkTask.put() · flush() · preCommit()
+- EOS 소스 = 레코드 전송 + 소스 오프셋을 한 트랜잭션으로. 읽는 쪽 read_committed. 싱크 EOS는 커넥터 구현(멱등 쓰기 등). Streams processing.guarantee와 별개
+
 ## 외우기
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)
 - describe 필터 신호등: 🟡`--under-replicated-partitions`(ISR<Replicas) 🟠`--under-min-isr-partitions` 🔴`--unavailable-partitions`(리더 없음)
@@ -274,3 +299,8 @@
 - (D15 저녁) 트랜잭션 커밋 = 각 파티션에 commit marker(control record) 도장 — 오프셋 1개 차지, 앱엔 안 보임(41→43 구멍)
 - (D15 저녁) 사망 판정 45초는 옛(session.timeout.ms)·새(브로커 group.consumer.session.timeout.ms) 둘 다 같음. 새 방식 하트비트만 5초
 - (D15 저녁) seek(TopicPartition 봉투, long 쪽번호) — 인자 2개. assign=책 꽂기(오프셋 없음)
+- (D16 아침) fetch 크기: 🚚 트럭 전체 = fetch.max.bytes 50MB / 📦 상자(파티션) 하나 = max.partition.fetch.bytes 1MB — 이름에 partition 있으면 상자
+- (D16 아침) KIP-848 세션 타임아웃은 브로커로 이사 → group.consumer.session.timeout.ms (값은 45초 그대로)
+- (D16 아침) Predicate = "누구를?", Filter = "버린다" — 툼스톤 버리기 = Filter + RecordIsTombstone
+- (D16 아침) DLQ도 평범한 토픽 → 내부 토픽처럼 RF 기본 3 (단일 브로커면 실패). errors.log.enable은 불량 일지일 뿐
+- (D16 아침) EOS 소스 롤링 = 결재 방식 바꾸기: 전원 교육(preparing) → 전원 적용(enabled)
