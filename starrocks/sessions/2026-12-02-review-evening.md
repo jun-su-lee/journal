@@ -41,3 +41,5 @@ S11 CDC·Kafka 생태계 연결 — Kafka Connect 커넥터 vs Routine Load vs F
 - https://docs.starrocks.io/docs/introduction/Architecture/
 
 ## 결과
+
+- 미참여(12-03 아침 확인). 문제는 12-03 저녁 복습에 합침.

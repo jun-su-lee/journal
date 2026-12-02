@@ -305,6 +305,24 @@
       "graded": true,
       "note": "S10 완료. 문서 조회 성공. 변형 2/2",
       "file": "starrocks/sessions/2026-12-02-s10-morning.md"
+    },
+    {
+      "date": "2026-12-02",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 문제는 12-03 저녁 복습에 합침",
+      "file": "starrocks/sessions/2026-12-02-review-evening.md"
+    },
+    {
+      "date": "2026-12-03",
+      "unit": "S11",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "진행 전. 문서 조회 성공(loading 섹션). table_design llms.txt는 승인 미응답 실패",
+      "file": "starrocks/sessions/2026-12-03-s11-morning.md"
     }
   ],
   "topics": {
@@ -403,5 +421,5 @@
     "(사용자 요청 2026-12-01) 점심 회차 폐지 — 예약은 아침 08:47·저녁 19:47만. 점심 실습은 하지 않고, 아침 설명에 짧은 SQL 예시·함정 1줄로 흡수, 시나리오 판단 문제는 저녁 복습에 섞는다."
   ],
   "curriculum_version": "2026-12-02 재설계: 32단원(S10 이후 번호 변경, 최종 단원 S32). curriculum.md가 기준. 예약 작업 프롬프트의 S1–S30 목록보다 curriculum.md를 따른다.",
-  "pending_audit": "Table design, Data source, Deployment, Best practices 섹션은 문서 목차 대조 못 함(섹션 llms.txt URL client_error). 회차 준비 때 llms.txt에서 실제 링크를 찾아 대조 → 빠진 항목을 curriculum.md에 추가, S1–S6 범위면 점심·저녁에 보충."
+  "pending_audit": "Table design, Data source, Deployment, Best practices 섹션 대조 못 함. 루트 llms.txt는 섹션 인덱스 링크만 주고, docs/table_design/llms.txt 등은 직접 입력 URL이라 승인 창 응답이 필요(12-03 미응답 실패). Loading 섹션은 12-03 재대조 완료."
 }
