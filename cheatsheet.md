@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D17, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D18, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -254,6 +254,26 @@
 - 오프셋은 원본≠대상 → offset-syncs(원본) → checkpoints(대상) → (옵션) sync.group.offsets / 수동은 RemoteClusterUtils.translateOffsets(). 번역은 근사치 → 페일오버 시 중복 가능(유실 X)
 - 지표: replication-latency-ms, record-count, checkpoint-latency-ms. EOS 복제 3.5+ dedicated 모드(exactly.once.source.support)
 - 대안: Confluent Replicator(Connect 상용) / **Cluster Linking(브로커 내장, 오프셋·이름 보존)** / MSK Replicator
+
+## 보안 — 암호화·인증·인가 (D18)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| security.protocol (클라이언트) | PLAINTEXT | SSL / SASL_PLAINTEXT / SASL_SSL |
+| listener.security.protocol.map (브로커) | PLAINTEXT:PLAINTEXT,SSL:SSL,SASL_PLAINTEXT:SASL_PLAINTEXT,SASL_SSL:SASL_SSL | 리스너 이름 → 프로토콜 |
+| ssl.endpoint.identification.algorithm | https | 호스트 이름 검증. 빈 값 = 끔(위험) |
+| ssl.client.auth (브로커) | none | requested / required(mTLS) |
+| ssl.keystore.type / ssl.protocol | JKS / TLSv1.3 | keystore=내 인증서, truststore=믿는 CA |
+| sasl.mechanism (클라이언트) | GSSAPI | PLAIN / SCRAM-SHA-256·512 / OAUTHBEARER |
+| sasl.enabled.mechanisms (브로커) | GSSAPI | 리스너별 지정 가능 |
+| sasl.jaas.config | null | 예: ScramLoginModule required username=.. password=..; |
+| authorizer.class.name | "" (인가 없음) | KRaft: org.apache.kafka.metadata.authorizer.StandardAuthorizer |
+| allow.everyone.if.no.acl.found | false | ACL 없으면 거부 |
+| super.users | - | User:admin;User:broker — ACL 무시 |
+| connections.max.reauth.ms | 0 | 0 = 재인증 안 함 |
+| delegation.token.expiry.time.ms / max.lifetime.ms | 1일 / 7일 | 토큰 인증은 SCRAM으로 |
+- ACL: Deny > Allow. 프로듀서 Topic WRITE(+트랜잭션이면 TransactionalId WRITE), 컨슈머 Topic READ + Group READ. READ/WRITE는 DESCRIBE 포함. `kafka-acls --add --allow-principal User:a --consumer --topic t --group g`
+- SCRAM 사용자 추가(재시작 X): `kafka-configs --alter --add-config 'SCRAM-SHA-512=[password=..]' --entity-type users --entity-name alice`
+- TLS는 zero-copy(sendfile) 불가 → CPU↑. MSK 포트: 9092 평문 / 9094 TLS / 9096 SCRAM / 9098 IAM
 
 ## 외우기
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)

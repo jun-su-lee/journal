@@ -929,6 +929,23 @@
       "config_drill": "1.5/3",
       "incomplete": [],
       "note": "다시 쉽게 0회, 질문 0개. Q3 주관식 부분(접두사 이유 누락·정책 이름 DefaultPartitionPolicy) → 변형 Q3' 정답"
+    },
+    {
+      "date": "2026-12-03",
+      "day": 17,
+      "slot": "evening",
+      "topics": [
+        "review-d17-mm2",
+        "review-d16-connect-part2",
+        "review-d14-eos-part2",
+        "review-d10-internals-part2",
+        "review-d3-producer"
+      ],
+      "file": "sessions/2026-12-03-evening.md",
+      "graded": false,
+      "incomplete": [
+        "all (미참여 → D18 아침 시작에 3줄 압축, 복습 문항은 D18 저녁에 재출제)"
+      ]
     }
   ],
   "topics": {
@@ -2846,6 +2863,78 @@
       "learned": "2026-12-03",
       "stage": 0,
       "next_due": "2026-12-03",
+      "history": []
+    },
+    "security.protocol": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "listener.security.protocol.map": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "ssl.client.auth": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "ssl.endpoint.identification.algorithm": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "sasl.mechanism": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "sasl.enabled.mechanisms": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "sasl.jaas.config": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "authorizer.class.name": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "allow.everyone.if.no.acl.found": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "super.users": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "connections.max.reauth.ms": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": []
+    },
+    "delegation.token.max.lifetime.ms": {
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
       "history": []
     }
   },
