@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D16, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D17, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -233,6 +233,28 @@
 - 개발 API: Connector.taskConfigs(maxTasks) / SourceTask.poll() → SourceRecord / SinkTask.put() · flush() · preCommit()
 - EOS 소스 = 레코드 전송 + 소스 오프셋을 한 트랜잭션으로. 읽는 쪽 read_committed. 싱크 EOS는 커넥터 구현(멱등 쓰기 등). Streams processing.guarantee와 별개
 
+## MirrorMaker 2 — 클러스터 간 미러링 (D17)
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| replication.policy.class | **DefaultReplicationPolicy** | 원격 토픽 = `소스별칭.토픽` (출처 표시·루프 방지). IdentityReplicationPolicy = 이름 유지(마이그레이션용, 양방향 금지) |
+| replication.policy.separator | **.** | `seoul.orders` |
+| replication.factor (MM2 원격 토픽) | **2** | 원본 RF 안 따라감 → 운영은 3 |
+| checkpoints/heartbeats/offset-syncs .topic.replication.factor | **3** | 내부 토픽 |
+| sync.topic.configs.enabled / sync.topic.acls.enabled | **true / true** | ACL은 WRITE 복제 안 함 |
+| refresh.topics.interval.seconds / refresh.groups.interval.seconds | **600 / 600** | 새 토픽·그룹 탐색 10분 |
+| emit.checkpoints.enabled / emit.checkpoints.interval.seconds | **true / 60** | `<source>.checkpoints.internal` (대상 클러스터) |
+| sync.group.offsets.enabled / .interval.seconds | **false / 60** | true면 번역 오프셋을 대상 `__consumer_offsets`에 직접 씀(그룹 비활성일 때만) |
+| offset-syncs.topic.location | **source** | `mm2-offset-syncs.<target>.internal` |
+| emit.heartbeats.interval.seconds | **1** | `heartbeats` 토픽 |
+| groups.exclude | console-consumer-.*, connect-.*, __.* | topics 기본 `.*` |
+
+- 패턴: Hub-and-Spoke(지역→중앙) / Active-Standby / Active-Active(루프·충돌 주의) / Stretch(클러스터 1개, 미러링 아님). 미러링은 **대상 쪽**에서 실행(원격 consume은 안전)
+- MM2 = Connect 위 커넥터 3개: MirrorSourceConnector(데이터·설정·ACL) / MirrorCheckpointConnector(오프셋 번역) / MirrorHeartbeatConnector. 실행: `connect-mirror-maker.sh mm2.properties`(dedicated) 또는 분산 Connect에 REST 등록. `clusters = a, b`, `a->b.enabled = true`, `a->b.topics = ...`
+- MM1은 Kafka 4.0에서 제거
+- 오프셋은 원본≠대상 → offset-syncs(원본) → checkpoints(대상) → (옵션) sync.group.offsets / 수동은 RemoteClusterUtils.translateOffsets(). 번역은 근사치 → 페일오버 시 중복 가능(유실 X)
+- 지표: replication-latency-ms, record-count, checkpoint-latency-ms. EOS 복제 3.5+ dedicated 모드(exactly.once.source.support)
+- 대안: Confluent Replicator(Connect 상용) / **Cluster Linking(브로커 내장, 오프셋·이름 보존)** / MSK Replicator
+
 ## 외우기
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)
 - describe 필터 신호등: 🟡`--under-replicated-partitions`(ISR<Replicas) 🟠`--under-min-isr-partitions` 🔴`--unavailable-partitions`(리더 없음)
@@ -311,3 +333,7 @@
 - (D16 저녁) transactional.id 규칙: 동시에 살아 있는 인스턴스끼리는 다르게, 같은 자리를 이어받는 재시작은 같게 → K8s StatefulSet 파드 이름(-0,-1,-2) 사용. 재등록마다 epoch+1 → 옛 epoch 좀비 ProducerFencedException
 - (D16 저녁) Connector 인스턴스(팀장 1명, taskConfigs로 일 나눔, 데이터 안 옮김) ≠ Task(직원 N명, poll/put). status에 connector와 tasks가 따로, tasks/{id}/restart 가능
 - (D16 저녁) at-most-once를 일부러 쓰는 곳: 중복이 유실보다 나쁠 때(푸시·SMS), 금방 상하는 데이터(위치·시세). 실수형: auto commit + 다른 스레드 비동기 처리
+- MM2 오프셋: "기록은 켜져 있고(emit.checkpoints true), 써 주기는 꺼져 있다(sync.group.offsets false)"
+- 원격 토픽 이름 = 지점 사본 도장(`seoul.orders`) → 도장 있으면 고향으로 안 돌려보냄(루프 방지). 정책 이름은 Replication(복제)Policy
+- 세션 타임아웃 구분 = 누가 누구를 감시하나: broker.session.timeout.ms(브로커→컨트롤러 9초) vs group.consumer.session.timeout.ms(컨슈머→코디네이터 45초, group.+consumer.+원래 이름)
+- "per partition"이면 이름에도 partition: max.partition.fetch.bytes(1MB)

@@ -909,6 +909,26 @@
       "score_with_variants": "13/17",
       "config_drill": "1/3",
       "incomplete": []
+    },
+    {
+      "date": "2026-12-03",
+      "day": 17,
+      "slot": "morning",
+      "topics": [
+        "mirroring-use-cases-architectures",
+        "mm2-structure-connectors",
+        "mm2-topic-naming-replication-policy",
+        "mm2-config-acl-sync-filters",
+        "mm2-offset-translation-checkpoints",
+        "mm2-heartbeats-monitoring-alternatives"
+      ],
+      "file": "sessions/2026-12-03-morning.md",
+      "graded": true,
+      "score": "5.5/6",
+      "score_with_variants": "6.5/7",
+      "config_drill": "1.5/3",
+      "incomplete": [],
+      "note": "다시 쉽게 0회, 질문 0개. Q3 주관식 부분(접두사 이유 누락·정책 이름 DefaultPartitionPolicy) → 변형 Q3' 정답"
     }
   ],
   "topics": {
@@ -1573,6 +1593,30 @@
       "reviews_done": [
         "2026-12-02"
       ]
+    },
+    "mirroring-use-cases-architectures": {
+      "learned": "2026-12-03",
+      "reviews_done": []
+    },
+    "mm2-structure-connectors": {
+      "learned": "2026-12-03",
+      "reviews_done": []
+    },
+    "mm2-topic-naming-replication-policy": {
+      "learned": "2026-12-03",
+      "reviews_done": []
+    },
+    "mm2-config-acl-sync-filters": {
+      "learned": "2026-12-03",
+      "reviews_done": []
+    },
+    "mm2-offset-translation-checkpoints": {
+      "learned": "2026-12-03",
+      "reviews_done": []
+    },
+    "mm2-heartbeats-monitoring-alternatives": {
+      "learned": "2026-12-03",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -1790,13 +1834,13 @@
       "topic": "kip848-session-timeout-default",
       "source": "2026-12-01-evening 카드 C3",
       "curriculum_day": 7,
-      "note": "group.consumer.session.timeout.ms 의미 ✅, 기본값 5분으로 오답(정답 45초; 5분은 max.poll.interval.ms). 요령: 사망 판정은 옛·새 프로토콜 모두 45초, 새 방식 하트비트만 5초 / D16 아침 카드 기본값 45초 ✅, 이름을 session.timeout.ms(클라이언트·classic)로 써서 🔺 — 요령: 브로커로 이사하며 group.consumer. 접두사 / D16 저녁 카드 group.session.timeout.ms(consumer 누락)·45초 ✅ 🔺 → group.+consumer.+원래 이름 요령 → 유지"
+      "note": "group.consumer.session.timeout.ms 의미 ✅, 기본값 5분으로 오답(정답 45초; 5분은 max.poll.interval.ms). 요령: 사망 판정은 옛·새 프로토콜 모두 45초, 새 방식 하트비트만 5초 / D16 아침 카드 기본값 45초 ✅, 이름을 session.timeout.ms(클라이언트·classic)로 써서 🔺 — 요령: 브로커로 이사하며 group.consumer. 접두사 / D16 저녁 카드 group.session.timeout.ms(consumer 누락)·45초 ✅ 🔺 → group.+consumer.+원래 이름 요령 → 유지 / D17 아침 카드: 이름을 broker.session.timeout.ms(KRaft 9초 설정)로 ❌, 45초는 정답 — 누가 누구를 감시하나로 구분"
     },
     {
       "topic": "fetch-bytes-partition-vs-total",
       "source": "2026-12-02-morning 설정 카드 C2·C3",
       "curriculum_day": 7,
-      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지"
+      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅"
     },
     {
       "topic": "smt-filter-predicate-pair",
@@ -1827,6 +1871,12 @@
       "source": "2026-11-21-evening Q11",
       "curriculum_day": 2,
       "note": "advertisement.servers로 답(부분) — bootstrap.servers와 섞임 / D9 저녁 Q11 ✅(연속 1회) / D16 저녁 Q12 객관식 ✅였으나 직후 사용자가 이름을 'advertisement.listener.address'로 적음 → 이름 미정착, 졸업 취소. 요령: advertis**ed** + listener**s**, 2단어·주소는 값(PLAINTEXT://host:9092)에"
+    },
+    {
+      "topic": "mm2-remote-topic-prefix-why",
+      "source": "2026-12-03-morning Q3",
+      "curriculum_day": 21,
+      "note": "원격 토픽 이름 us-west.clicks 정답, 접두사 이유(출처 표시·양방향 루프 방지) 누락, 정책 이름 DefaultPartitionPolicy로 씀(정확: DefaultReplicationPolicy) → 변형 Q3'(Identity+active-active=루프) ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1842,9 +1892,10 @@
       "ch7 (신뢰성 1부 D11, 2부는 D12 미참여 → D13 아침 압축)",
       "ch8 (정확히 한 번 1부 D13, 2부 D14 아침: 코디네이터·2단계 커밋·성능·KIP-447/890·Streams EOS)",
       "ch9 1부 (D15 아침: 파이프라인 고려사항, Worker·Connector·Task, standalone/distributed·내부 토픽, Converter, REST API)",
-      "ch9 2부 (D16 아침: SMT·Predicate/Filter, 에러 처리·DLQ, 오프셋 관리 REST·개발 API, EOS 소스 KIP-618)"
+      "ch9 2부 (D16 아침: SMT·Predicate/Filter, 에러 처리·DLQ, 오프셋 관리 REST·개발 API, EOS 소스 KIP-618)",
+      "ch10 (D17 아침: 미러링 아키텍처, MM2 구조·ReplicationPolicy·동기화·오프셋 변환·하트비트·대안)"
     ],
-    "next": "D17 아침: 10장 MirrorMaker 2(클러스터 간 미러링: active-passive/active-active, 토픽 이름 접두사, 오프셋 변환·체크포인트) → 이후 11장 보안(SSL·SASL·ACL)"
+    "next": "D17 저녁 복습 → D18 아침: 11장 보안(SSL/TLS 암호화·인증, SASL: PLAIN·SCRAM·GSSAPI·OAUTHBEARER, ACL·kafka-acls, 위임 토큰, 감사) → 이후 12장 운영"
   },
   "config_cards": {
     "num.partitions": {
@@ -2264,7 +2315,7 @@
       ]
     },
     "group.consumer.session.timeout.ms": {
-      "learned": "2026-12-02",
+      "learned": "2026-12-03",
       "stage": 0,
       "next_due": "2026-12-03",
       "history": [
@@ -2282,6 +2333,11 @@
           "date": "2026-12-02",
           "slot": "evening",
           "result": "🔺"
+        },
+        {
+          "date": "2026-12-03",
+          "slot": "morning",
+          "result": "❌"
         }
       ]
     },
@@ -2371,7 +2427,7 @@
       ]
     },
     "max.partition.fetch.bytes": {
-      "learned": "2026-12-02",
+      "learned": "2026-12-03",
       "stage": 0,
       "next_due": "2026-12-03",
       "history": [
@@ -2384,12 +2440,17 @@
           "date": "2026-12-02",
           "slot": "evening",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-03",
+          "slot": "morning",
+          "result": "🔺"
         }
       ]
     },
     "fetch.max.bytes": {
       "learned": "2026-12-02",
-      "stage": 0,
+      "stage": 1,
       "next_due": "2026-12-03",
       "history": [
         {
@@ -2401,6 +2462,11 @@
           "date": "2026-12-02",
           "slot": "evening",
           "result": "🔺"
+        },
+        {
+          "date": "2026-12-03",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
@@ -2720,6 +2786,66 @@
       "learned": "2026-12-02",
       "stage": 0,
       "next_due": "2026-12-02",
+      "history": []
+    },
+    "replication.policy.class": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
+      "history": []
+    },
+    "replication.policy.separator": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
+      "history": []
+    },
+    "replication.factor (MM2)": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
+      "history": []
+    },
+    "sync.topic.configs.enabled": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
+      "history": []
+    },
+    "sync.topic.acls.enabled": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
+      "history": []
+    },
+    "refresh.topics.interval.seconds": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
+      "history": []
+    },
+    "emit.checkpoints.interval.seconds": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
+      "history": []
+    },
+    "sync.group.offsets.enabled": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
+      "history": []
+    },
+    "emit.heartbeats.interval.seconds": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
+      "history": []
+    },
+    "offset-syncs.topic.location": {
+      "learned": "2026-12-03",
+      "stage": 0,
+      "next_due": "2026-12-03",
       "history": []
     }
   },
