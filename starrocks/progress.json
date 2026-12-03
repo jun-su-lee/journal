@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S11",
+  "next_unit": "S12",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -319,9 +319,9 @@
       "date": "2026-12-03",
       "unit": "S11",
       "slot": "morning",
-      "score": null,
-      "graded": false,
-      "note": "진행 전. 문서 조회 성공(loading 섹션). table_design llms.txt는 승인 미응답 실패",
+      "score": "3.5/5",
+      "graded": true,
+      "note": "S11 완료(Flink 멀티 테이블 트랜잭션은 사용자 요청으로 생략). 문서 조회 성공 + sitemap으로 4개 섹션 목차 대조 완료",
       "file": "starrocks/sessions/2026-12-03-s11-morning.md"
     }
   ],
@@ -390,6 +390,10 @@
     "S10-pk-cdc-transform": {
       "learned": "2026-12-02",
       "reviews_done": []
+    },
+    "S11-cdc-ecosystem-sql-transaction": {
+      "learned": "2026-12-03",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -398,7 +402,9 @@
     "Pipe 장점: 파일명+digest 추적(중복 방지·자동 감지) + 실패 파일만 RETRY FILE. '모아서 커밋해 버전 적다'는 오해(Pipe는 여러 트랜잭션으로 쪼갬) — 12-01 아침 Q2 🔺",
     "적재 도구 선택 시 트레이드오프 말하기: Flink=클러스터 운영·checkpoint 지연, Routine Load=변환 제한 — 12-01 아침 Q5 🔺",
     "partial update 모드: 기본 row, column은 partial_update_mode=column(대량 행의 몇 컬럼), Routine Load는 row만 — 12-02 아침 Q3 ❌, 변형 ✅",
-    "merge_condition 제약: DELETE엔 조건 미적용(오래된 delete도 그대로 삭제), 조건 컬럼은 비-PK·배치당 하나, 비교는 ≥ — 12-02 아침 Q5 ❌(모름), 변형 ✅"
+    "merge_condition 제약: DELETE엔 조건 미적용(오래된 delete도 그대로 삭제), 조건 컬럼은 비-PK·배치당 하나, 비교는 ≥ — 12-02 아침 Q5 ❌(모름), 변형 ✅",
+    "Kafka connector 전달 보장 = at-least-once(Stream Load 커밋 후 offset 커밋 전 장애 → 중복), Routine Load는 exactly-once — 12-03 아침 Q1 ❌(모름), 변형 ✅",
+    "SQL Transaction: read-your-writes 없음 → 같은 트랜잭션에서 앞서 쓴 테이블을 읽으면 '에러'(옛값으로 조용히 계산 X) — 12-03 아침 Q6 🔺"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -407,7 +413,8 @@
     "정정 이력(11-25): PK 테이블 정렬 키는 v3.0+ PK와 분리, ALTER TABLE ... ORDER BY로 변경 가능(PK 자체는 불가)",
     "Stream Load --location-trusted: 11-25 저녁·11-27 아침 연속 정답으로 weak 해제(이유=curl이 리다이렉트된 다른 호스트엔 인증 정보를 안 보냄, StarRocks 문서엔 이유 설명 없음)",
     "11-27 저녁 해제: partition_live_number·ZoneMap 흩어짐(연속 2회 정답, 둘 다 객관식이라 주관식 한 번 확인하면 좋음)",
-    "Routine Load 커밋 조건 정정: max_routine_load_batch_size/routine_load_task_consume_second, max_batch_rows는 오류 검출 윈도우 — 11-29 정정 사항, 복습 때 확인"
+    "Routine Load 커밋 조건 정정: max_routine_load_batch_size/routine_load_task_consume_second, max_batch_rows는 오류 검출 윈도우 — 11-29 정정 사항, 복습 때 확인",
+    "Flink 멀티 테이블 트랜잭션은 사용자 요청으로 생략(12-03, Flink 잘 모름). Flink 관련은 짧게, 깊이 묻지 않기"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
@@ -416,7 +423,8 @@
     "사용자가 '공식 문서 확인'을 요구함 — 문서 미조회 상태로 단정하지 말고 조회 성공 여부를 밝힌다. 문서 조회 시 승인 창 응답 필요(자동 승인 안내함)",
     "문서 조회는 llms.txt → docs/loading/llms.txt 등 섹션 인덱스에 나온 URL로(추측 경로는 client_error). 사용자: 예약 작업 자동 승인 켰는데 승인 창이 또 뜨는 것에 불만(11-30)",
     "로드맵은 공식 문서 기능 전체를 대조해 빠짐없이(SQL 레퍼런스 문법 제외). 12-02 '전체를 훑는 거 아니었음?' 지적 후 재설계",
-    "12-03: 사용자가 '공식 문서 다시 불러와' 요청 → 섹션 llms.txt 링크가 깨져 있어 sitemap.xml로 목차 대조. 앞으로 목차 확인은 https://docs.starrocks.io/sitemap.xml"
+    "12-03: 사용자가 '공식 문서 다시 불러와' 요청 → 섹션 llms.txt 링크가 깨져 있어 sitemap.xml로 목차 대조. 앞으로 목차 확인은 https://docs.starrocks.io/sitemap.xml",
+    "Flink는 잘 모름 → Flink 깊은 내용은 넘어가길 원함(12-03)"
   ],
   "tutor_rules": [
     "(사용자 요청 2026-12-01) 점심 회차 폐지 — 예약은 아침 08:47·저녁 19:47만. 점심 실습은 하지 않고, 아침 설명에 짧은 SQL 예시·함정 1줄로 흡수, 시나리오 판단 문제는 저녁 복습에 섞는다."
