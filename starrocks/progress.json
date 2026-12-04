@@ -323,6 +323,33 @@
       "graded": true,
       "note": "S11 완료(Flink 멀티 테이블 트랜잭션은 사용자 요청으로 생략). 문서 조회 성공 + sitemap으로 4개 섹션 목차 대조 완료",
       "file": "starrocks/sessions/2026-12-03-s11-morning.md"
+    },
+    {
+      "date": "2026-12-03",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 문제는 12-04 저녁으로",
+      "file": "starrocks/sessions/2026-12-03-review-evening.md"
+    },
+    {
+      "date": "2026-12-04",
+      "unit": "S12",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "note": "미참여. 문서 조회 실패(아침). next_unit S12 유지, 12-05 아침 재시도",
+      "file": "starrocks/sessions/2026-12-04-s12-morning.md"
+    },
+    {
+      "date": "2026-12-04",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "note": "진행 전. S12 압축+S11·S9·S7·weak. 문서 조회 성공(S12 범위 6페이지)",
+      "file": "starrocks/sessions/2026-12-04-review-evening.md"
     }
   ],
   "topics": {
