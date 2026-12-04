@@ -67,6 +67,18 @@ nav:
   - StarRocks:
       - 개요: starrocks/index.md
       - 학습자료: starrocks/lessons/index.md
+      - 개념 노트:
+          - S1 개요와 아키텍처: starrocks/notes/s01-architecture.md
+          - S2 배포: starrocks/notes/s02-deployment.md
+          - S3 테이블 타입: starrocks/notes/s03-table-types.md
+          - S4 파티션·버킷·정렬 키: starrocks/notes/s04-partition-bucket-sortkey.md
+          - S5 데이터 타입·인덱스: starrocks/notes/s05-types-indexes.md
+          - S6 테이블 설계 종합: starrocks/notes/s06-table-design.md
+          - S7 적재·Stream Load: starrocks/notes/s07-loading.md
+          - S8 Routine Load: starrocks/notes/s08-routine-load.md
+          - S9 Broker Load·Pipe·커넥터: starrocks/notes/s09-broker-pipe-connectors.md
+          - S10 PK 테이블 CDC: starrocks/notes/s10-pk-cdc-transform.md
+          - S11 CDC 생태계·트랜잭션: starrocks/notes/s11-cdc-ecosystem-transaction.md
       - 복습 일정: starrocks/review.md
       - 약점: starrocks/weak-points.md
       - 커리큘럼: starrocks/curriculum.md

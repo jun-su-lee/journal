@@ -360,6 +360,16 @@
       "lesson_done": null,
       "note": "새 방식 첫 복습(사용자 요청 00:59). S1~S11 전 단원 밀린 복습",
       "file": "starrocks/sessions/2026-12-05-review-bonus.md"
+    },
+    {
+      "date": "2026-12-05",
+      "unit": "S12",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "새 방식 첫 학습자료(S12). 밀린 복습 0(새벽 보너스에서 전 단원 복습) → weak 복습 6 + 자료 문제 7. 문서: 섹션 llms.txt WebFetch는 승인 대기로 실패, WebSearch 결과 URL로 JSON·Pulsar·Spark Load·feature support 조회 성공. starrocks/notes/ S1~S11 노트 처음 생성",
+      "file": "starrocks/sessions/2026-12-05-s12-morning.md"
     }
   ],
   "topics": {
@@ -491,5 +501,13 @@
     "Vector index",
     "Inverted index(GIN) 재확인",
     "Best practices: 파티셔닝·버킷팅·PK 테이블"
-  ]
+  ],
+  "pending_lesson": {
+    "file": "starrocks/lessons/S12-unload-strict-json.md",
+    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S12-unload-strict-json/",
+    "unit": "S12",
+    "created": "2026-12-05",
+    "questions": 7,
+    "answered": []
+  }
 }
