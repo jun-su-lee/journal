@@ -2,7 +2,8 @@
 """학습 기록을 MkDocs 사이트 소스(build/docs)로 만든다.
 
 - notes/kafka/*.md, cheatsheet.md, curriculum.md, sessions/ 를 복사
-- progress.json으로 홈(진도), 복습 일정, 약점 페이지를 생성
+- 홈(index.md)은 Kafka·StarRocks 개요, kafka.md는 Kafka 진도 대시보드
+- progress.json으로 복습 일정, 약점 페이지를 생성
 - starrocks/ 는 읽기만 해서 별도 섹션으로 복사
 
 사용: python3 scripts/build_site.py && mkdocs build
@@ -202,6 +203,53 @@ def home(p: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def ratio_sum(sessions: list) -> tuple[float, float]:
+    got = tot = 0.0
+    for s in sessions:
+        m = re.match(r"([\d.]+)/([\d.]+)", str(s.get("score") or "")) if s.get("graded") else None
+        if m:
+            got, tot = got + float(m[1]), tot + float(m[2])
+    return got, tot
+
+
+def due_today(p: dict) -> int:
+    return sum(1 for v in p.get("topics", {}).values() for _, _, st in schedule(v) if st == "today")
+
+
+def overview(kp: dict, sp: dict | None) -> str:
+    """사이트 홈: Kafka·StarRocks 두 과목 요약"""
+    kday = (TODAY - d(kp["start_date"])).days + 1
+    kg, kt = ratio_sum(kp["sessions"])
+    out = ["# Owl의 학습 노트", "",
+           "Kafka(CCDAK 준비)와 StarRocks를 병행해서 배우는 개념 노트와 회차 기록이에요.", "",
+           '<div class="grid cards" markdown>', "",
+           "-   :material-apache-kafka: **Kafka (CCDAK)**\n\n    ---\n\n"
+           f"    Day {min(kday, 30)} / 30 · 시험 준비 {max(0, 30 - kday)}일 남음\n\n"
+           f"    누적 정답률 {kg:g}/{kt:g} ({(kg / kt * 100 if kt else 0):.0f}%) · 오늘 복습 {due_today(kp)}개 · 약점 {len(kp.get('weak_points', []))}개\n\n"
+           "    [Kafka 홈](kafka.md) · [개념 노트](notes/kafka/01-kafka-basics.md) · [복습 일정](review.md)\n"]
+    if sp:
+        cur = (ROOT / "starrocks" / "curriculum.md")
+        nums = [int(x) for x in re.findall(r"^\|\s*\**S(?:\d+[–-]S)?(\d+)", cur.read_text(), re.M)] if cur.exists() else []
+        units = max(nums, default=0)  # 마지막 단원 번호(S29–S31 같은 범위 행 포함)
+        sg, st = ratio_sum(sp["sessions"])
+        out.append("-   :material-database: **StarRocks**\n\n    ---\n\n"
+                   f"    다음 단원 {sp.get('next_unit', '-')} / S{units} · {sp['start_date']} 시작\n\n"
+                   f"    누적 정답률 {sg:g}/{st:g} ({(sg / st * 100 if st else 0):.0f}%) · 오늘 복습 {due_today(sp)}개 · 약점 {len(sp.get('weak_points', []))}개\n\n"
+                   "    [StarRocks 홈](starrocks/index.md) · [커리큘럼](starrocks/curriculum.md) · [복습 일정](starrocks/review.md)\n")
+    out += ["", "</div>", "", "## 최근 회차", "", "| 날짜 | 과목 | 회차 | 점수 |", "|---|---|---|---|"]
+    rows = [(s, "Kafka", f"sessions/{Path(s['file']).name}") for s in kp["sessions"]]
+    if sp:
+        rows += [(s, "StarRocks", f"starrocks/sessions/{Path(s['file']).name}") for s in sp["sessions"]]
+    order = {"morning": 0, "bonus": 1, "lunch": 2, "evening": 3}
+    for s, subj, href in sorted(rows, key=lambda x: (x[0]["date"], order.get(x[0].get("slot", ""), 1)), reverse=True)[:8]:
+        slot = SLOT_KO.get(s.get("slot", ""), s.get("slot", ""))
+        unit = "복습" if s.get("unit") == "review" else s.get("unit", "")
+        label = f"D{s['day']} {slot}" if "day" in s else (slot if unit == slot else f"{unit} {slot}".strip())
+        score = s.get("score") or ("미참여" if s.get("graded") is False else "-")
+        out.append(f"| {s['date'][5:]} | {subj} | [{label}]({href}) | {score} |")
+    return "\n".join(out) + "\n"
+
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -213,12 +261,13 @@ def main() -> None:
     for f in ("cheatsheet.md", "curriculum.md"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
-    (OUT / "index.md").write_text(home(p))
+    (OUT / "kafka.md").write_text(home(p))
     (OUT / "review.md").write_text(review_page(p, "복습 일정", "notes/kafka/"))
     (OUT / "weak-points.md").write_text(weak_page(p, "약점 노트"))
     (OUT / "sessions" / "index.md").write_text(sessions_index(p, "sessions/", "회차 기록"))
 
     sr = ROOT / "starrocks"
+    sp = None
     if (sr / "progress.json").exists():
         sp = json.loads((sr / "progress.json").read_text())
         dst = OUT / "starrocks"
@@ -233,6 +282,7 @@ def main() -> None:
         (dst / "review.md").write_text(review_page(sp, "StarRocks 복습 일정", "", plain))
         (dst / "weak-points.md").write_text(weak_page(sp, "StarRocks 약점"))
         (dst / "sessions" / "index.md").write_text(sessions_index(sp, "", "StarRocks 회차 기록"))
+    (OUT / "index.md").write_text(overview(p, sp if (sr / "progress.json").exists() else None))
     print(f"built {OUT} (today={TODAY})")
 
 

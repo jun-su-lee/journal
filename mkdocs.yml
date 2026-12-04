@@ -1,5 +1,5 @@
 site_name: Owl의 학습 노트
-site_description: CCDAK(Kafka) · StarRocks 개념 노트와 복습 기록
+site_description: Kafka(CCDAK) · StarRocks 개념 노트와 복습 기록
 docs_dir: build/docs
 site_dir: build/site
 theme:
@@ -42,27 +42,28 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 nav:
   - 홈: index.md
-  - 개념 노트:
-      - 1장 카프카 기본: notes/kafka/01-kafka-basics.md
-      - 2장 브로커·토픽·KRaft: notes/kafka/02-broker-topic-kraft.md
-      - 3장 프로듀서: notes/kafka/03-producer.md
-      - 4장 컨슈머: notes/kafka/04-consumer.md
-      - 5장 AdminClient: notes/kafka/05-admin-client.md
-      - 6장 내부 메커니즘: notes/kafka/06-internals.md
-      - 7장 신뢰성: notes/kafka/07-reliability.md
-      - 8장 정확히 한 번: notes/kafka/08-exactly-once.md
-      - 9장 Kafka Connect: notes/kafka/09-connect.md
-      - 10장 MirrorMaker 2: notes/kafka/10-mirroring.md
-      - 11장 보안: notes/kafka/11-security.md
-  - 복습 일정: review.md
-  - 약점: weak-points.md
-  - 치트시트: cheatsheet.md
-  - 회차 기록:
-      - sessions/index.md
+  - Kafka:
+      - 개요: kafka.md
+      - 개념 노트:
+          - 1장 카프카 기본: notes/kafka/01-kafka-basics.md
+          - 2장 브로커·토픽·KRaft: notes/kafka/02-broker-topic-kraft.md
+          - 3장 프로듀서: notes/kafka/03-producer.md
+          - 4장 컨슈머: notes/kafka/04-consumer.md
+          - 5장 AdminClient: notes/kafka/05-admin-client.md
+          - 6장 내부 메커니즘: notes/kafka/06-internals.md
+          - 7장 신뢰성: notes/kafka/07-reliability.md
+          - 8장 정확히 한 번: notes/kafka/08-exactly-once.md
+          - 9장 Kafka Connect: notes/kafka/09-connect.md
+          - 10장 MirrorMaker 2: notes/kafka/10-mirroring.md
+          - 11장 보안: notes/kafka/11-security.md
+      - 복습 일정: review.md
+      - 약점: weak-points.md
+      - 치트시트: cheatsheet.md
+      - 회차 기록: sessions/index.md
       - 커리큘럼: curriculum.md
   - StarRocks:
-      - starrocks/index.md
-      - starrocks/review.md
-      - starrocks/weak-points.md
-      - starrocks/curriculum.md
-      - starrocks/sessions/index.md
+      - 개요: starrocks/index.md
+      - 복습 일정: starrocks/review.md
+      - 약점: starrocks/weak-points.md
+      - 커리큘럼: starrocks/curriculum.md
+      - 회차 기록: starrocks/sessions/index.md
