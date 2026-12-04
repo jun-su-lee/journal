@@ -4,10 +4,10 @@ claude.ai 예약 작업(scheduled task) 설정을 백업해 둔 폴더예요. �
 
 | 작업 | 스케줄 (KST) | 프롬프트 |
 |---|---|---|
-| CCDAK Kafka 학습 | 매일 07:47, 18:47 (`CRON_TZ=Asia/Seoul 47 7,18 * * *`) | [ccdak.md](ccdak.md) |
+| Kafka 학습 | 매일 07:47, 18:47 (`CRON_TZ=Asia/Seoul 47 7,18 * * *`) | [kafka.md](kafka.md) |
 | StarRocks 학습 | 매일 08:47, 19:47 (`CRON_TZ=Asia/Seoul 47 8,19 * * *`) | [starrocks.md](starrocks.md) |
 
 - 백업 날짜: 2026-12-05
-- 공통 설정: 알림 push, 권한 자동 승인, 저장소 `healingpaper-owl/ccdak`
-- **저장소를 옮기면** 프롬프트 안의 `healingpaper-owl/ccdak` 주소(clone URL 포함)를 새 저장소 주소로 바꿔서 다시 만들어야 해요.
+- 공통 설정: 알림 push, 권한 자동 승인, 저장소 `jun-su-lee/journal` (2026-12-05 `healingpaper-owl/ccdak`에서 이전)
+- **저장소를 옮기면** 프롬프트 안의 `jun-su-lee/journal` 주소(clone URL 포함)를 새 저장소 주소로 바꿔서 다시 만들어야 해요.
 - 점심 회차는 폐지됐어요. 프롬프트 본문에는 13:47·14:47 점심 슬롯 설명이 남아 있지만, 실제 스케줄은 아침·저녁 두 번이에요.

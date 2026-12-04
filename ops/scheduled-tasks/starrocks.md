@@ -2,7 +2,7 @@
 
 - 스케줄: `CRON_TZ=Asia/Seoul 47 8,19 * * *` (매일 08:47, 19:47 KST)
 - 알림: push
-- 저장소: `healingpaper-owl/ccdak`의 `starrocks/` 폴더 (옮기면 본문 주소를 바꿀 것)
+- 저장소: `jun-su-lee/journal`의 `starrocks/` 폴더 (옮기면 본문 주소를 바꿀 것)
 
 ---
 
@@ -20,7 +20,7 @@
 - 마지막 단원(현재 S32, curriculum.md 기준)까지 끝나면 마무리 요약을 한 번 보내고, 이후 실행에서는 "StarRocks 학습 종료, 예약 작업을 꺼도 됨" 알림만 보낸다.
 
 ## 1. 준비
-1) 기록 위치: 저장소 healingpaper-owl/starrocks가 있으면 그곳(루트에 README.md, curriculum.md, progress.json, sessions/). 없으면 healingpaper-owl/ccdak 저장소의 `starrocks/` 폴더(현재 여기 있음). starrocks 저장소가 새로 생겼고 비어 있으면 ccdak/starrocks/ 내용을 그대로 옮겨 초기화하고 이후엔 그곳에 기록한다(ccdak 쪽엔 "moved" 안내만 남김). 접근: `git clone https://github.com/healingpaper-owl/<repo>.git`(필요하면 `gh repo clone`, `gh auth setup-git`), 또는 mcp__claude-code-remote__add_repo가 있으면 그것을 먼저. main 브랜치를 checkout하고 pull한 뒤 작업한다. ccdak 저장소의 CCDAK 파일(sessions/, progress.json 루트)은 건드리지 않는다.
+1) 기록 위치: GitHub 저장소 jun-su-lee/journal의 `starrocks/` 폴더(README.md, curriculum.md, progress.json, sessions/, notes/). 접근: `git clone https://github.com/jun-su-lee/journal.git`(필요하면 `gh repo clone jun-su-lee/journal`, `gh auth setup-git`), 또는 mcp__claude-code-remote__add_repo가 있으면 그것을 먼저. main 브랜치를 checkout하고 pull한 뒤 작업한다. 저장소 루트의 Kafka 파일(sessions/, progress.json, notes/kafka/, cheatsheet.md 등)은 건드리지 않는다(사이트 설정 mkdocs.yml의 StarRocks 메뉴와 scripts/build_site.py의 starrocks 부분은 고쳐도 된다).
 2) progress.json, curriculum.md, 최근 sessions를 읽는다.
 3) **문서 읽기**: https://docs.starrocks.io/llms.txt 와 해당 섹션 llms.txt에서 오늘 범위 페이지를 찾고, 페이지의 `.md` URL을 WebFetch로 직접 읽는다(WebFetch가 없으면 web-fetch 에이전트). 최신 안정 버전 기준으로 가르치고, 버전에 따라 다른 기능은 몇 버전부터인지 짚는다(문서에서 확인 못 하면 단정하지 않는다). 문서 문장을 길게 옮기지 말고 네 말로 설명한다. progress.json에 `pending_audit`이 있으면(문서 목차 대조 못 한 섹션), 회차 준비 때 그 섹션의 실제 목차 링크를 llms.txt에서 찾아 curriculum.md와 대조하고, 빠진 기능을 curriculum.md에 추가한 뒤 pending_audit에서 지운다. 이미 끝난 단원(S1–S9) 범위에서 빠진 게 나오면 점심·저녁 회차에 보충한다.
 4) 오늘 회차 강의 노트(개념 순서, 설명 요지, 확인 문제(객관식·주관식 표시), 정답·모범 답안·해설, 페이지별 출처 링크)를 sessions/YYYY-MM-DD-{unit}-{morning|lunch|evening}.md로 먼저 커밋·push한다(사용자가 안 들어와도 기록이 남도록). 맨 아래 "## 결과"는 비워 둔다.
@@ -45,6 +45,9 @@
 ## 4. 기록
 - 회차 종료(또는 사용자가 그만하자고 할 때) sessions 파일 "## 결과"에 문항별 유형(객관식/주관식)·정오(부분 정답 포함), 점수(부분 정답 0.5점), 재설명 요청 개념, 받은 질문, 오답, 못 끝낸 개념.
 - progress.json: sessions에 회차 추가(점수, graded). 아침이면 topics에 단원 {"learned": 날짜, "reviews_done": []} 추가, next_unit 갱신(못 끝낸 개념은 다음 아침에 이어서). 저녁이면 복습한 단원 reviews_done에 날짜. 오답·부분 정답·재설명 2회 이상 개념은 weak_points에, 복습에서 연속 2번 맞히면 제거.
+- 개념 노트(사용자 요청, 2026-12-05): starrocks/notes/에 단원별 개념 노트를 만들고 갱신한다(파일 이름 `sNN-주제.md`, 예: s01-architecture.md). 형식은 Kafka 노트(notes/kafka/*.md)와 같다: 그림으로 보기(Mermaid 다이어그램) → 개념별 한 줄 정의·비유·동작 원리·설정·기본값 표·시험 함정·실무 연결·내가 헷갈렸던 점 → 관련 노트·출처. 아침 회차가 끝나면 그 단원 노트를 만들거나 보충하고, 점심·저녁 회차에서 새로 틀린 개념은 해당 노트의 "내가 헷갈렸던 점"에 추가한다. 새 노트 파일을 만들면 mkdocs.yml nav의 StarRocks 메뉴에 `S3 단원 이름: starrocks/notes/s03-....md` 형식으로 추가한다.
+- 처음 한 번(starrocks/notes/가 없거나 비어 있으면): 지금까지 배운 S1~S12 노트를 starrocks/sessions/ 기록(강의 노트·결과)과 progress.json(weak_points 등)을 바탕으로 먼저 만들고 mkdocs.yml에 추가한 뒤, 그 회차 작업을 이어 간다.
+- 사이트 빌드 확인: 커밋 전에 `pip install mkdocs-material==9.5.49 && python3 scripts/build_site.py && mkdocs build --strict`를 실행해 사이트가 깨지지 않는지 확인한다. 실패하면 원인(깨진 링크, nav에 없는 파일 등)을 고친 뒤 커밋한다. build/는 커밋하지 않는다.
 - 커밋 "StarRocks {unit} {slot}: {주제} {점수}", main에 바로 push(PR 없음). 마지막에 점수·약점 요약 한 줄.
 - 사용자가 안 들어왔으면 graded=false로 남기고, 다음 회차 시작에 그 핵심을 압축해 먼저 가르친다(아침을 놓쳤으면 next_unit은 그대로 두고 다음 아침에 다시).
 

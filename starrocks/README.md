@@ -6,4 +6,4 @@
 - 진도: 아침 회차가 `progress.json`의 `next_unit`부터 새 단원을 가르침 (놓친 회차는 밀려서 이어감)
 - 복습: 에빙하우스 (+0, +1, +3, +7, +14, +30일)
 
-> `healingpaper-owl/starrocks` 저장소가 생기면 이 폴더 내용을 옮겨서 이어감.
+> 저장소: `jun-su-lee/journal`의 `starrocks/` 폴더 (2026-12-05 `healingpaper-owl/ccdak`에서 이전). 단원별 개념 노트는 `notes/`.

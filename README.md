@@ -1,4 +1,4 @@
-# CCDAK 학습 기록
+# Kafka 학습 노트
 
 Confluent Certified Developer for Apache Kafka(CCDAK) 준비 기록.
 

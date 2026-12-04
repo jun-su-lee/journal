@@ -179,7 +179,7 @@ def home(p: dict) -> str:
     learned_days = {(d(v["learned"]) - d(p["start_date"])).days + 1 for v in p["topics"].values()}
     today_n = sum(1 for v in p["topics"].values() for _, _, st in schedule(v) if st == "today")
     out = [
-        "# CCDAK 학습 노트", "",
+        "# Kafka 학습 노트", "",
         "『카프카 핵심 가이드』 2판 목차를 따라 Kafka 4.x 기준으로 정리한 개념 노트와 회차 기록이에요.", "",
         '<div class="grid cards" markdown>', "",
         f"-   :material-calendar-today: **Day {min(day, 30)} / 30**\n\n    ---\n\n    {p['start_date']} 시작 · 시험 준비 {max(0, 30 - day)}일 남음\n",
@@ -223,6 +223,7 @@ def main() -> None:
         sp = json.loads((sr / "progress.json").read_text())
         dst = OUT / "starrocks"
         copy_tree(sr / "sessions", dst / "sessions")
+        copy_tree(sr / "notes", dst / "notes")  # 단원별 개념 노트(있으면)
         if (sr / "curriculum.md").exists():
             shutil.copy(sr / "curriculum.md", dst / "curriculum.md")
         plain = lambda t, learned, base="": f"`{t}`"
