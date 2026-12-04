@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""학습 기록을 MkDocs 사이트 소스(build/docs)로 만든다.
+
+- notes/kafka/*.md, cheatsheet.md, curriculum.md, sessions/ 를 복사
+- progress.json으로 홈(진도), 복습 일정, 약점 페이지를 생성
+- starrocks/ 는 읽기만 해서 별도 섹션으로 복사
+
+사용: python3 scripts/build_site.py && mkdocs build
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "build" / "docs"
+KST = dt.timezone(dt.timedelta(hours=9))
+TODAY = dt.datetime.now(KST).date()
+INTERVALS = [0, 1, 3, 7, 14, 30]  # 에빙하우스 복습 간격(일)
+SLOT_KO = {"morning": "아침", "lunch": "점심", "evening": "저녁", "bonus": "보너스", "review": "복습"}
+
+CHAPTERS = [
+    ("01-kafka-basics.md", "1장 카프카 기본", [1]),
+    ("02-broker-topic-kraft.md", "2장 브로커·토픽·KRaft", [2]),
+    ("03-producer.md", "3장 프로듀서", [3, 4, 5]),
+    ("04-consumer.md", "4장 컨슈머", [6, 7]),
+    ("05-admin-client.md", "5장 AdminClient", [8]),
+    ("06-internals.md", "6장 내부 메커니즘", [9, 10]),
+    ("07-reliability.md", "7장 신뢰성", [11, 12]),
+    ("08-exactly-once.md", "8장 정확히 한 번", [13, 14]),
+    ("09-connect.md", "9장 Kafka Connect", [15, 16]),
+    ("10-mirroring.md", "10장 MirrorMaker 2", [17]),
+    ("11-security.md", "11장 보안", [18]),
+]
+
+# 주제 id → 개념 노트 (접두어 우선, 없으면 학습일로)
+PREFIX_NOTE = [
+    (("reliable-", "producer-error", "consumer-retry", "validating-"), "07-reliability.md"),
+    (("eos-", "streams-eos"), "08-exactly-once.md"),
+    (("connect-", "pipeline-"), "09-connect.md"),
+    (("mm2-", "mirroring-"), "10-mirroring.md"),
+    (("security-", "ssl-", "sasl-", "authorization-", "delegation-"), "11-security.md"),
+    (("admin-",), "05-admin-client.md"),
+    (("producer-",), "03-producer.md"),
+]
+
+
+def d(s: str) -> dt.date:
+    return dt.date.fromisoformat(s)
+
+
+def note_for(topic: str, learned: str) -> str | None:
+    for prefixes, note in PREFIX_NOTE:
+        if topic.startswith(prefixes):
+            return note
+    day = (d(learned) - d("2026-11-17")).days + 1
+    for f, _, days in CHAPTERS:
+        if day in days:
+            return f
+    return None
+
+
+def copy_tree(src: Path, dst: Path) -> None:
+    if src.exists():
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+
+
+def schedule(topic: dict) -> list[tuple[int, dt.date, str]]:
+    """각 복습 단계의 (간격, 예정일, 상태). 상태: done / missed / today / upcoming"""
+    learned = d(topic["learned"])
+    done_dates = sorted(d(x) for x in topic.get("reviews_done", []))
+    rows = []
+    for i, k in enumerate(INTERVALS):
+        due = learned + dt.timedelta(days=k)
+        nxt = learned + dt.timedelta(days=INTERVALS[i + 1]) if i + 1 < len(INTERVALS) else None
+        hit = any(due <= r and (nxt is None or r < nxt) for r in done_dates)
+        if hit:
+            st = "done"
+        elif due < TODAY:
+            st = "missed"
+        elif due == TODAY:
+            st = "today"
+        else:
+            st = "upcoming"
+        rows.append((k, due, st))
+    return rows
+
+
+def link(topic: str, learned: str, base: str = "notes/kafka/") -> str:
+    n = note_for(topic, learned)
+    return f"[{topic}]({base}{n})" if n else f"`{topic}`"
+
+
+def review_page(p: dict, title: str, note_base: str, linker=link) -> str:
+    topics = p.get("topics", {})
+    today_due, overdue, upcoming, rows = [], [], {}, []
+    for t, v in sorted(topics.items(), key=lambda kv: kv[1]["learned"]):
+        sch = schedule(v)
+        marks = []
+        for k, due, st in sch:
+            icon = {"done": "✅", "missed": "⚠️", "today": "🔔", "upcoming": "⬜"}[st]
+            marks.append(f"{icon} {due:%m-%d}")
+            if st == "today":
+                today_due.append((t, v, k))
+            elif st == "missed" and not any(s2 == "done" for _, dd, s2 in sch if dd > due):
+                overdue = [o for o in overdue if o[0] != t] + [(t, v, k, due)]  # 주제당 가장 최근 놓친 단계만
+            elif st == "upcoming" and due <= TODAY + dt.timedelta(days=14):
+                upcoming.setdefault(due, []).append((t, v, k))
+        done_n = sum(1 for _, _, s in sch if s == "done")
+        rows.append(f"| {linker(t, v['learned'], note_base)} | {v['learned'][5:]} | {done_n}/6 | " + " ".join(marks) + " |")
+
+    out = [f"# {title}", "",
+           f"기준일 **{TODAY:%Y-%m-%d} (KST)** · 복습 간격: 학습일 +0, +1, +3, +7, +14, +30일", "",
+           "✅ 복습함 · 🔔 오늘 · ⚠️ 놓침 · ⬜ 예정", ""]
+    out += ["## 🔔 오늘 복습할 주제", ""]
+    out += [f"- {linker(t, v['learned'], note_base)} (+{k}일)" for t, v, k in today_due] or ["- 없음"]
+    out += ["", "## ⚠️ 밀린 복습", "",
+            "예정일이 지났는데 복습 기록이 없는 주제예요(주제마다 가장 최근에 놓친 단계만 표시).", ""]
+    out += [f"- {linker(t, v['learned'], note_base)} — +{k}일 단계 ({due:%m-%d})" for t, v, k, due in overdue] or ["- 없음"]
+    out += ["", "## 📅 앞으로 2주", ""]
+    if upcoming:
+        out += ["| 날짜 | 주제 |", "|---|---|"]
+        for due in sorted(upcoming):
+            items = ", ".join(f"{linker(t, v['learned'], note_base)} (+{k})" for t, v, k in upcoming[due])
+            out.append(f"| {due:%m-%d} ({'월화수목금토일'[due.weekday()]}) | {items} |")
+    else:
+        out.append("- 없음")
+    out += ["", "## 전체 주제", "", "| 주제 | 학습일 | 복습 | 단계별 (+0 +1 +3 +7 +14 +30) |", "|---|---|---|---|"]
+    out += rows
+    return "\n".join(out) + "\n"
+
+
+def weak_page(p: dict, title: str) -> str:
+    out = [f"# {title}", "", f"총 **{len(p.get('weak_points', []))}개** · 규칙: {p.get('weak_points_rule', '복습에서 연속 2회 맞히면 제거')}", ""]
+    groups: dict = {}
+    for w in p.get("weak_points", []):
+        if isinstance(w, str):
+            groups.setdefault("기타", []).append((w, ""))
+            continue
+        day = w.get("curriculum_day")
+        key = next((c for f, c, days in CHAPTERS if day in days), f"D{day} 범위" if day else "기타")
+        groups.setdefault(key, []).append((w["topic"], w.get("note", "")))
+    order = [c for _, c, _ in CHAPTERS]
+    for key in sorted(groups, key=lambda k: order.index(k) if k in order else 99):
+        out += [f"## {key}", ""]
+        for topic, note in groups[key]:
+            if note:
+                short = note.split(" / ")[-1]
+                out += [f"??? warning \"{topic}\"", f"    **최근 상태**: {short}", "", f"    <details><summary>전체 이력</summary>{note}</details>", ""]
+            else:
+                out += [f"- {topic}", ""]
+    return "\n".join(out) + "\n"
+
+
+def sessions_index(p: dict, base: str, title: str) -> str:
+    out = [f"# {title}", "", "| 날짜 | 회차 | 주제 | 점수 |", "|---|---|---|---|"]
+    for s in sorted(p.get("sessions", []), key=lambda x: (x["date"], x.get("slot", "")), reverse=True):
+        f = s.get("file", "")
+        name = Path(f).name
+        slot = SLOT_KO.get(s.get("slot", ""), s.get("slot", ""))
+        day = f"D{s['day']} " if "day" in s else ""
+        topics = ", ".join(s.get("topics", []))[:90] or s.get("unit", "")
+        score = s.get("score") or ("미참여" if s.get("graded") is False else "-")
+        out.append(f"| {s['date'][5:]} | [{day}{slot}]({name}) | {topics} | {score} |")
+    return "\n".join(out) + "\n"
+
+
+def home(p: dict) -> str:
+    day = (TODAY - d(p["start_date"])).days + 1
+    graded = [s for s in p["sessions"] if s.get("graded") and s.get("score")]
+    def ratio(sc: str):
+        m = re.match(r"([\d.]+)/([\d.]+)", sc)
+        return (float(m[1]), float(m[2])) if m else (0, 0)
+    got = sum(ratio(s["score"])[0] for s in graded)
+    tot = sum(ratio(s["score"])[1] for s in graded)
+    learned_days = {(d(v["learned"]) - d(p["start_date"])).days + 1 for v in p["topics"].values()}
+    today_n = sum(1 for v in p["topics"].values() for _, _, st in schedule(v) if st == "today")
+    out = [
+        "# CCDAK 학습 노트", "",
+        "『카프카 핵심 가이드』 2판 목차를 따라 Kafka 4.x 기준으로 정리한 개념 노트와 회차 기록이에요.", "",
+        '<div class="grid cards" markdown>', "",
+        f"-   :material-calendar-today: **Day {min(day, 30)} / 30**\n\n    ---\n\n    {p['start_date']} 시작 · 시험 준비 {max(0, 30 - day)}일 남음\n",
+        f"-   :material-book-open-variant: **개념 노트 {len(CHAPTERS)}장**\n\n    ---\n\n    [노트 보기](notes/kafka/01-kafka-basics.md)\n",
+        f"-   :material-bell-ring: **오늘 복습 {today_n}개**\n\n    ---\n\n    [복습 일정](review.md)\n",
+        f"-   :material-alert: **약점 {len(p['weak_points'])}개**\n\n    ---\n\n    [약점 노트](weak-points.md)\n",
+        "", "</div>", "",
+        f"채점된 회차 누적 정답률: **{got:g}/{tot:g} ({(got / tot * 100 if tot else 0):.0f}%)**", "",
+        "## 책 진도", "", "| 장 | 학습일 | 상태 |", "|---|---|---|",
+    ]
+    for f, name, days in CHAPTERS:
+        st = "✅" if set(days) <= learned_days else ("🔶" if set(days) & learned_days else "⏳")
+        out.append(f"| [{name}](notes/kafka/{f}) | D{days[0]}" + (f"~D{days[-1]}" if len(days) > 1 else "") + f" | {st} |")
+    out += ["| 12장 운영·13장 모니터링 | D22 | ⏳ |", "| 14장 스트림 처리 (Kafka Streams) | D23~D25 | ⏳ |",
+            "| 모의고사·최종 정리 | D26~D30 | ⏳ |", "",
+            "## 최근 회차", ""]
+    for s in sorted(p["sessions"], key=lambda x: (x["date"], x.get("slot", "")), reverse=True)[:6]:
+        slot = SLOT_KO.get(s.get("slot", ""), s.get("slot", ""))
+        out.append(f"- {s['date']} D{s.get('day', '?')} {slot} — {s.get('score') or '미채점'} · [기록](sessions/{Path(s['file']).name})")
+    return "\n".join(out) + "\n"
+
+
+def main() -> None:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    p = json.loads((ROOT / "progress.json").read_text())
+
+    copy_tree(ROOT / "notes", OUT / "notes")
+    copy_tree(ROOT / "sessions", OUT / "sessions")
+    for f in ("cheatsheet.md", "curriculum.md"):
+        if (ROOT / f).exists():
+            shutil.copy(ROOT / f, OUT / f)
+    (OUT / "index.md").write_text(home(p))
+    (OUT / "review.md").write_text(review_page(p, "복습 일정", "notes/kafka/"))
+    (OUT / "weak-points.md").write_text(weak_page(p, "약점 노트"))
+    (OUT / "sessions" / "index.md").write_text(sessions_index(p, "sessions/", "회차 기록"))
+
+    sr = ROOT / "starrocks"
+    if (sr / "progress.json").exists():
+        sp = json.loads((sr / "progress.json").read_text())
+        dst = OUT / "starrocks"
+        copy_tree(sr / "sessions", dst / "sessions")
+        if (sr / "curriculum.md").exists():
+            shutil.copy(sr / "curriculum.md", dst / "curriculum.md")
+        plain = lambda t, learned, base="": f"`{t}`"
+        (dst / "index.md").write_text(
+            "# StarRocks 학습\n\n별도 예약 작업으로 진행 중인 StarRocks 학습 기록이에요(읽기 전용 사본).\n\n"
+            "- [커리큘럼](curriculum.md)\n- [복습 일정](review.md)\n- [약점](weak-points.md)\n- [회차 기록](sessions/index.md)\n")
+        (dst / "review.md").write_text(review_page(sp, "StarRocks 복습 일정", "", plain))
+        (dst / "weak-points.md").write_text(weak_page(sp, "StarRocks 약점"))
+        (dst / "sessions" / "index.md").write_text(sessions_index(sp, "", "StarRocks 회차 기록"))
+    print(f"built {OUT} (today={TODAY})")
+
+
+if __name__ == "__main__":
+    main()

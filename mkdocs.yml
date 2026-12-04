@@ -1,0 +1,68 @@
+site_name: Owl의 학습 노트
+site_description: CCDAK(Kafka) · StarRocks 개념 노트와 복습 기록
+docs_dir: build/docs
+site_dir: build/site
+theme:
+  name: material
+  language: ko
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle: {icon: material/weather-night, name: 다크 모드}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle: {icon: material/weather-sunny, name: 라이트 모드}
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - 홈: index.md
+  - 개념 노트:
+      - 1장 카프카 기본: notes/kafka/01-kafka-basics.md
+      - 2장 브로커·토픽·KRaft: notes/kafka/02-broker-topic-kraft.md
+      - 3장 프로듀서: notes/kafka/03-producer.md
+      - 4장 컨슈머: notes/kafka/04-consumer.md
+      - 5장 AdminClient: notes/kafka/05-admin-client.md
+      - 6장 내부 메커니즘: notes/kafka/06-internals.md
+      - 7장 신뢰성: notes/kafka/07-reliability.md
+      - 8장 정확히 한 번: notes/kafka/08-exactly-once.md
+      - 9장 Kafka Connect: notes/kafka/09-connect.md
+      - 10장 MirrorMaker 2: notes/kafka/10-mirroring.md
+      - 11장 보안: notes/kafka/11-security.md
+  - 복습 일정: review.md
+  - 약점: weak-points.md
+  - 치트시트: cheatsheet.md
+  - 회차 기록:
+      - sessions/index.md
+      - 커리큘럼: curriculum.md
+  - StarRocks:
+      - starrocks/index.md
+      - starrocks/review.md
+      - starrocks/weak-points.md
+      - starrocks/curriculum.md
+      - starrocks/sessions/index.md
