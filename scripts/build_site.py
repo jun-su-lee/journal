@@ -185,7 +185,7 @@ def home(p: dict) -> str:
         '<div class="grid cards" markdown>', "",
         f"-   :material-calendar-today: **Day {min(day, 30)} / 30**\n\n    ---\n\n    {p['start_date']} 시작 · 시험 준비 {max(0, 30 - day)}일 남음\n",
         f"-   :material-book-open-variant: **개념 노트 {len(CHAPTERS)}장**\n\n    ---\n\n    [노트 보기](notes/kafka/01-kafka-basics.md)\n",
-        f"-   :material-bell-ring: **오늘 복습 {today_n}개**\n\n    ---\n\n    [복습 일정](review.md)\n",
+        f"-   :material-bell-ring: **밀린 복습 {overdue(p)}개 · 오늘 {today_n}개**\n\n    ---\n\n    [복습 일정](review.md)\n",
         f"-   :material-alert: **약점 {len(p['weak_points'])}개**\n\n    ---\n\n    [약점 노트](weak-points.md)\n",
         "", "</div>", "",
         f"채점된 회차 누적 정답률: **{got:g}/{tot:g} ({(got / tot * 100 if tot else 0):.0f}%)**", "",
@@ -216,16 +216,28 @@ def due_today(p: dict) -> int:
     return sum(1 for v in p.get("topics", {}).values() for _, _, st in schedule(v) if st == "today")
 
 
+def overdue(p: dict) -> int:
+    """밀린 복습 주제 수(review_page의 '밀린 복습'과 같은 기준)"""
+    n = 0
+    for v in p.get("topics", {}).values():
+        sch = schedule(v)
+        if any(st == "missed" and not any(s2 == "done" for _, dd, s2 in sch if dd > due) for _, due, st in sch):
+            n += 1
+    return n
+
+
 def overview(kp: dict, sp: dict | None) -> str:
     """사이트 홈: Kafka·StarRocks 두 과목 요약"""
     kday = (TODAY - d(kp["start_date"])).days + 1
     kg, kt = ratio_sum(kp["sessions"])
     out = ["# Owl의 학습 노트", "",
-           "Kafka(CCDAK 준비)와 StarRocks를 병행해서 배우는 개념 노트와 회차 기록이에요.", "",
+           "Kafka(CCDAK 준비)와 StarRocks를 병행해서 배우는 개념 노트와 회차 기록이에요. "
+           "**복습이 신규 진도보다 우선**이라 매 회차 밀린 복습부터 해요.", "",
            '<div class="grid cards" markdown>', "",
            "-   :material-apache-kafka: **Kafka (CCDAK)**\n\n    ---\n\n"
            f"    Day {min(kday, 30)} / 30 · 시험 준비 {max(0, 30 - kday)}일 남음\n\n"
-           f"    누적 정답률 {kg:g}/{kt:g} ({(kg / kt * 100 if kt else 0):.0f}%) · 오늘 복습 {due_today(kp)}개 · 약점 {len(kp.get('weak_points', []))}개\n\n"
+           f"    **밀린 복습 {overdue(kp)}개** · 오늘 복습 {due_today(kp)}개\n\n"
+           f"    누적 정답률 {kg:g}/{kt:g} ({(kg / kt * 100 if kt else 0):.0f}%) · 약점 {len(kp.get('weak_points', []))}개\n\n"
            "    [Kafka 홈](kafka.md) · [개념 노트](notes/kafka/01-kafka-basics.md) · [복습 일정](review.md)\n"]
     if sp:
         cur = (ROOT / "starrocks" / "curriculum.md")
@@ -234,7 +246,8 @@ def overview(kp: dict, sp: dict | None) -> str:
         sg, st = ratio_sum(sp["sessions"])
         out.append("-   :material-database: **StarRocks**\n\n    ---\n\n"
                    f"    다음 단원 {sp.get('next_unit', '-')} / S{units} · {sp['start_date']} 시작\n\n"
-                   f"    누적 정답률 {sg:g}/{st:g} ({(sg / st * 100 if st else 0):.0f}%) · 오늘 복습 {due_today(sp)}개 · 약점 {len(sp.get('weak_points', []))}개\n\n"
+                   f"    **밀린 복습 {overdue(sp)}개** · 오늘 복습 {due_today(sp)}개\n\n"
+                   f"    누적 정답률 {sg:g}/{st:g} ({(sg / st * 100 if st else 0):.0f}%) · 약점 {len(sp.get('weak_points', []))}개\n\n"
                    "    [StarRocks 홈](starrocks/index.md) · [커리큘럼](starrocks/curriculum.md) · [복습 일정](starrocks/review.md)\n")
     out += ["", "</div>", "", "## 최근 회차", "", "| 날짜 | 과목 | 회차 | 점수 |", "|---|---|---|---|"]
     rows = [(s, "Kafka", f"sessions/{Path(s['file']).name}") for s in kp["sessions"]]
