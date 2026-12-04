@@ -350,6 +350,16 @@
       "graded": false,
       "note": "진행 전. S12 압축+S11·S9·S7·weak. 문서 조회 성공(S12 범위 6페이지)",
       "file": "starrocks/sessions/2026-12-04-review-evening.md"
+    },
+    {
+      "date": "2026-12-05",
+      "unit": "review",
+      "slot": "bonus",
+      "score": "11/12",
+      "graded": true,
+      "lesson_done": null,
+      "note": "새 방식 첫 복습(사용자 요청 00:59). S1~S11 전 단원 밀린 복습",
+      "file": "starrocks/sessions/2026-12-05-review-bonus.md"
     }
   ],
   "topics": {
@@ -358,7 +368,8 @@
       "reviews_done": [
         "2026-11-21",
         "2026-11-22",
-        "2026-11-24"
+        "2026-11-24",
+        "2026-12-05"
       ]
     },
     "S2-deployment": {
@@ -366,7 +377,8 @@
       "reviews_done": [
         "2026-11-21",
         "2026-11-22",
-        "2026-11-24"
+        "2026-11-24",
+        "2026-12-05"
       ]
     },
     "S3-table-types": {
@@ -374,7 +386,8 @@
       "reviews_done": [
         "2026-11-22",
         "2026-11-23",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-12-05"
       ]
     },
     "S4-partition-bucket-sortkey": {
@@ -382,7 +395,8 @@
       "reviews_done": [
         "2026-11-23",
         "2026-11-24",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-05"
       ]
     },
     "S5-types-indexes": {
@@ -390,48 +404,59 @@
       "reviews_done": [
         "2026-11-24",
         "2026-11-25",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-05"
       ]
     },
     "S6-table-design-synthesis": {
       "learned": "2026-11-25",
       "reviews_done": [
         "2026-11-25",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-05"
       ]
     },
     "S7-loading-streamload-insert-files": {
       "learned": "2026-11-27",
       "reviews_done": [
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-05"
       ]
     },
     "S8-routine-load": {
       "learned": "2026-11-29",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-05"
+      ]
     },
     "S9-broker-pipe-flink-spark": {
       "learned": "2026-12-01",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-05"
+      ]
     },
     "S10-pk-cdc-transform": {
       "learned": "2026-12-02",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-05"
+      ]
     },
     "S11-cdc-ecosystem-sql-transaction": {
       "learned": "2026-12-03",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-05"
+      ]
     }
   },
   "weak_points": [
-    "CDC __op 값: 0 = upsert, 1 = delete — 11-25 저녁 Q9 ❌(0 선택) / 11-27 저녁 객관식 ✅(연속 1회)",
-    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅",
-    "Pipe 장점: 파일명+digest 추적(중복 방지·자동 감지) + 실패 파일만 RETRY FILE. '모아서 커밋해 버전 적다'는 오해(Pipe는 여러 트랜잭션으로 쪼갬) — 12-01 아침 Q2 🔺",
+    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅ / 12-05 보충 Q8 ✅(연속 1회)",
+    "Pipe 장점: 파일명+digest 추적(중복 방지·자동 감지) + 실패 파일만 RETRY FILE. '모아서 커밋해 버전 적다'는 오해(Pipe는 여러 트랜잭션으로 쪼갬) — 12-01 아침 Q2 🔺 / 12-05 보충 Q9 ✅(연속 1회)",
     "적재 도구 선택 시 트레이드오프 말하기: Flink=클러스터 운영·checkpoint 지연, Routine Load=변환 제한 — 12-01 아침 Q5 🔺",
     "partial update 모드: 기본 row, column은 partial_update_mode=column(대량 행의 몇 컬럼), Routine Load는 row만 — 12-02 아침 Q3 ❌, 변형 ✅",
-    "merge_condition 제약: DELETE엔 조건 미적용(오래된 delete도 그대로 삭제), 조건 컬럼은 비-PK·배치당 하나, 비교는 ≥ — 12-02 아침 Q5 ❌(모름), 변형 ✅",
-    "Kafka connector 전달 보장 = at-least-once(Stream Load 커밋 후 offset 커밋 전 장애 → 중복), Routine Load는 exactly-once — 12-03 아침 Q1 ❌(모름), 변형 ✅",
-    "SQL Transaction: read-your-writes 없음 → 같은 트랜잭션에서 앞서 쓴 테이블을 읽으면 '에러'(옛값으로 조용히 계산 X) — 12-03 아침 Q6 🔺"
+    "merge_condition 제약: DELETE엔 조건 미적용(오래된 delete도 그대로 삭제), 조건 컬럼은 비-PK·배치당 하나, 비교는 ≥ — 12-02 아침 Q5 ❌(모름), 변형 ✅ / 12-05 보충 Q11 ✅(연속 1회)",
+    "Kafka connector 전달 보장 = at-least-once(Stream Load 커밋 후 offset 커밋 전 장애 → 중복), Routine Load는 exactly-once — 12-03 아침 Q1 ❌(모름), 변형 ✅ / 12-05 보충 Q12 ✅(연속 1회)",
+    "SQL Transaction: read-your-writes 없음 → 같은 트랜잭션에서 앞서 쓴 테이블을 읽으면 '에러'(옛값으로 조용히 계산 X) — 12-03 아침 Q6 🔺",
+    "Stream Load label 멱등성: 같은 label은 DB 안에서 한 번만 성공(label_keep_max_second 3일) → 재전송은 Label Already Exists로 거부, 응답 유실 시 같은 label로 재시도가 안전 — 12-05 보충 Q7 ❌('덮어씀'), 변형 Q7' ✅"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
