@@ -19,6 +19,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.check.outputs.pages }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,12 +29,26 @@ jobs:
       - run: pip install "mkdocs-material==9.5.49"
       - run: python scripts/build_site.py
       - run: mkdocs build --strict || mkdocs build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: check
+        name: Check Pages is enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "pages=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pages=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages가 꺼져 있어 배포를 건너뜀 (Settings > Pages > Source: GitHub Actions)"
+          fi
+      - if: steps.check.outputs.pages == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.check.outputs.pages == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: build/site
   deploy:
     needs: build
+    if: needs.build.outputs.pages == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
