@@ -946,6 +946,25 @@
       "incomplete": [
         "all (미참여 → D18 아침 시작에 3줄 압축, 복습 문항은 D18 저녁에 재출제)"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "day": 18,
+      "slot": "morning",
+      "topics": [
+        "security-overview-listeners",
+        "ssl-tls-encryption-mtls",
+        "sasl-mechanisms",
+        "authorization-acls",
+        "delegation-tokens-reauth-audit"
+      ],
+      "file": "sessions/2026-12-04-morning.md",
+      "graded": true,
+      "score": "3.5/6",
+      "score_with_variants": "5.5/9",
+      "config_drill": "2/3",
+      "incomplete": [],
+      "note": "다시 쉽게 0회, 질문 0개. Q2 모름·Q2' 오답(requested=익명 통과), Q3 PLAIN 오답→Q3' 정답, Q5 부분(Group READ 누락)→Q5' 정답"
     }
   ],
   "topics": {
@@ -1634,6 +1653,26 @@
     "mm2-heartbeats-monitoring-alternatives": {
       "learned": "2026-12-03",
       "reviews_done": []
+    },
+    "security-overview-listeners": {
+      "learned": "2026-12-04",
+      "reviews_done": []
+    },
+    "ssl-tls-encryption-mtls": {
+      "learned": "2026-12-04",
+      "reviews_done": []
+    },
+    "sasl-mechanisms": {
+      "learned": "2026-12-04",
+      "reviews_done": []
+    },
+    "authorization-acls": {
+      "learned": "2026-12-04",
+      "reviews_done": []
+    },
+    "delegation-tokens-reauth-audit": {
+      "learned": "2026-12-04",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -1894,6 +1933,24 @@
       "source": "2026-12-03-morning Q3",
       "curriculum_day": 21,
       "note": "원격 토픽 이름 us-west.clicks 정답, 접두사 이유(출처 표시·양방향 루프 방지) 누락, 정책 이름 DefaultPartitionPolicy로 씀(정확: DefaultReplicationPolicy) → 변형 Q3'(Identity+active-active=루프) ✅"
+    },
+    {
+      "topic": "ssl-client-auth-modes",
+      "source": "2026-12-04-morning Q2",
+      "curriculum_day": 21,
+      "note": "ssl.client.auth=required 이름 모름, 변형 Q2'(requested + 인증서 없음 → ANONYMOUS로 연결) 'Rejected' 오답. 요령: none=안 물어봄 / requested=없어도 익명 통과 / required=문전박대"
+    },
+    {
+      "topic": "sasl-plain-vs-scram",
+      "source": "2026-12-04-morning Q3",
+      "curriculum_day": 21,
+      "note": "평문 미전송+재시작 없이 사용자 추가 → SCRAM인데 PLAIN 선택. 변형(PLAIN이면 SASL_SSL 필수) 정답. 요령: PLAIN=평문, SCRAM=계산 결과만"
+    },
+    {
+      "topic": "consumer-acl-group-read",
+      "source": "2026-12-04-morning Q5",
+      "curriculum_day": 21,
+      "note": "주관식 Topic READ만 쓰고 Group READ 누락(부분). 변형(GroupAuthorizationException 원인) 정답. 요령: 책(토픽)+독서모임 출입증(그룹)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2187,10 +2244,16 @@
       "history": []
     },
     "auto.register.schemas": {
-      "learned": "2026-11-21",
-      "stage": 2,
-      "next_due": "2026-11-24",
-      "history": []
+      "learned": "2026-12-04",
+      "stage": 0,
+      "next_due": "2026-12-04",
+      "history": [
+        {
+          "date": "2026-12-04",
+          "slot": "morning",
+          "result": "🔺"
+        }
+      ]
     },
     "group.protocol": {
       "learned": "2026-11-22",
@@ -2333,8 +2396,8 @@
     },
     "group.consumer.session.timeout.ms": {
       "learned": "2026-12-03",
-      "stage": 0,
-      "next_due": "2026-12-03",
+      "stage": 1,
+      "next_due": "2026-12-04",
       "history": [
         {
           "date": "2026-12-01",
@@ -2355,6 +2418,11 @@
           "date": "2026-12-03",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-04",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
@@ -2444,9 +2512,9 @@
       ]
     },
     "max.partition.fetch.bytes": {
-      "learned": "2026-12-03",
+      "learned": "2026-12-04",
       "stage": 0,
-      "next_due": "2026-12-03",
+      "next_due": "2026-12-04",
       "history": [
         {
           "date": "2026-12-02",
@@ -2460,6 +2528,11 @@
         },
         {
           "date": "2026-12-03",
+          "slot": "morning",
+          "result": "🔺"
+        },
+        {
+          "date": "2026-12-04",
           "slot": "morning",
           "result": "🔺"
         }
