@@ -1986,7 +1986,7 @@
       "ch9 2부 (D16 아침: SMT·Predicate/Filter, 에러 처리·DLQ, 오프셋 관리 REST·개발 API, EOS 소스 KIP-618)",
       "ch10 (D17 아침: 미러링 아키텍처, MM2 구조·ReplicationPolicy·동기화·오프셋 변환·하트비트·대안)"
     ],
-    "next": "D17 저녁 복습 → D18 아침: 11장 보안(SSL/TLS 암호화·인증, SASL: PLAIN·SCRAM·GSSAPI·OAUTHBEARER, ACL·kafka-acls, 위임 토큰, 감사) → 이후 12장 운영"
+    "next": "D19 아침 학습자료(Schema Registry 심화) 문제 완료 후 → 12장 운영 + 13장 모니터링 → 14장 Kafka Streams"
   },
   "config_cards": {
     "num.partitions": {
@@ -3061,5 +3061,17 @@
     "(사용자 요청 2026-12-01) 점심 회차 폐지 — 예약은 아침 07:47·저녁 18:47만. 점심 실습·함정·시나리오는 따로 하지 않고, 아침 개념 설명 중 짧은 CLI/코드 예시와 함정 1줄로 흡수, 시나리오 문제는 저녁 복습에 섞는다. 하루 요약에서 점심은 표시하지 않는다(미참여 아님). 설정 카드 '다음 회차'는 아침→저녁→다음날 아침.",
     "(사용자 요청 2026-12-05) 복습이 신규 진도보다 우선 — 매 회차 밀린 복습부터, 밀린 주제 15개 이상이면 새 진도 축소.",
     "(사용자 요청 2026-12-05) 아침마다 학습자료 페이지(lessons/kafka/)를 github.io에 올리고 링크를 준다. 자료 문제를 다 풀어야 다음 진도(pending_lesson 게이트). 난이도는 신규/복습 숙련도로 조절, 객관식·주관식 비율은 맞추지 않음."
-  ]
+  ],
+  "pending_lesson": {
+    "file": "lessons/kafka/D19-schema-registry.md",
+    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D19-schema-registry/",
+    "created": "2026-12-05",
+    "topics": [
+      "sr-compatibility-modes",
+      "sr-upgrade-order-transitive",
+      "sr-subject-name-strategy"
+    ],
+    "questions": 6,
+    "answered": []
+  }
 }
