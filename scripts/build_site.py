@@ -2,6 +2,7 @@
 """학습 기록을 MkDocs 사이트 소스(build/docs)로 만든다.
 
 - notes/kafka/*.md, cheatsheet.md, curriculum.md, sessions/ 를 복사
+- lessons/kafka/, starrocks/lessons/ — 아침 학습자료(목록 페이지 자동 생성)
 - 홈(index.md)은 Kafka·StarRocks 개요, kafka.md는 Kafka 진도 대시보드
 - progress.json으로 복습 일정, 약점 페이지를 생성
 - starrocks/ 는 읽기만 해서 별도 섹션으로 복사
@@ -226,6 +227,25 @@ def overdue(p: dict) -> int:
     return n
 
 
+def lessons_index(src: Path, title: str, pending: dict | None) -> str:
+    """학습자료 목록(최신순). pending_lesson이 있으면 맨 위에 표시"""
+    files = sorted((f for f in src.glob("*.md") if f.name != "index.md"), reverse=True) if src.exists() else []
+    out = [f"# {title}", "", "아침마다 그날 진도를 그림·표로 정리한 자료예요. 읽은 뒤 대화에서 문제를 풀어야 다음 진도로 넘어가요.", ""]
+    if pending:
+        out += [f'!!! warning "문제 미완료"', f"    [{Path(pending.get('file', '')).stem}]({Path(pending.get('file', '')).name}) 문제를 다 풀어야 다음 진도로 넘어가요.", ""]
+    if not files:
+        return "\n".join(out + ["- 아직 없음"]) + "\n"
+    for f in files:
+        first = next((l[2:].strip() for l in f.read_text().splitlines() if l.startswith("# ")), f.stem)
+        out.append(f"- [{f.stem} · {first}]({f.name})")
+    return "\n".join(out) + "\n"
+
+
+def latest_lesson(src: Path) -> str | None:
+    files = sorted((f for f in src.glob("*.md") if f.name != "index.md"), reverse=True) if src.exists() else []
+    return files[0].stem if files else None
+
+
 def overview(kp: dict, sp: dict | None) -> str:
     """사이트 홈: Kafka·StarRocks 두 과목 요약"""
     kday = (TODAY - d(kp["start_date"])).days + 1
@@ -238,7 +258,9 @@ def overview(kp: dict, sp: dict | None) -> str:
            f"    Day {min(kday, 30)} / 30 · 시험 준비 {max(0, 30 - kday)}일 남음\n\n"
            f"    **밀린 복습 {overdue(kp)}개** · 오늘 복습 {due_today(kp)}개\n\n"
            f"    누적 정답률 {kg:g}/{kt:g} ({(kg / kt * 100 if kt else 0):.0f}%) · 약점 {len(kp.get('weak_points', []))}개\n\n"
-           "    [Kafka 홈](kafka.md) · [개념 노트](notes/kafka/01-kafka-basics.md) · [복습 일정](review.md)\n"]
+           + (f"    📘 최근 학습자료: [{latest_lesson(ROOT / 'lessons' / 'kafka')}](lessons/kafka/{latest_lesson(ROOT / 'lessons' / 'kafka')}.md)"
+              + (" · **문제 미완료**" if kp.get("pending_lesson") else "") + "\n\n" if latest_lesson(ROOT / "lessons" / "kafka") else "")
+           + "    [Kafka 홈](kafka.md) · [학습자료](lessons/kafka/index.md) · [개념 노트](notes/kafka/01-kafka-basics.md) · [복습 일정](review.md)\n"]
     if sp:
         cur = (ROOT / "starrocks" / "curriculum.md")
         nums = [int(x) for x in re.findall(r"^\|\s*\**S(?:\d+[–-]S)?(\d+)", cur.read_text(), re.M)] if cur.exists() else []
@@ -248,7 +270,9 @@ def overview(kp: dict, sp: dict | None) -> str:
                    f"    다음 단원 {sp.get('next_unit', '-')} / S{units} · {sp['start_date']} 시작\n\n"
                    f"    **밀린 복습 {overdue(sp)}개** · 오늘 복습 {due_today(sp)}개\n\n"
                    f"    누적 정답률 {sg:g}/{st:g} ({(sg / st * 100 if st else 0):.0f}%) · 약점 {len(sp.get('weak_points', []))}개\n\n"
-                   "    [StarRocks 홈](starrocks/index.md) · [커리큘럼](starrocks/curriculum.md) · [복습 일정](starrocks/review.md)\n")
+                   + (f"    📘 최근 학습자료: [{latest_lesson(ROOT / 'starrocks' / 'lessons')}](starrocks/lessons/{latest_lesson(ROOT / 'starrocks' / 'lessons')}.md)"
+                      + (" · **문제 미완료**" if sp.get("pending_lesson") else "") + "\n\n" if latest_lesson(ROOT / "starrocks" / "lessons") else "")
+                   + "    [StarRocks 홈](starrocks/index.md) · [학습자료](starrocks/lessons/index.md) · [커리큘럼](starrocks/curriculum.md) · [복습 일정](starrocks/review.md)\n")
     out += ["", "</div>", "", "## 최근 회차", "", "| 날짜 | 과목 | 회차 | 점수 |", "|---|---|---|---|"]
     rows = [(s, "Kafka", f"sessions/{Path(s['file']).name}") for s in kp["sessions"]]
     if sp:
@@ -271,6 +295,9 @@ def main() -> None:
 
     copy_tree(ROOT / "notes", OUT / "notes")
     copy_tree(ROOT / "sessions", OUT / "sessions")
+    copy_tree(ROOT / "lessons", OUT / "lessons")
+    (OUT / "lessons" / "kafka").mkdir(parents=True, exist_ok=True)
+    (OUT / "lessons" / "kafka" / "index.md").write_text(lessons_index(ROOT / "lessons" / "kafka", "Kafka 학습자료", p.get("pending_lesson")))
     for f in ("cheatsheet.md", "curriculum.md"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
@@ -286,12 +313,15 @@ def main() -> None:
         dst = OUT / "starrocks"
         copy_tree(sr / "sessions", dst / "sessions")
         copy_tree(sr / "notes", dst / "notes")  # 단원별 개념 노트(있으면)
+        copy_tree(sr / "lessons", dst / "lessons")
+        (dst / "lessons").mkdir(parents=True, exist_ok=True)
+        (dst / "lessons" / "index.md").write_text(lessons_index(sr / "lessons", "StarRocks 학습자료", sp.get("pending_lesson")))
         if (sr / "curriculum.md").exists():
             shutil.copy(sr / "curriculum.md", dst / "curriculum.md")
         plain = lambda t, learned, base="": f"`{t}`"
         (dst / "index.md").write_text(
             "# StarRocks 학습\n\n별도 예약 작업으로 진행 중인 StarRocks 학습 기록이에요(읽기 전용 사본).\n\n"
-            "- [커리큘럼](curriculum.md)\n- [복습 일정](review.md)\n- [약점](weak-points.md)\n- [회차 기록](sessions/index.md)\n")
+            "- [학습자료](lessons/index.md)\n- [커리큘럼](curriculum.md)\n- [복습 일정](review.md)\n- [약점](weak-points.md)\n- [회차 기록](sessions/index.md)\n")
         (dst / "review.md").write_text(review_page(sp, "StarRocks 복습 일정", "", plain))
         (dst / "weak-points.md").write_text(weak_page(sp, "StarRocks 약점"))
         (dst / "sessions" / "index.md").write_text(sessions_index(sp, "", "StarRocks 회차 기록"))

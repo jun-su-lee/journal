@@ -46,6 +46,7 @@ nav:
   - 홈: index.md
   - Kafka:
       - 개요: kafka.md
+      - 학습자료: lessons/kafka/index.md
       - 개념 노트:
           - 1장 카프카 기본: notes/kafka/01-kafka-basics.md
           - 2장 브로커·토픽·KRaft: notes/kafka/02-broker-topic-kraft.md
@@ -65,6 +66,7 @@ nav:
       - 커리큘럼: curriculum.md
   - StarRocks:
       - 개요: starrocks/index.md
+      - 학습자료: starrocks/lessons/index.md
       - 복습 일정: starrocks/review.md
       - 약점: starrocks/weak-points.md
       - 커리큘럼: starrocks/curriculum.md
