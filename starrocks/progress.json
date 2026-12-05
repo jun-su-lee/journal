@@ -370,6 +370,16 @@
       "lesson_done": true,
       "note": "S12 완료. 복습 3/6(변형 3/3) + 자료 6/7(변형 1/2). 사용자 요청으로 문제 4개씩 묶어 출제. 문서: WebSearch 결과 URL로 조회 성공. S1~S12 개념 노트 생성",
       "file": "starrocks/sessions/2026-12-05-s12-morning.md"
+    },
+    {
+      "date": "2026-12-05",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "lesson_done": null,
+      "note": "진행 전. S12 +0 + weak 7 + 보충(압축·임시 파티션) + watch 주관식 2, 총 14문제. 문서: GitHub docs/en clone 성공",
+      "file": "starrocks/sessions/2026-12-05-review-evening.md"
     }
   ],
   "topics": {
