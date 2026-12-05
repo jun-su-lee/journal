@@ -367,3 +367,4 @@
 - 원격 토픽 이름 = 지점 사본 도장(`seoul.orders`) → 도장 있으면 고향으로 안 돌려보냄(루프 방지). 정책 이름은 Replication(복제)Policy
 - 세션 타임아웃 구분 = 누가 누구를 감시하나: broker.session.timeout.ms(브로커→컨트롤러 9초) vs group.consumer.session.timeout.ms(컨슈머→코디네이터 45초, group.+consumer.+원래 이름)
 - "per partition"이면 이름에도 partition: max.partition.fetch.bytes(1MB)
+- KIP 번호 짝: 447 = 그룹 세대 넘겨서 인스턴스당 transactional.id 하나 / 890 = 4.0 Transactions V2, 트랜잭션마다 epoch+1(회차 번호 바뀐 표는 입장 불가) → hanging 방어

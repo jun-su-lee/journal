@@ -1003,6 +1003,28 @@
       "lesson": "lessons/kafka/D19-schema-registry.md",
       "incomplete": [],
       "note": "새 방식 첫 아침. 사용자 요청으로 전 문항 버튼(객관식). R2 쿼터 오답→변형 정답, C5 send.buffer.bytes 오답. 질문 0개"
+    },
+    {
+      "date": "2026-12-05",
+      "day": 19,
+      "slot": "evening",
+      "topics": [
+        "review-connect-part2",
+        "review-eos-part2",
+        "review-internals-part2",
+        "review-producer-delivery",
+        "review-security",
+        "review-mm2"
+      ],
+      "file": "sessions/2026-12-05-evening.md",
+      "graded": true,
+      "score": "11/12",
+      "score_with_variants": "12/13",
+      "review_score": "11/12",
+      "config_drill": "5/5",
+      "lesson_done": null,
+      "incomplete": [],
+      "note": "미완료 자료 없음. 전 문항 버튼. Q5 KIP-890 모름 → 변형 정답. 약점 해제: rack-aware-fetch-vs-assignor. 질문 0개"
     }
   ],
   "topics": {
@@ -1111,7 +1133,8 @@
       "reviews_done": [
         "2026-11-19",
         "2026-11-20",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-12-05"
       ]
     },
     "producer-send-modes": {
@@ -1119,7 +1142,8 @@
       "reviews_done": [
         "2026-11-19",
         "2026-11-20",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-12-05"
       ]
     },
     "producer-acks": {
@@ -1127,7 +1151,8 @@
       "reviews_done": [
         "2026-11-19",
         "2026-11-20",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-12-05"
       ]
     },
     "producer-retries-timeouts": {
@@ -1153,7 +1178,8 @@
       "reviews_done": [
         "2026-11-19",
         "2026-11-20",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-12-05"
       ]
     },
     "producer-idempotence": {
@@ -1459,21 +1485,24 @@
       "learned": "2026-11-26",
       "reviews_done": [
         "2026-11-27",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-05"
       ]
     },
     "metadata-requests-zero-copy": {
       "learned": "2026-11-26",
       "reviews_done": [
         "2026-11-27",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-05"
       ]
     },
     "physical-storage-segments": {
       "learned": "2026-11-26",
       "reviews_done": [
         "2026-11-27",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-05"
       ]
     },
     "indexes": {
@@ -1595,7 +1624,8 @@
     "eos-transaction-coordinator": {
       "learned": "2026-11-30",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-05"
       ]
     },
     "eos-two-phase-commit-markers": {
@@ -1608,13 +1638,15 @@
     "eos-performance-limits": {
       "learned": "2026-11-30",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-05"
       ]
     },
     "eos-kafka4-changes": {
       "learned": "2026-11-30",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-05"
       ]
     },
     "streams-eos-v2": {
@@ -1683,13 +1715,15 @@
     "connect-offset-management-dev-api": {
       "learned": "2026-12-02",
       "reviews_done": [
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-05"
       ]
     },
     "connect-exactly-once-source": {
       "learned": "2026-12-02",
       "reviews_done": [
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-05"
       ]
     },
     "mirroring-use-cases-architectures": {
@@ -1702,7 +1736,9 @@
     },
     "mm2-topic-naming-replication-policy": {
       "learned": "2026-12-03",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-05"
+      ]
     },
     "mm2-config-acl-sync-filters": {
       "learned": "2026-12-03",
@@ -1728,11 +1764,15 @@
     },
     "sasl-mechanisms": {
       "learned": "2026-12-04",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-05"
+      ]
     },
     "authorization-acls": {
       "learned": "2026-12-04",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-05"
+      ]
     },
     "delegation-tokens-reauth-audit": {
       "learned": "2026-12-04",
@@ -1786,7 +1826,7 @@
       "topic": "socket-buffer-bdp",
       "source": "2026-11-21-bonus",
       "curriculum_day": 5,
-      "note": "send/receive.buffer.bytes가 왜 지연 큰 링크에서 중요한지 4회 재설명 후 스스로 정리. Q4 정답. 시험용 결론: 크로스 리전→키움, -1=OS 기본"
+      "note": "send/receive.buffer.bytes가 왜 지연 큰 링크에서 중요한지 4회 재설명 후 스스로 정리. Q4 정답. 시험용 결론: 크로스 리전→키움, -1=OS 기본 / D19 저녁 C1 send.buffer.bytes 128KB ✅(연속 1회)"
     },
     {
       "topic": "consumer-wakeup-close",
@@ -1810,7 +1850,7 @@
       "topic": "broker-vs-topic-config-names",
       "source": "2026-11-23-lunch 질문",
       "curriculum_day": 2,
-      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간) / D13 저녁 Q7 토픽 하나 고치는데 브로커 log.segment.bytes 선택(오답) → 쓰레기봉투 비유(활성 세그먼트는 수거 안 됨, 저트래픽은 수거일=segment.ms), 변형(kafka-configs topic segment.ms) 정답 → 유지 / D15 저녁 Q11 또 브로커 log.segment.bytes(3회째) → '토픽이면 log. 빼고, 한가하면 ms' 판단 순서, 변형(kafka-configs topics audit segment.ms) ✅ → 유지"
+      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간) / D13 저녁 Q7 토픽 하나 고치는데 브로커 log.segment.bytes 선택(오답) → 쓰레기봉투 비유(활성 세그먼트는 수거 안 됨, 저트래픽은 수거일=segment.ms), 변형(kafka-configs topic segment.ms) 정답 → 유지 / D15 저녁 Q11 또 브로커 log.segment.bytes(3회째) → '토픽이면 log. 빼고, 한가하면 ms' 판단 순서, 변형(kafka-configs topics audit segment.ms) ✅ → 유지 / D19 저녁 Q7(저트래픽 audit → 토픽 segment.ms 객관식) ✅(연속 1회)"
     },
     {
       "topic": "max-request-size-default",
@@ -1823,12 +1863,6 @@
       "source": "2026-11-25-morning Q2",
       "curriculum_day": 12,
       "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회)"
-    },
-    {
-      "topic": "rack-aware-fetch-vs-assignor",
-      "source": "2026-11-25-morning Q8",
-      "curriculum_day": 12,
-      "note": "같은 AZ 팔로워 읽기를 rack-aware assignor로 오답, 변형(selector 기본→리더) 정답 — rack 개념 자체 질문 있었음 / D9 점심 S5 팔로워 HW 지연 ✅ / D9 저녁 Q3 ✅(연속 1회)"
     },
     {
       "topic": "kafka-topics-describe-filters",
@@ -1882,7 +1916,7 @@
       "topic": "transactional-id-vs-pid",
       "source": "2026-11-29-lunch R2",
       "curriculum_day": 17,
-      "note": "R1·R2 다시 쉽게 + 'transactional.id??' 질문 — 내가 적는 고정 이름(재시작해도 같음) vs PID(브로커 발급, 재시작마다 바뀜) 표로 설명 후 이해 / D15 저녁 Q6 주관식 🔺 — 누가 정하나·재시작 유지 누락, '세대 구분'을 PID로(실제 epoch). 번호판 vs 등록번호+버전 비유, 변형 ✅ → 유지 / D16 저녁 복습 중 '번호판/epoch 이해 못함' → 실제 순서(initTransactions epoch0 → GC 멈춤 → 새 파드 같은 id epoch1 → 좀비 ProducerFencedException) 설명. 추가 질문: 앱 인스턴스=파드 하나 / 파드마다 다르게? → 동시 생존끼리 다르게·재시작은 같게(StatefulSet) → 이해"
+      "note": "R1·R2 다시 쉽게 + 'transactional.id??' 질문 — 내가 적는 고정 이름(재시작해도 같음) vs PID(브로커 발급, 재시작마다 바뀜) 표로 설명 후 이해 / D15 저녁 Q6 주관식 🔺 — 누가 정하나·재시작 유지 누락, '세대 구분'을 PID로(실제 epoch). 번호판 vs 등록번호+버전 비유, 변형 ✅ → 유지 / D16 저녁 복습 중 '번호판/epoch 이해 못함' → 실제 순서(initTransactions epoch0 → GC 멈춤 → 새 파드 같은 id epoch1 → 좀비 ProducerFencedException) 설명. 추가 질문: 앱 인스턴스=파드 하나 / 파드마다 다르게? → 동시 생존끼리 다르게·재시작은 같게(StatefulSet) → 이해 / D19 저녁 Q3 ✅(연속 1회)"
     },
     {
       "topic": "auto-commit-interval-default",
@@ -1942,19 +1976,19 @@
       "topic": "connect-offset-reset-stop-rest",
       "source": "2026-12-02-evening Q5",
       "curriculum_day": 18,
-      "note": "STOPPED ✅, 요청을 seek으로 🔺 → PUT /connectors/{n}/stop(pause 아님). 리모컨 순서 stop→GET/DELETE offsets→resume, 변형 Q5'(pause 후 DELETE 거부→stop) ✅"
+      "note": "STOPPED ✅, 요청을 seek으로 🔺 → PUT /connectors/{n}/stop(pause 아님). 리모컨 순서 stop→GET/DELETE offsets→resume, 변형 Q5'(pause 후 DELETE 거부→stop) ✅ / D19 저녁 Q1 ✅(연속 1회)"
     },
     {
       "topic": "advertised-listeners-name",
       "source": "2026-11-21-evening Q11",
       "curriculum_day": 2,
-      "note": "advertisement.servers로 답(부분) — bootstrap.servers와 섞임 / D9 저녁 Q11 ✅(연속 1회) / D16 저녁 Q12 객관식 ✅였으나 직후 사용자가 이름을 'advertisement.listener.address'로 적음 → 이름 미정착, 졸업 취소. 요령: advertis**ed** + listener**s**, 2단어·주소는 값(PLAINTEXT://host:9092)에"
+      "note": "advertisement.servers로 답(부분) — bootstrap.servers와 섞임 / D9 저녁 Q11 ✅(연속 1회) / D16 저녁 Q12 객관식 ✅였으나 직후 사용자가 이름을 'advertisement.listener.address'로 적음 → 이름 미정착, 졸업 취소. 요령: advertis**ed** + listener**s**, 2단어·주소는 값(PLAINTEXT://host:9092)에 / D19 저녁 C5(객관식) ✅(연속 1회)"
     },
     {
       "topic": "mm2-remote-topic-prefix-why",
       "source": "2026-12-03-morning Q3",
       "curriculum_day": 21,
-      "note": "원격 토픽 이름 us-west.clicks 정답, 접두사 이유(출처 표시·양방향 루프 방지) 누락, 정책 이름 DefaultPartitionPolicy로 씀(정확: DefaultReplicationPolicy) → 변형 Q3'(Identity+active-active=루프) ✅"
+      "note": "원격 토픽 이름 us-west.clicks 정답, 접두사 이유(출처 표시·양방향 루프 방지) 누락, 정책 이름 DefaultPartitionPolicy로 씀(정확: DefaultReplicationPolicy) → 변형 Q3'(Identity+active-active=루프) ✅ / D19 저녁 Q12 ✅(연속 1회)"
     },
     {
       "topic": "ssl-client-auth-modes",
@@ -1966,13 +2000,13 @@
       "topic": "sasl-plain-vs-scram",
       "source": "2026-12-04-morning Q3",
       "curriculum_day": 21,
-      "note": "평문 미전송+재시작 없이 사용자 추가 → SCRAM인데 PLAIN 선택. 변형(PLAIN이면 SASL_SSL 필수) 정답. 요령: PLAIN=평문, SCRAM=계산 결과만"
+      "note": "평문 미전송+재시작 없이 사용자 추가 → SCRAM인데 PLAIN 선택. 변형(PLAIN이면 SASL_SSL 필수) 정답. 요령: PLAIN=평문, SCRAM=계산 결과만 / D19 저녁 Q10 ✅(연속 1회)"
     },
     {
       "topic": "consumer-acl-group-read",
       "source": "2026-12-04-morning Q5",
       "curriculum_day": 21,
-      "note": "주관식 Topic READ만 쓰고 Group READ 누락(부분). 변형(GroupAuthorizationException 원인) 정답. 요령: 책(토픽)+독서모임 출입증(그룹)"
+      "note": "주관식 Topic READ만 쓰고 Group READ 누락(부분). 변형(GroupAuthorizationException 원인) 정답. 요령: 책(토픽)+독서모임 출입증(그룹) / D19 저녁 Q11 ✅(연속 1회)"
     },
     {
       "topic": "inflight-ordering-without-idempotence",
@@ -1984,6 +2018,12 @@
       "source": "2026-12-05-morning R2",
       "curriculum_day": 5,
       "note": "쿼터 초과 시 QuotaExceededException으로 오답 → 브로커는 에러 없이 응답을 지연(throttle)시키고 throttle time을 알려 줌, 연결도 유지. 변형(fetch-throttle-time 지표로 확인) ✅. 요령: 톨게이트가 돌려보내지 않고 '잠깐 기다려요'"
+    },
+    {
+      "topic": "kip890-transactions-v2",
+      "source": "2026-12-05-evening Q5",
+      "curriculum_day": 17,
+      "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2050,9 +2090,15 @@
     },
     "advertised.listeners": {
       "learned": "2026-11-18",
-      "stage": 3,
-      "next_due": "2026-11-25",
-      "history": []
+      "stage": 4,
+      "next_due": "2026-12-12",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "process.roles": {
       "learned": "2026-11-18",
@@ -2223,7 +2269,7 @@
     "partitioner.ignore.keys": {
       "learned": "2026-11-21",
       "stage": 3,
-      "next_due": "2026-11-28",
+      "next_due": "2026-12-09",
       "history": [
         {
           "date": "2026-12-05",
@@ -2279,7 +2325,7 @@
     "key.serializer": {
       "learned": "2026-11-21",
       "stage": 3,
-      "next_due": "2026-11-28",
+      "next_due": "2026-12-09",
       "history": [
         {
           "date": "2026-12-05",
@@ -2291,7 +2337,7 @@
     "client.id": {
       "learned": "2026-11-21",
       "stage": 3,
-      "next_due": "2026-11-28",
+      "next_due": "2026-12-09",
       "history": [
         {
           "date": "2026-12-05",
@@ -2302,13 +2348,18 @@
     },
     "send.buffer.bytes": {
       "learned": "2026-12-05",
-      "stage": 0,
-      "next_due": "2026-12-05",
+      "stage": 1,
+      "next_due": "2026-12-06",
       "history": [
         {
           "date": "2026-12-05",
           "slot": "morning",
           "result": "wrong"
+        },
+        {
+          "date": "2026-12-05",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -2671,15 +2722,27 @@
     },
     "auto.leader.rebalance.enable": {
       "learned": "2026-11-25",
-      "stage": 0,
-      "next_due": "2026-11-25",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-12-06",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "replica.selector.class": {
       "learned": "2026-11-25",
-      "stage": 0,
-      "next_due": "2026-11-25",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-12-06",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "client.rack": {
       "learned": "2026-11-25",
@@ -2689,9 +2752,15 @@
     },
     "broker.rack": {
       "learned": "2026-11-25",
-      "stage": 0,
-      "next_due": "2026-11-25",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-12-06",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "leader.imbalance.per.broker.percentage": {
       "learned": "2026-11-25",
