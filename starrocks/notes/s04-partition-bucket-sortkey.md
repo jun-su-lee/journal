@@ -213,6 +213,32 @@ flowchart TB
 **내가 헷갈렸던 점**
 - 90일 주문 테이블 설계에서 정렬 키를 (날짜, store_id)로 답함 🔺 → 파티션이 날짜를 해결하므로 (store_id, ts). 이후 연속 정답으로 해제.
 
+## 9. 보충: 임시 파티션과 데이터 압축 (12-05 저녁)
+
+```mermaid
+sequenceDiagram
+    participant U as 사용자
+    participant T as 테이블
+    U->>T: ADD TEMPORARY PARTITION tp1 (p1과 같은 범위, 새 버킷 수 가능)
+    U->>T: INSERT INTO ... TEMPORARY PARTITION (tp1) (쿼리는 계속 p1을 봄)
+    U->>T: REPLACE PARTITION (p1) WITH TEMPORARY PARTITION (tp1)
+    Note over T: 원자적 교체, 기존 p1은 삭제·복구 불가
+```
+
+| 항목 | 내용 |
+|---|---|
+| 임시 파티션 용도 | 파티션 원자적 덮어쓰기, 버킷 수 변경, 파티션 병합·분할 |
+| 임시 파티션 규칙 | 파티션 컬럼은 원본과 같아야 함, 임시끼리 범위 겹치면 안 됨(정식과는 겹쳐도 됨) |
+| REPLACE 옵션 | `strict_range`(기본 true: 범위 합집합이 같아야 함), `use_temp_partition_name`(기본 false: 1:1이면 원래 이름 유지) |
+| 압축 알고리즘 | LZ4(기본)·ZSTD·zlib·Snappy, 압축률 zlib > ZSTD > LZ4 > Snappy, 권장 LZ4/ZSTD |
+| 압축 변경 | `compression` 속성은 CREATE TABLE 때만 → 바꾸려면 새 테이블로 옮김 |
+
+!!! tip "실무 비교"
+    Iceberg는 `write.parquet.compression-codec`을 테이블 속성으로 바꾸면 이후 쓰는 파일부터 적용되지만, StarRocks 내부 테이블은 생성 시 고정. 임시 파티션 REPLACE는 Iceberg의 `overwrite`(파티션 단위 원자적 교체)와 비슷한 효과.
+
+**내가 헷갈렸던 점**
+- 12-05 저녁 Q11 모름: 기본 압축(LZ4)·변경 불가 → 변형(새 테이블로 옮김) ✅.
+
 ## 관련 노트
 
 - [S3 테이블 타입](s03-table-types.md)
@@ -221,6 +247,8 @@ flowchart TB
 - [S7 적재 개요](s07-loading.md)
 
 ## 출처
+- https://docs.starrocks.io/docs/table_design/data_distribution/Temporary_partition/
+- https://docs.starrocks.io/docs/table_design/data_compression/
 
 - Data distribution: https://docs.starrocks.io/docs/table_design/data_distribution/
 - Expression partitioning: https://docs.starrocks.io/docs/table_design/data_distribution/expression_partitioning/

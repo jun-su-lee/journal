@@ -375,10 +375,10 @@
       "date": "2026-12-05",
       "unit": "review",
       "slot": "evening",
-      "score": null,
-      "graded": false,
+      "score": "9.5/14",
+      "graded": true,
       "lesson_done": null,
-      "note": "진행 전. S12 +0 + weak 7 + 보충(압축·임시 파티션) + watch 주관식 2, 총 14문제. 문서: GitHub docs/en clone 성공",
+      "note": "복습만(S12 +0 + weak 7 + 보충 압축·임시 파티션 + watch 2). 변형 4/5 별도. 사용자 요청 '카드로 줘. 한 번에' → AskUserQuestion 4문제씩. 문서: GitHub docs/en clone 성공",
       "file": "starrocks/sessions/2026-12-05-review-evening.md"
     }
   ],
@@ -469,29 +469,32 @@
     },
     "S12-unload-strict-json": {
       "learned": "2026-12-05",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-05"
+      ]
     }
   },
   "weak_points": [
-    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅ / 12-05 보충 Q8 ✅(연속 1회) / 12-05 아침 R5 ❌(RESUME 선택 — RESUME은 PAUSE한 잡만), 변형 ✅ → 연속 리셋",
-    "Pipe 장점: 파일명+digest 추적(중복 방지·자동 감지) + 실패 파일만 RETRY FILE. '모아서 커밋해 버전 적다'는 오해(Pipe는 여러 트랜잭션으로 쪼갬) — 12-01 아침 Q2 🔺 / 12-05 보충 Q9 ✅(연속 1회)",
-    "적재 도구 선택 시 트레이드오프 말하기: Flink=클러스터 운영·checkpoint 지연, Routine Load=변환 제한 — 12-01 아침 Q5 🔺 / 12-05 아침 R4 ❌('Flink는 exactly-once 불가' — 틀림, 2PC로 가능·대가는 checkpoint 지연), 변형 ✅",
+    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅ / 12-05 보충 Q8 ✅(연속 1회) / 12-05 아침 R5 ❌(RESUME 선택 — RESUME은 PAUSE한 잡만), 변형 ✅ → 연속 리셋 / 12-05 저녁 Q6 ❌(RESUME 다시 선택), 변형(PAUSE→RESUME) ✅ → 연속 리셋",
+    "적재 도구 선택 시 트레이드오프 말하기: Flink=클러스터 운영·checkpoint 지연, Routine Load=변환 제한 — 12-01 아침 Q5 🔺 / 12-05 아침 R4 ❌('Flink는 exactly-once 불가' — 틀림, 2PC로 가능·대가는 checkpoint 지연), 변형 ✅ / 12-05 저녁 Q7 ✅(연속 1회)",
     "partial update 모드: 기본 row, column은 partial_update_mode=column(대량 행의 몇 컬럼), Routine Load는 row만 — 12-02 아침 Q3 ❌, 변형 ✅ / 12-05 아침 R1 ✅(연속 1회)",
-    "merge_condition 제약: DELETE엔 조건 미적용(오래된 delete도 그대로 삭제), 조건 컬럼은 비-PK·배치당 하나, 비교는 ≥ — 12-02 아침 Q5 ❌(모름), 변형 ✅ / 12-05 보충 Q11 ✅(연속 1회)",
-    "Kafka connector 전달 보장 = at-least-once(Stream Load 커밋 후 offset 커밋 전 장애 → 중복), Routine Load는 exactly-once — 12-03 아침 Q1 ❌(모름), 변형 ✅ / 12-05 보충 Q12 ✅(연속 1회)",
-    "SQL Transaction: read-your-writes 없음 → 같은 트랜잭션에서 앞서 쓴 테이블을 읽으면 '에러'(옛값으로 조용히 계산 X) — 12-03 아침 Q6 🔺 / 12-05 아침 R2 ❌('옛값으로 계산' 선택), 변형(다른 테이블 읽기는 정상) ✅",
+    "SQL Transaction: read-your-writes 없음 → 같은 트랜잭션에서 앞서 쓴 테이블을 읽으면 '에러'(옛값으로 조용히 계산 X) — 12-03 아침 Q6 🔺 / 12-05 아침 R2 ❌('옛값으로 계산' 선택), 변형(다른 테이블 읽기는 정상) ✅ / 12-05 저녁 Q5 ✅(연속 1회)",
     "Stream Load label 멱등성: 같은 label은 DB 안에서 한 번만 성공(label_keep_max_second 3일) → 재전송은 Label Already Exists로 거부, 응답 유실 시 같은 label로 재시도가 안전 — 12-05 보충 Q7 ❌('덮어씀'), 변형 Q7' ✅ / 12-05 아침 R3 ✅(연속 1회)",
-    "JSON 적재 옵션: json_root=시작점 이동(데이터가 안쪽에 있을 때), strip_outer_array=그 위치의 배열을 행으로(맨 바깥 배열이면 이것만), jsonpaths=필드↔컬럼 매핑 — 12-05 아침 자료 Q6 ❌, 변형1 ❌, 변형2 ✅"
+    "JSON 적재 옵션: json_root=시작점 이동(데이터가 안쪽에 있을 때), strip_outer_array=그 위치의 배열을 행으로(맨 바깥 배열이면 이것만), jsonpaths=필드↔컬럼 매핑 — 12-05 아침 자료 Q6 ❌, 변형1 ❌, 변형2 ✅ / 12-05 저녁 Q1 🔺(맨 바깥 배열에 json_root=\"$\"까지 — 불필요), Q2 ✅",
+    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅",
+    "Spark Load는 Primary Key 테이블에 적재 불가 — 12-05 저녁 Q4 ❌(Aggregate 선택), 변형 ✅",
+    "데이터 압축: 기본 LZ4, compression은 CREATE TABLE 때만 지정(변경 불가 → 새 테이블로 이관) — 12-05 저녁 Q11 모름(신규 보충), 변형 ✅"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
     "문서 재확인 필요: Bloom filter(기본 fpp·지원 테이블·연산자), GIN(역인덱스) shared-data 지원 버전",
-    "PK index: enable_persistent_index(기본 true) + shared-data persistent_index_type=CLOUD_NATIVE(v3.3.2+) — 11-24·11-25 객관식 연속 정답 → weak 해제, 주관식 한 번만 확인",
+    "PK index: enable_persistent_index(기본 true) + shared-data persistent_index_type=CLOUD_NATIVE(v3.3.2+) — 11-24·11-25 객관식 연속 정답 → weak 해제, 주관식 한 번만 확인 / 12-05 저녁 Q13 ✅(객관식 속성명 구분)",
     "정정 이력(11-25): PK 테이블 정렬 키는 v3.0+ PK와 분리, ALTER TABLE ... ORDER BY로 변경 가능(PK 자체는 불가)",
     "Stream Load --location-trusted: 11-25 저녁·11-27 아침 연속 정답으로 weak 해제(이유=curl이 리다이렉트된 다른 호스트엔 인증 정보를 안 보냄, StarRocks 문서엔 이유 설명 없음)",
-    "11-27 저녁 해제: partition_live_number·ZoneMap 흩어짐(연속 2회 정답, 둘 다 객관식이라 주관식 한 번 확인하면 좋음)",
+    "11-27 저녁 해제: partition_live_number·ZoneMap 흩어짐(연속 2회 정답, 둘 다 객관식이라 주관식 한 번 확인하면 좋음) / 12-05 저녁 Q14 ✅(객관식 속성명 구분)",
     "Routine Load 커밋 조건 정정: max_routine_load_batch_size/routine_load_task_consume_second, max_batch_rows는 오류 검출 윈도우 — 11-29 정정 사항, 복습 때 확인 / 12-05 아침 R6 ✅",
-    "Flink 멀티 테이블 트랜잭션은 사용자 요청으로 생략(12-03, Flink 잘 모름). Flink 관련은 짧게, 깊이 묻지 않기"
+    "Flink 멀티 테이블 트랜잭션은 사용자 요청으로 생략(12-03, Flink 잘 모름). Flink 관련은 짧게, 깊이 묻지 않기",
+    "해제(12-05 저녁, 연속 2회 정답): Pipe 파일명+digest 추적, Kafka connector at-least-once, merge_condition DELETE 미적용"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
@@ -512,8 +515,6 @@
   ],
   "curriculum_version": "2026-12-02 재설계: 32단원(S10 이후 번호 변경, 최종 단원 S32). curriculum.md가 기준. 예약 작업 프롬프트의 S1–S30 목록보다 curriculum.md를 따른다.",
   "evening_supplements": [
-    "데이터 압축(compression 속성)",
-    "임시 파티션(Temporary partition)",
     "Hybrid row-column 테이블(점조회)",
     "Vector index",
     "Inverted index(GIN) 재확인",

@@ -158,6 +158,7 @@ flowchart LR
 **내가 헷갈렸던 점**
 - 12-05 아침: STOP한 잡을 RESUME으로 이어 갈 수 있다고 착각 → RESUME은 PAUSE한 잡만. STOP은 비가역이라 offset을 미리 기록하고 새 잡에 kafka_offsets 지정.
 - 11-29 점심 Q5 🔺: PAUSE→ALTER→RESUME은 맞췄지만 STOP 비가역·새 잡 offset 직접 지정·미지정 시 유실을 빠뜨림(weak). 12-05 보충 Q8 정답(연속 1회).
+- 12-05 저녁 Q6 ❌(두 번째): STOP한 잡을 RESUME으로 고름. 변형(점검 중 잠시 멈춤 → PAUSE→RESUME) ✅. 비유: PAUSE=consumer.pause(), STOP=group 삭제 후 auto.offset.reset=latest로 새 group.
 
 ## 6. CDC 미리보기 (S10으로)
 

@@ -83,7 +83,8 @@ flowchart LR
 **실무 연결**: Snowflake `COPY INTO ... ON_ERROR`와 같은 고민. CDC 파이프라인에선 타입 불일치를 조용히 NULL로 만들지 말고 원인(매핑·스키마 변경)을 고친다.
 
 **내가 헷갈렸던 점**
-- (없음)
+- 12-05 저녁 복습 Q3 ❌: strict_mode=true인데 'NULL로 적재'를 고름 → 켜짐 = 행 필터. 변형(기본값=꺼짐) ❌: '행 필터'를 고름 → 꺼짐 = NULL 적재. 켜짐/꺼짐 동작을 뒤바꿔 기억함. 추가 변형(켜짐·잘못된 날짜 → 필터) ✅.
+  - 암기: **기본은 꺼짐 → NULL**, 켜면 → 필터(max_filter_ratio에 포함). INSERT만 v3.4+ enable_insert_strict 기본 true라 기본이 필터.
 
 ## 4. JSON 적재 옵션
 
@@ -109,6 +110,7 @@ flowchart LR
 **내가 헷갈렸던 점**
 - 12-05 자료 Q6 ❌: `{"data":[...]}`에 strip_outer_array만 고름 → 맨 바깥이 객체라 벗길 배열이 없음, json_root로 먼저 data로 이동.
 - 변형 ❌: 맨 바깥이 배열인 파일에 json_root까지 필요하다고 고름 → strip_outer_array만. 변형 2(`{"payload":{...}}` → json_root만) ✅.
+- 12-05 저녁 Q1 🔺: 맨 바깥 배열에 json_root="$" + strip을 고름(동작은 하지만 json_root 불필요). Q2(`$.rows` + strip) ✅.
 
 ## 5. 적재 고려사항·트러블슈팅
 
@@ -144,6 +146,9 @@ flowchart LR
 | 상태 | `SHOW LOAD`(PENDING→ETL→LOADING→FINISHED) | `SHOW ROUTINE LOAD` |
 
 Spark에서 넣을 땐 문서가 Spark connector를 "recommended"로 표시.
+
+**내가 헷갈렸던 점**
+- 12-05 저녁 Q4 ❌: Spark Load로 적재 불가한 타입을 Aggregate로 고름 → **Primary Key** 테이블이 불가(SparkLoad.md). 변형 ✅.
 
 ## 관련 노트
 

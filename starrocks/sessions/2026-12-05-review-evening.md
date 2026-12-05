@@ -52,3 +52,32 @@ topics: [S12 +0일, weak_points, evening_supplements(압축·임시 파티션), 
 - https://docs.starrocks.io/docs/table_design/table_types/primary_key_table/
 
 ## 결과
+사용자 요청: "카드로 줘. 한 번에" → AskUserQuestion으로 4문제씩 묶어 출제. 묶음 D(주관식 단답)도 카드 요청에 맞춰 속성명 구분 객관식으로 바꿈, strict mode 추가 변형을 함께 냄.
+
+| 문항 | 구분 | 유형 | 난이도 근거 | 결과 |
+|---|---|---|---|---|
+| 1 JSON 맨 바깥 배열 | 복습(S12 +0) | 객관식 | weak | 🔺 (json_root="$"+strip — 동작은 하나 json_root 불필요) |
+| 2 JSON $.rows + strip | 복습(S12 +0) | 객관식 | weak | ✅ |
+| 3 strict_mode=true 동작 | 복습(S12 +0) | 객관식 | S12 첫 복습 | ❌ (NULL 적재 선택) |
+| 4 Spark Load 불가 타입 | 복습(S12 +0) | 객관식 | S12 첫 복습 | ❌ (Aggregate 선택) |
+| 5 SQL Transaction RYW | 복습 | 객관식 | weak | ✅ |
+| 6 STOP 후 이어 받기 | 복습 | 객관식 | weak | ❌ (RESUME 선택, 두 번째) |
+| 7 Flink 트레이드오프 | 복습 | 객관식 | weak | ✅ |
+| 8 Pipe 중복 방지 | 복습 | 객관식 | weak | ✅ (연속 2회 → 해제) |
+| 9 Kafka connector 보장 | 복습 | 객관식 | weak | ✅ (연속 2회 → 해제) |
+| 10 merge_condition DELETE | 복습 | 객관식 | weak | ✅ (연속 2회 → 해제) |
+| 11 압축 기본값·변경 | 보충 | 객관식 | 신규 | ❓ 모름 |
+| 12 임시 파티션 REPLACE | 보충 | 객관식 | 신규 | ✅ |
+| 13 enable_persistent_index | 복습 | 객관식(속성명 구분) | watch | ✅ |
+| 14 partition_live_number | 복습 | 객관식(속성명 구분) | watch | ✅ |
+| 변형1 strict 기본(꺼짐) | 변형 | 객관식 | 오답 후 | ❌ (행 필터 선택) |
+| 변형2 PK에 못 쓰는 방법 | 변형 | 객관식 | 오답 후 | ✅ |
+| 변형3 PAUSE→RESUME | 변형 | 객관식 | 오답 후 | ✅ |
+| 변형4 압축 변경 방법 | 변형 | 객관식 | 오답 후 | ✅ |
+| 변형5 strict 켜짐·잘못된 날짜 | 변형 | 객관식 | 오답 후 | ✅ |
+
+**점수**: 9.5/14 (변형 4/5 별도).
+**오답 개념**: strict mode 켜짐/꺼짐 뒤바꿈(2회), STOP vs PAUSE(2회 연속), Spark Load PK 불가, 압축 기본값·변경 불가(모름).
+**해제**: Pipe, Kafka connector, merge_condition(연속 2회 정답).
+**받은 질문/요청**: "카드로 줘. 한 번에".
+**못 푼 문항**: 없음.
