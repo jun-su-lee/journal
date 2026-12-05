@@ -156,6 +156,7 @@ flowchart LR
 - 운영 런북: 변경 전 `SHOW ROUTINE LOAD`의 Progress를 기록 → PAUSE → ALTER → RESUME. Debezium 커넥터 재설정 때 offset 토픽을 챙기는 것과 같은 습관.
 
 **내가 헷갈렸던 점**
+- 12-05 아침: STOP한 잡을 RESUME으로 이어 갈 수 있다고 착각 → RESUME은 PAUSE한 잡만. STOP은 비가역이라 offset을 미리 기록하고 새 잡에 kafka_offsets 지정.
 - 11-29 점심 Q5 🔺: PAUSE→ALTER→RESUME은 맞췄지만 STOP 비가역·새 잡 offset 직접 지정·미지정 시 유실을 빠뜨림(weak). 12-05 보충 Q8 정답(연속 1회).
 
 ## 6. CDC 미리보기 (S10으로)

@@ -79,6 +79,7 @@ nav:
           - S9 Broker Load·Pipe·커넥터: starrocks/notes/s09-broker-pipe-connectors.md
           - S10 PK 테이블 CDC: starrocks/notes/s10-pk-cdc-transform.md
           - S11 CDC 생태계·트랜잭션: starrocks/notes/s11-cdc-ecosystem-transaction.md
+          - S12 내보내기·strict mode·JSON: starrocks/notes/s12-unload-strict-json.md
       - 복습 일정: starrocks/review.md
       - 약점: starrocks/weak-points.md
       - 커리큘럼: starrocks/curriculum.md

@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S12",
+  "next_unit": "S13",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -365,10 +365,10 @@
       "date": "2026-12-05",
       "unit": "S12",
       "slot": "morning",
-      "score": null,
-      "graded": false,
-      "lesson_done": false,
-      "note": "새 방식 첫 학습자료(S12). 밀린 복습 0(새벽 보너스에서 전 단원 복습) → weak 복습 6 + 자료 문제 7. 문서: 섹션 llms.txt WebFetch는 승인 대기로 실패, WebSearch 결과 URL로 JSON·Pulsar·Spark Load·feature support 조회 성공. starrocks/notes/ S1~S11 노트 처음 생성",
+      "score": "9/13",
+      "graded": true,
+      "lesson_done": true,
+      "note": "S12 완료. 복습 3/6(변형 3/3) + 자료 6/7(변형 1/2). 사용자 요청으로 문제 4개씩 묶어 출제. 문서: WebSearch 결과 URL로 조회 성공. S1~S12 개념 노트 생성",
       "file": "starrocks/sessions/2026-12-05-s12-morning.md"
     }
   ],
@@ -456,6 +456,10 @@
       "reviews_done": [
         "2026-12-05"
       ]
+    },
+    "S12-unload-strict-json": {
+      "learned": "2026-12-05",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -466,7 +470,8 @@
     "merge_condition 제약: DELETE엔 조건 미적용(오래된 delete도 그대로 삭제), 조건 컬럼은 비-PK·배치당 하나, 비교는 ≥ — 12-02 아침 Q5 ❌(모름), 변형 ✅ / 12-05 보충 Q11 ✅(연속 1회)",
     "Kafka connector 전달 보장 = at-least-once(Stream Load 커밋 후 offset 커밋 전 장애 → 중복), Routine Load는 exactly-once — 12-03 아침 Q1 ❌(모름), 변형 ✅ / 12-05 보충 Q12 ✅(연속 1회)",
     "SQL Transaction: read-your-writes 없음 → 같은 트랜잭션에서 앞서 쓴 테이블을 읽으면 '에러'(옛값으로 조용히 계산 X) — 12-03 아침 Q6 🔺 / 12-05 아침 R2 ❌('옛값으로 계산' 선택), 변형(다른 테이블 읽기는 정상) ✅",
-    "Stream Load label 멱등성: 같은 label은 DB 안에서 한 번만 성공(label_keep_max_second 3일) → 재전송은 Label Already Exists로 거부, 응답 유실 시 같은 label로 재시도가 안전 — 12-05 보충 Q7 ❌('덮어씀'), 변형 Q7' ✅ / 12-05 아침 R3 ✅(연속 1회)"
+    "Stream Load label 멱등성: 같은 label은 DB 안에서 한 번만 성공(label_keep_max_second 3일) → 재전송은 Label Already Exists로 거부, 응답 유실 시 같은 label로 재시도가 안전 — 12-05 보충 Q7 ❌('덮어씀'), 변형 Q7' ✅ / 12-05 아침 R3 ✅(연속 1회)",
+    "JSON 적재 옵션: json_root=시작점 이동(데이터가 안쪽에 있을 때), strip_outer_array=그 위치의 배열을 행으로(맨 바깥 배열이면 이것만), jsonpaths=필드↔컬럼 매핑 — 12-05 아침 자료 Q6 ❌, 변형1 ❌, 변형2 ✅"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -503,13 +508,5 @@
     "Vector index",
     "Inverted index(GIN) 재확인",
     "Best practices: 파티셔닝·버킷팅·PK 테이블"
-  ],
-  "pending_lesson": {
-    "file": "starrocks/lessons/S12-unload-strict-json.md",
-    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S12-unload-strict-json/",
-    "unit": "S12",
-    "created": "2026-12-05",
-    "questions": 7,
-    "answered": []
-  }
+  ]
 }

@@ -163,6 +163,7 @@ flowchart TB
 - Debezium → MSK → PK 테이블: 변환 거의 없으면 Routine Load, 이미 MSK Connect 운영·SMT 필요하면 Kafka connector(S11).
 
 **내가 헷갈렸던 점**
+- 12-05 아침: "Flink는 exactly-once 불가"라고 답함 → Flink 커넥터도 exactly-once 가능(Stream Load 트랜잭션, checkpoint 때 커밋). 대가는 클러스터 운영 부담과 checkpoint 주기만큼의 가시성 지연.
 - 12-01 아침 Q5 🔺: "단순 적재 Routine Load, 조인·집계 Flink"는 맞았지만 트레이드오프(Flink 클러스터 운영·checkpoint 지연 / Routine Load 변환 제한) 누락(weak).
 
 ## 관련 노트

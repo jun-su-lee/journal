@@ -21,7 +21,7 @@
 | S9 | Broker Load, Pipe, Spark/Flink 커넥터 ✅ 12-01 |
 | S10 | Primary Key 테이블로 CDC (upsert, delete, partial update, 조건부 업데이트) + ★적재 중 변환(컬럼 매핑·필터·파생 컬럼) |
 | S11 | ★CDC·Kafka 생태계 연결: Kafka Connect 커넥터(at-least-once) vs Routine Load vs Flink CDC(MySQL/PostgreSQL, 멀티 테이블 트랜잭션), ★SQL Transaction(여러 DML을 하나의 트랜잭션으로), ★Stream Load 트랜잭션 인터페이스(멀티 테이블 트랜잭션의 바탕) |
-| S12 | 내보내기(EXPORT, INSERT INTO FILES), ★Arrow Flight SQL(빠른 결과 읽기), 적재 트러블슈팅 + ★적재 고려사항(메모리·동시성·타임아웃), ★Spark Load(짧게), ★strict mode(타입 변환 실패 행 처리), ★JSON 적재 옵션(jsonpaths·strip_outer_array), ★Pulsar 적재(짧게) |
+| S12 | 내보내기(EXPORT, INSERT INTO FILES), ★Arrow Flight SQL(빠른 결과 읽기), 적재 트러블슈팅 + ★적재 고려사항(메모리·동시성·타임아웃), ★Spark Load(짧게), ★strict mode(타입 변환 실패 행 처리), ★JSON 적재 옵션(jsonpaths·strip_outer_array), ★Pulsar 적재(짧게) ✅ 12-05 |
 | S13 | 적재 종합 + 복습 + ★Spark·Flink 커넥터로 읽기(Unloading 섹션, 짧게)·Arrow Flight best practices(12-04 목차 대조에서 발견) |
 | S14 | 쿼리 실행 구조, EXPLAIN, Query Profile + ★CBO 통계 수집 + ★Query Profile 텍스트 분석·연산자 지표·튜닝 레시피(Best practices) |
 | S15 | 조인 전략(broadcast, shuffle, bucket shuffle, colocate), runtime filter + ★Skew Join V2, ★조인 테이블 프루닝, ★Query Hint |
