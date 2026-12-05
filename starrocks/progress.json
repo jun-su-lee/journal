@@ -380,6 +380,16 @@
       "lesson_done": null,
       "note": "복습만(S12 +0 + weak 7 + 보충 압축·임시 파티션 + watch 2). 변형 4/5 별도. 사용자 요청 '카드로 줘. 한 번에' → AskUserQuestion 4문제씩. 문서: GitHub docs/en clone 성공",
       "file": "starrocks/sessions/2026-12-05-review-evening.md"
+    },
+    {
+      "date": "2026-12-06",
+      "unit": "S13",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "복습 6(S3·S8·S11·S12 예정+weak, 밀린 0) + S13 자료 7문항. 문서: GitHub docs/en clone 성공",
+      "file": "starrocks/sessions/2026-12-06-s13-morning.md"
     }
   ],
   "topics": {
@@ -519,5 +529,13 @@
     "Vector index",
     "Inverted index(GIN) 재확인",
     "Best practices: 파티셔닝·버킷팅·PK 테이블"
-  ]
+  ],
+  "pending_lesson": {
+    "file": "starrocks/lessons/S13-loading-synthesis-readers.md",
+    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S13-loading-synthesis-readers/",
+    "unit": "S13",
+    "created": "2026-12-06",
+    "questions": 7,
+    "answered": []
+  }
 }
