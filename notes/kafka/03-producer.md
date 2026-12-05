@@ -26,7 +26,7 @@ flowchart TB
 
 - 1 전송 흐름 · 2 전송 방식·Callback · 3 acks · 4 재시도·타임아웃 · 5 in-flight와 순서 · 6 멱등 프로듀서
 - 7 배치 · 8 buffer.memory·max.block.ms · 9 압축 · 10 파티셔닝 · 11 파티션 증설과 순서 · 12 직렬화
-- 13 헤더·인터셉터 · 14 Avro + Schema Registry · 15 client.id · 16 소켓 버퍼 · 17 쿼터·스로틀링
+- 13 헤더·인터셉터 · 14 Avro + Schema Registry · 14-1 스키마 호환성·subject 이름(D19) · 15 client.id · 16 소켓 버퍼 · 17 쿼터·스로틀링
 
 ```
  [앱 스레드: send() 호출 스레드]                       [Sender = I/O 스레드]
@@ -460,6 +460,45 @@ flowchart TB
 **내가 헷갈렸던 점**
 - "어디에 캐시되나? 프로듀서가?" → 프로듀서·컨슈머 각자 메모리에 캐시하고, 디스크에는 저장하지 않는다.
 - auto.register.schemas 의미는 맞혔으나 기본값 true 누락(D18 아침 카드).
+
+## 14-1. 스키마 호환성 · 업그레이드 순서 · subject 이름 (D19 보충)
+
+**한 줄 정의**: 새 스키마를 등록할 때 레지스트리가 subject 안의 이전 버전과 "같이 읽을 수 있나"를 정해진 방향으로 검사하는 규칙.
+
+**비유**: 사전 개정판. BACKWARD = 새 사전으로 옛 책 읽기(독자=컨슈머 먼저), FORWARD = 옛 사전으로 새 책 읽기(작가=프로듀서 먼저).
+
+```mermaid
+flowchart LR
+  P["프로듀서 v2"] -- "등록 요청" --> SR{"호환성 검사<br/>(subject 단위)"}
+  SR -- "통과 → 새 ID" --> P
+  SR -- "실패 → 409" --> X["등록 거부"]
+```
+
+| 모드 | 검사 | 허용 변경(Avro) | 먼저 배포 |
+|---|---|---|---|
+| BACKWARD (기본) | 새 스키마로 옛 데이터 읽기 | 필드 삭제, default 있는 필드 추가 | 컨슈머 |
+| FORWARD | 옛 스키마로 새 데이터 읽기 | 필드 추가, default 있는 필드 삭제 | 프로듀서 |
+| FULL | 둘 다 | default 있는 필드만 추가·삭제 | 순서 무관 |
+| NONE | 검사 없음 | 무엇이든 | — |
+| *_TRANSITIVE | 직전 1개가 아니라 **모든 이전 버전**과 검사 | | |
+
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| schema.compatibility.level (레지스트리 서버) | backward | subject별로 `PUT /config/<subject>` |
+| key.subject.name.strategy / value.subject.name.strategy (직렬화기) | TopicNameStrategy | `<topic>-key` / `<topic>-value` |
+| RecordNameStrategy / TopicRecordNameStrategy | — | 한 토픽 여러 이벤트 타입 |
+
+**시험 함정**
+- BACKWARD에서 default 없는 필드 추가 → 거부, 필드 삭제 → 허용. FORWARD는 거울상.
+- 직전 버전과만 호환돼도 v1 데이터를 못 읽을 수 있음 → 긴 리플레이 토픽은 TRANSITIVE.
+
+**실무 연결**
+- Debezium: NULL 허용 컬럼 추가 → `default: null`로 BACKWARD 통과. NOT NULL·기본값 없는 컬럼 추가 → 등록 거부로 태스크 실패 가능. subject는 `서버.스키마.테이블-value`.
+
+**내가 헷갈렸던 점**
+- (D0 저녁) BACKWARD에서 필드 추가 시 default 필요 → D5·D19에서 연속 정답으로 약점 해제.
+
+학습자료: [D19 Schema Registry 심화](../../lessons/kafka/D19-schema-registry.md)
 
 ## 15. client.id
 

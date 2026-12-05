@@ -275,7 +275,16 @@
 - SCRAM 사용자 추가(재시작 X): `kafka-configs --alter --add-config 'SCRAM-SHA-512=[password=..]' --entity-type users --entity-name alice`
 - TLS는 zero-copy(sendfile) 불가 → CPU↑. MSK 포트: 9092 평문 / 9094 TLS / 9096 SCRAM / 9098 IAM
 
+## Schema Registry 심화 (D19)
+| 항목 | 기본값 | 메모 |
+|---|---|---|
+| 호환성 모드 (schema.compatibility.level) | BACKWARD | 컨슈머 먼저 배포. FORWARD=프로듀서 먼저, FULL=순서 무관 |
+| BACKWARD 허용 변경 | — | 필드 삭제 / default 있는 필드 추가 |
+| *_TRANSITIVE | — | 모든 이전 버전과 검사 |
+| value.subject.name.strategy | TopicNameStrategy | `<topic>-value`. 여러 타입 → (Topic)RecordNameStrategy |
+
 ## 외우기
+- (D19) BACKWARD = 뒤(옛 데이터)를 돌아보는 쪽 = 컨슈머 먼저 / FORWARD = 앞으로 나가는 쪽 = 프로듀서 먼저. send.buffer.bytes 128KB vs 컨슈머 receive.buffer.bytes 64KB = "보내는 게 두 배". 쿼터 초과 = 에러가 아니라 톨게이트 대기(throttle)
 - (D18) ssl.client.auth: none=안 물어봄 / requested=없어도 익명(ANONYMOUS) 통과 / required=문전박대. PLAIN=평문(SSL 필수) vs SCRAM=계산 결과만·재시작 없이 추가. 컨슈머 ACL = 책(Topic READ) + 독서모임 출입증(Group READ). max.partition.fetch.bytes = "파티션마다 fetch" (fetch.max.bytes와 순서 반대)
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)
 - describe 필터 신호등: 🟡`--under-replicated-partitions`(ISR<Replicas) 🟠`--under-min-isr-partitions` 🔴`--unavailable-partitions`(리더 없음)

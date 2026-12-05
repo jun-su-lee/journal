@@ -46,7 +46,7 @@ PREFIX_NOTE = [
     (("mm2-", "mirroring-"), "10-mirroring.md"),
     (("security-", "ssl-", "sasl-", "authorization-", "delegation-"), "11-security.md"),
     (("admin-",), "05-admin-client.md"),
-    (("producer-",), "03-producer.md"),
+    (("producer-", "sr-"), "03-producer.md"),
 ]
 
 

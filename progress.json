@@ -982,6 +982,27 @@
       "lesson_done": null,
       "note": "새 방식 첫 복습(사용자 요청으로 00:59에 저녁 보충). 밀린 복습 오래된 순 13개 주제",
       "file": "sessions/2026-12-05-bonus-review.md"
+    },
+    {
+      "date": "2026-12-05",
+      "day": 19,
+      "slot": "morning",
+      "topics": [
+        "sr-compatibility-modes",
+        "sr-upgrade-order-transitive",
+        "sr-subject-name-strategy"
+      ],
+      "file": "sessions/2026-12-05-morning.md",
+      "graded": true,
+      "score": "14/15",
+      "score_with_variants": "15/16",
+      "review_score": "8/9",
+      "lesson_score": "6/6",
+      "config_drill": "4/5",
+      "lesson_done": true,
+      "lesson": "lessons/kafka/D19-schema-registry.md",
+      "incomplete": [],
+      "note": "새 방식 첫 아침. 사용자 요청으로 전 문항 버튼(객관식). R2 쿼터 오답→변형 정답, C5 send.buffer.bytes 오답. 질문 0개"
     }
   ],
   "topics": {
@@ -1203,7 +1224,8 @@
       "reviews_done": [
         "2026-11-21",
         "2026-11-22",
-        "2026-11-24"
+        "2026-11-24",
+        "2026-12-05"
       ]
     },
     "producer-headers-interceptors": {
@@ -1220,7 +1242,8 @@
       "reviews_done": [
         "2026-11-21",
         "2026-11-22",
-        "2026-11-24"
+        "2026-11-24",
+        "2026-12-05"
       ]
     },
     "producer-client-id": {
@@ -1237,7 +1260,8 @@
       "reviews_done": [
         "2026-11-21",
         "2026-11-22",
-        "2026-11-24"
+        "2026-11-24",
+        "2026-12-05"
       ]
     },
     "producer-quotas-throttling": {
@@ -1245,7 +1269,8 @@
       "reviews_done": [
         "2026-11-21",
         "2026-11-22",
-        "2026-11-24"
+        "2026-11-24",
+        "2026-12-05"
       ]
     },
     "consumer-group-ownership": {
@@ -1346,7 +1371,8 @@
       "learned": "2026-11-23",
       "reviews_done": [
         "2026-11-23",
-        "2026-11-24"
+        "2026-11-24",
+        "2026-12-05"
       ]
     },
     "admin-client-basics": {
@@ -1454,7 +1480,8 @@
       "learned": "2026-11-26",
       "reviews_done": [
         "2026-11-27",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-05"
       ]
     },
     "log-compaction": {
@@ -1574,7 +1601,8 @@
     "eos-two-phase-commit-markers": {
       "learned": "2026-11-30",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-05"
       ]
     },
     "eos-performance-limits": {
@@ -1592,7 +1620,8 @@
     "streams-eos-v2": {
       "learned": "2026-11-30",
       "reviews_done": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-05"
       ]
     },
     "pipeline-considerations": {
@@ -1633,19 +1662,22 @@
     "connect-smt": {
       "learned": "2026-12-02",
       "reviews_done": [
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-05"
       ]
     },
     "connect-predicates-filter": {
       "learned": "2026-12-02",
       "reviews_done": [
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-05"
       ]
     },
     "connect-error-handling-dlq": {
       "learned": "2026-12-02",
       "reviews_done": [
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-05"
       ]
     },
     "connect-offset-management-dev-api": {
@@ -1690,7 +1722,9 @@
     },
     "ssl-tls-encryption-mtls": {
       "learned": "2026-12-04",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-05"
+      ]
     },
     "sasl-mechanisms": {
       "learned": "2026-12-04",
@@ -1703,6 +1737,18 @@
     "delegation-tokens-reauth-audit": {
       "learned": "2026-12-04",
       "reviews_done": []
+    },
+    "sr-compatibility-modes": {
+      "learned": "2026-12-05",
+      "reviews_done": []
+    },
+    "sr-upgrade-order-transitive": {
+      "learned": "2026-12-05",
+      "reviews_done": []
+    },
+    "sr-subject-name-strategy": {
+      "learned": "2026-12-05",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -1711,12 +1757,6 @@
       "source": "2026-11-16-morning Q8",
       "curriculum_day": 17,
       "note": "D0 저녁 Q3 오답: read-process-write에서 sendOffsetsToTransaction 필요 / D13 점심 Q7 주관식 sendOffsetsToTransaction(offsets, consumer.groupMetadata()) 모름 → 0~6단계 전체 흐름 설명 후 변형 객관식 정답 → 유지 / D13 저녁 Q2 주관식 인자(offsets, groupMetadata)는 맞고 이름을 commitOffsetToTransaction으로(부분) → 변형(실제 확정은 commitTransaction) 정답 → 유지. 요령: 보내고(send) 커밋은 마지막에 한 번 / D14 아침 Q5'(sendOffsetsToTransaction(offsets, consumer.groupMetadata()) 객관식) ✅ — 관련 약점 kip447-groupmetadata-fencing 신규"
-    },
-    {
-      "topic": "schema-registry-backward-compat",
-      "source": "2026-11-16-morning Q17",
-      "curriculum_day": 20,
-      "note": "D0 저녁 Q4 오답: BACKWARD에서 필드 추가 시 default 필요 / D5 저녁 Q29 정답(연속 1회)"
     },
     {
       "topic": "partitioner-interceptor-config-names",
@@ -1749,12 +1789,6 @@
       "note": "send/receive.buffer.bytes가 왜 지연 큰 링크에서 중요한지 4회 재설명 후 스스로 정리. Q4 정답. 시험용 결론: 크로스 리전→키움, -1=OS 기본"
     },
     {
-      "topic": "client-id-default",
-      "source": "2026-11-21-bonus Q3",
-      "curriculum_day": 5,
-      "note": "client.id 이름은 맞힘, 빈 값이면 producer-N 자동 생성 누락(부분 정답) / 12-05 보충 Q5 객관식 ✅(연속 1회)"
-    },
-    {
       "topic": "consumer-wakeup-close",
       "source": "2026-11-22-morning Q6",
       "curriculum_day": 8,
@@ -1765,12 +1799,6 @@
       "source": "2026-11-22-lunch Q8",
       "curriculum_day": 7,
       "note": "Range 제거는 말했으나 무중단 핵심인 롤링 재시작(공통 지원 assignor 선택) 누락, 철자 CooperativeStickyAssignor / D7 저녁 Q9 롤링 1회 정답(연속 1회)"
-    },
-    {
-      "topic": "fetch-min-bytes-max-wait-pair",
-      "source": "2026-11-23-morning Q6",
-      "curriculum_day": 8,
-      "note": "fetch.min.bytes=1만 쓰고 fetch.max.wait.ms=500 누락(부분). 변형(1MB 설정·10KB→~500ms) 정답 / D7 점심 Q7 주관식 모름(다시 쉽게 1회 후에도), 버스 비유 후 변형(1MB·2초·10KB/s→~2초) 정답 → 유지 / D7 저녁 Q2 fetch.max.bytes·fetch.max.interval.ms로 오답(3회째), '바이트는 min, 시간은 max(wait)' 요령 후 변형(기본값이면 거의 즉시) 정답 → 유지 / D8 저녁 Q3 주관식 이름+기본값 ✅(연속 1회) / D13 점심 카드 fetch.max.wait.ms를 '다음 fetch까지 최대 시간, 5분'으로 오답(max.poll.interval.ms와 혼동) → 기다리는 쪽은 브로커, 500ms → 유지 / D13 저녁 카드 fetch.max.wait.ms 500ms ✅(연속 1회)"
     },
     {
       "topic": "seek-signature",
@@ -1893,12 +1921,6 @@
       "note": "poll.max.record로 씀(순서·s), 500 ✅ — max.poll.records / max.poll.interval.ms 짝으로 '맥스 폴' / D15 저녁 카드 ✅(연속 1회)"
     },
     {
-      "topic": "txn-commit-markers",
-      "source": "2026-12-01-evening Q7",
-      "curriculum_day": 17,
-      "note": "커밋 시 각 파티션에 commit marker(control record) 기록 — Don't know. 결재 도장 비유(오프셋 1개 차지, 앱엔 안 보임, LSO 전진), 변형(41→43 구멍) ✅ / D16 저녁 Q8 주관식 '트랜잭션 커밋, 실제 메시지 아님' ✅(연속 1회) — 용어 commit marker=control record 보충"
-    },
-    {
       "topic": "kip848-session-timeout-default",
       "source": "2026-12-01-evening 카드 C3",
       "curriculum_day": 7,
@@ -1909,18 +1931,6 @@
       "source": "2026-12-02-morning 설정 카드 C2·C3",
       "curriculum_day": 7,
       "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅"
-    },
-    {
-      "topic": "smt-filter-predicate-pair",
-      "source": "2026-12-02-morning Q2",
-      "curriculum_day": 18,
-      "note": "툼스톤 버리기 = Filter SMT + RecordIsTombstone predicate — predicate만 답(🔺). 변형 Q2'(TopicNameMatches) ✅. 요령: predicate=누구를, Filter=버린다 / D16 저녁 Q2 Filter+TopicNameMatches ✅(연속 1회, 철자 Matched→Matches)"
-    },
-    {
-      "topic": "dlq-replication-factor-default",
-      "source": "2026-12-02-morning Q3",
-      "curriculum_day": 18,
-      "note": "단일 브로커에서 DLQ 생성 실패 = errors.deadletterqueue.topic.replication.factor 기본 3 — errors.log.enable로 오답. 변형 Q3'(tolerance=all+DLQ·로그 없음=조용히 사라짐) ✅. 요령: DLQ도 평범한 토픽 → RF 3 패턴 / D16 저녁 Q3 DLQ RF=1 ✅(연속 1회)"
     },
     {
       "topic": "connect-standalone-offset-file",
@@ -1950,7 +1960,7 @@
       "topic": "ssl-client-auth-modes",
       "source": "2026-12-04-morning Q2",
       "curriculum_day": 21,
-      "note": "ssl.client.auth=required 이름 모름, 변형 Q2'(requested + 인증서 없음 → ANONYMOUS로 연결) 'Rejected' 오답. 요령: none=안 물어봄 / requested=없어도 익명 통과 / required=문전박대"
+      "note": "ssl.client.auth=required 이름 모름, 변형 Q2'(requested + 인증서 없음 → ANONYMOUS로 연결) 'Rejected' 오답. 요령: none=안 물어봄 / requested=없어도 익명 통과 / required=문전박대 / D19 아침 R9 객관식(requested+인증서 없음→ANONYMOUS) ✅(연속 1회)"
     },
     {
       "topic": "sasl-plain-vs-scram",
@@ -1968,6 +1978,12 @@
       "topic": "inflight-ordering-without-idempotence",
       "curriculum_day": 4,
       "note": "12-05 보충 Q11: idempotence=false·in-flight 5·retries>0이면 순서 뒤바뀔 수 있는데 '보존'으로 ❌ → 시퀀스 번호 검사는 멱등일 때만(번호표 비유), 변형 Q11'(in-flight 5 유지+순서 → enable.idempotence=true) ✅"
+    },
+    {
+      "topic": "quota-throttle-not-error",
+      "source": "2026-12-05-morning R2",
+      "curriculum_day": 5,
+      "note": "쿼터 초과 시 QuotaExceededException으로 오답 → 브로커는 에러 없이 응답을 지연(throttle)시키고 throttle time을 알려 줌, 연결도 유지. 변형(fetch-throttle-time 지표로 확인) ✅. 요령: 톨게이트가 돌려보내지 않고 '잠깐 기다려요'"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -1984,9 +2000,10 @@
       "ch8 (정확히 한 번 1부 D13, 2부 D14 아침: 코디네이터·2단계 커밋·성능·KIP-447/890·Streams EOS)",
       "ch9 1부 (D15 아침: 파이프라인 고려사항, Worker·Connector·Task, standalone/distributed·내부 토픽, Converter, REST API)",
       "ch9 2부 (D16 아침: SMT·Predicate/Filter, 에러 처리·DLQ, 오프셋 관리 REST·개발 API, EOS 소스 KIP-618)",
-      "ch10 (D17 아침: 미러링 아키텍처, MM2 구조·ReplicationPolicy·동기화·오프셋 변환·하트비트·대안)"
+      "ch10 (D17 아침: 미러링 아키텍처, MM2 구조·ReplicationPolicy·동기화·오프셋 변환·하트비트·대안)",
+      "[보충] Schema Registry 심화 (D19 아침: 호환성 모드·업그레이드 순서·TRANSITIVE·subject 이름 전략)"
     ],
-    "next": "D19 아침 학습자료(Schema Registry 심화) 문제 완료 후 → 12장 운영 + 13장 모니터링 → 14장 Kafka Streams"
+    "next": "D20 아침: 12장 운영(토픽·그룹·동적 설정·파티션 관리 CLI) + 13장 모니터링(주요 JMX 지표, consumer lag) → 14장 Kafka Streams"
   },
   "config_cards": {
     "num.partitions": {
@@ -2205,15 +2222,27 @@
     },
     "partitioner.ignore.keys": {
       "learned": "2026-11-21",
-      "stage": 2,
-      "next_due": "2026-11-24",
-      "history": []
+      "stage": 3,
+      "next_due": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "slot": "morning",
+          "result": "correct"
+        }
+      ]
     },
     "partitioner.adaptive.partitioning.enable": {
       "learned": "2026-11-21",
-      "stage": 2,
-      "next_due": "2026-11-24",
-      "history": []
+      "stage": 3,
+      "next_due": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "slot": "morning",
+          "result": "correct"
+        }
+      ]
     },
     "interceptor.classes": {
       "learned": "2026-11-23",
@@ -2249,21 +2278,39 @@
     },
     "key.serializer": {
       "learned": "2026-11-21",
-      "stage": 2,
-      "next_due": "2026-11-24",
-      "history": []
+      "stage": 3,
+      "next_due": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "slot": "morning",
+          "result": "correct"
+        }
+      ]
     },
     "client.id": {
       "learned": "2026-11-21",
-      "stage": 2,
-      "next_due": "2026-11-24",
-      "history": []
+      "stage": 3,
+      "next_due": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "slot": "morning",
+          "result": "correct"
+        }
+      ]
     },
     "send.buffer.bytes": {
-      "learned": "2026-11-21",
-      "stage": 2,
-      "next_due": "2026-11-24",
-      "history": []
+      "learned": "2026-12-05",
+      "stage": 0,
+      "next_due": "2026-12-05",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "slot": "morning",
+          "result": "wrong"
+        }
+      ]
     },
     "auto.register.schemas": {
       "learned": "2026-12-04",
@@ -3053,6 +3100,18 @@
       "stage": 0,
       "next_due": "2026-12-04",
       "history": []
+    },
+    "schema.compatibility.level": {
+      "learned": "2026-12-05",
+      "stage": 0,
+      "next_due": "2026-12-05",
+      "history": []
+    },
+    "value.subject.name.strategy": {
+      "learned": "2026-12-05",
+      "stage": 0,
+      "next_due": "2026-12-05",
+      "history": []
     }
   },
   "config_cards_rule": "회차마다 설정 주관식 3문항. 우선순위: ①직전 오답·부분 카드 ②next_due<=오늘(오래 밀린 순) ③그날 새로 배운 설정. 정답→stage+1, next_due=learned+[0,1,3,7,14,30][stage]. 오답·부분→stage=0, learned=오늘, next_due=다음 회차(같은 날 다음 슬롯 또는 다음날)",
@@ -3061,17 +3120,5 @@
     "(사용자 요청 2026-12-01) 점심 회차 폐지 — 예약은 아침 07:47·저녁 18:47만. 점심 실습·함정·시나리오는 따로 하지 않고, 아침 개념 설명 중 짧은 CLI/코드 예시와 함정 1줄로 흡수, 시나리오 문제는 저녁 복습에 섞는다. 하루 요약에서 점심은 표시하지 않는다(미참여 아님). 설정 카드 '다음 회차'는 아침→저녁→다음날 아침.",
     "(사용자 요청 2026-12-05) 복습이 신규 진도보다 우선 — 매 회차 밀린 복습부터, 밀린 주제 15개 이상이면 새 진도 축소.",
     "(사용자 요청 2026-12-05) 아침마다 학습자료 페이지(lessons/kafka/)를 github.io에 올리고 링크를 준다. 자료 문제를 다 풀어야 다음 진도(pending_lesson 게이트). 난이도는 신규/복습 숙련도로 조절, 객관식·주관식 비율은 맞추지 않음."
-  ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D19-schema-registry.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D19-schema-registry/",
-    "created": "2026-12-05",
-    "topics": [
-      "sr-compatibility-modes",
-      "sr-upgrade-order-transitive",
-      "sr-subject-name-strategy"
-    ],
-    "questions": 6,
-    "answered": []
-  }
+  ]
 }
