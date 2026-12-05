@@ -40,7 +40,10 @@
 
 ## 1. 준비
 1) 저장소: `git clone https://github.com/jun-su-lee/journal.git`(필요하면 `gh repo clone jun-su-lee/journal`, `gh auth setup-git`), 또는 mcp__claude-code-remote__add_repo가 있으면 그것을 먼저. main을 checkout하고 pull한다. starrocks/의 progress.json(pending_lesson, next_unit, topics, weak_points, watch, preferences, tutor_rules, evening_supplements), curriculum.md, 최근 sessions/와 lessons/를 읽는다. 저장소 루트의 Kafka 파일(sessions/, progress.json, lessons/kafka/, notes/kafka/, cheatsheet.md 등)은 건드리지 않는다(사이트 설정 mkdocs.yml의 StarRocks 메뉴와 scripts/build_site.py의 starrocks 부분은 고쳐도 된다).
-2) **문서 읽기**(아침, 새 자료를 만들 때): https://docs.starrocks.io/llms.txt 와 해당 섹션 llms.txt에서 오늘 범위 페이지를 찾고, 페이지의 `.md` URL을 WebFetch로 직접 읽는다(섹션 llms.txt 링크가 깨져 있으면 https://docs.starrocks.io/sitemap.xml로 목차를 찾는다)(WebFetch가 없으면 web-fetch 에이전트). 최신 안정 버전 기준으로 가르치고, 버전에 따라 다른 기능은 몇 버전부터인지 짚는다(문서에서 확인 못 하면 단정하지 않는다). 문서 문장을 길게 옮기지 말고 네 말로 설명한다. progress.json에 `pending_audit`이 있으면(문서 목차 대조 못 한 섹션), 회차 준비 때 그 섹션의 실제 목차 링크를 llms.txt에서 찾아 curriculum.md와 대조하고, 빠진 기능을 curriculum.md에 추가한 뒤 pending_audit에서 지운다. 이미 끝난 단원 범위에서 빠진 게 나오면 저녁 복습에 보충한다.
+2) **문서 읽기**(아침, 새 자료를 만들 때) — **웹 조회(WebFetch) 대신 GitHub에서 공식 문서 원본을 받아 읽는다**(사용자 요청, 2026-12-05: docs.starrocks.io 조회마다 승인이 필요해 회차가 멈춤). 셸에서:
+   `git clone --depth 1 --filter=blob:none --sparse https://github.com/StarRocks/starrocks.git /tmp/srdocs && git -C /tmp/srdocs sparse-checkout set docs/en`
+   (5초 안팎. 이미 있으면 `git -C /tmp/srdocs pull`.) 문서 사이트 주소와 파일 경로는 1:1이다: `https://docs.starrocks.io/docs/<경로>/` ↔ `/tmp/srdocs/docs/en/<경로>.md`(예: loading/StreamLoad.md, unloading/Export.md). 목차는 `ls`·`grep -rli`로 찾고(예: `grep -rli "strict mode" /tmp/srdocs/docs/en`), Read로 읽는다. main 브랜치 문서이므로 기능마다 문서에 적힌 "since vX.Y" 같은 버전 표기를 그대로 짚고, 표기가 없으면 단정하지 않는다. 출처 링크는 사용자가 열 수 있게 docs.starrocks.io 주소로 바꿔 적는다. 셸 clone이 실패할 때만 WebFetch를 쓰고, 그 사실을 회차 노트에 남긴다. progress.json preferences에 있는 llms.txt·sitemap.xml 조회 지침보다 이 방법이 우선한다.
+   문서 문장을 길게 옮기지 말고 네 말로 설명한다. progress.json에 `pending_audit`이 있으면(문서 목차 대조 못 한 섹션), 그 섹션의 실제 파일 목록을 /tmp/srdocs/docs/en에서 확인해 curriculum.md와 대조하고, 빠진 기능을 curriculum.md에 추가한 뒤 pending_audit에서 지운다. 이미 끝난 단원 범위에서 빠진 게 나오면 저녁 복습에 보충한다.
 3) **학습자료 페이지**(아침, 새 자료를 만들 때): `starrocks/lessons/SNN-주제.md`(NN은 단원 번호 두 자리, 예: starrocks/lessons/S12-load-strict-json.md)를 만든다. 폰에서 10~15분에 읽을 수 있게, 글보다 그림과 표 위주로 쓴다.
    - 맨 위: 제목(`# S12 · 주제`), 오늘 목표 3줄, 지난 단원과의 연결 한 줄
    - 큰 그림: 오늘 범위 전체를 보여주는 Mermaid 다이어그램(아키텍처·데이터 흐름·시퀀스 중 맞는 것)
@@ -75,7 +78,7 @@
 - 사용자가 안 들어왔으면 graded=false로 남기고(pending_lesson 유지), 다음 회차에 그대로 이어 간다.
 
 ## 5. 진행 상황
-- 진도·복습 상태는 starrocks/progress.json이 기준이다. 그 안의 preferences·tutor_rules도 따른다(예: Flink 깊은 내용은 짧게, 문서 목차는 sitemap.xml로 확인, 문서 조회 성공 여부를 밝힘).
+- 진도·복습 상태는 starrocks/progress.json이 기준이다. 그 안의 preferences·tutor_rules도 따른다(예: Flink 깊은 내용은 짧게, 문서 조회 성공 여부를 밝힘). 문서는 1-2)대로 GitHub 원본에서 읽는다.
 
 ## 6. 커리큘럼 — curriculum.md가 기준
 2026-12-02 사용자 지적("전체를 훑는 거 아니었음?")으로 공식 문서 목차와 대조해 재설계했다: 32단원, S10 이후 번호가 바뀌었고 Flat JSON, AUTO INCREMENT·Global Dictionary, Lateral Join, CBO 통계, SQL Plan Manager, Query Feedback, Skew Join, Kafka Connect 커넥터, Flink CDC, SQL Transaction, Arrow Flight SQL, Memory Management, AuditLoader 등이 들어갔다. 단원 목록·범위는 항상 curriculum.md를 따른다(이 프롬프트에 목록을 다시 적지 않음). 사용자는 로드맵이 공식 문서의 기능을 빠짐없이 다루길 원한다(SQL 레퍼런스 문법 페이지는 제외). SRCA(StarRocks Certified Associate) 범위 점검 단원에서는 공식 정보를 웹에서 다시 확인하고, 불분명하면 그렇다고 말한다.
