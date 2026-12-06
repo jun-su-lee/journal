@@ -521,7 +521,8 @@
     "(사용자 요청 2026-12-05) 복습이 신규 진도보다 우선 — 매 회차 밀린 복습부터, 밀린 단원 4개 이상이면 새 단원을 미루고 복습만.",
     "(사용자 요청 2026-12-05) 아침마다 학습자료 페이지(starrocks/lessons/)를 github.io에 올리고 링크를 준다. 자료 문제를 다 풀어야 다음 단원(pending_lesson 게이트). 난이도는 신규/복습 숙련도로 조절, 객관식·주관식 비율은 맞추지 않음.",
     "(사용자 요청 2026-12-05) 공식 문서는 WebFetch 대신 GitHub StarRocks/starrocks의 docs/en을 sparse clone(/tmp/srdocs)해서 읽는다 — docs.starrocks.io 조회 승인으로 회차가 멈추는 문제. preferences의 llms.txt·sitemap 조회 지침보다 우선. 출처 링크는 docs.starrocks.io 주소로 적는다.",
-    "(사용자 요청 2026-12-05) 문제는 하나씩 말고 묶어서 — 객관식은 AskUserQuestion 한 번에 최대 4문제, 주관식은 한 메시지에 번호 붙여 묶음. 채점도 묶음 단위. 예약 작업 프롬프트에도 반영함."
+    "(사용자 요청 2026-12-05) 문제는 하나씩 말고 묶어서 — 객관식은 AskUserQuestion 한 번에 최대 4문제, 주관식은 한 메시지에 번호 붙여 묶음. 채점도 묶음 단위. 예약 작업 프롬프트에도 반영함.",
+    "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로."
   ],
   "curriculum_version": "2026-12-02 재설계: 32단원(S10 이후 번호 변경, 최종 단원 S32). curriculum.md가 기준. 예약 작업 프롬프트의 S1–S30 목록보다 curriculum.md를 따른다.",
   "evening_supplements": [
