@@ -1069,6 +1069,21 @@
       "lesson": "lessons/kafka/D20-operations-monitoring.md",
       "incomplete": [],
       "note": "아침 미참여 자료를 저녁에 완료. 사용자 요청: 한 번에 출제 → 팝업(AskUserQuestion) 4문항씩 묶음, 한국어 번역은 붙이지 않음. 약점 해제: max-request-size-default"
+    },
+    {
+      "date": "2026-12-07",
+      "day": 21,
+      "slot": "morning",
+      "topics": [
+        "streams-topology-application-id",
+        "streams-kstream-ktable-globalktable",
+        "streams-stateless-repartition"
+      ],
+      "file": "sessions/2026-12-07-morning.md",
+      "graded": false,
+      "lesson_done": false,
+      "lesson": "lessons/kafka/D21-kafka-streams-basics.md",
+      "note": "출제 완료, 응답 대기"
     }
   ],
   "topics": {
@@ -3351,5 +3366,17 @@
     "(사용자 요청 2026-12-05) 복습이 신규 진도보다 우선 — 매 회차 밀린 복습부터, 밀린 주제 15개 이상이면 새 진도 축소.",
     "(사용자 요청 2026-12-05) 아침마다 학습자료 페이지(lessons/kafka/)를 github.io에 올리고 링크를 준다. 자료 문제를 다 풀어야 다음 진도(pending_lesson 게이트). 난이도는 신규/복습 숙련도로 조절, 객관식·주관식 비율은 맞추지 않음.",
     "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로."
-  ]
+  ],
+  "pending_lesson": {
+    "file": "lessons/kafka/D21-kafka-streams-basics.md",
+    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D21-kafka-streams-basics/",
+    "created": "2026-12-07",
+    "topics": [
+      "streams-topology-application-id",
+      "streams-kstream-ktable-globalktable",
+      "streams-stateless-repartition"
+    ],
+    "questions": 6,
+    "answered": []
+  }
 }
