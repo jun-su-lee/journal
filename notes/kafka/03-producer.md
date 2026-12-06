@@ -568,6 +568,10 @@ flowchart LR
 **실무 연결**
 - 같은 client.id를 여러 커넥터 태스크가 쓰면 쿼터를 나눠 먹는다(15장).
 
+## 복습에서 새로 헷갈린 점
+
+- (D20 저녁 복습) FULL 모드에서 'default 없는 필드 추가'를 허용으로 고름 → FULL = BACKWARD+FORWARD라 **default 있는 필드의 추가·삭제만** 허용. default 없는 필드 추가는 새 스키마로 옛 데이터를 못 읽어 BACKWARD 위반.
+
 ## 관련 노트
 
 - [01 카프카 기본 개념](01-kafka-basics.md)

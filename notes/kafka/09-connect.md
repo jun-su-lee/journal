@@ -437,6 +437,10 @@ kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group co
 
 ---
 
+## 복습에서 새로 헷갈린 점
+
+- (D20 저녁 복습) 레코드→바이트 구성요소를 'Serializer, 프로듀서 설정'으로, 커넥터별 Avro를 `value.serializer`로 2번 고름 → Connect에는 serializer 설정이 없음. **Converter**(`key.converter`/`value.converter`)를 워커에 두고 커넥터 설정에서 덮어씀. 순서: Task → SMT → Converter → Kafka.
+
 ## 관련 노트
 - [01-kafka-basics.md](01-kafka-basics.md)
 - [02-broker-topic-kraft.md](02-broker-topic-kraft.md)

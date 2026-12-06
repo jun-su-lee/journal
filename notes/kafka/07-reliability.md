@@ -359,6 +359,10 @@ kafka-verifiable-consumer.sh --bootstrap-server localhost:9092 --topic orders --
 
 ---
 
+## 복습에서 새로 헷갈린 점
+
+- (D20 저녁 복습) acks=all 응답 시점을 'ISR 전체 fsync'로 고름 → 정답은 **ISR 전체의 OS 페이지 캐시**(fsync는 OS에 맡김). 내구성은 디스크가 아니라 복제로 지킴 → ISR 전체가 동시에 전원을 잃으면 유실 가능.
+
 ## 관련 노트
 
 - [01-kafka-basics.md](01-kafka-basics.md) — 파티션·오프셋 기본

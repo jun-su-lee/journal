@@ -259,6 +259,10 @@ replication.factor = 3
 
 ---
 
+## 복습에서 새로 헷갈린 점
+
+- (D20 저녁 복습) 오프셋 변환 커넥터를 존재하지 않는 'MirrorOffsetConnector'로, 변환된 그룹 오프셋 토픽을 `mm2-offsets.<src>.internal`로 고름 → **MirrorCheckpointConnector**가 `<src>.checkpoints.internal`에 기록(컨슈머 책갈피). `mm2-offsets`는 Source 커넥터 자신의 복제 진행 위치. MM2 커넥터는 Source·Checkpoint·Heartbeat 3개뿐.
+
 ## 관련 노트
 - [01-kafka-basics.md](01-kafka-basics.md)
 - [02-broker-topic-kraft.md](02-broker-topic-kraft.md) — rack awareness, 클러스터 구성

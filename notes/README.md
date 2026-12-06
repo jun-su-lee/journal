@@ -15,6 +15,7 @@
 | 9 | [Kafka Connect](kafka/09-connect.md) | D15~D16 |
 | 10 | [MirrorMaker 2](kafka/10-mirroring.md) | D17 |
 | 11 | [보안](kafka/11-security.md) | D18 |
+| 12·13 | [운영·모니터링](kafka/12-operations-monitoring.md) | D20 |
 
 각 노트 구성: 그림으로 보기 → 개념별(한 줄 정의 · 비유 · 동작 원리 · 설정·기본값 · 시험 함정 · 실무 연결 · 내가 헷갈렸던 점) → 관련 노트 · 출처.
 

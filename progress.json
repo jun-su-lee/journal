@@ -1040,6 +1040,35 @@
       "lesson_done": false,
       "lesson": "lessons/kafka/D20-operations-monitoring.md",
       "note": "미참여 — 자료·문제는 저녁으로 이어감"
+    },
+    {
+      "date": "2026-12-06",
+      "day": 20,
+      "slot": "evening",
+      "topics": [
+        "ops-cli-topics-configs-groups",
+        "ops-preferred-election-reassign",
+        "monitoring-jmx-consumer-lag",
+        "review-reliability",
+        "review-connect-part1",
+        "review-producer-batching",
+        "review-mm2",
+        "review-security",
+        "review-schema-registry",
+        "review-consumer-group",
+        "review-eos-part1"
+      ],
+      "file": "sessions/2026-12-06-evening.md",
+      "graded": true,
+      "score": "10/18",
+      "score_with_variants": "17/27",
+      "lesson_score": "3/6",
+      "review_score": "7/12",
+      "config_drill": "3/5",
+      "lesson_done": true,
+      "lesson": "lessons/kafka/D20-operations-monitoring.md",
+      "incomplete": [],
+      "note": "아침 미참여 자료를 저녁에 완료. 사용자 요청: 한 번에 출제 → 팝업(AskUserQuestion) 4문항씩 묶음, 한국어 번역은 붙이지 않음. 약점 해제: max-request-size-default"
     }
   ],
   "topics": {
@@ -1203,7 +1232,8 @@
         "2026-11-20",
         "2026-11-21",
         "2026-11-23",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-06"
       ]
     },
     "producer-batching": {
@@ -1212,7 +1242,8 @@
         "2026-11-20",
         "2026-11-21",
         "2026-11-23",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-06"
       ]
     },
     "producer-buffer-memory": {
@@ -1221,7 +1252,8 @@
         "2026-11-20",
         "2026-11-21",
         "2026-11-23",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-06"
       ]
     },
     "producer-compression": {
@@ -1230,7 +1262,8 @@
         "2026-11-20",
         "2026-11-21",
         "2026-11-23",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-06"
       ]
     },
     "producer-key-partitioning": {
@@ -1338,7 +1371,8 @@
         "2026-11-22",
         "2026-11-23",
         "2026-11-25",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-06"
       ]
     },
     "static-membership": {
@@ -1347,7 +1381,8 @@
         "2026-11-22",
         "2026-11-23",
         "2026-11-25",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-06"
       ]
     },
     "consumer-subscribe-vs-assign": {
@@ -1539,31 +1574,36 @@
     "reliability-guarantees": {
       "learned": "2026-11-27",
       "reviews_done": [
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-06"
       ]
     },
     "replication-factor-rack": {
       "learned": "2026-11-27",
       "reviews_done": [
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-06"
       ]
     },
     "unclean-leader-election": {
       "learned": "2026-11-27",
       "reviews_done": [
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-06"
       ]
     },
     "min-insync-replicas": {
       "learned": "2026-11-27",
       "reviews_done": [
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-06"
       ]
     },
     "flush-persistence": {
       "learned": "2026-11-27",
       "reviews_done": [
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-06"
       ]
     },
     "eos-idempotent-producer-limits": {
@@ -1591,14 +1631,16 @@
       "learned": "2026-11-29",
       "reviews_done": [
         "2026-11-29",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-06"
       ]
     },
     "eos-read-committed-lso": {
       "learned": "2026-11-29",
       "reviews_done": [
         "2026-11-29",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-06"
       ]
     },
     "reliable-producer-config": {
@@ -1675,35 +1717,40 @@
       "learned": "2026-12-01",
       "reviews_done": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-06"
       ]
     },
     "connect-worker-connector-task": {
       "learned": "2026-12-01",
       "reviews_done": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-06"
       ]
     },
     "connect-standalone-vs-distributed": {
       "learned": "2026-12-01",
       "reviews_done": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-06"
       ]
     },
     "connect-converters": {
       "learned": "2026-12-01",
       "reviews_done": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-06"
       ]
     },
     "connect-rest-api": {
       "learned": "2026-12-01",
       "reviews_done": [
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-06"
       ]
     },
     "connect-smt": {
@@ -1743,11 +1790,15 @@
     },
     "mirroring-use-cases-architectures": {
       "learned": "2026-12-03",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-06"
+      ]
     },
     "mm2-structure-connectors": {
       "learned": "2026-12-03",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-06"
+      ]
     },
     "mm2-topic-naming-replication-policy": {
       "learned": "2026-12-03",
@@ -1761,7 +1812,9 @@
     },
     "mm2-offset-translation-checkpoints": {
       "learned": "2026-12-03",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-06"
+      ]
     },
     "mm2-heartbeats-monitoring-alternatives": {
       "learned": "2026-12-03",
@@ -1769,7 +1822,9 @@
     },
     "security-overview-listeners": {
       "learned": "2026-12-04",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-06"
+      ]
     },
     "ssl-tls-encryption-mtls": {
       "learned": "2026-12-04",
@@ -1791,18 +1846,38 @@
     },
     "delegation-tokens-reauth-audit": {
       "learned": "2026-12-04",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-06"
+      ]
     },
     "sr-compatibility-modes": {
       "learned": "2026-12-05",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-06"
+      ]
     },
     "sr-upgrade-order-transitive": {
       "learned": "2026-12-05",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-06"
+      ]
     },
     "sr-subject-name-strategy": {
       "learned": "2026-12-05",
+      "reviews_done": [
+        "2026-12-06"
+      ]
+    },
+    "ops-cli-topics-configs-groups": {
+      "learned": "2026-12-06",
+      "reviews_done": []
+    },
+    "ops-preferred-election-reassign": {
+      "learned": "2026-12-06",
+      "reviews_done": []
+    },
+    "monitoring-jmx-consumer-lag": {
+      "learned": "2026-12-06",
       "reviews_done": []
     }
   },
@@ -1823,7 +1898,7 @@
       "topic": "kraft-process-roles",
       "source": "2026-11-21-evening Q14",
       "curriculum_day": 12,
-      "note": "process.roles(broker/controller/broker,controller) 주관식 모름, 설명 직후 변형도 모름, 두 번째 변형 정답 / D8 저녁 Q12 broker,controller ✅(연속 1회)"
+      "note": "process.roles(broker/controller/broker,controller) 주관식 모름, 설명 직후 변형도 모름, 두 번째 변형 정답 / D8 저녁 Q12 broker,controller ✅(연속 1회) / D20 저녁 카드 C4(객관식) node.roles로 ❌ → '이 프로세스의 역할들' = process.roles, controller.quorum.voters는 투표권 명단 → 유지"
     },
     {
       "topic": "interceptor-onack-thread",
@@ -1868,16 +1943,10 @@
       "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간) / D13 저녁 Q7 토픽 하나 고치는데 브로커 log.segment.bytes 선택(오답) → 쓰레기봉투 비유(활성 세그먼트는 수거 안 됨, 저트래픽은 수거일=segment.ms), 변형(kafka-configs topic segment.ms) 정답 → 유지 / D15 저녁 Q11 또 브로커 log.segment.bytes(3회째) → '토픽이면 log. 빼고, 한가하면 ms' 판단 순서, 변형(kafka-configs topics audit segment.ms) ✅ → 유지 / D19 저녁 Q7(저트래픽 audit → 토픽 segment.ms 객관식) ✅(연속 1회)"
     },
     {
-      "topic": "max-request-size-default",
-      "source": "2026-11-24-evening 설정 카드",
-      "curriculum_day": 4,
-      "note": "기본값 4MB로 오답, 의미 누락 — 1MB 3형제(max.request.size / message.max.bytes / max.partition.fetch.bytes) / D9 아침 카드 request.max.bytes로 오답(이름 순서·size/bytes 혼동) → 유지 / D9 점심 카드 의미+1MB ✅"
-    },
-    {
       "topic": "broker-session-vs-heartbeat",
       "source": "2026-11-25-morning Q2",
       "curriculum_day": 12,
-      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회)"
+      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회) / D20 저녁 카드 C3 broker.heartbeat.interval.ms 기본값을 9초(session)로 ❌ → 2초 보내고 9초면 끊김 → 유지"
     },
     {
       "topic": "kafka-topics-describe-filters",
@@ -1913,7 +1982,7 @@
       "topic": "preferred-election-vs-reassign",
       "source": "2026-11-27-evening Q4",
       "curriculum_day": 22,
-      "note": "리더 쏠림 복구를 kafka-reassign-partitions로 오답 → preferred election(완장 돌려주기) vs reassign(전학, 데이터 복사). 변형 정답"
+      "note": "리더 쏠림 복구를 kafka-reassign-partitions로 오답 → preferred election(완장 돌려주기) vs reassign(전학, 데이터 복사). 변형 정답 / D20 저녁 L3 리더 쏠림(전부 in sync)을 파티션 재할당으로 ❌(2회째) → 완장만 돌려주기, 변형 L3'(데이터 이동 없는 조치) ✅ → 유지"
     },
     {
       "topic": "idempotence-explicit-vs-implicit-conflict",
@@ -1985,7 +2054,7 @@
       "topic": "connect-standalone-offset-file",
       "source": "2026-12-02-evening Q6",
       "curriculum_day": 18,
-      "note": "standalone 소스 오프셋 저장을 offset.storage.topic으로 ❌ → 로컬 파일 offset.storage.file.filename. 서랍 vs 게시판 비유, 변형 Q6'(디스크 삭제→처음부터) ✅"
+      "note": "standalone 소스 오프셋 저장을 offset.storage.topic으로 ❌ → 로컬 파일 offset.storage.file.filename. 서랍 vs 게시판 비유, 변형 Q6'(디스크 삭제→처음부터) ✅ / D20 저녁 R5 로컬 파일 ✅(연속 1회)"
     },
     {
       "topic": "connect-offset-reset-stop-rest",
@@ -2039,6 +2108,48 @@
       "source": "2026-12-05-evening Q5",
       "curriculum_day": 17,
       "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅"
+    },
+    {
+      "topic": "new-broker-no-auto-reassign",
+      "source": "2026-12-06-evening L4",
+      "curriculum_day": 20,
+      "note": "새 브로커 추가 시 기존 파티션이 리더 선출 후 옮겨진다고 ❌ → 자동 이동 없음, kafka-reassign-partitions 필요(빈 교실→전학). 변형 L4' ✅"
+    },
+    {
+      "topic": "topic-config-via-kafka-configs",
+      "source": "2026-12-06-evening L1",
+      "curriculum_day": 20,
+      "note": "토픽 retention.ms 동적 변경을 kafka-topics --alter로 ❌ → kafka-configs --alter --add-config. 구조=topics / 설정=configs"
+    },
+    {
+      "topic": "acks-all-page-cache-not-fsync",
+      "source": "2026-12-06-evening R3",
+      "curriculum_day": 16,
+      "note": "acks=all 응답 시점을 ISR 전체 fsync로 ❌ → ISR 페이지 캐시, 내구성은 복제. 변형 R3'(전원 손실 방어=복제) ✅"
+    },
+    {
+      "topic": "connect-converter-not-serializer",
+      "source": "2026-12-06-evening R4",
+      "curriculum_day": 18,
+      "note": "레코드→바이트를 Serializer/프로듀서 설정으로 ❌, 변형 R4'(커넥터별 Avro)도 value.serializer로 ❌ → Connect엔 serializer 없음, value.converter를 커넥터 설정에서 덮어씀. 변형 R4'' ✅"
+    },
+    {
+      "topic": "mm2-checkpoint-connector-topics",
+      "source": "2026-12-06-evening R8",
+      "curriculum_day": 21,
+      "note": "없는 MirrorOffsetConnector 선택 ❌, 변형 R8'(변환된 그룹 오프셋 토픽)도 mm2-offsets.<src>.internal로 ❌ → MirrorCheckpointConnector → <src>.checkpoints.internal(컨슈머 책갈피), mm2-offsets=복사기 진행 위치. 변형 R8''(장애 조치 후 재개=checkpoints) ✅"
+    },
+    {
+      "topic": "delegation-token-scram",
+      "source": "2026-12-06-evening R9",
+      "curriculum_day": 21,
+      "note": "위임 토큰 SASL 메커니즘을 OAUTHBEARER로 ❌ → SCRAM(토큰 ID+HMAC, tokenauth=true). 변형 ✅"
+    },
+    {
+      "topic": "sr-full-requires-default",
+      "source": "2026-12-06-evening R10",
+      "curriculum_day": 20,
+      "note": "FULL에서 default 없는 필드 추가 허용으로 ❌ → default 있는 필드 추가·삭제만. 변형(거부되는 변경=required 필드 추가) ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2056,16 +2167,23 @@
       "ch9 1부 (D15 아침: 파이프라인 고려사항, Worker·Connector·Task, standalone/distributed·내부 토픽, Converter, REST API)",
       "ch9 2부 (D16 아침: SMT·Predicate/Filter, 에러 처리·DLQ, 오프셋 관리 REST·개발 API, EOS 소스 KIP-618)",
       "ch10 (D17 아침: 미러링 아키텍처, MM2 구조·ReplicationPolicy·동기화·오프셋 변환·하트비트·대안)",
-      "[보충] Schema Registry 심화 (D19 아침: 호환성 모드·업그레이드 순서·TRANSITIVE·subject 이름 전략)"
+      "[보충] Schema Registry 심화 (D19 아침: 호환성 모드·업그레이드 순서·TRANSITIVE·subject 이름 전략)",
+      "ch12·13 (D20 저녁 완료: 운영 CLI·선호 리더 선출 vs 재할당·핵심 JMX 지표·consumer lag)"
     ],
-    "next": "D20 아침: 12장 운영(토픽·그룹·동적 설정·파티션 관리 CLI) + 13장 모니터링(주요 JMX 지표, consumer lag) → 14장 Kafka Streams"
+    "next": "D21 아침: 14장 Kafka Streams 1부 (KStream/KTable/GlobalKTable, 토폴로지, 상태 없는 변환) → D22~D23 Streams 2·3부(조인·윈도우·상태 저장소·TopologyTestDriver) → D24 ksqlDB·범위 점검 → D25~ 모의고사"
   },
   "config_cards": {
     "num.partitions": {
       "learned": "2026-11-18",
-      "stage": 3,
-      "next_due": "2026-11-25",
-      "history": []
+      "stage": 4,
+      "next_due": "2026-12-02",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "default.replication.factor": {
       "learned": "2026-11-18",
@@ -2116,10 +2234,16 @@
       ]
     },
     "process.roles": {
-      "learned": "2026-11-18",
-      "stage": 3,
-      "next_due": "2026-11-25",
-      "history": []
+      "learned": "2026-12-06",
+      "stage": 0,
+      "next_due": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "acks": {
       "learned": "2026-11-19",
@@ -2183,8 +2307,8 @@
     },
     "buffer.memory": {
       "learned": "2026-11-23",
-      "stage": 1,
-      "next_due": "2026-11-25",
+      "stage": 2,
+      "next_due": "2026-11-26",
       "history": [
         {
           "date": "2026-11-23",
@@ -2193,6 +2317,11 @@
         },
         {
           "date": "2026-11-24",
+          "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-06",
           "slot": "evening",
           "result": "✅"
         }
@@ -2234,8 +2363,8 @@
     },
     "max.request.size": {
       "learned": "2026-11-25",
-      "stage": 1,
-      "next_due": "2026-11-26",
+      "stage": 2,
+      "next_due": "2026-11-28",
       "history": [
         {
           "date": "2026-11-24",
@@ -2250,6 +2379,11 @@
         {
           "date": "2026-11-25",
           "slot": "lunch",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-06",
+          "slot": "evening",
           "result": "✅"
         }
       ]
@@ -2718,10 +2852,16 @@
       ]
     },
     "broker.heartbeat.interval.ms": {
-      "learned": "2026-11-25",
+      "learned": "2026-12-06",
       "stage": 0,
-      "next_due": "2026-11-25",
-      "history": []
+      "next_due": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "replica.lag.time.max.ms": {
       "learned": "2026-11-25",
@@ -3196,6 +3336,12 @@
       "stage": 0,
       "next_due": "2026-12-05",
       "history": []
+    },
+    "leader.imbalance.check.interval.seconds": {
+      "learned": "2026-12-06",
+      "stage": 0,
+      "next_due": "2026-12-06",
+      "history": []
     }
   },
   "config_cards_rule": "회차마다 설정 주관식 3문항. 우선순위: ①직전 오답·부분 카드 ②next_due<=오늘(오래 밀린 순) ③그날 새로 배운 설정. 정답→stage+1, next_due=learned+[0,1,3,7,14,30][stage]. 오답·부분→stage=0, learned=오늘, next_due=다음 회차(같은 날 다음 슬롯 또는 다음날)",
@@ -3205,17 +3351,5 @@
     "(사용자 요청 2026-12-05) 복습이 신규 진도보다 우선 — 매 회차 밀린 복습부터, 밀린 주제 15개 이상이면 새 진도 축소.",
     "(사용자 요청 2026-12-05) 아침마다 학습자료 페이지(lessons/kafka/)를 github.io에 올리고 링크를 준다. 자료 문제를 다 풀어야 다음 진도(pending_lesson 게이트). 난이도는 신규/복습 숙련도로 조절, 객관식·주관식 비율은 맞추지 않음.",
     "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로."
-  ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D20-operations-monitoring.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D20-operations-monitoring/",
-    "created": "2026-12-06",
-    "topics": [
-      "ops-cli-topics-configs-groups",
-      "ops-preferred-election-reassign",
-      "monitoring-jmx-consumer-lag"
-    ],
-    "questions": 6,
-    "answered": []
-  }
+  ]
 }

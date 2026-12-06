@@ -270,6 +270,10 @@ kafka-acls --bootstrap-server b:9092 --command-config admin.properties \
 
 ---
 
+## 복습에서 새로 헷갈린 점
+
+- (D20 저녁 복습) 위임 토큰 인증 메커니즘을 OAUTHBEARER로 고름 → **SCRAM**(토큰 ID + HMAC을 SCRAM 사용자명·비밀번호처럼, `tokenauth=true`). OAUTHBEARER는 외부 IdP의 JWT.
+
 ## 관련 노트
 - [01-kafka-basics.md](01-kafka-basics.md)
 - [02-broker-topic-kraft.md](02-broker-topic-kraft.md) — listeners / advertised.listeners, KRaft 컨트롤러 리스너

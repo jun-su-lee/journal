@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D18, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D20, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -283,7 +283,21 @@
 | *_TRANSITIVE | — | 모든 이전 버전과 검사 |
 | value.subject.name.strategy | TopicNameStrategy | `<topic>-value`. 여러 타입 → (Topic)RecordNameStrategy |
 
+## 운영·모니터링 (D20)
+| 항목 | 기본값 | 메모 |
+|---|---|---|
+| 토픽 설정 동적 변경 | — | `kafka-configs --alter --entity-type topics --add-config retention.ms=…` (재시작 없음). 파티션 수는 kafka-topics |
+| `--reset-offsets` | dry run | `--execute` 있어야 실제 변경, 그룹 비활성 필요 |
+| auto.leader.rebalance.enable | true | 선호 리더(레플리카 목록 첫 번째)로 자동 복귀 |
+| leader.imbalance.per.broker.percentage | 10 | 브로커별 리더 불균형 허용 % |
+| leader.imbalance.check.interval.seconds | 300 | 불균형 점검 주기 |
+| 새 브로커 추가 | 자동 이동 없음 | `kafka-reassign-partitions` (generate → execute → verify) |
+| UnderReplicatedPartitions / OfflinePartitionsCount / UnderMinIsrPartitionCount | 정상 0 | Offline이 가장 심각(읽기·쓰기 불가) |
+| ActiveControllerCount | 클러스터 합 1 | |
+| consumer lag | — | 로그 끝 오프셋 − 커밋 오프셋 (메시지 수). records-lag-max는 컨슈머 죽으면 사라짐 |
+
 ## 외우기
+- (D20) 구조(파티션)=kafka-topics / 설정=kafka-configs. 리더만 몰림=완장 돌려주기(선호 리더 선출), 새 브로커=빈 교실이라 전학(재할당) 필요. Connect에선 serializer라는 말 없음 → converter(워커 기본, 커넥터 덮어쓰기). MM2 checkpoints=컨슈머 책갈피 / mm2-offsets=복사기 진행 위치. 위임 토큰=카프카가 찍은 임시 출입증 → SCRAM 창구. FULL=모든 변경에 default 보험. acks=all=ISR 페이지 캐시(fsync 아님, 복제로 지킴). broker.heartbeat 2초 보내고 9초면 끊김. process.roles=이 프로세스의 역할들
 - (D19) BACKWARD = 뒤(옛 데이터)를 돌아보는 쪽 = 컨슈머 먼저 / FORWARD = 앞으로 나가는 쪽 = 프로듀서 먼저. send.buffer.bytes 128KB vs 컨슈머 receive.buffer.bytes 64KB = "보내는 게 두 배". 쿼터 초과 = 에러가 아니라 톨게이트 대기(throttle)
 - (D18) ssl.client.auth: none=안 물어봄 / requested=없어도 익명(ANONYMOUS) 통과 / required=문전박대. PLAIN=평문(SSL 필수) vs SCRAM=계산 결과만·재시작 없이 추가. 컨슈머 ACL = 책(Topic READ) + 독서모임 출입증(Group READ). max.partition.fetch.bytes = "파티션마다 fetch" (fetch.max.bytes와 순서 반대)
 - 이름 패턴(D9 점심 질문): `~.timeout.ms`=상대가 조용하면 죽음/실패 판정(session.timeout, request.timeout, broker.session.timeout) / `max.~`=내가 지킬 한도(max.poll.interval, max.request.size) / `그룹명.max.~`=기능 그룹 상한(fetch.max.bytes, replica.lag.time.max.ms) / `~.interval.ms`=주기(heartbeat, auto.commit)

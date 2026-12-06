@@ -59,6 +59,7 @@ nav:
           - 9장 Kafka Connect: notes/kafka/09-connect.md
           - 10장 MirrorMaker 2: notes/kafka/10-mirroring.md
           - 11장 보안: notes/kafka/11-security.md
+          - 12·13장 운영·모니터링: notes/kafka/12-operations-monitoring.md
       - 복습 일정: review.md
       - 약점: weak-points.md
       - 치트시트: cheatsheet.md
