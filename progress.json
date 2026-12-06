@@ -1025,6 +1025,21 @@
       "lesson_done": null,
       "incomplete": [],
       "note": "미완료 자료 없음. 전 문항 버튼. Q5 KIP-890 모름 → 변형 정답. 약점 해제: rack-aware-fetch-vs-assignor. 질문 0개"
+    },
+    {
+      "date": "2026-12-06",
+      "day": 20,
+      "slot": "morning",
+      "topics": [
+        "ops-cli-topics-configs-groups",
+        "ops-preferred-election-reassign",
+        "monitoring-jmx-consumer-lag"
+      ],
+      "file": "sessions/2026-12-06-morning.md",
+      "graded": false,
+      "lesson_done": false,
+      "lesson": "lessons/kafka/D20-operations-monitoring.md",
+      "note": "미참여 — 자료·문제는 저녁으로 이어감"
     }
   ],
   "topics": {
