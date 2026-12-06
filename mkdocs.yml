@@ -81,6 +81,7 @@ nav:
           - S10 PK 테이블 CDC: starrocks/notes/s10-pk-cdc-transform.md
           - S11 CDC 생태계·트랜잭션: starrocks/notes/s11-cdc-ecosystem-transaction.md
           - S12 내보내기·strict mode·JSON: starrocks/notes/s12-unload-strict-json.md
+          - S13 적재 종합·커넥터 읽기: starrocks/notes/s13-loading-synthesis-readers.md
       - 복습 일정: starrocks/review.md
       - 약점: starrocks/weak-points.md
       - 커리큘럼: starrocks/curriculum.md

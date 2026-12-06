@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S13",
+  "next_unit": "S14",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -390,6 +390,16 @@
       "lesson_done": false,
       "note": "복습 6(S3·S8·S11·S12 예정+weak, 밀린 0) + S13 자료 7문항. 문서: GitHub docs/en clone 성공",
       "file": "starrocks/sessions/2026-12-06-s13-morning.md"
+    },
+    {
+      "date": "2026-12-06",
+      "unit": "S13",
+      "slot": "evening",
+      "score": "15/18",
+      "graded": true,
+      "lesson_done": true,
+      "note": "S13 자료 5/7(변형 2/3) 완료 → next S14. 복습 10/11(변형 2/2). 사용자 요청 '팝업으로 한 묶음' → AskUserQuestion 4문제씩. 아침 회차 미참여",
+      "file": "starrocks/sessions/2026-12-06-s13-evening.md"
     }
   ],
   "topics": {
@@ -417,7 +427,8 @@
         "2026-11-22",
         "2026-11-23",
         "2026-11-25",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ]
     },
     "S4-partition-bucket-sortkey": {
@@ -450,50 +461,57 @@
       "learned": "2026-11-27",
       "reviews_done": [
         "2026-11-27",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ]
     },
     "S8-routine-load": {
       "learned": "2026-11-29",
       "reviews_done": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ]
     },
     "S9-broker-pipe-flink-spark": {
       "learned": "2026-12-01",
       "reviews_done": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ]
     },
     "S10-pk-cdc-transform": {
       "learned": "2026-12-02",
       "reviews_done": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ]
     },
     "S11-cdc-ecosystem-sql-transaction": {
       "learned": "2026-12-03",
       "reviews_done": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ]
     },
     "S12-unload-strict-json": {
       "learned": "2026-12-05",
       "reviews_done": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ]
+    },
+    "S13-loading-synthesis-readers": {
+      "learned": "2026-12-06",
+      "reviews_done": []
     }
   },
   "weak_points": [
-    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅ / 12-05 보충 Q8 ✅(연속 1회) / 12-05 아침 R5 ❌(RESUME 선택 — RESUME은 PAUSE한 잡만), 변형 ✅ → 연속 리셋 / 12-05 저녁 Q6 ❌(RESUME 다시 선택), 변형(PAUSE→RESUME) ✅ → 연속 리셋",
-    "적재 도구 선택 시 트레이드오프 말하기: Flink=클러스터 운영·checkpoint 지연, Routine Load=변환 제한 — 12-01 아침 Q5 🔺 / 12-05 아침 R4 ❌('Flink는 exactly-once 불가' — 틀림, 2PC로 가능·대가는 checkpoint 지연), 변형 ✅ / 12-05 저녁 Q7 ✅(연속 1회)",
-    "partial update 모드: 기본 row, column은 partial_update_mode=column(대량 행의 몇 컬럼), Routine Load는 row만 — 12-02 아침 Q3 ❌, 변형 ✅ / 12-05 아침 R1 ✅(연속 1회)",
-    "SQL Transaction: read-your-writes 없음 → 같은 트랜잭션에서 앞서 쓴 테이블을 읽으면 '에러'(옛값으로 조용히 계산 X) — 12-03 아침 Q6 🔺 / 12-05 아침 R2 ❌('옛값으로 계산' 선택), 변형(다른 테이블 읽기는 정상) ✅ / 12-05 저녁 Q5 ✅(연속 1회)",
-    "Stream Load label 멱등성: 같은 label은 DB 안에서 한 번만 성공(label_keep_max_second 3일) → 재전송은 Label Already Exists로 거부, 응답 유실 시 같은 label로 재시도가 안전 — 12-05 보충 Q7 ❌('덮어씀'), 변형 Q7' ✅ / 12-05 아침 R3 ✅(연속 1회)",
-    "JSON 적재 옵션: json_root=시작점 이동(데이터가 안쪽에 있을 때), strip_outer_array=그 위치의 배열을 행으로(맨 바깥 배열이면 이것만), jsonpaths=필드↔컬럼 매핑 — 12-05 아침 자료 Q6 ❌, 변형1 ❌, 변형2 ✅ / 12-05 저녁 Q1 🔺(맨 바깥 배열에 json_root=\"$\"까지 — 불필요), Q2 ✅",
-    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅",
-    "Spark Load는 Primary Key 테이블에 적재 불가 — 12-05 저녁 Q4 ❌(Aggregate 선택), 변형 ✅",
-    "데이터 압축: 기본 LZ4, compression은 CREATE TABLE 때만 지정(변경 불가 → 새 테이블로 이관) — 12-05 저녁 Q11 모름(신규 보충), 변형 ✅"
+    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅ / 12-05 보충 Q8 ✅(연속 1회) / 12-05 아침 R5 ❌(RESUME 선택 — RESUME은 PAUSE한 잡만), 변형 ✅ → 연속 리셋 / 12-05 저녁 Q6 ❌(RESUME 다시 선택), 변형(PAUSE→RESUME) ✅ → 연속 리셋 / 12-06 저녁 V1 ✅(연속 1회)",
+    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅ / 12-06 저녁 V2 ❌(기본인데 필터 — 3번째), V3(켜짐) ✅, 변형 2개 ✅ → 연속 리셋. 암기: strict=버린다/기본=NULL",
+    "Spark Load는 Primary Key 테이블에 적재 불가 — 12-05 저녁 Q4 ❌(Aggregate 선택), 변형 ✅ / 12-06 저녁 V9 ✅(연속 1회)",
+    "데이터 압축: 기본 LZ4, compression은 CREATE TABLE 때만 지정(변경 불가 → 새 테이블로 이관) — 12-05 저녁 Q11 모름(신규 보충), 변형 ✅ / 12-06 저녁 V10 ✅(연속 1회)",
+    "Spark 커넥터 starrocks.filter.query = StarRocks 쪽에서 먼저 거름(파티션·버킷 프루닝·prefix index), IN 값 100개 초과 시만 Spark 필터 — 12-06 저녁 자료 Q4 ❌('Spark에서 필터'), 변형 ✅",
+    "Flink 커넥터 읽기는 checkpoint 미지원 → 실패 시 작업 재생성(쓰기만 checkpoint+2PC exactly-once) — 12-06 저녁 자료 Q6 ❌(checkpoint 재개), 변형1 ❌(둘 다 exactly-once), 변형2 ✅"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -504,7 +522,8 @@
     "11-27 저녁 해제: partition_live_number·ZoneMap 흩어짐(연속 2회 정답, 둘 다 객관식이라 주관식 한 번 확인하면 좋음) / 12-05 저녁 Q14 ✅(객관식 속성명 구분)",
     "Routine Load 커밋 조건 정정: max_routine_load_batch_size/routine_load_task_consume_second, max_batch_rows는 오류 검출 윈도우 — 11-29 정정 사항, 복습 때 확인 / 12-05 아침 R6 ✅",
     "Flink 멀티 테이블 트랜잭션은 사용자 요청으로 생략(12-03, Flink 잘 모름). Flink 관련은 짧게, 깊이 묻지 않기",
-    "해제(12-05 저녁, 연속 2회 정답): Pipe 파일명+digest 추적, Kafka connector at-least-once, merge_condition DELETE 미적용"
+    "해제(12-05 저녁, 연속 2회 정답): Pipe 파일명+digest 추적, Kafka connector at-least-once, merge_condition DELETE 미적용",
+    "해제(12-06 저녁, 연속 2회 정답): Flink 트레이드오프, partial update 모드, SQL Transaction RYW, Stream Load label, JSON 적재 옵션"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
@@ -530,13 +549,5 @@
     "Vector index",
     "Inverted index(GIN) 재확인",
     "Best practices: 파티셔닝·버킷팅·PK 테이블"
-  ],
-  "pending_lesson": {
-    "file": "starrocks/lessons/S13-loading-synthesis-readers.md",
-    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S13-loading-synthesis-readers/",
-    "unit": "S13",
-    "created": "2026-12-06",
-    "questions": 7,
-    "answered": []
-  }
+  ]
 }
