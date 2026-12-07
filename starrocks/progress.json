@@ -420,6 +420,16 @@
       "lesson_done": false,
       "note": "S14 자료 8(Q1~Q8, 아침 미참여) + 복습 10(S4 +14, S13 +1, weak 6, 보충 rejected records·hybrid row-column; 밀린 0). 한 메시지 묶음. 문서: GitHub docs/en clone 성공",
       "file": "starrocks/sessions/2026-12-07-s14-evening.md"
+    },
+    {
+      "date": "2026-12-08",
+      "unit": "S14",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "복습 10(밀린 S4 +14·S13 +1, 오늘 S5 +14·S9 +7·S12 +3, weak 6) → 채점 후 S14 자료 8문항(pending 0/8). 새 자료 없음",
+      "file": "starrocks/sessions/2026-12-08-s14-morning.md"
     }
   ],
   "topics": {
