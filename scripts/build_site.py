@@ -37,6 +37,7 @@ CHAPTERS = [
     ("10-mirroring.md", "10장 MirrorMaker 2", [17]),
     ("11-security.md", "11장 보안", [18]),
     ("12-operations-monitoring.md", "12·13장 운영·모니터링", [20]),
+    ("13-streams.md", "14장 Kafka Streams", [21, 22, 23]),
 ]
 
 # 주제 id → 개념 노트 (접두어 우선, 없으면 학습일로)
@@ -47,6 +48,7 @@ PREFIX_NOTE = [
     (("mm2-", "mirroring-"), "10-mirroring.md"),
     (("security-", "ssl-", "sasl-", "authorization-", "delegation-"), "11-security.md"),
     (("ops-", "monitoring-"), "12-operations-monitoring.md"),
+    (("streams-topology", "streams-kstream", "streams-stateless", "streams-join", "streams-window", "streams-state", "streams-test"), "13-streams.md"),
     (("admin-",), "05-admin-client.md"),
     (("producer-", "sr-"), "03-producer.md"),
 ]
@@ -197,8 +199,7 @@ def home(p: dict) -> str:
     for f, name, days in CHAPTERS:
         st = "✅" if set(days) <= learned_days else ("🔶" if set(days) & learned_days else "⏳")
         out.append(f"| [{name}](notes/kafka/{f}) | D{days[0]}" + (f"~D{days[-1]}" if len(days) > 1 else "") + f" | {st} |")
-    out += ["| 14장 스트림 처리 (Kafka Streams) | D23~D25 | ⏳ |",
-            "| 모의고사·최종 정리 | D26~D30 | ⏳ |", "",
+    out += ["| 모의고사·최종 정리 | D26~D30 | ⏳ |", "",
             "## 최근 회차", ""]
     for s in sorted(p["sessions"], key=lambda x: (x["date"], x.get("slot", "")), reverse=True)[:6]:
         slot = SLOT_KO.get(s.get("slot", ""), s.get("slot", ""))

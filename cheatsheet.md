@@ -296,6 +296,20 @@
 | ActiveControllerCount | 클러스터 합 1 | |
 | consumer lag | — | 로그 끝 오프셋 − 커밋 오프셋 (메시지 수). records-lag-max는 컨슈머 죽으면 사라짐 |
 
+## Kafka Streams 1부 — 토폴로지·KStream/KTable·상태 없는 변환 (D21)
+
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| application.id (Streams) | 없음(필수) | 컨슈머 그룹 ID + 내부 토픽·state.dir 접두어. 바꾸면 새 앱 |
+| num.stream.threads | 1 | 병렬성 상한은 입력 파티션 수(=태스크 수) |
+| replication.factor (Streams) | -1 (브로커 기본) | 내부 토픽(repartition·changelog) RF. 브로커의 default.replication.factor와 다른 이름 |
+| state.dir | ${java.io.tmpdir} 아래 | 로컬 상태 저장소 |
+| group.protocol (Streams) | classic | streams = KIP-1071 새 리밸런스 프로토콜 |
+
+- KStream=모든 이벤트(insert) / KTable=키별 최신(upsert, null=삭제) / GlobalKTable=모든 인스턴스에 전체 복제, 코-파티셔닝 불필요
+- mapValues·filter·split은 리파티션 없음. map·selectKey·flatMap 뒤에 groupByKey·join이 오면 리파티션 토픽
+- branch() deprecated → split()+Branched
+
 ## 외우기
 - (D20) 구조(파티션)=kafka-topics / 설정=kafka-configs. 리더만 몰림=완장 돌려주기(선호 리더 선출), 새 브로커=빈 교실이라 전학(재할당) 필요. Connect에선 serializer라는 말 없음 → converter(워커 기본, 커넥터 덮어쓰기). MM2 checkpoints=컨슈머 책갈피 / mm2-offsets=복사기 진행 위치. 위임 토큰=카프카가 찍은 임시 출입증 → SCRAM 창구. FULL=모든 변경에 default 보험. acks=all=ISR 페이지 캐시(fsync 아님, 복제로 지킴). broker.heartbeat 2초 보내고 9초면 끊김. process.roles=이 프로세스의 역할들
 - (D19) BACKWARD = 뒤(옛 데이터)를 돌아보는 쪽 = 컨슈머 먼저 / FORWARD = 앞으로 나가는 쪽 = 프로듀서 먼저. send.buffer.bytes 128KB vs 컨슈머 receive.buffer.bytes 64KB = "보내는 게 두 배". 쿼터 초과 = 에러가 아니라 톨게이트 대기(throttle)
@@ -382,3 +396,7 @@
 - 세션 타임아웃 구분 = 누가 누구를 감시하나: broker.session.timeout.ms(브로커→컨트롤러 9초) vs group.consumer.session.timeout.ms(컨슈머→코디네이터 45초, group.+consumer.+원래 이름)
 - "per partition"이면 이름에도 partition: max.partition.fetch.bytes(1MB)
 - KIP 번호 짝: 447 = 그룹 세대 넘겨서 인스턴스당 transactional.id 하나 / 890 = 4.0 Transactions V2, 트랜잭션마다 epoch+1(회차 번호 바뀐 표는 입장 불가) → hanging 방어
+- 하트비트 2초 / 세션 9초 (KRaft 브로커): "2초마다 살아있어요, 9초 조용하면 아웃". 컨슈머는 3초 / 45초
+- 브로커 기본값은 default. 접두어: default.replication.factor=1, num.partitions=1 (3은 MSK 기본)
+- Values가 붙으면 키는 안전: mapValues·flatMapValues → 리파티션 없음
+- 일시적 오류: sleep 금지(max.poll.interval.ms) → 재시도 토픽 또는 pause()+poll 유지+resume()
