@@ -4,9 +4,10 @@
 - 12-03: Loading 섹션 35페이지 재대조 → Stream Load 트랜잭션 인터페이스(S11), strict mode·JSON 적재·Pulsar(S12) 추가.
 - 대조 완료: Using StarRocks, Loading, Unloading, Administration, Quick start, Introduction 섹션
 - 12-03(사용자 요청): Table design·Data source·Deployment·Best practices를 sitemap.xml로 대조 완료(llms.txt의 섹션 링크가 깨져 있음). 이후 단원에 ★로 추가. 이미 끝난 S1–S10 범위에서 빠진 것은 아래 '저녁 보충' 목록으로 저녁 복습에 넣는다.
-- **저녁 보충(완료 단원 범위)**: 데이터 압축(table_design/data_compression), 임시 파티션(Temporary partition), Hybrid row-column 테이블, Vector index, Inverted index(GIN) 재확인, Best practices의 파티셔닝·버킷팅·PK 테이블 가이드
-- 일부러 뺀 것(중요도 낮음, 필요할 때 질문): SQL 레퍼런스 문법 페이지 778개, StarGo, Static Extensions, FQDN, HTTP Interface, File manager, 벤치마크, 기타 클라우드 오브젝트 스토리지별 페이지, Claude MCP 연동
-- ★ = 재설계 때 새로 들어간 항목
+- **저녁 보충(완료 단원 범위)**: 데이터 압축(table_design/data_compression), 임시 파티션(Temporary partition), Hybrid row-column 테이블, Vector index, Inverted index(GIN) 재확인, Best practices의 파티셔닝·버킷팅·PK 테이블 가이드, ☆Rejected records(`_statistics_.rejected_records`)
+- 12-07(사용자 요청 '전체적으로 다시 봐봐'): GitHub docs/en 원본 전체(SQL 레퍼런스·릴리스 노트 제외 ~340페이지)를 파일 단위로 대조 → 빠진 것 ☆로 추가. 완료 단원 범위에서 빠진 _statistics_.rejected_records(불량 행 저장·재적재)는 저녁 보충에 추가.
+- 일부러 뺀 것(중요도 낮음, 필요할 때 질문): FE/BE 설정 파라미터 레퍼런스, BI·IDE 도구별 연동 페이지, DataX·CloudCanal, Developers(빌드·기여 가이드), FAQ 모음, Quick start(다른 단원과 중복), SQL 레퍼런스 문법 페이지 778개, StarGo, Static Extensions, FQDN, HTTP Interface, File manager, 벤치마크, 기타 클라우드 오브젝트 스토리지별 페이지, Claude MCP 연동
+- ★ = 재설계 때 새로 들어간 항목, ☆ = 12-07 전체 재대조 때 추가
 
 | 단원 | 주제 |
 |---|---|
@@ -27,15 +28,15 @@
 | S15 | 조인 전략(broadcast, shuffle, bucket shuffle, colocate), runtime filter + ★Skew Join V2, ★조인 테이블 프루닝, ★Query Hint |
 | S16 | 동기 MV(rollup)와 비동기 MV, 자동 쿼리 리라이트 |
 | S17 | 비동기 MV 심화(파티션 리프레시, 외부 카탈로그 위 MV) |
-| S18 | 캐시(Data Cache, Query Cache), 튜닝 기본 + ★Query Feedback, ★SQL Plan Manager, ★JIT 컴파일·Sorted streaming aggregate(짧게), ★Data Cache 워밍업·관측·트러블슈팅, ★스키마 튜닝·Table clustering(Best practices) |
+| S18 | 캐시(Data Cache, Query Cache), 튜닝 기본 + ★Query Feedback, ★SQL Plan Manager, ★JIT 컴파일·Sorted streaming aggregate(짧게), ★Data Cache 워밍업·관측·트러블슈팅, ★스키마 튜닝·Table clustering(Best practices), ☆Virtual columns(행의 tablet·rowset 위치 — skew 진단) |
 | S19 | ★반정형 데이터: JSON 타입 + ★Flat JSON(JSON 자동 컬럼화, Beta) + ARRAY/MAP/STRUCT + ★Lateral Join(unnest) |
 | S20 | 함수·분석(window, bitmap/HLL count distinct) + ★AUTO INCREMENT·Global Dictionary |
-| S21 | External Catalog와 Iceberg 카탈로그 + ★Iceberg DDL/DML(쓰기), ★메타데이터 테이블, ★Time travel, ★Procedures, ★REST 카탈로그 보안 |
-| S22 | Hive/Hudi/Delta/JDBC 카탈로그, unified catalog, 레이크하우스 베스트 프랙티스 + ★Paimon·Kudu·Elasticsearch·MaxCompute 카탈로그(짧게), ★File external table, ★default catalog |
-| S23 | 쿼리·카탈로그 종합 + 복습 |
-| S24 | 리소스 관리(리소스 그룹, 쿼리 큐, spill) + ★Memory Management, ★큰 쿼리 감시, ★SQL Digest, ★Query Management(사용자별 제한), ★FE 메모리 트러블슈팅·감사 로그로 리소스 그룹 설계(Best practices) |
-| S25 | 사용자·권한(RBAC), 인증(LDAP/JWT/OAuth), 보안 + ★인증·권한 Best practices |
-| S26 | 운영(모니터링·알림, ★AuditLoader, 스케일링, 백업·복원, ★Metadata Recovery, ★BE/CN Blacklist, ★시간대 설정, ★클러스터 간 데이터 이전, 업그레이드·★다운그레이드, ★클러스터 규모 계획·환경 설정·배포 후 설정) |
+| S21 | External Catalog와 Iceberg 카탈로그 + ★Iceberg DDL/DML(쓰기), ★메타데이터 테이블, ★Time travel, ★Procedures, ★REST 카탈로그 보안, ☆AWS 인증(IAM role·assume role, S3·Glue 접근), ☆S3 Tables용 Iceberg REST 카탈로그(Glue REST endpoint) |
+| S22 | Hive/Hudi/Delta/JDBC 카탈로그, unified catalog, 레이크하우스 베스트 프랙티스 + ★Paimon·Kudu·Elasticsearch·MaxCompute 카탈로그(짧게), ★File external table, ★default catalog, ☆Fluss 카탈로그(실험)·Benchmark 카탈로그·예전 External table(비권장)(짧게) |
+| S23 | 쿼리·카탈로그 종합 + 복습 + ☆도구 연동: dbt-starrocks, Airflow, JDBC 드라이버·SQLAlchemy(짧게) |
+| S24 | 리소스 관리(리소스 그룹, 쿼리 큐, spill) + ☆실행 중 쿼리 보기(current_queries) + ★Memory Management, ★큰 쿼리 감시, ★SQL Digest, ★Query Management(사용자별 제한), ★FE 메모리 트러블슈팅·감사 로그로 리소스 그룹 설계(Best practices) |
+| S25 | 사용자·권한(RBAC), 인증(LDAP/JWT/OAuth), 보안 + ★인증·권한 Best practices + ☆Security Integration·Group Provider(v3.5+), ☆SSL 접속, ☆Apache Ranger 연동 |
+| S26 | 운영(모니터링·알림(MV·shared-data 지표 포함), ★AuditLoader, 스케일링, 백업·복원, ☆Data Recovery(DROP 후 RECOVER), ★Metadata Recovery, ☆Graceful Exit(v3.3+), ☆Replica 관리·Load balance·BE label, ☆로그 관리, ☆Proc Profile(FE·BE flame graph), ★BE/CN Blacklist, ★시간대 설정, ★클러스터 간 데이터 이전, 업그레이드·★다운그레이드, ★클러스터 규모 계획·환경 설정·배포 후 설정) |
 | S27 | Shared-data 심화(오브젝트 스토리지, 캐시, compaction, 클러스터 스냅샷) |
 | S28 | E2E 실습: Kafka → Routine Load → PK 테이블 → MV + Iceberg 조인 |
 | S29–S31 | 종합 문제 + 약점 재설명, SRCA 범위 점검 |

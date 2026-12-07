@@ -558,7 +558,8 @@
     "Hybrid row-column 테이블(점조회)",
     "Vector index",
     "Inverted index(GIN) 재확인",
-    "Best practices: 파티셔닝·버킷팅·PK 테이블"
+    "Best practices: 파티셔닝·버킷팅·PK 테이블",
+    "Rejected records: _statistics_.rejected_records(불량 행 저장·재적재, 12-07 재대조로 추가)"
   ],
   "pending_lesson": {
     "file": "starrocks/lessons/S14-query-plan-profile-cbo.md",
