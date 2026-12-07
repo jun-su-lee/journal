@@ -3518,5 +3518,18 @@
     "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로.",
     "(사용자 요청 2026-12-07) 문제는 다시 팝업(AskUserQuestion)으로 — 한 번 호출에 4문항씩 묶어서 내고, 채점·해설은 묶음이 끝난 뒤 한 메시지로. 예약 직후 팝업 도구가 없으면 순서·링크·문항 수만 알리고 사용자가 답장하면 팝업 시작. 12-06 '한 메시지 일괄' 규칙은 팝업이 없을 때만 대체 수단."
   ],
-  "pending_lesson": null
+  "pending_lesson": {
+    "file": "lessons/kafka/D22-streams-joins-windows-state.md",
+    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D22-streams-joins-windows-state/",
+    "created": "2026-12-08",
+    "topics": [
+      "streams-join-types",
+      "streams-join-copartitioning",
+      "streams-windowing",
+      "streams-window-grace-suppress",
+      "streams-state-store-changelog"
+    ],
+    "questions": 8,
+    "answered": []
+  }
 }
