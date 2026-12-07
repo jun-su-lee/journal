@@ -218,6 +218,8 @@ consumer lag 보는 3가지 방법:
 - **토픽 설정 변경을 `kafka-topics --alter`로 고름** → 토픽의 *구조*(파티션 수)는 topics, *설정*(retention.ms 등)은 `kafka-configs --alter --add-config`(재시작 없음).
 - **리더 쏠림을 재할당으로 고름(11-27에 이어 2번째)** → 레플리카가 이미 제자리 + in sync면 **선호 리더 선출**(완장만 돌려주기, 데이터 이동 없음). 재할당 = 전학(데이터 복사).
 - **새 브로커를 추가하면 리더 선출 후 파티션이 옮겨진다고 생각함** → 기존 파티션은 **절대 자동으로 안 옮겨짐**. 새 브로커는 빈 교실 → `kafka-reassign-partitions`로 전학시켜야 함. 리더 선출은 이미 레플리카를 가진 브로커끼리만.
+- **(D21 저녁) 리더 없는 파티션 지표를 UnderMinIsrPartitionCount로 고름** → **OfflinePartitionsCount**. 신호등: 🔴 Offline(리더 없음, 읽기·쓰기 불가) > 🟠 UnderMinIsr(리더 있음, acks=all 쓰기만 실패) > 🟡 UnderReplicated(팔로워 지연).
+- **(D21 저녁) `leader.imbalance.per.broker.percentage` 모름** → 브로커별 리더 불균형이 **10%** 넘으면 `leader.imbalance.check.interval.seconds`(300초)마다 자동 선호 리더 선출. "10% 넘으면 300초마다 완장 회수".
 
 ## 관련 노트
 - [2장 브로커·토픽·KRaft](02-broker-topic-kraft.md) — `auto.leader.rebalance.enable`, 브로커 설정

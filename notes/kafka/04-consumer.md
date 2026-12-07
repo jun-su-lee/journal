@@ -439,6 +439,7 @@ consumer.seek(new TopicPartition("orders", 0), 42L);
 - 오해: 세션 타임아웃으로 뺏겨도 Revoked에서 커밋. → 정정: Lost, 커밋 금지.
 - 오해: seek 인자를 모름 → `seek(orders, 2, 1000)`처럼 3개로 씀(여러 번 반복). → 정정: `seek(new TopicPartition("orders", 2), 1000L)`.
 - 질문: 리스너를 안 주면? → NoOp 리스너, Lost는 default로 Revoked 호출, 자동 커밋은 리밸런스 전에 동기 커밋.
+- (D21 저녁 복습) 리밸런스 전 커밋 위치를 `onPartitionsLost`로 고름 + 문제 이해 못함 → 이사 비유: **Revoked**=나가기 전 검침 기록(여기서 커밋), **Lost**=이미 쫓겨남(커밋 금지), **Assigned**=새 집에서 시작 위치(`seek`).
 
 ## standalone 컨슈머
 

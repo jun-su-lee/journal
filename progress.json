@@ -1090,6 +1090,28 @@
       "lesson_score": "5/6",
       "config_drill": "3/5",
       "incomplete": []
+    },
+    {
+      "date": "2026-12-07",
+      "day": 21,
+      "slot": "evening",
+      "topics": [
+        "monitoring-jmx-consumer-lag",
+        "review-consumer-commit",
+        "review-eos-part2",
+        "review-security",
+        "review-streams-part1",
+        "review-ops"
+      ],
+      "file": "sessions/2026-12-07-evening.md",
+      "graded": true,
+      "score": "6/11",
+      "score_with_variants": "12/18",
+      "review_score": "6/11",
+      "config_drill": "4/5",
+      "lesson_done": null,
+      "incomplete": [],
+      "note": "미완료 자료 없음 → 전부 복습. 사용자 요청으로 틀린 문제를 원문·내 답·정답 형식으로 재정리. Q9 이해 못함 → 이사 비유 재설명 후 변형 정답. 약점 해제 2(consumer-acl-group-read, group-protocol-vs-assignment-strategy), 신규 4. 질문 2개(오답 정리 요청, Q9 이해)"
     }
   ],
   "topics": {
@@ -1433,7 +1455,8 @@
       "reviews_done": [
         "2026-11-23",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ]
     },
     "auto-commit": {
@@ -1449,7 +1472,8 @@
       "reviews_done": [
         "2026-11-23",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ]
     },
     "auto-offset-reset": {
@@ -1465,7 +1489,8 @@
       "reviews_done": [
         "2026-11-23",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ]
     },
     "standalone-consumer-deserializer-fetch": {
@@ -1715,14 +1740,16 @@
       "learned": "2026-11-30",
       "reviews_done": [
         "2026-12-01",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ]
     },
     "eos-two-phase-commit-markers": {
       "learned": "2026-11-30",
       "reviews_done": [
         "2026-12-01",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ]
     },
     "eos-performance-limits": {
@@ -1736,7 +1763,8 @@
       "learned": "2026-11-30",
       "reviews_done": [
         "2026-12-01",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ]
     },
     "streams-eos-v2": {
@@ -1873,19 +1901,22 @@
     "sasl-mechanisms": {
       "learned": "2026-12-04",
       "reviews_done": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ]
     },
     "authorization-acls": {
       "learned": "2026-12-04",
       "reviews_done": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-07"
       ]
     },
     "delegation-tokens-reauth-audit": {
       "learned": "2026-12-04",
       "reviews_done": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ]
     },
     "sr-compatibility-modes": {
@@ -1920,11 +1951,15 @@
     },
     "monitoring-jmx-consumer-lag": {
       "learned": "2026-12-06",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-07"
+      ]
     },
     "streams-topology-application-id": {
       "learned": "2026-12-07",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-07"
+      ]
     },
     "streams-kstream-ktable-globalktable": {
       "learned": "2026-12-07",
@@ -1932,7 +1967,9 @@
     },
     "streams-stateless-repartition": {
       "learned": "2026-12-07",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-07"
+      ]
     }
   },
   "weak_points": [
@@ -1988,7 +2025,7 @@
       "topic": "broker-session-vs-heartbeat",
       "source": "2026-11-25-morning Q2",
       "curriculum_day": 12,
-      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회) / D20 저녁 카드 C3 broker.heartbeat.interval.ms 기본값을 9초(session)로 ❌ → 2초 보내고 9초면 끊김 → 유지 / D21 아침 카드 C2 broker.heartbeat.interval.ms를 또 9초로 ❌ → '2초마다 살아있어요, 9초 조용하면 아웃', 변형(9초=broker.session.timeout.ms) ✅ → 유지"
+      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회) / D20 저녁 카드 C3 broker.heartbeat.interval.ms 기본값을 9초(session)로 ❌ → 2초 보내고 9초면 끊김 → 유지 / D21 아침 카드 C2 broker.heartbeat.interval.ms를 또 9초로 ❌ → '2초마다 살아있어요, 9초 조용하면 아웃', 변형(9초=broker.session.timeout.ms) ✅ → 유지 / D21 저녁 카드 C1 기본 2000 ms ✅(연속 1회)"
     },
     {
       "topic": "kafka-topics-describe-filters",
@@ -2009,12 +2046,6 @@
       "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지"
     },
     {
-      "topic": "group-protocol-vs-assignment-strategy",
-      "source": "2026-11-25-evening 설정 카드",
-      "curriculum_day": 7,
-      "note": "assignor 고르는 설정을 group.protocol(classic)로 답함 — 정답 partition.assignment.strategy [RangeAssignor, CooperativeStickyAssignor]. 프로토콜=규칙서 종류, strategy=나눠주는 방법 / D10 아침 카드 이름을 group.assignor로 오답(기본값 Range·Cooperative는 거의 맞음) → 유지. 요령: \"파티션 할당 전략\" 직역 / D11 아침 카드 assignor.classes로 오답(3회째) — partitioner.class와 혼동 질문 → 보낼 때 partitioner / 나눠 가질 때 assignment / D11 저녁 카드(객관식) partition.assignment.strategy ✅(연속 1회)"
-    },
-    {
       "topic": "tombstone-delete-retention-ms",
       "source": "2026-11-26-morning Q7",
       "curriculum_day": 14,
@@ -2024,7 +2055,7 @@
       "topic": "preferred-election-vs-reassign",
       "source": "2026-11-27-evening Q4",
       "curriculum_day": 22,
-      "note": "리더 쏠림 복구를 kafka-reassign-partitions로 오답 → preferred election(완장 돌려주기) vs reassign(전학, 데이터 복사). 변형 정답 / D20 저녁 L3 리더 쏠림(전부 in sync)을 파티션 재할당으로 ❌(2회째) → 완장만 돌려주기, 변형 L3'(데이터 이동 없는 조치) ✅ → 유지"
+      "note": "리더 쏠림 복구를 kafka-reassign-partitions로 오답 → preferred election(완장 돌려주기) vs reassign(전학, 데이터 복사). 변형 정답 / D20 저녁 L3 리더 쏠림(전부 in sync)을 파티션 재할당으로 ❌(2회째) → 완장만 돌려주기, 변형 L3'(데이터 이동 없는 조치) ✅ → 유지 / D21 저녁 Q16 leader-election PREFERRED ✅(연속 1회)"
     },
     {
       "topic": "idempotence-explicit-vs-implicit-conflict",
@@ -2111,12 +2142,6 @@
       "note": "평문 미전송+재시작 없이 사용자 추가 → SCRAM인데 PLAIN 선택. 변형(PLAIN이면 SASL_SSL 필수) 정답. 요령: PLAIN=평문, SCRAM=계산 결과만 / D19 저녁 Q10 ✅(연속 1회)"
     },
     {
-      "topic": "consumer-acl-group-read",
-      "source": "2026-12-04-morning Q5",
-      "curriculum_day": 21,
-      "note": "주관식 Topic READ만 쓰고 Group READ 누락(부분). 변형(GroupAuthorizationException 원인) 정답. 요령: 책(토픽)+독서모임 출입증(그룹) / D19 저녁 Q11 ✅(연속 1회)"
-    },
-    {
       "topic": "inflight-ordering-without-idempotence",
       "curriculum_day": 4,
       "note": "12-05 보충 Q11: idempotence=false·in-flight 5·retries>0이면 순서 뒤바뀔 수 있는데 '보존'으로 ❌ → 시퀀스 번호 검사는 멱등일 때만(번호표 비유), 변형 Q11'(in-flight 5 유지+순서 → enable.idempotence=true) ✅"
@@ -2131,7 +2156,7 @@
       "topic": "kip890-transactions-v2",
       "source": "2026-12-05-evening Q5",
       "curriculum_day": 17,
-      "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅"
+      "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅ / D21 저녁 Q11 목적 Don't know(2회째) → 회차 번호표 비유 재설명, 변형 Q11'(늦은 옛 요청→old epoch 거부) ✅ → 유지"
     },
     {
       "topic": "new-broker-no-auto-reassign",
@@ -2167,7 +2192,7 @@
       "topic": "delegation-token-scram",
       "source": "2026-12-06-evening R9",
       "curriculum_day": 21,
-      "note": "위임 토큰 SASL 메커니즘을 OAUTHBEARER로 ❌ → SCRAM(토큰 ID+HMAC, tokenauth=true). 변형 ✅"
+      "note": "위임 토큰 SASL 메커니즘을 OAUTHBEARER로 ❌ → SCRAM(토큰 ID+HMAC, tokenauth=true). 변형 ✅ / D21 저녁 Q13 OAUTHBEARER ❌(2회째), 변형 Q13' JAAS 옵션을 oauth.token으로 ❌ → 임시 출입증 비유(같은 SCRAM 게이트+tokenauth=\"true\" 스티커, 카프카가 직접 발급), Q13'' ✅ → 유지"
     },
     {
       "topic": "sr-full-requires-default",
@@ -2185,13 +2210,37 @@
       "topic": "default-replication-factor-name",
       "source": "2026-12-07-morning C5",
       "curriculum_day": 2,
-      "note": "자동 생성 토픽 RF 브로커 설정을 replication.factor=3으로 ❌ → default.replication.factor=1(3은 MSK 기본, replication.factor는 Streams/Connect/MM2 이름). 요령: 브로커 기본값은 default. 접두어, num.partitions와 함께 둘 다 1. 변형 Q5' ✅"
+      "note": "자동 생성 토픽 RF 브로커 설정을 replication.factor=3으로 ❌ → default.replication.factor=1(3은 MSK 기본, replication.factor는 Streams/Connect/MM2 이름). 요령: 브로커 기본값은 default. 접두어, num.partitions와 함께 둘 다 1. 변형 Q5' ✅ / D21 저녁 카드 C2 default.replication.factor=1 ✅(연속 1회)"
     },
     {
       "topic": "streams-map-vs-mapvalues-repartition",
       "source": "2026-12-07-morning Q24",
       "curriculum_day": 21,
-      "note": "키 유지 변환 후 groupByKey에서 리파티션 피하는 연산을 map()으로 ❌ → mapValues(). Streams는 람다를 못 보므로 map()은 키가 같아도 '바뀌었을 수 있음'으로 보고 리파티션. 요령: Values가 붙으면 키는 안전. 변형 Q24' ✅"
+      "note": "키 유지 변환 후 groupByKey에서 리파티션 피하는 연산을 map()으로 ❌ → mapValues(). Streams는 람다를 못 보므로 map()은 키가 같아도 '바뀌었을 수 있음'으로 보고 리파티션. 요령: Values가 붙으면 키는 안전. 변형 Q24' ✅ / D21 저녁 Q15 selectKey→-repartition 토픽 ✅(연속 1회)"
+    },
+    {
+      "topic": "broker-metric-offline-vs-underminisr",
+      "source": "2026-12-07-evening Q6",
+      "curriculum_day": 22,
+      "note": "리더 없는 파티션 지표를 UnderMinIsrPartitionCount로 ❌ → OfflinePartitionsCount. 신호등: 🔴Offline(리더 없음) > 🟠UnderMinIsr(리더 있음·ISR 부족·acks=all 실패) > 🟡UnderReplicated(팔로워 지연). 변형 Q6' ✅"
+    },
+    {
+      "topic": "rebalance-revoked-vs-lost",
+      "source": "2026-12-07-evening Q9",
+      "curriculum_day": 8,
+      "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅"
+    },
+    {
+      "topic": "streams-tasks-equal-partitions",
+      "source": "2026-12-07-evening Q14",
+      "curriculum_day": 23,
+      "note": "파티션 4·인스턴스 2×스레드 1 → 태스크 2로 ❌ → 태스크 수=입력 파티션 수(스레드 수 무관), 남는 스레드는 논다. 변형 Q14'(6파티션·12스레드→6태스크·6 유휴) ✅"
+    },
+    {
+      "topic": "leader-imbalance-percentage",
+      "source": "2026-12-07-evening C4",
+      "curriculum_day": 22,
+      "note": "leader.imbalance.per.broker.percentage 모름 → 10% 넘으면 300초마다 완장 회수(auto.leader.rebalance.enable=true). 변형 Q4' ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2230,13 +2279,18 @@
     },
     "default.replication.factor": {
       "learned": "2026-12-07",
-      "stage": 0,
-      "next_due": "2026-12-07",
+      "stage": 1,
+      "next_due": "2026-12-08",
       "history": [
         {
           "date": "2026-12-07",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-07",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -2254,9 +2308,15 @@
     },
     "log.retention.hours": {
       "learned": "2026-11-18",
-      "stage": 3,
-      "next_due": "2026-11-25",
-      "history": []
+      "stage": 4,
+      "next_due": "2026-12-02",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "retention.bytes": {
       "learned": "2026-11-18",
@@ -2591,11 +2651,16 @@
     },
     "group.protocol": {
       "learned": "2026-11-22",
-      "stage": 2,
-      "next_due": "2026-11-25",
+      "stage": 3,
+      "next_due": "2026-11-29",
       "history": [
         {
           "date": "2026-11-24",
+          "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-07",
           "slot": "evening",
           "result": "✅"
         }
@@ -2913,8 +2978,8 @@
     },
     "broker.heartbeat.interval.ms": {
       "learned": "2026-12-07",
-      "stage": 0,
-      "next_due": "2026-12-07",
+      "stage": 1,
+      "next_due": "2026-12-08",
       "history": [
         {
           "date": "2026-12-06",
@@ -2925,6 +2990,11 @@
           "date": "2026-12-07",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-07",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -2989,10 +3059,16 @@
       ]
     },
     "leader.imbalance.per.broker.percentage": {
-      "learned": "2026-11-25",
+      "learned": "2026-12-07",
       "stage": 0,
-      "next_due": "2026-11-25",
-      "history": []
+      "next_due": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "num.io.threads": {
       "learned": "2026-11-26",

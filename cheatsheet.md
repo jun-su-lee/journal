@@ -400,3 +400,8 @@
 - 브로커 기본값은 default. 접두어: default.replication.factor=1, num.partitions=1 (3은 MSK 기본)
 - Values가 붙으면 키는 안전: mapValues·flatMapValues → 리파티션 없음
 - 일시적 오류: sleep 금지(max.poll.interval.ms) → 재시도 토픽 또는 pause()+poll 유지+resume()
+- (D21 저녁) 브로커 지표 신호등: 🔴 OfflinePartitionsCount(리더 없음) > 🟠 UnderMinIsrPartitionCount(리더 있음·ISR 부족) > 🟡 UnderReplicatedPartitions(팔로워 지연)
+- (D21 저녁) 리밸런스 콜백 = 이사: Revoked(나가기 전, 커밋 O) / Lost(이미 쫓겨남, 커밋 X) / Assigned(새 집, seek)
+- (D21 저녁) Streams 태스크 수 = 입력 파티션 수 (작업표 수 = 일감 수, 직원 수 무관 → 남는 스레드는 논다)
+- (D21 저녁) leader.imbalance.per.broker.percentage=10: "10% 넘으면 300초마다 완장 회수"
+- (D21 저녁) 위임 토큰 = 임시 출입증: 같은 SCRAM 게이트(ScramLoginModule) + tokenauth="true" 스티커, 카프카가 직접 발급(OAuth 서버 X)
