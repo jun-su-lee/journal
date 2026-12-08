@@ -1,4 +1,4 @@
-# CCDAK 설정·기본값 치트시트 (D0~D20, Kafka 4.x 기준)
+# CCDAK 설정·기본값 치트시트 (D0~D22, Kafka 4.x 기준)
 
 ## 브로커·토픽 (D2)
 | 설정 | 기본값 | 메모 |
@@ -310,7 +310,22 @@
 - mapValues·filter·split은 리파티션 없음. map·selectKey·flatMap 뒤에 groupByKey·join이 오면 리파티션 토픽
 - branch() deprecated → split()+Branched
 
+## Kafka Streams 2부 — 조인·윈도우·상태 저장소 (D22)
+
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| num.standby.replicas | 0 | 상태 예비 사본 수. 처리는 안 하고 따라 적다가 장애 시 빠른 인수 |
+| statestore.cache.max.bytes | 10485760 (10 MB) | 저장소 앞 레코드 캐시(스레드 합계). 옛 이름 cache.max.bytes.buffering. 0이면 갱신마다 하류로 |
+| windowstore.changelog.additional.retention.ms | 86400000 (1일) | 윈도우 changelog 여유 보존 |
+| changelog 토픽 | APPID-저장소-changelog | 키-값=compact / 윈도우=compact,delete |
+
+- 조인: 스트림-스트림만 윈도우 필수(JoinWindows), 양쪽 트리거, inner/left/outer / 스트림-테이블은 스트림 쪽만 트리거, inner/left / 테이블-테이블 양쪽 트리거(FK 조인은 코-파티셔닝 불필요) / 스트림-GlobalKTable 코-파티셔닝 불필요
+- 코-파티셔닝 = 같은 키 의미 + 같은 파티션 수 + 같은 파티셔너. 입력 파티션 수 다르면 시작 시 TopologyException
+- 윈도우: 텀블링(advance=size) / 호핑(advance<size, 겹침) / 슬라이딩(시간 차이) / 세션(비활동 gap, 가변·병합). 4.0: TimeWindows.of() 제거 → ofSizeWithNoGrace / ofSizeAndGrace
+- grace 지난 늦은 레코드 = 조용히 drop(지표만). 최종값 1번 = suppress(untilWindowCloses). 시간 = stream time(본 것 중 최대 타임스탬프)
+
 ## 외우기
+- (D22) retention.bytes = 창고(토픽)가 아니라 선반 하나(파티션) 한도, 기본 -1(무제한) — 1 GiB는 segment.bytes. EOS commit.interval.ms 100ms = 택배 봉인 주기(키우면 처리량↑, read_committed 지연↑). 스트림-테이블 조인 = 상자 올 때만 주소록 펼침(주소록 갱신은 출력 없음)
 - (D20) 구조(파티션)=kafka-topics / 설정=kafka-configs. 리더만 몰림=완장 돌려주기(선호 리더 선출), 새 브로커=빈 교실이라 전학(재할당) 필요. Connect에선 serializer라는 말 없음 → converter(워커 기본, 커넥터 덮어쓰기). MM2 checkpoints=컨슈머 책갈피 / mm2-offsets=복사기 진행 위치. 위임 토큰=카프카가 찍은 임시 출입증 → SCRAM 창구. FULL=모든 변경에 default 보험. acks=all=ISR 페이지 캐시(fsync 아님, 복제로 지킴). broker.heartbeat 2초 보내고 9초면 끊김. process.roles=이 프로세스의 역할들
 - (D19) BACKWARD = 뒤(옛 데이터)를 돌아보는 쪽 = 컨슈머 먼저 / FORWARD = 앞으로 나가는 쪽 = 프로듀서 먼저. send.buffer.bytes 128KB vs 컨슈머 receive.buffer.bytes 64KB = "보내는 게 두 배". 쿼터 초과 = 에러가 아니라 톨게이트 대기(throttle)
 - (D18) ssl.client.auth: none=안 물어봄 / requested=없어도 익명(ANONYMOUS) 통과 / required=문전박대. PLAIN=평문(SSL 필수) vs SCRAM=계산 결과만·재시작 없이 추가. 컨슈머 ACL = 책(Topic READ) + 독서모임 출입증(Group READ). max.partition.fetch.bytes = "파티션마다 fetch" (fetch.max.bytes와 순서 반대)
