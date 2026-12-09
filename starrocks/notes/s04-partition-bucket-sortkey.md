@@ -238,6 +238,7 @@ sequenceDiagram
 
 **내가 헷갈렸던 점**
 - 12-05 저녁 Q11 모름: 기본 압축(LZ4)·변경 불가 → 변형(새 테이블로 옮김) ✅.
+- 12-09 아침 Q12 ❌: ALTER로 바꾸면 "다음 compaction부터 적용"을 고름 — Iceberg(이후 쓰는 파일부터 적용) 감각과 혼동. StarRocks 문서: "only when creating the table, and you cannot change it afterwards". 변형 V3(새 테이블 + INSERT SELECT) ✅.
 
 ## 관련 노트
 

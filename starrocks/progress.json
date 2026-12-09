@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S14",
+  "next_unit": "S15",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -445,10 +445,10 @@
       "date": "2026-12-09",
       "unit": "review",
       "slot": "morning",
-      "score": null,
-      "graded": false,
-      "lesson_done": false,
-      "note": "밀린 복습 5(S4·S5·S9·S12·S13) ≥4 → 새 자료 없음. 복습 12(오늘 S6·S10·S13 + weak) → 채점 후 S14 자료 8문항(pending 0/8). 문서: GitHub docs/en clone 성공",
+      "score": "17/20 (+변형 2/3)",
+      "graded": true,
+      "lesson_done": true,
+      "note": "복습 11/12(Q12 압축 ❌) + S14 자료 6/8(S1·S3 ❌; 첫 시도는 자료 안 읽고 전부 모름 → 사용자 요청으로 다시 출제, 첫 시도 미채점) → S14 완료, next S15. 변형 2/3(V2 ❌). 사용자 요청 \"팝업 ㄱ\"으로 AskUserQuestion 4문제씩 진행. 문서: GitHub docs/en clone 성공",
       "file": "starrocks/sessions/2026-12-09-review-morning.md"
     }
   ],
@@ -487,7 +487,8 @@
         "2026-11-23",
         "2026-11-24",
         "2026-11-27",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-09"
       ]
     },
     "S5-types-indexes": {
@@ -496,7 +497,8 @@
         "2026-11-24",
         "2026-11-25",
         "2026-11-27",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-09"
       ]
     },
     "S6-table-design-synthesis": {
@@ -504,7 +506,8 @@
       "reviews_done": [
         "2026-11-25",
         "2026-11-27",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-09"
       ]
     },
     "S7-loading-streamload-insert-files": {
@@ -519,21 +522,24 @@
       "learned": "2026-11-29",
       "reviews_done": [
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "S9-broker-pipe-flink-spark": {
       "learned": "2026-12-01",
       "reviews_done": [
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "S10-pk-cdc-transform": {
       "learned": "2026-12-02",
       "reviews_done": [
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "S11-cdc-ecosystem-sql-transaction": {
@@ -547,21 +553,28 @@
       "learned": "2026-12-05",
       "reviews_done": [
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "S13-loading-synthesis-readers": {
       "learned": "2026-12-06",
+      "reviews_done": [
+        "2026-12-09"
+      ]
+    },
+    "S14-query-plan-profile-cbo": {
+      "learned": "2026-12-09",
       "reviews_done": []
     }
   },
   "weak_points": [
-    "Routine Load STOP 비가역 → 새 잡에 파티션별 kafka_offsets 직접 지정(미지정 시 최신부터 → 유실), STOP 후엔 SHOW로 Progress 조회 불가 — 11-29 점심 Q5 🔺, 변형 ✅ / 12-05 보충 Q8 ✅(연속 1회) / 12-05 아침 R5 ❌(RESUME 선택 — RESUME은 PAUSE한 잡만), 변형 ✅ → 연속 리셋 / 12-05 저녁 Q6 ❌(RESUME 다시 선택), 변형(PAUSE→RESUME) ✅ → 연속 리셋 / 12-06 저녁 V1 ✅(연속 1회)",
-    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅ / 12-06 저녁 V2 ❌(기본인데 필터 — 3번째), V3(켜짐) ✅, 변형 2개 ✅ → 연속 리셋. 암기: strict=버린다/기본=NULL",
-    "Spark Load는 Primary Key 테이블에 적재 불가 — 12-05 저녁 Q4 ❌(Aggregate 선택), 변형 ✅ / 12-06 저녁 V9 ✅(연속 1회)",
-    "데이터 압축: 기본 LZ4, compression은 CREATE TABLE 때만 지정(변경 불가 → 새 테이블로 이관) — 12-05 저녁 Q11 모름(신규 보충), 변형 ✅ / 12-06 저녁 V10 ✅(연속 1회)",
-    "Spark 커넥터 starrocks.filter.query = StarRocks 쪽에서 먼저 거름(파티션·버킷 프루닝·prefix index), IN 값 100개 초과 시만 Spark 필터 — 12-06 저녁 자료 Q4 ❌('Spark에서 필터'), 변형 ✅",
-    "Flink 커넥터 읽기는 checkpoint 미지원 → 실패 시 작업 재생성(쓰기만 checkpoint+2PC exactly-once) — 12-06 저녁 자료 Q6 ❌(checkpoint 재개), 변형1 ❌(둘 다 exactly-once), 변형2 ✅"
+    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅ / 12-06 저녁 V2 ❌(기본인데 필터 — 3번째), V3(켜짐) ✅, 변형 2개 ✅ → 연속 리셋. 암기: strict=버린다/기본=NULL / 12-09 아침 Q7(기본·NOT NULL→에러) ✅, Q8(strict+max_filter_ratio 0→전체 실패) ✅(연속 1회)",
+    "데이터 압축: 기본 LZ4, compression은 CREATE TABLE 때만 지정(변경 불가 → 새 테이블로 이관) — 12-05 저녁 Q11 모름(신규 보충), 변형 ✅ / 12-06 저녁 V10 ✅(연속 1회) / 12-09 아침 Q12 ❌(\"ALTER 후 다음 compaction부터\" 선택 — Iceberg 감각 혼동) → 연속 리셋, 변형 V3 ✅",
+    "Spark 커넥터 starrocks.filter.query = StarRocks 쪽에서 먼저 거름(파티션·버킷 프루닝·prefix index), IN 값 100개 초과 시만 Spark 필터 — 12-06 저녁 자료 Q4 ❌('Spark에서 필터'), 변형 ✅ / 12-09 아침 Q9 ✅(연속 1회)",
+    "Flink 커넥터 읽기는 checkpoint 미지원 → 실패 시 작업 재생성(쓰기만 checkpoint+2PC exactly-once) — 12-06 저녁 자료 Q6 ❌(checkpoint 재개), 변형1 ❌(둘 다 exactly-once), 변형2 ✅ / 12-09 아침 Q10 ✅(연속 1회)",
+    "S14 Fragment 경계 = EXCHANGE(데이터 이동) 지점, BE별 복사본은 FragmentInstance — 12-09 자료 S1 ❌(BE마다 하나 선택), 변형 V1 ✅",
+    "S14 EXPLAIN ANALYZE는 실제로 실행(지표 표시) + 내부 테이블 INSERT는 abort해 데이터 안 남음 / 그냥 EXPLAIN은 실행 안 함 — 12-09 자료 S3 ❌(실행 안 함 선택), 변형 V2 ❌(EXPLAIN으로 실제 지표 선택)"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -573,7 +586,9 @@
     "Routine Load 커밋 조건 정정: max_routine_load_batch_size/routine_load_task_consume_second, max_batch_rows는 오류 검출 윈도우 — 11-29 정정 사항, 복습 때 확인 / 12-05 아침 R6 ✅",
     "Flink 멀티 테이블 트랜잭션은 사용자 요청으로 생략(12-03, Flink 잘 모름). Flink 관련은 짧게, 깊이 묻지 않기",
     "해제(12-05 저녁, 연속 2회 정답): Pipe 파일명+digest 추적, Kafka connector at-least-once, merge_condition DELETE 미적용",
-    "해제(12-06 저녁, 연속 2회 정답): Flink 트레이드오프, partial update 모드, SQL Transaction RYW, Stream Load label, JSON 적재 옵션"
+    "해제(12-06 저녁, 연속 2회 정답): Flink 트레이드오프, partial update 모드, SQL Transaction RYW, Stream Load label, JSON 적재 옵션",
+    "해제(12-09 아침, 연속 2회 정답): Routine Load STOP 비가역 → PAUSE/RESUME 구분(12-06 V1 ✅, 12-09 Q11 ✅)",
+    "해제(12-09 아침, 연속 2회 정답): Spark Load는 PK 테이블 미지원(12-06 V9 ✅, 12-09 Q6 ✅)"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
@@ -600,13 +615,5 @@
     "Inverted index(GIN) 재확인",
     "Best practices: 파티셔닝·버킷팅·PK 테이블",
     "Rejected records: _statistics_.rejected_records(불량 행 저장·재적재, 12-07 재대조로 추가)"
-  ],
-  "pending_lesson": {
-    "file": "starrocks/lessons/S14-query-plan-profile-cbo.md",
-    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S14-query-plan-profile-cbo/",
-    "unit": "S14",
-    "created": "2026-12-07",
-    "questions": 8,
-    "answered": []
-  }
+  ]
 }

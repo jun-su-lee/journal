@@ -45,3 +45,43 @@
 - https://docs.starrocks.io/docs/table_design/data_compression/
 
 ## 결과
+진행: 사용자가 "팝업 ㄱ" 요청 → 묶음 메시지 대신 AskUserQuestion 4문제씩 출제(이번 회차만, 프롬프트 규칙은 묶음 메시지).
+
+### 묶음 ① 복습 (객관식, 11/12)
+| # | 단원 | 답 | 정오 |
+|---|---|---|---|
+| Q1 | S6 | B | ✅ |
+| Q2 | S4 | A | ✅ |
+| Q3 | S5 | B | ✅ |
+| Q4 | S10 | B | ✅ |
+| Q5 | S10 | B | ✅ |
+| Q6 | S9 (weak) | B | ✅ |
+| Q7 | S12 (weak) | B | ✅ |
+| Q8 | S12 (weak) | B | ✅ |
+| Q9 | S13 (weak) | B | ✅ |
+| Q10 | S13 (weak) | B | ✅ |
+| Q11 | S8 (weak) | B | ✅ |
+| Q12 | 압축 (weak) | C | ❌ 정답 B — "다음 compaction부터"는 Iceberg식 감각. StarRocks는 생성 시에만 지정 |
+
+### 묶음 ② S14 자료 (신규 → 이해 확인 객관식, 6/8)
+첫 시도 S1~S4는 자료를 읽지 않고 전부 "모름" → 사용자 요청("학습자료 안 읽고 풀었었음")으로 같은 문제 재출제, 첫 시도는 채점에서 제외.
+| # | 개념 | 정답 | 답 | 정오 |
+|---|---|---|---|---|
+| S1 | Fragment 경계 | B) EXCHANGE 지점 | A | ❌ |
+| S2 | 기본 Profile 3층 | B | B | ✅ |
+| S3 | INSERT에 EXPLAIN ANALYZE | C) 실행 후 abort | A | ❌ |
+| S4 | EXPLAIN COSTS 용도 | A | A | ✅ |
+| S5 | 외부 테이블 통계 | B | B | ✅ |
+| S6 | 히스토그램 대상 | B | B | ✅ |
+| S7 | 느린 쿼리만 Profile | C) big_query_profile_threshold | C | ✅ |
+| S8 | pushdown 실패 지표 | B | B | ✅ |
+
+### 변형 (2/3)
+| # | 개념 | 정답 | 답 | 정오 |
+|---|---|---|---|---|
+| V1 | Fragment의 BE별 복사본 | A) FragmentInstance | A | ✅ |
+| V2 | 데이터 안 넣고 INSERT 병목 보기 | A) EXPLAIN ANALYZE(실행 후 abort) | B | ❌ |
+| V3 | LZ4→ZSTD 절차 | B) 새 테이블 + INSERT SELECT | B | ✅ |
+
+점수: 17/20 (+변형 2/3). S14 자료 완료 → next_unit S15. 새 weak: Fragment 경계, EXPLAIN ANALYZE 실행 여부. 해제: Routine Load STOP, Spark Load PK(연속 2회).
+받은 질문: 없음. 못 푼 문항: 없음.
