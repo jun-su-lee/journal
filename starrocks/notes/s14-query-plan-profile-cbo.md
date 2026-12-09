@@ -109,7 +109,7 @@ flowchart LR
 **실무 연결**: Snowflake Query Profile의 Most Expensive Nodes ≈ ANALYZE PROFILE의 빨강/분홍.
 
 **내가 헷갈렸던 점**
-- (없음 — 12-09 S7 ✅)
+- 12-09 저녁 Q3 ❌: BE별 Instance를 펼쳐 보려는데 `enable_profile`을 고름 → `enable_profile`·`big_query_profile_threshold`는 **남길지**, `pipeline_profile_level`(1 합침 / 2 펼침)은 **어떻게 보여줄지**. 변형 V1 ✅.
 
 ## 5. 지표와 튜닝 레시피
 
@@ -126,7 +126,7 @@ flowchart LR
 **함정**: 평균만 보면 skew를 놓친다.
 
 **내가 헷갈렸던 점**
-- (없음 — 12-09 S8 ✅)
+- 12-09 저녁 Q4·V2 모름: Pipeline 시간 3분할 — **ActiveTime 큼 = 범인(계산 중)**, **PendingTime 큼 = 앞·뒤를 기다리는 피해자**(입력 없음·출력 꽉 참·선행 조건), **ScheduleTime = 코어 대기**. JOIN Active 큼 + 뒤 AGGREGATE Pending 큼 → 병목은 JOIN.
 
 ## 관련 노트
 

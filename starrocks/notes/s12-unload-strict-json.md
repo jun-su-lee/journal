@@ -85,6 +85,13 @@ flowchart LR
 **내가 헷갈렸던 점**
 - 12-05 저녁 복습 Q3 ❌: strict_mode=true인데 'NULL로 적재'를 고름 → 켜짐 = 행 필터. 변형(기본값=꺼짐) ❌: '행 필터'를 고름 → 꺼짐 = NULL 적재. 켜짐/꺼짐 동작을 뒤바꿔 기억함. 추가 변형(켜짐·잘못된 날짜 → 필터) ✅.
   - 암기: **기본은 꺼짐 → NULL**, 켜면 → 필터(max_filter_ratio에 포함). INSERT만 v3.4+ enable_insert_strict 기본 true라 기본이 필터.
+- 12-09 저녁 Q6 ❌(기본·nullable INT 'abc'에 '전체 실패'), V3 ❌(기본·nullable DATE에 '999행만 적재'): 기본인데도 '뭔가 막아 주겠지' 직관. **기본은 관대** — MySQL non-strict `sql_mode`처럼 NULL로 넣고 행을 버리지 않음. 전체 실패는 strict 켜짐 + 버린 비율 > max_filter_ratio일 때만.
+
+  ```
+  변환 실패 ─┬─ strict 꺼짐(기본) → NULL (NOT NULL 컬럼이면 그 행 에러)
+            └─ strict 켜짐 → 행 버림 ─┬─ 비율 ≤ max_filter_ratio → 나머지 적재
+                                      └─ 비율 > max_filter_ratio → 전체 실패
+  ```
 - 12-06 저녁 복습 V2 ❌: 기본값(꺼짐)인데 '행이 걸러짐'을 고름(세 번째 뒤바꿈). 같은 회차 V3(켜짐→필터) ✅, 변형(기본·잘못된 날짜→NULL) ✅, 변형(기본·NOT NULL 컬럼→에러) ✅.
   - 외우는 법: **strict(엄격)=버린다 / 기본(느슨)=NULL로 봐준다**.
 

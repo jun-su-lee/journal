@@ -455,10 +455,10 @@
       "date": "2026-12-09",
       "unit": "review",
       "slot": "evening",
-      "score": null,
-      "graded": false,
+      "score": "6/10 (+변형 1/3)",
+      "graded": true,
       "lesson_done": false,
-      "note": "복습 12(S14 +0 5문제 중 weak 2, weak strict·압축·filter.query·Flink 읽기 4, 보충 hybrid 2·rejected records 1; 밀린 0). 한 메시지 묶음. 문서: GitHub docs/en clone 성공",
+      "note": "복습 12(S14 +0 5문제 중 weak 2, weak strict·압축·filter.query·Flink 읽기 4, 보충 hybrid 2·rejected records 1; 밀린 0). 한 메시지 묶음. 문서: GitHub docs/en clone 성공 / 팝업 진행. Q10·Q11(hybrid) 미학습이라 제외. 처음 묶음 예시에 정답 노출 → 보기 섞어 재출제",
       "file": "starrocks/sessions/2026-12-09-review-evening.md"
     }
   ],
@@ -575,16 +575,18 @@
     },
     "S14-query-plan-profile-cbo": {
       "learned": "2026-12-09",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-09"
+      ]
     }
   },
   "weak_points": [
-    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅ / 12-06 저녁 V2 ❌(기본인데 필터 — 3번째), V3(켜짐) ✅, 변형 2개 ✅ → 연속 리셋. 암기: strict=버린다/기본=NULL / 12-09 아침 Q7(기본·NOT NULL→에러) ✅, Q8(strict+max_filter_ratio 0→전체 실패) ✅(연속 1회)",
-    "데이터 압축: 기본 LZ4, compression은 CREATE TABLE 때만 지정(변경 불가 → 새 테이블로 이관) — 12-05 저녁 Q11 모름(신규 보충), 변형 ✅ / 12-06 저녁 V10 ✅(연속 1회) / 12-09 아침 Q12 ❌(\"ALTER 후 다음 compaction부터\" 선택 — Iceberg 감각 혼동) → 연속 리셋, 변형 V3 ✅",
-    "Spark 커넥터 starrocks.filter.query = StarRocks 쪽에서 먼저 거름(파티션·버킷 프루닝·prefix index), IN 값 100개 초과 시만 Spark 필터 — 12-06 저녁 자료 Q4 ❌('Spark에서 필터'), 변형 ✅ / 12-09 아침 Q9 ✅(연속 1회)",
-    "Flink 커넥터 읽기는 checkpoint 미지원 → 실패 시 작업 재생성(쓰기만 checkpoint+2PC exactly-once) — 12-06 저녁 자료 Q6 ❌(checkpoint 재개), 변형1 ❌(둘 다 exactly-once), 변형2 ✅ / 12-09 아침 Q10 ✅(연속 1회)",
-    "S14 Fragment 경계 = EXCHANGE(데이터 이동) 지점, BE별 복사본은 FragmentInstance — 12-09 자료 S1 ❌(BE마다 하나 선택), 변형 V1 ✅",
-    "S14 EXPLAIN ANALYZE는 실제로 실행(지표 표시) + 내부 테이블 INSERT는 abort해 데이터 안 남음 / 그냥 EXPLAIN은 실행 안 함 — 12-09 자료 S3 ❌(실행 안 함 선택), 변형 V2 ❌(EXPLAIN으로 실제 지표 선택)"
+    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅ / 12-06 저녁 V2 ❌(기본인데 필터 — 3번째), V3(켜짐) ✅, 변형 2개 ✅ → 연속 리셋. 암기: strict=버린다/기본=NULL / 12-09 아침 Q7(기본·NOT NULL→에러) ✅, Q8(strict+max_filter_ratio 0→전체 실패) ✅(연속 1회) / 12-09 저녁 Q6 ❌(기본·nullable인데 전체 실패), V3 ❌(기본인데 999행 필터) → 연속 리셋. 비유: MySQL non-strict sql_mode처럼 기본은 관대(NULL), 막으려면 strict 켜기",
+    "Flink 커넥터 읽기는 checkpoint 미지원 → 실패 시 작업 재생성(쓰기만 checkpoint+2PC exactly-once) — 12-06 저녁 자료 Q6 ❌(checkpoint 재개), 변형1 ❌(둘 다 exactly-once), 변형2 ✅ / 12-09 아침 Q10 ✅(연속 1회) / 12-09 저녁 Q9 ❌(checkpoint 재개) → 연속 리셋",
+    "S14 Fragment 경계 = EXCHANGE(데이터 이동) 지점, BE별 복사본은 FragmentInstance — 12-09 자료 S1 ❌(BE마다 하나 선택), 변형 V1 ✅ / 12-09 저녁 Q1 ✅(연속 1회)",
+    "S14 EXPLAIN ANALYZE는 실제로 실행(지표 표시) + 내부 테이블 INSERT는 abort해 데이터 안 남음 / 그냥 EXPLAIN은 실행 안 함 — 12-09 자료 S3 ❌(실행 안 함 선택), 변형 V2 ❌(EXPLAIN으로 실제 지표 선택) / 12-09 저녁 Q2 ✅(연속 1회)",
+    "S14 Profile 설정 구분: enable_profile·big_query_profile_threshold = 남길지, pipeline_profile_level(1 합침/2 펼침) = 어떻게 보여줄지 — 12-09 저녁 Q3 ❌(enable_profile), 변형 V1 ✅",
+    "S14 Pipeline 시간: ActiveTime 큼 = 범인(계산), PendingTime 큼 = 앞·뒤 기다림(피해자), ScheduleTime = 코어 대기 — 12-09 저녁 Q4 모름, V2 모름(JOIN Active vs AGG Pending)"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -598,7 +600,9 @@
     "해제(12-05 저녁, 연속 2회 정답): Pipe 파일명+digest 추적, Kafka connector at-least-once, merge_condition DELETE 미적용",
     "해제(12-06 저녁, 연속 2회 정답): Flink 트레이드오프, partial update 모드, SQL Transaction RYW, Stream Load label, JSON 적재 옵션",
     "해제(12-09 아침, 연속 2회 정답): Routine Load STOP 비가역 → PAUSE/RESUME 구분(12-06 V1 ✅, 12-09 Q11 ✅)",
-    "해제(12-09 아침, 연속 2회 정답): Spark Load는 PK 테이블 미지원(12-06 V9 ✅, 12-09 Q6 ✅)"
+    "해제(12-09 아침, 연속 2회 정답): Spark Load는 PK 테이블 미지원(12-06 V9 ✅, 12-09 Q6 ✅)",
+    "해제(12-09 저녁): 압축 CREATE 때만 — 12-09 아침 V3 ✅, 저녁 Q7 ✅",
+    "해제(12-09 저녁, 연속 2회): Spark filter.query StarRocks 먼저 거름 + in.max.count 100"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
@@ -617,7 +621,8 @@
     "(사용자 요청 2026-12-05) 공식 문서는 WebFetch 대신 GitHub StarRocks/starrocks의 docs/en을 sparse clone(/tmp/srdocs)해서 읽는다 — docs.starrocks.io 조회 승인으로 회차가 멈추는 문제. preferences의 llms.txt·sitemap 조회 지침보다 우선. 출처 링크는 docs.starrocks.io 주소로 적는다.",
     "(사용자 요청 2026-12-05) 문제는 하나씩 말고 묶어서 — 객관식은 AskUserQuestion 한 번에 최대 4문제, 주관식은 한 메시지에 번호 붙여 묶음. 채점도 묶음 단위. 예약 작업 프롬프트에도 반영함.",
     "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로.",
-    "(사용자 요청 2026-12-09) 틀린 문제·부분 정답 해설은 문항마다 ① 문제 문장(보기 포함 요지) ② 사용자가 고른 답(보기 문장까지) ③ 정답(보기 문장까지) ④ 해설(왜 정답인지 + 고른 답·다른 보기가 왜 틀렸는지) ⑤ 변형 결과·자료 링크 순서로 쓴다. 맞힌 문항은 한 줄로 짧게."
+    "(사용자 요청 2026-12-09) 틀린 문제·부분 정답 해설은 문항마다 ① 문제 문장(보기 포함 요지) ② 사용자가 고른 답(보기 문장까지) ③ 정답(보기 문장까지) ④ 해설(왜 정답인지 + 고른 답·다른 보기가 왜 틀렸는지) ⑤ 변형 결과·자료 링크 순서로 쓴다. 맞힌 문항은 한 줄로 짧게.",
+    "(사용자 요청 2026-12-09) 아직 배우지 않은 개념(evening_supplements 포함)은 저녁 문제로 내지 않는다 — 다음 날 아침 학습자료(새 단원 페이지의 '보충' 섹션 또는 별도 보충 페이지)에서 먼저 설명한 뒤 문제를 낸다. 저녁은 배운 것만 복습."
   ],
   "curriculum_version": "2026-12-02 재설계: 32단원(S10 이후 번호 변경, 최종 단원 S32). curriculum.md가 기준. 예약 작업 프롬프트의 S1–S30 목록보다 curriculum.md를 따른다.",
   "evening_supplements": [
@@ -626,5 +631,6 @@
     "Inverted index(GIN) 재확인",
     "Best practices: 파티셔닝·버킷팅·PK 테이블",
     "Rejected records: _statistics_.rejected_records(불량 행 저장·재적재, 12-07 재대조로 추가)"
-  ]
+  ],
+  "evening_supplements_note": "2026-12-09: evening_supplements는 '아침 보충 대기열'로 쓴다 — 다음 아침 학습자료에 보충 섹션으로 넣고 자료 문제로 출제한 뒤 목록에서 지운다. 다음 아침 우선: Hybrid row-column(Q10·Q11 미학습 제외됨), Rejected records(Q12 ✅지만 설명 없었음), Vector index, Inverted index(GIN) 재확인, Best practices."
 }

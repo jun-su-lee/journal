@@ -48,3 +48,33 @@
 - https://docs.starrocks.io/docs/loading/loading_introduction/rejected_records/
 
 ## 결과
+진행: 사용자 요청 "팝업 ㄱ" → 재출제본을 AskUserQuestion 4문제씩 출제(이번 회차만).
+
+### 본 문제 (6/10, Q10·Q11 제외)
+| # | 단원 | 구분·난이도 | 정답 | 답 | 정오 |
+|---|---|---|---|---|---|
+| Q1 | S14 | 복습 +0, weak(Fragment) 객관식 | A | A | ✅ |
+| Q2 | S14 | 복습 +0, weak(EXPLAIN ANALYZE) | B | B | ✅ |
+| Q3 | S14 | 복습 +0 | C) pipeline_profile_level=2 | A) enable_profile | ❌ |
+| Q4 | S14 | 복습 +0 | A) 앞·뒤 대기 | D) 모름 | ❌ |
+| Q5 | S14 | 복습 +0 | C | C | ✅ |
+| Q6 | S12 | weak(strict) | A) NULL 적재 | C) 전체 실패 | ❌ |
+| Q7 | 압축 | weak | C | C | ✅ |
+| Q8 | S13 | weak(filter.query) | B | B | ✅ |
+| Q9 | S13 | weak(Flink 읽기) | A) checkpoint 미지원 | B) checkpoint 재개 | ❌ |
+| Q10 | 보충 hybrid | 미학습 | A | D) 모름 | 제외 |
+| Q11 | 보충 hybrid | 미학습 | C | D) 모름 | 제외 |
+| Q12 | 보충 rejected | 미학습(정답이라 반영) | A | A | ✅ |
+
+Q10·Q11 제외 사유: 사용자 "혼합 저장? 배웠었나" — 학습자료 없이 낸 미학습 개념(12-07 저녁 보충 예정분, 미참여). 채팅으로 3줄 설명만 함.
+→ 사용자 요청(규칙): "안 배운 건 내일 아침에 봤으면 좋겠는데" — 미학습 보충 개념은 저녁 문제로 내지 않고 다음 아침 학습자료(보충 섹션)에서 먼저 설명 후 출제.
+
+### 변형 (1/3, V4 hybrid 제외)
+| # | 개념 | 정답 | 답 | 정오 |
+|---|---|---|---|---|
+| V1 | profile_level vs enable_profile | A | A | ✅ |
+| V2 | PendingTime(AGGREGATE) vs ActiveTime(JOIN) 병목 | B) JOIN | D) 모름 | ❌ |
+| V3 | strict 기본 + nullable DATE 잘못된 값 | C) 1000행 적재(NULL) | B) 999행 | ❌ |
+
+점수: 6/10 (+변형 1/3). 받은 질문: "혼합 저장 배웠었나". 못 푼 문항: 없음.
+약점 추가: profile_level vs enable_profile, PendingTime vs ActiveTime. strict mode 재오답(5번째 — MySQL non-strict sql_mode 비유와 흐름도로 재설명). Flink 읽기 연속 리셋. 해제: filter.query(연속 2), 압축(Q12❌→V3✅→Q7✅).
