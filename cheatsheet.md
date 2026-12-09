@@ -324,7 +324,23 @@
 - 윈도우: 텀블링(advance=size) / 호핑(advance<size, 겹침) / 슬라이딩(시간 차이) / 세션(비활동 gap, 가변·병합). 4.0: TimeWindows.of() 제거 → ofSizeWithNoGrace / ofSizeAndGrace
 - grace 지난 늦은 레코드 = 조용히 drop(지표만). 최종값 1번 = suppress(untilWindowCloses). 시간 = stream time(본 것 중 최대 타임스탬프)
 
+## Kafka Streams 3부 — 처리 보장·Processor API·테스트 (D23)
+
+| 설정/API | 기본값 | 메모 |
+|---|---|---|
+| processing.guarantee | at_least_once | EOS = exactly_once_v2 (exactly_once·exactly_once_beta는 4.0 제거) |
+| commit.interval.ms (Streams) | 30000 | EOS면 기본 100 |
+| PunctuationType.STREAM_TIME | — | 레코드 타임스탬프가 늘어야 진행. 입력 끊기면 안 불림 |
+| PunctuationType.WALL_CLOCK_TIME | — | 실제 시계. 입력 없어도 불림 |
+| kafka-streams-test-utils | test 스코프 | TopologyTestDriver: 브로커 없이 동기 실행 |
+
+- Streams EOS 범위 = 카프카→상태→카프카. process() 안 외부 호출은 보장 밖, 출력 소비자는 read_committed
+- Processor: init()에서 getStateStore·schedule, process(Record)는 void → context.forward()로만 하류 전달(안 부르면 drop)
+- 4.0: transform()/transformValues()/flatTransform() 제거 → process()/processValues()
+- 테스트: createInputTopic→pipeInput(k,v[,ts])→createOutputTopic→readKeyValue/readValuesToList/isEmpty, getKeyValueStore, advanceWallClockTime(벽시계 펑추에이터), 끝나면 close(). 단일 Processor는 MockProcessorContext(forwarded())
+
 ## 외우기
+- (D23) 브로커는 message로 시작(message.max.bytes), 토픽은 max로 시작(max.message.bytes). 네트워크 3 받고 I/O 8 처리, 요청 큐 500. "Values"가 붙으면 리파티션 없음(mapValues·flatMapValues·processValues). STREAM_TIME=손님 와야 넘어가는 번호표 / WALL_CLOCK=벽시계. forward=우체통에 넣어야 배달. 테스트 드라이버 벽시계는 가짜 → advanceWallClockTime
 - (D22) retention.bytes = 창고(토픽)가 아니라 선반 하나(파티션) 한도, 기본 -1(무제한) — 1 GiB는 segment.bytes. EOS commit.interval.ms 100ms = 택배 봉인 주기(키우면 처리량↑, read_committed 지연↑). 스트림-테이블 조인 = 상자 올 때만 주소록 펼침(주소록 갱신은 출력 없음)
 - (D20) 구조(파티션)=kafka-topics / 설정=kafka-configs. 리더만 몰림=완장 돌려주기(선호 리더 선출), 새 브로커=빈 교실이라 전학(재할당) 필요. Connect에선 serializer라는 말 없음 → converter(워커 기본, 커넥터 덮어쓰기). MM2 checkpoints=컨슈머 책갈피 / mm2-offsets=복사기 진행 위치. 위임 토큰=카프카가 찍은 임시 출입증 → SCRAM 창구. FULL=모든 변경에 default 보험. acks=all=ISR 페이지 캐시(fsync 아님, 복제로 지킴). broker.heartbeat 2초 보내고 9초면 끊김. process.roles=이 프로세스의 역할들
 - (D19) BACKWARD = 뒤(옛 데이터)를 돌아보는 쪽 = 컨슈머 먼저 / FORWARD = 앞으로 나가는 쪽 = 프로듀서 먼저. send.buffer.bytes 128KB vs 컨슈머 receive.buffer.bytes 64KB = "보내는 게 두 배". 쿼터 초과 = 에러가 아니라 톨게이트 대기(throttle)

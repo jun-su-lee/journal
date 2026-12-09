@@ -405,10 +405,69 @@ sequenceDiagram
 
 ---
 
+# 14장 Kafka Streams 3부 — 처리 보장 · Processor API · TopologyTestDriver (D23)
+
+```mermaid
+flowchart LR
+  IN[("입력 토픽")] --> P["Processor 노드<br/>process() → forward()"] --> OUT[("출력 토픽")]
+  P <--> SS[("상태 저장소")]
+  G{{"processing.guarantee"}} -.-> P
+  T["TopologyTestDriver<br/>(브로커 없음)"] -. "같은 Topology 실행" .-> P
+```
+
+## 9. 처리 보장 — `processing.guarantee`
+
+- **한 줄 정의**: 장애 후 재처리 때 결과가 겹칠 수 있는지(at_least_once, 기본) / 정확히 한 번인지(exactly_once_v2).
+- **비유**: 송금 + 장부 + 도장을 한 봉투(트랜잭션)에 넣어 한 번에 제출.
+- **동작**: 스레드당 트랜잭션 프로듀서 → 결과·changelog 쓰기 + sendOffsetsToTransaction → commit.interval.ms마다 commitTransaction. 내부 컨슈머는 read_committed 자동.
+
+| 설정 | 기본값 | 메모 |
+|---|---|---|
+| `processing.guarantee` | at_least_once | EOS = exactly_once_v2 (v1·beta 4.0 제거) |
+| `commit.interval.ms` | 30000 | EOS면 100 |
+
+- **시험 함정**: EOS 범위는 카프카 안(외부 DB/HTTP 호출은 보장 밖). Connect의 exactly.once.source.support와 다른 설정.
+- **실무 연결**: Streams EOS 출력을 Iceberg sink로 받을 땐 sink 소비자 isolation.level=read_committed.
+
+## 10. Processor API
+
+- **한 줄 정의**: DSL 대신 노드를 직접 구현하는 저수준 API. `init(context)` → `process(Record)` → `context.forward(record)`.
+- **비유**: DSL = 레고 세트, Processor API = 조각칼.
+
+| 요소 | 역할 |
+|---|---|
+| `process(Record)` | 레코드마다 호출, 반환값 void |
+| `context.forward(r)` | 하류로 보냄. 안 부르면 drop |
+| `context.schedule(interval, type, punctuator)` | 주기 작업 |
+| STREAM_TIME | 레코드 타임스탬프로 진행. 입력 없으면 안 불림 |
+| WALL_CLOCK_TIME | 실제 시계. 입력 없어도 불림 |
+| DSL 혼용 | `process()`, `processValues()` (4.0에서 transform 계열 제거) |
+
+- **실무 연결**: CDC 중복 제거, "N분간 결제 없으면 알림" = Processor + 상태 저장소 + WALL_CLOCK 펑추에이터.
+
+## 11. TopologyTestDriver
+
+- **한 줄 정의**: `kafka-streams-test-utils`의 테스트 도구. 브로커 없이 Topology에 레코드를 넣고 출력·상태를 검사.
+- **비유**: 도로 대신 운전 시뮬레이터.
+- **흐름**: `new TopologyTestDriver(topology, props)` → `createInputTopic` → `pipeInput(k, v[, ts])` → `createOutputTopic` → `readKeyValue()`·`readValuesToList()`·`isEmpty()` → `getKeyValueStore()` → `close()`.
+
+| 움직일 시간 | 방법 |
+|---|---|
+| 스트림 시간 | `pipeInput(k, v, timestamp)` |
+| 벽시계 | `driver.advanceWallClockTime(Duration)` |
+
+- 단일 Processor만 테스트 = `MockProcessorContext`(forwarded(), 펑추에이터는 직접 호출). 실제 브로커가 필요한 통합 테스트 = 임베디드/Testcontainers.
+- **시험 함정**: 레코드 1건씩 동기 처리, 벽시계는 저절로 안 감, close() 필수.
+
 ## 내가 헷갈렸던 점
 
 - **map vs mapValues** (D21 아침 ❌): 키를 그대로 돌려주는 `map()`도 Streams는 "키가 바뀌었을 수 있음"으로 보고 뒤의 `groupByKey()`에서 리파티션한다. 값만 바꿀 땐 `mapValues()`. 요령: **Values가 붙으면 키는 안전**.
 - **EOS commit.interval.ms** (D22 아침 Don't know): EOS면 기본 30000→**100 ms**. 커밋 1번=트랜잭션 1번 → 키우면 처리량↑, read_committed 소비자 지연↑. 요령: 택배 봉인 주기.
+- **리파티션 조합** (D23 아침 ❌): mapValues+groupByKey에 리파티션이 생긴다고 착각 → 키를 바꿀 수 있는 연산(selectKey·map·flatMap) 뒤에만 생긴다.
+- **EOS commit.interval.ms 재확인** (D23 아침 ❌ 5000으로 답함): 30000 → 100.
+- **펑추에이션 종류** (D23 아침 모름·변형 ❌): STREAM_TIME은 입력이 끊기면 시간이 멈춰 0번 실행 → 입력 없어도 돌아야 하면 WALL_CLOCK_TIME. 요령: 번호표 vs 벽시계.
+- **forward** (D23 아침 모름): process()는 void, `context.forward(r)`를 불러야만 하류로 감. 요령: 우체통에 넣어야 배달.
+- **브로커 없는 테스트** (D23 아침 ❌ EmbeddedKafka로 답함): `kafka-streams-test-utils`의 TopologyTestDriver. 벽시계 펑추에이터는 `advanceWallClockTime()`.
 - **태스크 수** (D21 저녁 ❌): 파티션 4·인스턴스 2×스레드 1을 태스크 2개로 착각 → 태스크 수 = **입력 파티션 수**(스레드·인스턴스 수 무관). 스레드가 태스크보다 많으면 남는 스레드는 논다. 요령: 작업표 수 = 일감 수.
 
 ## 관련 노트
@@ -425,10 +484,13 @@ sequenceDiagram
 4. `mapValues`는 키 유지, `map`·`selectKey`는 키 변경 → 뒤에 그룹·조인이 오면 **리파티션 토픽**.
 5. (2부) 스트림-스트림만 윈도우 필수, 스트림-테이블은 스트림 쪽만 결과, 코-파티셔닝=같은 키·파티션 수, 윈도우 4종·grace 후 drop, 상태=RocksDB+compact changelog·standby.
 6. 4.x: `exactly_once_v2`만 남음, `branch()` 대신 `split()`, Streams 전용 리밸런스 프로토콜(`group.protocol=streams`) 추가.
+7. (3부) EOS=exactly_once_v2·commit 100ms, Processor는 forward로만 전달, STREAM_TIME vs WALL_CLOCK_TIME, TopologyTestDriver로 브로커 없이 테스트.
 
 ## 출처
 
 - [Apache Kafka 4.3 — Kafka Streams Configs](https://kafka.apache.org/43/configuration/kafka-streams-configs/)
 - [Apache Kafka — Configuring a Streams Application](https://kafka.apache.org/43/streams/developer-guide/config-streams/)
 - [Apache Kafka — Streams DSL (Developer Guide)](https://kafka.apache.org/documentation/streams/developer-guide/dsl-api.html)
+- [Apache Kafka — Testing a Streams Application](https://kafka.apache.org/43/streams/developer-guide/testing/)
+- [KIP-820: Extend KStream process with new Processor API](https://cwiki.apache.org/confluence/display/KAFKA/KIP-820%3A+Extend+KStream+process+with+new+Processor+API)
 

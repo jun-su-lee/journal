@@ -1155,6 +1155,32 @@
       "graded": false,
       "lesson_done": null,
       "note": "미참여 — 복습 14·카드 5 미채점, 다음 회차 밀린 복습으로 이월"
+    },
+    {
+      "date": "2026-12-09",
+      "day": 23,
+      "slot": "morning",
+      "topics": [
+        "streams-processing-guarantee",
+        "streams-processor-api",
+        "streams-topology-test-driver",
+        "review-admin",
+        "review-connect-part1",
+        "review-schema-registry",
+        "review-streams-part1",
+        "review-streams-part2"
+      ],
+      "file": "sessions/2026-12-09-morning.md",
+      "graded": true,
+      "score": "14/18",
+      "score_with_variants": "18/27",
+      "review_score": "11/12",
+      "lesson_score": "3/6",
+      "config_drill": "4/5",
+      "lesson_done": true,
+      "lesson": "lessons/kafka/D23-streams-guarantees-processor-testing.md",
+      "incomplete": [],
+      "note": "밀린 복습 20개 전부 처리. 자료 3/6으로 완료 — Processor API(펑추에이션·forward)·TopologyTestDriver 약점 3개 신규, 2차 변형에서도 모름 다수 → 저녁·내일 쉬운 객관식으로 재확인. 약점 해제 3(connector-decides-task-count, connect-standalone-offset-file, topic-config-via-kafka-configs). 질문 없음"
     }
   ],
   "topics": {
@@ -1553,7 +1579,8 @@
         "2026-11-24",
         "2026-11-25",
         "2026-11-27",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-09"
       ]
     },
     "admin-topic-management": {
@@ -1562,7 +1589,8 @@
         "2026-11-24",
         "2026-11-25",
         "2026-11-27",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-09"
       ]
     },
     "admin-config-management": {
@@ -1571,7 +1599,8 @@
         "2026-11-24",
         "2026-11-25",
         "2026-11-27",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-09"
       ]
     },
     "admin-consumer-group-management": {
@@ -1580,7 +1609,8 @@
         "2026-11-24",
         "2026-11-25",
         "2026-11-27",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-09"
       ]
     },
     "admin-cluster-metadata-advanced": {
@@ -1589,7 +1619,8 @@
         "2026-11-24",
         "2026-11-25",
         "2026-11-27",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-09"
       ]
     },
     "kraft-controller-metadata": {
@@ -1827,7 +1858,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "connect-worker-connector-task": {
@@ -1835,7 +1867,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "connect-standalone-vs-distributed": {
@@ -1843,7 +1876,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "connect-converters": {
@@ -1851,7 +1885,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "connect-rest-api": {
@@ -1859,7 +1894,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-02",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "connect-smt": {
@@ -1972,19 +2008,22 @@
     "sr-compatibility-modes": {
       "learned": "2026-12-05",
       "reviews_done": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "sr-upgrade-order-transitive": {
       "learned": "2026-12-05",
       "reviews_done": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "sr-subject-name-strategy": {
       "learned": "2026-12-05",
       "reviews_done": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ]
     },
     "ops-cli-topics-configs-groups": {
@@ -2008,7 +2047,8 @@
     "streams-topology-application-id": {
       "learned": "2026-12-07",
       "reviews_done": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-09"
       ]
     },
     "streams-kstream-ktable-globalktable": {
@@ -2020,27 +2060,50 @@
     "streams-stateless-repartition": {
       "learned": "2026-12-07",
       "reviews_done": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-09"
       ]
     },
     "streams-join-types": {
       "learned": "2026-12-08",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-09"
+      ]
     },
     "streams-join-copartitioning": {
       "learned": "2026-12-08",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-09"
+      ]
     },
     "streams-windowing": {
       "learned": "2026-12-08",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-09"
+      ]
     },
     "streams-window-grace-suppress": {
       "learned": "2026-12-08",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-09"
+      ]
     },
     "streams-state-store-changelog": {
       "learned": "2026-12-08",
+      "reviews_done": [
+        "2026-12-09"
+      ]
+    },
+    "streams-processing-guarantee": {
+      "learned": "2026-12-09",
+      "reviews_done": []
+    },
+    "streams-processor-api": {
+      "learned": "2026-12-09",
+      "reviews_done": []
+    },
+    "streams-topology-test-driver": {
+      "learned": "2026-12-09",
       "reviews_done": []
     }
   },
@@ -2091,7 +2154,7 @@
       "topic": "broker-vs-topic-config-names",
       "source": "2026-11-23-lunch 질문",
       "curriculum_day": 2,
-      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간) / D13 저녁 Q7 토픽 하나 고치는데 브로커 log.segment.bytes 선택(오답) → 쓰레기봉투 비유(활성 세그먼트는 수거 안 됨, 저트래픽은 수거일=segment.ms), 변형(kafka-configs topic segment.ms) 정답 → 유지 / D15 저녁 Q11 또 브로커 log.segment.bytes(3회째) → '토픽이면 log. 빼고, 한가하면 ms' 판단 순서, 변형(kafka-configs topics audit segment.ms) ✅ → 유지 / D19 저녁 Q7(저트래픽 audit → 토픽 segment.ms 객관식) ✅(연속 1회) / D22 아침 카드 C4 브로커 설정 이름을 max.message.bytes로 ❌ → 연속 끊김, M-M-B 재설명, 변형 Q4'(토픽=max.message.bytes) ✅ → 유지"
+      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간) / D13 저녁 Q7 토픽 하나 고치는데 브로커 log.segment.bytes 선택(오답) → 쓰레기봉투 비유(활성 세그먼트는 수거 안 됨, 저트래픽은 수거일=segment.ms), 변형(kafka-configs topic segment.ms) 정답 → 유지 / D15 저녁 Q11 또 브로커 log.segment.bytes(3회째) → '토픽이면 log. 빼고, 한가하면 ms' 판단 순서, 변형(kafka-configs topics audit segment.ms) ✅ → 유지 / D19 저녁 Q7(저트래픽 audit → 토픽 segment.ms 객관식) ✅(연속 1회) / D22 아침 카드 C4 브로커 설정 이름을 max.message.bytes로 ❌ → 연속 끊김, M-M-B 재설명, 변형 Q4'(토픽=max.message.bytes) ✅ → 유지 / D23 아침 카드 Q1 브로커 설정을 max.message.bytes로 또 ❌ → 요령 '브로커는 message로 시작, 토픽은 max로 시작', 변형 Q1'(토픽=max.message.bytes) ✅ → 유지"
     },
     {
       "topic": "broker-session-vs-heartbeat",
@@ -2154,12 +2217,6 @@
       "note": "Q5 주관식 모름 + '다시 쉽게' 3회(옛 방식 파티션별 transactional.id vs 지금 인스턴스당 id + groupMetadata 세대 펜싱). 질문: transactional.id는 컨슈머 것인가?(아님, 프로듀서) / 번호판 등록처는?(코디네이터 initTransactions epoch+1). 택배 비유(번호판=transactional.id, 배차표 버전=groupMetadata) 후 Q5' 객관식 ✅ / D15 저녁 Q5 groupMetadata generation ✅(연속 1회)"
     },
     {
-      "topic": "connector-decides-task-count",
-      "source": "2026-12-01-morning Q2",
-      "curriculum_day": 18,
-      "note": "태스크 3개는 맞고 결정 주체를 '사람이 tasks.max 지정'으로(부분) → Connector 인스턴스가 일을 나눠 tasks.max 이하로 생성(상한). 변형(Debezium binlog → 여전히 1개) 정답. 철자 tasks.max / D15 저녁 Q1 JDBC 3테이블→3 ✅(연속 1회) / D16 저녁 질문: Connector 인스턴스=Task 아님?(팀장 1명 vs 직원 N명, status에서 따로 보임) → 설명"
-    },
-    {
       "topic": "consumer-heartbeat-default",
       "source": "2026-12-01-morning 설정 카드",
       "curriculum_day": 7,
@@ -2182,12 +2239,6 @@
       "source": "2026-12-02-morning 설정 카드 C2·C3",
       "curriculum_day": 7,
       "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅"
-    },
-    {
-      "topic": "connect-standalone-offset-file",
-      "source": "2026-12-02-evening Q6",
-      "curriculum_day": 18,
-      "note": "standalone 소스 오프셋 저장을 offset.storage.topic으로 ❌ → 로컬 파일 offset.storage.file.filename. 서랍 vs 게시판 비유, 변형 Q6'(디스크 삭제→처음부터) ✅ / D20 저녁 R5 로컬 파일 ✅(연속 1회)"
     },
     {
       "topic": "connect-offset-reset-stop-rest",
@@ -2229,12 +2280,6 @@
       "source": "2026-12-06-evening L4",
       "curriculum_day": 20,
       "note": "새 브로커 추가 시 기존 파티션이 리더 선출 후 옮겨진다고 ❌ → 자동 이동 없음, kafka-reassign-partitions 필요(빈 교실→전학). 변형 L4' ✅ / D21 아침 Q16 재할당 ✅(연속 1회)"
-    },
-    {
-      "topic": "topic-config-via-kafka-configs",
-      "source": "2026-12-06-evening L1",
-      "curriculum_day": 20,
-      "note": "토픽 retention.ms 동적 변경을 kafka-topics --alter로 ❌ → kafka-configs --alter --add-config. 구조=topics / 설정=configs / D21 아침 Q15 kafka-configs ✅(연속 1회)"
     },
     {
       "topic": "acks-all-page-cache-not-fsync",
@@ -2282,7 +2327,7 @@
       "topic": "streams-map-vs-mapvalues-repartition",
       "source": "2026-12-07-morning Q24",
       "curriculum_day": 21,
-      "note": "키 유지 변환 후 groupByKey에서 리파티션 피하는 연산을 map()으로 ❌ → mapValues(). Streams는 람다를 못 보므로 map()은 키가 같아도 '바뀌었을 수 있음'으로 보고 리파티션. 요령: Values가 붙으면 키는 안전. 변형 Q24' ✅ / D21 저녁 Q15 selectKey→-repartition 토픽 ✅(연속 1회)"
+      "note": "키 유지 변환 후 groupByKey에서 리파티션 피하는 연산을 map()으로 ❌ → mapValues(). Streams는 람다를 못 보므로 map()은 키가 같아도 '바뀌었을 수 있음'으로 보고 리파티션. 요령: Values가 붙으면 키는 안전. 변형 Q24' ✅ / D21 저녁 Q15 selectKey→-repartition 토픽 ✅(연속 1회) / D23 아침 Q15 리파티션 생기는 조합을 mapValues+groupByKey로 ❌ → selectKey/map처럼 키를 바꿀 수 있는 연산 뒤에만, 변형 Q15'(flatMapValues는 리파티션 없음) ✅ → 연속 끊김, 유지"
     },
     {
       "topic": "broker-metric-offline-vs-underminisr",
@@ -2300,7 +2345,7 @@
       "topic": "streams-tasks-equal-partitions",
       "source": "2026-12-07-evening Q14",
       "curriculum_day": 23,
-      "note": "파티션 4·인스턴스 2×스레드 1 → 태스크 2로 ❌ → 태스크 수=입력 파티션 수(스레드 수 무관), 남는 스레드는 논다. 변형 Q14'(6파티션·12스레드→6태스크·6 유휴) ✅"
+      "note": "파티션 4·인스턴스 2×스레드 1 → 태스크 2로 ❌ → 태스크 수=입력 파티션 수(스레드 수 무관), 남는 스레드는 논다. 변형 Q14'(6파티션·12스레드→6태스크·6 유휴) ✅ / D23 아침 Q14 6파티션·3×4스레드→6태스크·6 유휴 ✅(연속 1회)"
     },
     {
       "topic": "leader-imbalance-percentage",
@@ -2312,13 +2357,31 @@
       "topic": "retention-bytes-per-partition",
       "source": "2026-12-08-morning Q5",
       "curriculum_day": 2,
-      "note": "retention.bytes를 '토픽 전체, 1 GiB'로 ❌(segment.bytes 기본값과 혼동) → 파티션당 한도, 기본 -1(무제한). 창고가 아니라 선반 하나. 변형 Q5'(4파티션×5GB≈20GB) ✅"
+      "note": "retention.bytes를 '토픽 전체, 1 GiB'로 ❌(segment.bytes 기본값과 혼동) → 파티션당 한도, 기본 -1(무제한). 창고가 아니라 선반 하나. 변형 Q5'(4파티션×5GB≈20GB) ✅ / D23 아침 카드 Q2 파티션당·-1 ✅(연속 1회)"
     },
     {
       "topic": "streams-eos-commit-interval-latency",
       "source": "2026-12-08-morning Q8",
       "curriculum_day": 14,
-      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅"
+      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅ / D23 아침 자료 Q20 EOS commit.interval.ms 기본을 5000으로 ❌ → 30000→100, 변형 Q20' ✅ → 유지"
+    },
+    {
+      "topic": "streams-punctuation-stream-vs-wall-clock",
+      "source": "2026-12-09-morning Q21",
+      "curriculum_day": 23,
+      "note": "데이터 없어도 1분마다 실행 → Don't know(정답 WALL_CLOCK_TIME). 변형 Q21'(STREAM_TIME·10분 무입력 → 0번)도 10번으로 ❌, Q21''도 모름. 설명: 스트림 시간=들어온 레코드 최대 타임스탬프, 번호표 vs 벽시계"
+    },
+    {
+      "topic": "streams-processor-forward",
+      "source": "2026-12-09-morning Q22",
+      "curriculum_day": 23,
+      "note": "process()에서 하류로 보내는 호출 모름(정답 context.forward(r), process는 void). 변형 Q22'(forward 안 하면 버려짐)·Q22'' 모름. 비유: 우체통에 넣어야 배달"
+    },
+    {
+      "topic": "streams-topology-test-driver",
+      "source": "2026-12-09-morning Q23",
+      "curriculum_day": 23,
+      "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2339,9 +2402,10 @@
       "[보충] Schema Registry 심화 (D19 아침: 호환성 모드·업그레이드 순서·TRANSITIVE·subject 이름 전략)",
       "ch12·13 (D20 저녁 완료: 운영 CLI·선호 리더 선출 vs 재할당·핵심 JMX 지표·consumer lag)",
       "ch14 1부 (D21 아침: 토폴로지·application.id·태스크/스레드, KStream/KTable/GlobalKTable, 상태 없는 변환·리파티션)",
-      "ch14 2부 (D22 아침: 조인 4종·코-파티셔닝, 윈도우 4종·grace·suppress, 상태 저장소·changelog·standby)"
+      "ch14 2부 (D22 아침: 조인 4종·코-파티셔닝, 윈도우 4종·grace·suppress, 상태 저장소·changelog·standby)",
+      "ch14 3부 (D23 아침: 처리 보장 at_least_once/exactly_once_v2·commit.interval.ms, Processor API·펑추에이션, TopologyTestDriver)"
     ],
-    "next": "D23 아침: 14장 Kafka Streams 3부 (처리 보장 정리·Processor API 맛보기·TopologyTestDriver 테스트) → D24 ksqlDB·CCDAK 범위 점검 → D25~ 모의고사"
+    "next": "D24 아침: [보충] ksqlDB 핵심 + Confluent CCDAK 범위 점검(빠진 주제 보충) → D25~ 모의고사(회차당 20문항)"
   },
   "config_cards": {
     "num.partitions": {
@@ -2399,13 +2463,18 @@
     },
     "retention.bytes": {
       "learned": "2026-12-08",
-      "stage": 0,
-      "next_due": "2026-12-08",
+      "stage": 1,
+      "next_due": "2026-12-09",
       "history": [
         {
           "date": "2026-12-08",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-09",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
@@ -2422,12 +2491,17 @@
       ]
     },
     "message.max.bytes": {
-      "learned": "2026-12-08",
+      "learned": "2026-12-09",
       "stage": 0,
-      "next_due": "2026-12-08",
+      "next_due": "2026-12-09",
       "history": [
         {
           "date": "2026-12-08",
+          "slot": "morning",
+          "result": "❌"
+        },
+        {
+          "date": "2026-12-09",
           "slot": "morning",
           "result": "❌"
         }
@@ -3179,21 +3253,39 @@
     },
     "num.io.threads": {
       "learned": "2026-11-26",
-      "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "num.network.threads": {
       "learned": "2026-11-26",
-      "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "queued.max.requests": {
       "learned": "2026-11-26",
-      "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "metadata.max.age.ms": {
       "learned": "2026-11-26",
@@ -3643,16 +3735,5 @@
     "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로.",
     "(사용자 요청 2026-12-07) 문제는 다시 팝업(AskUserQuestion)으로 — 한 번 호출에 4문항씩 묶어서 내고, 채점·해설은 묶음이 끝난 뒤 한 메시지로. 예약 직후 팝업 도구가 없으면 순서·링크·문항 수만 알리고 사용자가 답장하면 팝업 시작. 12-06 '한 메시지 일괄' 규칙은 팝업이 없을 때만 대체 수단."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D23-streams-guarantees-processor-testing.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D23-streams-guarantees-processor-testing/",
-    "created": "2026-12-09",
-    "topics": [
-      "streams-processing-guarantee",
-      "streams-processor-api",
-      "streams-topology-test-driver"
-    ],
-    "questions": 6,
-    "answered": []
-  }
+  "pending_lesson": null
 }
