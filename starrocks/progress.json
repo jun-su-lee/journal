@@ -450,6 +450,16 @@
       "lesson_done": true,
       "note": "복습 11/12(Q12 압축 ❌) + S14 자료 6/8(S1·S3 ❌; 첫 시도는 자료 안 읽고 전부 모름 → 사용자 요청으로 다시 출제, 첫 시도 미채점) → S14 완료, next S15. 변형 2/3(V2 ❌). 사용자 요청 \"팝업 ㄱ\"으로 AskUserQuestion 4문제씩 진행. 문서: GitHub docs/en clone 성공",
       "file": "starrocks/sessions/2026-12-09-review-morning.md"
+    },
+    {
+      "date": "2026-12-09",
+      "unit": "review",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "복습 12(S14 +0 5문제 중 weak 2, weak strict·압축·filter.query·Flink 읽기 4, 보충 hybrid 2·rejected records 1; 밀린 0). 한 메시지 묶음. 문서: GitHub docs/en clone 성공",
+      "file": "starrocks/sessions/2026-12-09-review-evening.md"
     }
   ],
   "topics": {
