@@ -470,6 +470,16 @@
       "lesson_done": false,
       "note": "복습 6(밀린 0, 오늘 S11 +7·S14 +1, weak profile_level·Active/Pending·strict 2·Flink 읽기) → S15 자료 8문항(보충 Hybrid 포함, pending 0/8). 문서: GitHub docs/en clone 성공",
       "file": "starrocks/sessions/2026-12-10-s15-morning.md"
+    },
+    {
+      "date": "2026-12-10",
+      "unit": "S15",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "S15 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S11 +7·S14 +1, weak Fragment·EXPLAIN ANALYZE·profile_level·Active/Pending·strict 2·Flink 읽기, 밀린 0). 한 메시지 묶음. 문서 조회 없음(새 자료 없음)",
+      "file": "starrocks/sessions/2026-12-10-s15-evening.md"
     }
   ],
   "topics": {
