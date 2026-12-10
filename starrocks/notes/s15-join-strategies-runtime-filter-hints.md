@@ -47,6 +47,8 @@ flowchart TD
 **실무 연결**: Spark Broadcast Hash Join / Sort-Merge, Bucketed table join. Replicated Join(RF = BE 수일 때 로컬 복제본 사용)은 예전 변수 `cbo_enable_replicated_join`이고 현재 폐기(항상 false).
 
 **내가 헷갈렸던 점**
+- (12-11) RF 3·BE 3이어도 FE는 tablet마다 복제본 하나만 골라 일을 나눔(각 BE 1/3). orders가 order_id 버킷이면 같은 user_id가 여러 tablet에 흩어져 있어 조인 키로 모으려면 이동 필요. 조인 키 ≠ PK·버킷 키·정렬 키.
+- (12-11) Hash Join: 오른쪽 = Build(해시 테이블, 메모리), 왼쪽 = Probe(한 행씩 조회). SQL에 쓴 순서는 CBO가 Join Reorder로 바꿈.
 - (12-10) "RF 3·BE 3이면 셔플이 없지 않나?" → 아이디어는 Replicated Join, 지금은 안 씀. 이동 없는 조인을 보장받는 정식 방법은 Colocate.
 
 ## 2. Colocate Join
@@ -142,6 +144,7 @@ flowchart TD
 
 **내가 헷갈렸던 점**
 - (12-11 자료 Q7 ❌ "B가 작아야" 고름) 필요한 건 크기가 아니라 유일성 보장. users.id가 중복이면 LEFT JOIN 결과 행 수가 늘어 제거 불가.
+- (12-11 변형 V3 ❌) Duplicate Key 표에 제약 없음 + 변수 켬 → **안 빠짐**. B 컬럼 안 씀은 필요조건일 뿐, 옵티마이저는 데이터가 아니라 제약 선언만 본다.
 
 ## 보충 · Hybrid row-column 테이블
 
