@@ -5,7 +5,7 @@
 - lessons/kafka/, starrocks/lessons/ — 아침 학습자료(목록 페이지 자동 생성)
 - 홈(index.md)은 Kafka·StarRocks 개요, kafka.md는 Kafka 진도 대시보드
 - progress.json으로 복습 일정, 약점 페이지를 생성
-- starrocks/ 는 읽기만 해서 별도 섹션으로 복사
+- starrocks/, iceberg/ 는 TRACKS에 따라 별도 섹션으로 복사(학습자료 목록·복습 일정·약점·회차 기록 자동 생성)
 
 사용: python3 scripts/build_site.py && mkdocs build
 """
@@ -251,12 +251,12 @@ def latest_lesson(src: Path) -> str | None:
     return files[0].stem if files else None
 
 
-def overview(kp: dict, sp: dict | None) -> str:
-    """사이트 홈: Kafka·StarRocks 두 과목 요약"""
+def overview(kp: dict, tracks: list) -> str:
+    """사이트 홈: Kafka + 별도 과목(StarRocks·Iceberg) 요약. tracks = [(폴더, 제목, 단원 접두어, 아이콘, progress)]"""
     kday = (TODAY - d(kp["start_date"])).days + 1
     kg, kt = ratio_sum(kp["sessions"])
     out = ["# Owl의 학습 노트", "",
-           "Kafka(CCDAK 준비)와 StarRocks를 병행해서 배우는 개념 노트와 회차 기록이에요. "
+           "Kafka(CCDAK 준비)·StarRocks·Iceberg를 병행해서 배우는 개념 노트와 회차 기록이에요. "
            "**복습이 신규 진도보다 우선**이라 매 회차 밀린 복습부터 해요.", "",
            '<div class="grid cards" markdown>', "",
            "-   :material-apache-kafka: **Kafka (CCDAK)**\n\n    ---\n\n"
@@ -266,22 +266,23 @@ def overview(kp: dict, sp: dict | None) -> str:
            + (f"    📘 최근 학습자료: [{latest_lesson(ROOT / 'lessons' / 'kafka')}](lessons/kafka/{latest_lesson(ROOT / 'lessons' / 'kafka')}.md)"
               + (" · **문제 미완료**" if kp.get("pending_lesson") else "") + "\n\n" if latest_lesson(ROOT / "lessons" / "kafka") else "")
            + "    [Kafka 홈](kafka.md) · [학습자료](lessons/kafka/index.md) · [개념 노트](notes/kafka/01-kafka-basics.md) · [복습 일정](review.md)\n"]
-    if sp:
-        cur = (ROOT / "starrocks" / "curriculum.md")
-        nums = [int(x) for x in re.findall(r"^\|\s*\**S(?:\d+[–-]S)?(\d+)", cur.read_text(), re.M)] if cur.exists() else []
-        units = max(nums, default=0)  # 마지막 단원 번호(S29–S31 같은 범위 행 포함)
-        sg, st = ratio_sum(sp["sessions"])
-        out.append("-   :material-database: **StarRocks**\n\n    ---\n\n"
-                   f"    다음 단원 {sp.get('next_unit', '-')} / S{units} · {sp['start_date']} 시작\n\n"
-                   f"    **밀린 복습 {overdue(sp)}개** · 오늘 복습 {due_today(sp)}개\n\n"
-                   f"    누적 정답률 {sg:g}/{st:g} ({(sg / st * 100 if st else 0):.0f}%) · 약점 {len(sp.get('weak_points', []))}개\n\n"
-                   + (f"    📘 최근 학습자료: [{latest_lesson(ROOT / 'starrocks' / 'lessons')}](starrocks/lessons/{latest_lesson(ROOT / 'starrocks' / 'lessons')}.md)"
-                      + (" · **문제 미완료**" if sp.get("pending_lesson") else "") + "\n\n" if latest_lesson(ROOT / "starrocks" / "lessons") else "")
-                   + "    [StarRocks 홈](starrocks/index.md) · [학습자료](starrocks/lessons/index.md) · [커리큘럼](starrocks/curriculum.md) · [복습 일정](starrocks/review.md)\n")
+    for key, title, letter, icon, tp in tracks:
+        cur = ROOT / key / "curriculum.md"
+        nums = [int(x) for x in re.findall(rf"^\|\s*\**{letter}(?:\d+[–-]{letter})?(\d+)", cur.read_text(), re.M)] if cur.exists() else []
+        units = max(nums, default=0)  # 마지막 단원 번호(범위 행 포함)
+        g, tot = ratio_sum(tp["sessions"])
+        ll = latest_lesson(ROOT / key / "lessons")
+        out.append(f"-   :{icon}: **{title}**\n\n    ---\n\n"
+                   f"    다음 단원 {tp.get('next_unit', '-')} / {letter}{units} · {tp['start_date']} 시작\n\n"
+                   f"    **밀린 복습 {overdue(tp)}개** · 오늘 복습 {due_today(tp)}개\n\n"
+                   f"    누적 정답률 {g:g}/{tot:g} ({(g / tot * 100 if tot else 0):.0f}%) · 약점 {len(tp.get('weak_points', []))}개\n\n"
+                   + (f"    📘 최근 학습자료: [{ll}]({key}/lessons/{ll}.md)"
+                      + (" · **문제 미완료**" if tp.get("pending_lesson") else "") + "\n\n" if ll else "")
+                   + f"    [{title} 홈]({key}/index.md) · [학습자료]({key}/lessons/index.md) · [커리큘럼]({key}/curriculum.md) · [복습 일정]({key}/review.md)\n")
     out += ["", "</div>", "", "## 최근 회차", "", "| 날짜 | 과목 | 회차 | 점수 |", "|---|---|---|---|"]
     rows = [(s, "Kafka", f"sessions/{Path(s['file']).name}") for s in kp["sessions"]]
-    if sp:
-        rows += [(s, "StarRocks", f"starrocks/sessions/{Path(s['file']).name}") for s in sp["sessions"]]
+    for key, title, letter, icon, tp in tracks:
+        rows += [(s, title, f"{key}/sessions/{Path(s['file']).name}") for s in tp["sessions"]]
     order = {"morning": 0, "bonus": 1, "lunch": 2, "evening": 3}
     for s, subj, href in sorted(rows, key=lambda x: (x[0]["date"], order.get(x[0].get("slot", ""), 1)), reverse=True)[:8]:
         slot = SLOT_KO.get(s.get("slot", ""), s.get("slot", ""))
@@ -290,6 +291,13 @@ def overview(kp: dict, sp: dict | None) -> str:
         score = s.get("score") or ("미참여" if s.get("graded") is False else "-")
         out.append(f"| {s['date'][5:]} | {subj} | [{label}]({href}) | {score} |")
     return "\n".join(out) + "\n"
+
+
+# 별도 예약 작업으로 진행하는 과목: (폴더, 제목, 단원 접두어, 홈 카드 아이콘)
+TRACKS = [
+    ("starrocks", "StarRocks", "S", "material-database"),
+    ("iceberg", "Iceberg", "I", "material-snowflake"),
+]
 
 
 def main() -> None:
@@ -311,26 +319,30 @@ def main() -> None:
     (OUT / "weak-points.md").write_text(weak_page(p, "약점 노트"))
     (OUT / "sessions" / "index.md").write_text(sessions_index(p, "sessions/", "회차 기록"))
 
-    sr = ROOT / "starrocks"
-    sp = None
-    if (sr / "progress.json").exists():
-        sp = json.loads((sr / "progress.json").read_text())
-        dst = OUT / "starrocks"
-        copy_tree(sr / "sessions", dst / "sessions")
-        copy_tree(sr / "notes", dst / "notes")  # 단원별 개념 노트(있으면)
-        copy_tree(sr / "lessons", dst / "lessons")
-        (dst / "lessons").mkdir(parents=True, exist_ok=True)
-        (dst / "lessons" / "index.md").write_text(lessons_index(sr / "lessons", "StarRocks 학습자료", sp.get("pending_lesson")))
-        if (sr / "curriculum.md").exists():
-            shutil.copy(sr / "curriculum.md", dst / "curriculum.md")
-        plain = lambda t, learned, base="": f"`{t}`"
+    tracks = []
+    for key, title, letter, icon in TRACKS:
+        src = ROOT / key
+        if not (src / "progress.json").exists():
+            continue
+        tp = json.loads((src / "progress.json").read_text())
+        dst = OUT / key
+        copy_tree(src / "sessions", dst / "sessions")
+        copy_tree(src / "notes", dst / "notes")  # 단원별 개념 노트(있으면)
+        copy_tree(src / "lessons", dst / "lessons")
+        for sub in ("sessions", "lessons"):
+            (dst / sub).mkdir(parents=True, exist_ok=True)
+        (dst / "lessons" / "index.md").write_text(lessons_index(src / "lessons", f"{title} 학습자료", tp.get("pending_lesson")))
+        if (src / "curriculum.md").exists():
+            shutil.copy(src / "curriculum.md", dst / "curriculum.md")
+        plain = lambda t_, learned, base="": f"`{t_}`"
         (dst / "index.md").write_text(
-            "# StarRocks 학습\n\n별도 예약 작업으로 진행 중인 StarRocks 학습 기록이에요(읽기 전용 사본).\n\n"
+            f"# {title} 학습\n\n별도 예약 작업으로 진행 중인 {title} 학습 기록이에요.\n\n"
             "- [학습자료](lessons/index.md)\n- [커리큘럼](curriculum.md)\n- [복습 일정](review.md)\n- [약점](weak-points.md)\n- [회차 기록](sessions/index.md)\n")
-        (dst / "review.md").write_text(review_page(sp, "StarRocks 복습 일정", "", plain))
-        (dst / "weak-points.md").write_text(weak_page(sp, "StarRocks 약점"))
-        (dst / "sessions" / "index.md").write_text(sessions_index(sp, "", "StarRocks 회차 기록"))
-    (OUT / "index.md").write_text(overview(p, sp if (sr / "progress.json").exists() else None))
+        (dst / "review.md").write_text(review_page(tp, f"{title} 복습 일정", "", plain))
+        (dst / "weak-points.md").write_text(weak_page(tp, f"{title} 약점"))
+        (dst / "sessions" / "index.md").write_text(sessions_index(tp, "", f"{title} 회차 기록"))
+        tracks.append((key, title, letter, icon, tp))
+    (OUT / "index.md").write_text(overview(p, tracks))
     print(f"built {OUT} (today={TODAY})")
 
 

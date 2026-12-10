@@ -89,3 +89,10 @@ nav:
       - 약점: starrocks/weak-points.md
       - 커리큘럼: starrocks/curriculum.md
       - 회차 기록: starrocks/sessions/index.md
+  - Iceberg:
+      - 개요: iceberg/index.md
+      - 학습자료: iceberg/lessons/index.md
+      - 복습 일정: iceberg/review.md
+      - 약점: iceberg/weak-points.md
+      - 커리큘럼: iceberg/curriculum.md
+      - 회차 기록: iceberg/sessions/index.md

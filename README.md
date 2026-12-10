@@ -10,6 +10,8 @@ Confluent Certified Developer for Apache Kafka(CCDAK) 준비 기록.
 - 복습: 에빙하우스 망각 곡선 — 학습일 기준 +0, +1, +3, +7, +14, +30일. **복습이 신규 진도보다 우선**(밀린 복습부터)
 - 난이도: 처음 배우는 개념은 이해 확인용 쉬운 문제, 복습이 쌓인 개념일수록 어렵게(형식 비율은 맞추지 않음)
 
+> 같은 저장소에서 다른 과목도 병행: `starrocks/`(StarRocks 공식 문서, 08:47·19:47), `iceberg/`(『Apache Iceberg: The Definitive Guide』+공식 문서, 09:47·20:47, 2026-12-11 시작).
+
 ## 구조
 
 - `lessons/kafka/DNN-주제.md` — 아침 학습자료(그림·표 위주, 문제는 대화에서)
