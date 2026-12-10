@@ -3928,5 +3928,17 @@
     "(사용자 요청 2026-12-07) 문제는 다시 팝업(AskUserQuestion)으로 — 한 번 호출에 4문항씩 묶어서 내고, 채점·해설은 묶음이 끝난 뒤 한 메시지로. 예약 직후 팝업 도구가 없으면 순서·링크·문항 수만 알리고 사용자가 답장하면 팝업 시작. 12-06 '한 메시지 일괄' 규칙은 팝업이 없을 때만 대체 수단.",
     "(사용자 요청 2026-12-10) 모의고사(D25~)는 CCDAK 문제 은행·자료(ops/ccdak-mock-sources.md 목록)를 회차마다 1~2곳 WebFetch로 읽고 출제 경향·함정·형식을 참고해 만든다. 문항은 그대로 옮기지 않고 새로 쓰며, 옛 ZooKeeper/옛 기본값 문항은 Kafka 4.x 기준으로 고치고 해설에서 차이를 짚는다. 지금의 문제 형태(영어 문제·짧은 label·팝업 4문항·Don't know·한국어 해설)는 그대로 유지(사용자 만족). 참고한 출처는 sessions 기록에 남긴다."
   ],
-  "pending_lesson": null
+  "pending_lesson": {
+    "file": "lessons/kafka/D25-mock1-headers-rest-proxy.md",
+    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D25-mock1-headers-rest-proxy/",
+    "created": "2026-12-11",
+    "topics": [
+      "ccdak-exam-strategy",
+      "record-headers",
+      "rest-proxy"
+    ],
+    "questions": 20,
+    "answered": [],
+    "note": "모의고사 1회 20문항(Q12~Q31) = 자료 문제"
+  }
 }
