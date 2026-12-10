@@ -38,6 +38,7 @@ CHAPTERS = [
     ("11-security.md", "11장 보안", [18]),
     ("12-operations-monitoring.md", "12·13장 운영·모니터링", [20]),
     ("13-streams.md", "14장 Kafka Streams", [21, 22, 23]),
+    ("14-ksqldb.md", "보충 ksqlDB·CCDAK 범위", [24]),
 ]
 
 # 주제 id → 개념 노트 (접두어 우선, 없으면 학습일로)
@@ -49,6 +50,7 @@ PREFIX_NOTE = [
     (("security-", "ssl-", "sasl-", "authorization-", "delegation-"), "11-security.md"),
     (("ops-", "monitoring-"), "12-operations-monitoring.md"),
     (("streams-topology", "streams-kstream", "streams-stateless", "streams-join", "streams-window", "streams-state", "streams-test"), "13-streams.md"),
+    (("ksqldb-", "ccdak-"), "14-ksqldb.md"),
     (("admin-",), "05-admin-client.md"),
     (("producer-", "sr-"), "03-producer.md"),
 ]

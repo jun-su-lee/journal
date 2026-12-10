@@ -1211,10 +1211,16 @@
         "review-streams-part3"
       ],
       "file": "sessions/2026-12-10-morning.md",
-      "graded": false,
-      "lesson_done": false,
+      "graded": true,
+      "lesson_done": true,
       "lesson": "lessons/kafka/D24-ksqldb-ccdak-scope.md",
-      "note": "출제 완료, 채점 전"
+      "note": "어제 저녁 미참여분 이어서 밀린 복습 16개 전부 처리. 자료 5/6으로 D24 완료. 약점 해제 3(preferred-election-vs-reassign, connect-offset-reset-stop-rest, tombstone-delete-retention-ms), 신규 1(ksqldb-push-vs-pull), streams-processor-forward 또 모름(변형 ✅). 카드 metadata.max.age.ms ❌. 질문 없음",
+      "score": "17/19",
+      "incomplete": [],
+      "score_with_variants": "20/22",
+      "review_score": "12/13",
+      "lesson_score": "5/6",
+      "config_drill": "4/5"
     }
   ],
   "topics": {
@@ -1661,35 +1667,40 @@
       "learned": "2026-11-25",
       "reviews_done": [
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-10"
       ]
     },
     "replication-leader-follower": {
       "learned": "2026-11-25",
       "reviews_done": [
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-10"
       ]
     },
     "isr-replica-lag": {
       "learned": "2026-11-25",
       "reviews_done": [
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-10"
       ]
     },
     "hw-leo": {
       "learned": "2026-11-25",
       "reviews_done": [
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-10"
       ]
     },
     "follower-fetching-rack": {
       "learned": "2026-11-25",
       "reviews_done": [
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-10"
       ]
     },
     "request-processing": {
@@ -1936,35 +1947,40 @@
       "learned": "2026-12-02",
       "reviews_done": [
         "2026-12-02",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "connect-predicates-filter": {
       "learned": "2026-12-02",
       "reviews_done": [
         "2026-12-02",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "connect-error-handling-dlq": {
       "learned": "2026-12-02",
       "reviews_done": [
         "2026-12-02",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "connect-offset-management-dev-api": {
       "learned": "2026-12-02",
       "reviews_done": [
         "2026-12-02",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "connect-exactly-once-source": {
       "learned": "2026-12-02",
       "reviews_done": [
         "2026-12-02",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "mirroring-use-cases-architectures": {
@@ -2063,19 +2079,22 @@
     "ops-cli-topics-configs-groups": {
       "learned": "2026-12-06",
       "reviews_done": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-10"
       ]
     },
     "ops-preferred-election-reassign": {
       "learned": "2026-12-06",
       "reviews_done": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-10"
       ]
     },
     "monitoring-jmx-consumer-lag": {
       "learned": "2026-12-06",
       "reviews_done": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-10"
       ]
     },
     "streams-topology-application-id": {
@@ -2130,14 +2149,32 @@
     },
     "streams-processing-guarantee": {
       "learned": "2026-12-09",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-10"
+      ]
     },
     "streams-processor-api": {
       "learned": "2026-12-09",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-10"
+      ]
     },
     "streams-topology-test-driver": {
       "learned": "2026-12-09",
+      "reviews_done": [
+        "2026-12-10"
+      ]
+    },
+    "ksqldb-stream-table-runtime": {
+      "learned": "2026-12-10",
+      "reviews_done": []
+    },
+    "ksqldb-query-types": {
+      "learned": "2026-12-10",
+      "reviews_done": []
+    },
+    "ccdak-scope-check": {
+      "learned": "2026-12-10",
       "reviews_done": []
     }
   },
@@ -2188,7 +2225,7 @@
       "topic": "broker-vs-topic-config-names",
       "source": "2026-11-23-lunch 질문",
       "curriculum_day": 2,
-      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간) / D13 저녁 Q7 토픽 하나 고치는데 브로커 log.segment.bytes 선택(오답) → 쓰레기봉투 비유(활성 세그먼트는 수거 안 됨, 저트래픽은 수거일=segment.ms), 변형(kafka-configs topic segment.ms) 정답 → 유지 / D15 저녁 Q11 또 브로커 log.segment.bytes(3회째) → '토픽이면 log. 빼고, 한가하면 ms' 판단 순서, 변형(kafka-configs topics audit segment.ms) ✅ → 유지 / D19 저녁 Q7(저트래픽 audit → 토픽 segment.ms 객관식) ✅(연속 1회) / D22 아침 카드 C4 브로커 설정 이름을 max.message.bytes로 ❌ → 연속 끊김, M-M-B 재설명, 변형 Q4'(토픽=max.message.bytes) ✅ → 유지 / D23 아침 카드 Q1 브로커 설정을 max.message.bytes로 또 ❌ → 요령 '브로커는 message로 시작, 토픽은 max로 시작', 변형 Q1'(토픽=max.message.bytes) ✅ → 유지"
+      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간) / D13 저녁 Q7 토픽 하나 고치는데 브로커 log.segment.bytes 선택(오답) → 쓰레기봉투 비유(활성 세그먼트는 수거 안 됨, 저트래픽은 수거일=segment.ms), 변형(kafka-configs topic segment.ms) 정답 → 유지 / D15 저녁 Q11 또 브로커 log.segment.bytes(3회째) → '토픽이면 log. 빼고, 한가하면 ms' 판단 순서, 변형(kafka-configs topics audit segment.ms) ✅ → 유지 / D19 저녁 Q7(저트래픽 audit → 토픽 segment.ms 객관식) ✅(연속 1회) / D22 아침 카드 C4 브로커 설정 이름을 max.message.bytes로 ❌ → 연속 끊김, M-M-B 재설명, 변형 Q4'(토픽=max.message.bytes) ✅ → 유지 / D23 아침 카드 Q1 브로커 설정을 max.message.bytes로 또 ❌ → 요령 '브로커는 message로 시작, 토픽은 max로 시작', 변형 Q1'(토픽=max.message.bytes) ✅ → 유지 / D24 아침 카드 Q1 message.max.bytes(브로커) ✅(연속 1회)"
     },
     {
       "topic": "broker-session-vs-heartbeat",
@@ -2200,7 +2237,7 @@
       "topic": "kafka-topics-describe-filters",
       "source": "2026-11-25-lunch S1",
       "curriculum_day": 12,
-      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지"
+      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회)"
     },
     {
       "topic": "metadata-quorum-tool-vs-kafka-topics",
@@ -2212,19 +2249,7 @@
       "topic": "isr-time-based-reason",
       "source": "2026-11-25-lunch S7",
       "curriculum_day": 12,
-      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지"
-    },
-    {
-      "topic": "tombstone-delete-retention-ms",
-      "source": "2026-11-26-morning Q7",
-      "curriculum_day": 14,
-      "note": "툼스톤(null 값) 전송은 정답, 보존 설정 delete.retention.ms(24h) 모름(부분). 변형(3일 오프라인 컨슈머는 툼스톤도 못 봄) 정답 / D11 저녁 Q6 retention.ms/7d로 오답(객관식) → 변형(3일 오프라인→툼스톤 못 봄) 정답 → 유지 / D13 저녁 Q6 주관식 모름 → 묘비 하루(delete.retention.ms 24h) 설명, 변형(3일 오프라인→삭제 못 봄) 정답 → 유지 / D15 저녁 Q10 주관식 retention.ms 7일로 오답(4회째) → 'delete 표시의 retention' 직역, 묘비 하루, Debezium tombstones.on.delete 연결, 변형 ✅ → 유지 / 12-05 보충 Q12 객관식 ✅(연속 1회)"
-    },
-    {
-      "topic": "preferred-election-vs-reassign",
-      "source": "2026-11-27-evening Q4",
-      "curriculum_day": 22,
-      "note": "리더 쏠림 복구를 kafka-reassign-partitions로 오답 → preferred election(완장 돌려주기) vs reassign(전학, 데이터 복사). 변형 정답 / D20 저녁 L3 리더 쏠림(전부 in sync)을 파티션 재할당으로 ❌(2회째) → 완장만 돌려주기, 변형 L3'(데이터 이동 없는 조치) ✅ → 유지 / D21 저녁 Q16 leader-election PREFERRED ✅(연속 1회)"
+      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회)"
     },
     {
       "topic": "idempotence-explicit-vs-implicit-conflict",
@@ -2273,12 +2298,6 @@
       "source": "2026-12-02-morning 설정 카드 C2·C3",
       "curriculum_day": 7,
       "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅"
-    },
-    {
-      "topic": "connect-offset-reset-stop-rest",
-      "source": "2026-12-02-evening Q5",
-      "curriculum_day": 18,
-      "note": "STOPPED ✅, 요청을 seek으로 🔺 → PUT /connectors/{n}/stop(pause 아님). 리모컨 순서 stop→GET/DELETE offsets→resume, 변형 Q5'(pause 후 DELETE 거부→stop) ✅ / D19 저녁 Q1 ✅(연속 1회)"
     },
     {
       "topic": "advertised-listeners-name",
@@ -2367,7 +2386,7 @@
       "topic": "broker-metric-offline-vs-underminisr",
       "source": "2026-12-07-evening Q6",
       "curriculum_day": 22,
-      "note": "리더 없는 파티션 지표를 UnderMinIsrPartitionCount로 ❌ → OfflinePartitionsCount. 신호등: 🔴Offline(리더 없음) > 🟠UnderMinIsr(리더 있음·ISR 부족·acks=all 실패) > 🟡UnderReplicated(팔로워 지연). 변형 Q6' ✅"
+      "note": "리더 없는 파티션 지표를 UnderMinIsrPartitionCount로 ❌ → OfflinePartitionsCount. 신호등: 🔴Offline(리더 없음) > 🟠UnderMinIsr(리더 있음·ISR 부족·acks=all 실패) > 🟡UnderReplicated(팔로워 지연). 변형 Q6' ✅ / D24 아침 Q15(under-min-isr) ✅(연속 1회)"
     },
     {
       "topic": "rebalance-revoked-vs-lost",
@@ -2403,19 +2422,25 @@
       "topic": "streams-punctuation-stream-vs-wall-clock",
       "source": "2026-12-09-morning Q21",
       "curriculum_day": 23,
-      "note": "데이터 없어도 1분마다 실행 → Don't know(정답 WALL_CLOCK_TIME). 변형 Q21'(STREAM_TIME·10분 무입력 → 0번)도 10번으로 ❌, Q21''도 모름. 설명: 스트림 시간=들어온 레코드 최대 타임스탬프, 번호표 vs 벽시계"
+      "note": "데이터 없어도 1분마다 실행 → Don't know(정답 WALL_CLOCK_TIME). 변형 Q21'(STREAM_TIME·10분 무입력 → 0번)도 10번으로 ❌, Q21''도 모름. 설명: 스트림 시간=들어온 레코드 최대 타임스탬프, 번호표 vs 벽시계 / D24 아침 Q16 WALL_CLOCK_TIME ✅(연속 1회)"
     },
     {
       "topic": "streams-processor-forward",
       "source": "2026-12-09-morning Q22",
       "curriculum_day": 23,
-      "note": "process()에서 하류로 보내는 호출 모름(정답 context.forward(r), process는 void). 변형 Q22'(forward 안 하면 버려짐)·Q22'' 모름. 비유: 우체통에 넣어야 배달"
+      "note": "process()에서 하류로 보내는 호출 모름(정답 context.forward(r), process는 void). 변형 Q22'(forward 안 하면 버려짐)·Q22'' 모름. 비유: 우체통에 넣어야 배달 / D24 아침 Q17 또 Don't know → process()는 void, 우체통 비유 재설명, 변형 Q17'(paid만 context.forward) ✅ → 유지"
     },
     {
       "topic": "streams-topology-test-driver",
       "source": "2026-12-09-morning Q23",
       "curriculum_day": 23,
-      "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅"
+      "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅ / D24 아침 Q18 test-utils·브로커 없음 ✅(연속 1회)"
+    },
+    {
+      "topic": "ksqldb-push-vs-pull",
+      "source": "2026-12-10-morning Q20",
+      "curriculum_day": 24,
+      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2437,9 +2462,10 @@
       "ch12·13 (D20 저녁 완료: 운영 CLI·선호 리더 선출 vs 재할당·핵심 JMX 지표·consumer lag)",
       "ch14 1부 (D21 아침: 토폴로지·application.id·태스크/스레드, KStream/KTable/GlobalKTable, 상태 없는 변환·리파티션)",
       "ch14 2부 (D22 아침: 조인 4종·코-파티셔닝, 윈도우 4종·grace·suppress, 상태 저장소·changelog·standby)",
-      "ch14 3부 (D23 아침: 처리 보장 at_least_once/exactly_once_v2·commit.interval.ms, Processor API·펑추에이션, TopologyTestDriver)"
+      "ch14 3부 (D23 아침: 처리 보장 at_least_once/exactly_once_v2·commit.interval.ms, Processor API·펑추에이션, TopologyTestDriver)",
+      "[보충] ksqlDB 핵심 + CCDAK 범위 점검 (D24 아침: STREAM/TABLE·실행 모델·ksql.service.id, 쿼리 3종 persistent/push/pull)"
     ],
-    "next": "D24 아침: [보충] ksqlDB 핵심 + Confluent CCDAK 범위 점검(빠진 주제 보충) → D25~ 모의고사(회차당 20문항)"
+    "next": "D25~: 모의고사(회차당 20문항, 영어 객관식) + 오답 개념 재설명. 미다룬 소주제(Headers·REST Proxy)는 모의고사 해설에서 보충"
   },
   "config_cards": {
     "num.partitions": {
@@ -2526,8 +2552,8 @@
     },
     "message.max.bytes": {
       "learned": "2026-12-09",
-      "stage": 0,
-      "next_due": "2026-12-09",
+      "stage": 1,
+      "next_due": "2026-12-10",
       "history": [
         {
           "date": "2026-12-08",
@@ -2538,6 +2564,11 @@
           "date": "2026-12-09",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-10",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
@@ -3322,10 +3353,16 @@
       ]
     },
     "metadata.max.age.ms": {
-      "learned": "2026-11-26",
+      "learned": "2026-12-10",
       "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "next_due": "2026-12-10",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "slot": "morning",
+          "result": "❌"
+        }
+      ]
     },
     "log.roll.hours": {
       "learned": "2026-11-26",
@@ -3335,9 +3372,15 @@
     },
     "segment.ms": {
       "learned": "2026-11-26",
-      "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "log.index.interval.bytes": {
       "learned": "2026-11-26",
@@ -3353,9 +3396,15 @@
     },
     "cleanup.policy": {
       "learned": "2026-11-26",
-      "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "min.cleanable.dirty.ratio": {
       "learned": "2026-11-26",
@@ -3365,9 +3414,15 @@
     },
     "delete.retention.ms": {
       "learned": "2026-11-26",
-      "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "min.compaction.lag.ms": {
       "learned": "2026-11-26",
@@ -3758,6 +3813,12 @@
       "stage": 0,
       "next_due": "2026-12-08",
       "history": []
+    },
+    "ksql.service.id": {
+      "learned": "2026-12-10",
+      "stage": 0,
+      "next_due": "2026-12-10",
+      "history": []
     }
   },
   "config_cards_rule": "회차마다 설정 주관식 3문항. 우선순위: ①직전 오답·부분 카드 ②next_due<=오늘(오래 밀린 순) ③그날 새로 배운 설정. 정답→stage+1, next_due=learned+[0,1,3,7,14,30][stage]. 오답·부분→stage=0, learned=오늘, next_due=다음 회차(같은 날 다음 슬롯 또는 다음날)",
@@ -3769,16 +3830,5 @@
     "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로.",
     "(사용자 요청 2026-12-07) 문제는 다시 팝업(AskUserQuestion)으로 — 한 번 호출에 4문항씩 묶어서 내고, 채점·해설은 묶음이 끝난 뒤 한 메시지로. 예약 직후 팝업 도구가 없으면 순서·링크·문항 수만 알리고 사용자가 답장하면 팝업 시작. 12-06 '한 메시지 일괄' 규칙은 팝업이 없을 때만 대체 수단."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D24-ksqldb-ccdak-scope.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D24-ksqldb-ccdak-scope/",
-    "created": "2026-12-10",
-    "topics": [
-      "ksqldb-stream-table-runtime",
-      "ksqldb-query-types",
-      "ccdak-scope-check"
-    ],
-    "questions": 6,
-    "answered": []
-  }
+  "pending_lesson": null
 }

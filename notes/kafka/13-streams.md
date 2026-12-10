@@ -466,7 +466,7 @@ flowchart LR
 - **리파티션 조합** (D23 아침 ❌): mapValues+groupByKey에 리파티션이 생긴다고 착각 → 키를 바꿀 수 있는 연산(selectKey·map·flatMap) 뒤에만 생긴다.
 - **EOS commit.interval.ms 재확인** (D23 아침 ❌ 5000으로 답함): 30000 → 100.
 - **펑추에이션 종류** (D23 아침 모름·변형 ❌): STREAM_TIME은 입력이 끊기면 시간이 멈춰 0번 실행 → 입력 없어도 돌아야 하면 WALL_CLOCK_TIME. 요령: 번호표 vs 벽시계.
-- **forward** (D23 아침 모름): process()는 void, `context.forward(r)`를 불러야만 하류로 감. 요령: 우체통에 넣어야 배달.
+- **forward** (D23 아침 모름, D24 아침 또 모름 → 변형 ✅): process()는 void라 `return`으로 못 보냄, 직접 Producer도 아님 → `context.forward(r)`를 불러야만 하류로 감(조건부면 `if (...) context.forward(r)`). 요령: 우체통에 넣어야 배달.
 - **브로커 없는 테스트** (D23 아침 ❌ EmbeddedKafka로 답함): `kafka-streams-test-utils`의 TopologyTestDriver. 벽시계 펑추에이터는 `advanceWallClockTime()`.
 - **태스크 수** (D21 저녁 ❌): 파티션 4·인스턴스 2×스레드 1을 태스크 2개로 착각 → 태스크 수 = **입력 파티션 수**(스레드·인스턴스 수 무관). 스레드가 태스크보다 많으면 남는 스레드는 논다. 요령: 작업표 수 = 일감 수.
 

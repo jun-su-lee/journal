@@ -339,7 +339,20 @@
 - 4.0: transform()/transformValues()/flatTransform() 제거 → process()/processValues()
 - 테스트: createInputTopic→pipeInput(k,v[,ts])→createOutputTopic→readKeyValue/readValuesToList/isEmpty, getKeyValueStore, advanceWallClockTime(벽시계 펑추에이터), 끝나면 close(). 단일 Processor는 MockProcessorContext(forwarded())
 
+## ksqlDB — STREAM/TABLE·쿼리 3종 (D24)
+
+| 항목 | 값/문법 | 메모 |
+|---|---|---|
+| ksql.service.id | default_ | 같은 값 = 같은 ksqlDB 클러스터. 내부 Streams application.id·command topic 이름의 바탕 |
+| persistent query | CREATE STREAM/TABLE ... AS SELECT, INSERT INTO | 서버에서 무기한, 결과를 토픽에 저장 |
+| push query | SELECT ... EMIT CHANGES | 구독, 바뀔 때마다 계속 받음, 저장 X |
+| pull query | SELECT ... WHERE key = ... | 구체화 테이블의 지금 값 1회, 연결 종료 |
+| CREATE STREAM/TABLE ... WITH (KAFKA_TOPIC=...) | — | 기존 토픽에 이름만 붙임(쿼리 안 돎). TABLE은 PRIMARY KEY 필수 |
+
+- 실행 = ksqlDB 서버 안의 Kafka Streams(브로커·Connect 아님). 쿼리 정의는 command topic. headless 모드 = queries.file, REST 제출 불가
+
 ## 외우기
+- (D24) push = 알림 구독(EMIT CHANGES, 계속 옴), pull = 한 번 검색(답 받고 끝). metadata.max.age.ms = 메타데이터 유통기한 5분. forward = 우체통(process()는 void)
 - (D23) 브로커는 message로 시작(message.max.bytes), 토픽은 max로 시작(max.message.bytes). 네트워크 3 받고 I/O 8 처리, 요청 큐 500. "Values"가 붙으면 리파티션 없음(mapValues·flatMapValues·processValues). STREAM_TIME=손님 와야 넘어가는 번호표 / WALL_CLOCK=벽시계. forward=우체통에 넣어야 배달. 테스트 드라이버 벽시계는 가짜 → advanceWallClockTime
 - (D22) retention.bytes = 창고(토픽)가 아니라 선반 하나(파티션) 한도, 기본 -1(무제한) — 1 GiB는 segment.bytes. EOS commit.interval.ms 100ms = 택배 봉인 주기(키우면 처리량↑, read_committed 지연↑). 스트림-테이블 조인 = 상자 올 때만 주소록 펼침(주소록 갱신은 출력 없음)
 - (D20) 구조(파티션)=kafka-topics / 설정=kafka-configs. 리더만 몰림=완장 돌려주기(선호 리더 선출), 새 브로커=빈 교실이라 전학(재할당) 필요. Connect에선 serializer라는 말 없음 → converter(워커 기본, 커넥터 덮어쓰기). MM2 checkpoints=컨슈머 책갈피 / mm2-offsets=복사기 진행 위치. 위임 토큰=카프카가 찍은 임시 출입증 → SCRAM 창구. FULL=모든 변경에 default 보험. acks=all=ISR 페이지 캐시(fsync 아님, 복제로 지킴). broker.heartbeat 2초 보내고 9초면 끊김. process.roles=이 프로세스의 역할들
