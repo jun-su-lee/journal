@@ -1237,6 +1237,26 @@
       "lesson_done": null,
       "incomplete": [],
       "note": "사용자 질문 세션(문제 없음). RecordBatch v2 바이트 구조·hexdump, 페이지 캐시·mmap, JVM 힙에 직접 못 쓰는 이유, 1장 요약, 처리량-지연 트레이드오프, 헤더/데이터 비율, ProduceRequest 네트워크 포장"
+    },
+    {
+      "date": "2026-12-10",
+      "day": 24,
+      "slot": "evening",
+      "topics": [
+        "review-internals-part2",
+        "review-mm2",
+        "review-streams-part1",
+        "review-ksqldb"
+      ],
+      "file": "sessions/2026-12-10-evening.md",
+      "graded": true,
+      "score": "10/14",
+      "score_with_variants": "14/19",
+      "review_score": "10/14",
+      "config_drill": "5/5",
+      "lesson_done": null,
+      "incomplete": [],
+      "note": "자정 넘어(12-11 00:25 KST) 응답 — 12-10 저녁 회차로 기록. 예정 복습 17개 전부 처리. 오답 4: 비리더 produce(브로커 전달 X), MM2 Checkpoint·Source 역할, 태스크 수=파티션 수. 신규 약점 2(produce-to-non-leader-no-forward, mm2-source-connector-copies-data). 카드 5/5(metadata.max.age.ms 회복). 질문 없음"
     }
   ],
   "topics": {
@@ -1724,7 +1744,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-11-29",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "metadata-requests-zero-copy": {
@@ -1732,7 +1753,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-11-29",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "physical-storage-segments": {
@@ -1740,7 +1762,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-11-29",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "indexes": {
@@ -1748,7 +1771,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-11-29",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "log-compaction": {
@@ -1756,7 +1780,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-11-29",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-10"
       ]
     },
     "reliability-guarantees": {
@@ -2002,38 +2027,44 @@
     "mirroring-use-cases-architectures": {
       "learned": "2026-12-03",
       "reviews_done": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-10"
       ]
     },
     "mm2-structure-connectors": {
       "learned": "2026-12-03",
       "reviews_done": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-10"
       ]
     },
     "mm2-topic-naming-replication-policy": {
       "learned": "2026-12-03",
       "reviews_done": [
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-10"
       ]
     },
     "mm2-config-acl-sync-filters": {
       "learned": "2026-12-03",
       "reviews_done": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-10"
       ]
     },
     "mm2-offset-translation-checkpoints": {
       "learned": "2026-12-03",
       "reviews_done": [
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-10"
       ]
     },
     "mm2-heartbeats-monitoring-alternatives": {
       "learned": "2026-12-03",
       "reviews_done": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-10"
       ]
     },
     "security-overview-listeners": {
@@ -2117,20 +2148,23 @@
       "learned": "2026-12-07",
       "reviews_done": [
         "2026-12-07",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-10"
       ]
     },
     "streams-kstream-ktable-globalktable": {
       "learned": "2026-12-07",
       "reviews_done": [
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-10"
       ]
     },
     "streams-stateless-repartition": {
       "learned": "2026-12-07",
       "reviews_done": [
         "2026-12-07",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-10"
       ]
     },
     "streams-join-types": {
@@ -2183,15 +2217,21 @@
     },
     "ksqldb-stream-table-runtime": {
       "learned": "2026-12-10",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-10"
+      ]
     },
     "ksqldb-query-types": {
       "learned": "2026-12-10",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-10"
+      ]
     },
     "ccdak-scope-check": {
       "learned": "2026-12-10",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-10"
+      ]
     }
   },
   "weak_points": [
@@ -2366,7 +2406,7 @@
       "topic": "mm2-checkpoint-connector-topics",
       "source": "2026-12-06-evening R8",
       "curriculum_day": 21,
-      "note": "없는 MirrorOffsetConnector 선택 ❌, 변형 R8'(변환된 그룹 오프셋 토픽)도 mm2-offsets.<src>.internal로 ❌ → MirrorCheckpointConnector → <src>.checkpoints.internal(컨슈머 책갈피), mm2-offsets=복사기 진행 위치. 변형 R8''(장애 조치 후 재개=checkpoints) ✅"
+      "note": "없는 MirrorOffsetConnector 선택 ❌, 변형 R8'(변환된 그룹 오프셋 토픽)도 mm2-offsets.<src>.internal로 ❌ → MirrorCheckpointConnector → <src>.checkpoints.internal(컨슈머 책갈피), mm2-offsets=복사기 진행 위치. 변형 R8''(장애 조치 후 재개=checkpoints) ✅ / D24 저녁 Q11 Don't know(Checkpoint→us.checkpoints.internal) → 표·요령(책갈피 옮기는 사람) 재설명, 변형 Q11'(페일오버 후 재개=us.checkpoints.internal) ✅ → 유지"
     },
     {
       "topic": "delegation-token-scram",
@@ -2396,7 +2436,7 @@
       "topic": "streams-map-vs-mapvalues-repartition",
       "source": "2026-12-07-morning Q24",
       "curriculum_day": 21,
-      "note": "키 유지 변환 후 groupByKey에서 리파티션 피하는 연산을 map()으로 ❌ → mapValues(). Streams는 람다를 못 보므로 map()은 키가 같아도 '바뀌었을 수 있음'으로 보고 리파티션. 요령: Values가 붙으면 키는 안전. 변형 Q24' ✅ / D21 저녁 Q15 selectKey→-repartition 토픽 ✅(연속 1회) / D23 아침 Q15 리파티션 생기는 조합을 mapValues+groupByKey로 ❌ → selectKey/map처럼 키를 바꿀 수 있는 연산 뒤에만, 변형 Q15'(flatMapValues는 리파티션 없음) ✅ → 연속 끊김, 유지"
+      "note": "키 유지 변환 후 groupByKey에서 리파티션 피하는 연산을 map()으로 ❌ → mapValues(). Streams는 람다를 못 보므로 map()은 키가 같아도 '바뀌었을 수 있음'으로 보고 리파티션. 요령: Values가 붙으면 키는 안전. 변형 Q24' ✅ / D21 저녁 Q15 selectKey→-repartition 토픽 ✅(연속 1회) / D23 아침 Q15 리파티션 생기는 조합을 mapValues+groupByKey로 ❌ → selectKey/map처럼 키를 바꿀 수 있는 연산 뒤에만, 변형 Q15'(flatMapValues는 리파티션 없음) ✅ → 연속 끊김, 유지 / D24 저녁 Q15 selectKey→리파티션 ✅(연속 1회)"
     },
     {
       "topic": "broker-metric-offline-vs-underminisr",
@@ -2414,7 +2454,7 @@
       "topic": "streams-tasks-equal-partitions",
       "source": "2026-12-07-evening Q14",
       "curriculum_day": 23,
-      "note": "파티션 4·인스턴스 2×스레드 1 → 태스크 2로 ❌ → 태스크 수=입력 파티션 수(스레드 수 무관), 남는 스레드는 논다. 변형 Q14'(6파티션·12스레드→6태스크·6 유휴) ✅ / D23 아침 Q14 6파티션·3×4스레드→6태스크·6 유휴 ✅(연속 1회)"
+      "note": "파티션 4·인스턴스 2×스레드 1 → 태스크 2로 ❌ → 태스크 수=입력 파티션 수(스레드 수 무관), 남는 스레드는 논다. 변형 Q14'(6파티션·12스레드→6태스크·6 유휴) ✅ / D23 아침 Q14 6파티션·3×4스레드→6태스크·6 유휴 ✅(연속 1회) / D24 저녁 Q16 8파티션·2×2스레드→4로 ❌(스레드 수와 혼동) → 태스크=파티션 수, 변형 Q16'(6파티션·3×4→6태스크·6 유휴) ✅ → 연속 끊김, 유지"
     },
     {
       "topic": "leader-imbalance-percentage",
@@ -2444,7 +2484,7 @@
       "topic": "streams-processor-forward",
       "source": "2026-12-09-morning Q22",
       "curriculum_day": 23,
-      "note": "process()에서 하류로 보내는 호출 모름(정답 context.forward(r), process는 void). 변형 Q22'(forward 안 하면 버려짐)·Q22'' 모름. 비유: 우체통에 넣어야 배달 / D24 아침 Q17 또 Don't know → process()는 void, 우체통 비유 재설명, 변형 Q17'(paid만 context.forward) ✅ → 유지"
+      "note": "process()에서 하류로 보내는 호출 모름(정답 context.forward(r), process는 void). 변형 Q22'(forward 안 하면 버려짐)·Q22'' 모름. 비유: 우체통에 넣어야 배달 / D24 아침 Q17 또 Don't know → process()는 void, 우체통 비유 재설명, 변형 Q17'(paid만 context.forward) ✅ → 유지 / D24 저녁 Q19 context().forward(r) ✅(연속 1회)"
     },
     {
       "topic": "streams-topology-test-driver",
@@ -2456,7 +2496,19 @@
       "topic": "ksqldb-push-vs-pull",
       "source": "2026-12-10-morning Q20",
       "curriculum_day": 24,
-      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅"
+      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회)"
+    },
+    {
+      "topic": "produce-to-non-leader-no-forward",
+      "source": "2026-12-10-evening Q6",
+      "curriculum_day": 10,
+      "note": "리더 아닌 브로커에 produce → '브로커가 리더에게 대신 전달'로 ❌. 정답: NOT_LEADER_OR_FOLLOWER 에러 → 클라이언트가 메타데이터 갱신 후 재시도(브로커는 전달 안 함). 비유: 잘못 찾아간 집은 '여기 아니에요'만 말함. 변형 Q6' ✅"
+    },
+    {
+      "topic": "mm2-source-connector-copies-data",
+      "source": "2026-12-10-evening Q12",
+      "curriculum_day": 17,
+      "note": "레코드+토픽 설정+ACL 복사 커넥터 Don't know, 변형 Q12'(us.orders만 멈춤, checkpoint·heartbeat 정상) 또 Don't know → Source=짐(데이터), Checkpoint=책갈피, Heartbeat=맥박. 변형 Q12'' ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2619,21 +2671,39 @@
     },
     "acks": {
       "learned": "2026-11-19",
-      "stage": 3,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 4,
+      "next_due": "2026-12-03",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "retries": {
       "learned": "2026-11-19",
-      "stage": 3,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 4,
+      "next_due": "2026-12-03",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "request.timeout.ms": {
       "learned": "2026-11-19",
-      "stage": 3,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 4,
+      "next_due": "2026-12-03",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "delivery.timeout.ms": {
       "learned": "2026-11-19",
@@ -2643,9 +2713,15 @@
     },
     "max.in.flight.requests.per.connection": {
       "learned": "2026-11-19",
-      "stage": 3,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 4,
+      "next_due": "2026-12-03",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "linger.ms": {
       "learned": "2026-11-19",
@@ -3370,13 +3446,18 @@
     },
     "metadata.max.age.ms": {
       "learned": "2026-12-10",
-      "stage": 0,
-      "next_due": "2026-12-10",
+      "stage": 1,
+      "next_due": "2026-12-11",
       "history": [
         {
           "date": "2026-12-10",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-10",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },

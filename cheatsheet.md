@@ -352,6 +352,7 @@
 - 실행 = ksqlDB 서버 안의 Kafka Streams(브로커·Connect 아님). 쿼리 정의는 command topic. headless 모드 = queries.file, REST 제출 불가
 
 ## 외우기
+- (D24 저녁) MM2 커넥터 = Source 짐(레코드·설정·ACL) / Checkpoint 책갈피(us.checkpoints.internal) / Heartbeat 맥박. 비리더 브로커는 '여기 아니에요'만(NOT_LEADER_OR_FOLLOWER → 클라이언트가 재시도, 브로커 전달 X)
 - (D24) push = 알림 구독(EMIT CHANGES, 계속 옴), pull = 한 번 검색(답 받고 끝). metadata.max.age.ms = 메타데이터 유통기한 5분. forward = 우체통(process()는 void)
 - (D23) 브로커는 message로 시작(message.max.bytes), 토픽은 max로 시작(max.message.bytes). 네트워크 3 받고 I/O 8 처리, 요청 큐 500. "Values"가 붙으면 리파티션 없음(mapValues·flatMapValues·processValues). STREAM_TIME=손님 와야 넘어가는 번호표 / WALL_CLOCK=벽시계. forward=우체통에 넣어야 배달. 테스트 드라이버 벽시계는 가짜 → advanceWallClockTime
 - (D22) retention.bytes = 창고(토픽)가 아니라 선반 하나(파티션) 한도, 기본 -1(무제한) — 1 GiB는 segment.bytes. EOS commit.interval.ms 100ms = 택배 봉인 주기(키우면 처리량↑, read_committed 지연↑). 스트림-테이블 조인 = 상자 올 때만 주소록 펼침(주소록 갱신은 출력 없음)
