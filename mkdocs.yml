@@ -85,6 +85,7 @@ nav:
           - S12 내보내기·strict mode·JSON: starrocks/notes/s12-unload-strict-json.md
           - S13 적재 종합·커넥터 읽기: starrocks/notes/s13-loading-synthesis-readers.md
           - S14 실행 계획·Profile·CBO 통계: starrocks/notes/s14-query-plan-profile-cbo.md
+          - S15 조인 전략·Runtime Filter·힌트: starrocks/notes/s15-join-strategies-runtime-filter-hints.md
       - 복습 일정: starrocks/review.md
       - 약점: starrocks/weak-points.md
       - 커리큘럼: starrocks/curriculum.md

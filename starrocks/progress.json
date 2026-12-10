@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S15",
+  "next_unit": "S16",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -475,10 +475,10 @@
       "date": "2026-12-10",
       "unit": "S15",
       "slot": "evening",
-      "score": null,
-      "graded": false,
-      "lesson_done": false,
-      "note": "S15 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S11 +7·S14 +1, weak Fragment·EXPLAIN ANALYZE·profile_level·Active/Pending·strict 2·Flink 읽기, 밀린 0). 한 메시지 묶음. 문서 조회 없음(새 자료 없음)",
+      "score": "9/16 (자료 2/8, 복습 7/8)",
+      "graded": true,
+      "lesson_done": true,
+      "note": "S15 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S11 +7·S14 +1, weak Fragment·EXPLAIN ANALYZE·profile_level·Active/Pending·strict 2·Flink 읽기, 밀린 0). 한 메시지 묶음. 문서 조회 없음(새 자료 없음) / 사용자 요청 '팝업 ㄱ'으로 AskUserQuestion 4개씩 진행(12-11 새벽 응답). Q13 차례에 '오답 풀이 이해 못함, 예시로 해설' 요청 → Q3~Q8 예시 재설명 후 진행. S15 완료 → next S16",
       "file": "starrocks/sessions/2026-12-10-s15-evening.md"
     }
   ],
@@ -576,7 +576,8 @@
       "learned": "2026-12-03",
       "reviews_done": [
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-11"
       ]
     },
     "S12-unload-strict-json": {
@@ -584,29 +585,40 @@
       "reviews_done": [
         "2026-12-05",
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ]
     },
     "S13-loading-synthesis-readers": {
       "learned": "2026-12-06",
       "reviews_done": [
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ]
     },
     "S14-query-plan-profile-cbo": {
       "learned": "2026-12-09",
       "reviews_done": [
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ]
+    },
+    "S15-join-strategies-runtime-filter-hints": {
+      "learned": "2026-12-11",
+      "reviews_done": []
     }
   },
   "weak_points": [
-    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅ / 12-06 저녁 V2 ❌(기본인데 필터 — 3번째), V3(켜짐) ✅, 변형 2개 ✅ → 연속 리셋. 암기: strict=버린다/기본=NULL / 12-09 아침 Q7(기본·NOT NULL→에러) ✅, Q8(strict+max_filter_ratio 0→전체 실패) ✅(연속 1회) / 12-09 저녁 Q6 ❌(기본·nullable인데 전체 실패), V3 ❌(기본인데 999행 필터) → 연속 리셋. 비유: MySQL non-strict sql_mode처럼 기본은 관대(NULL), 막으려면 strict 켜기",
-    "Flink 커넥터 읽기는 checkpoint 미지원 → 실패 시 작업 재생성(쓰기만 checkpoint+2PC exactly-once) — 12-06 저녁 자료 Q6 ❌(checkpoint 재개), 변형1 ❌(둘 다 exactly-once), 변형2 ✅ / 12-09 아침 Q10 ✅(연속 1회) / 12-09 저녁 Q9 ❌(checkpoint 재개) → 연속 리셋",
-    "S14 Fragment 경계 = EXCHANGE(데이터 이동) 지점, BE별 복사본은 FragmentInstance — 12-09 자료 S1 ❌(BE마다 하나 선택), 변형 V1 ✅ / 12-09 저녁 Q1 ✅(연속 1회)",
-    "S14 EXPLAIN ANALYZE는 실제로 실행(지표 표시) + 내부 테이블 INSERT는 abort해 데이터 안 남음 / 그냥 EXPLAIN은 실행 안 함 — 12-09 자료 S3 ❌(실행 안 함 선택), 변형 V2 ❌(EXPLAIN으로 실제 지표 선택) / 12-09 저녁 Q2 ✅(연속 1회)",
-    "S14 Profile 설정 구분: enable_profile·big_query_profile_threshold = 남길지, pipeline_profile_level(1 합침/2 펼침) = 어떻게 보여줄지 — 12-09 저녁 Q3 ❌(enable_profile), 변형 V1 ✅",
-    "S14 Pipeline 시간: ActiveTime 큼 = 범인(계산), PendingTime 큼 = 앞·뒤 기다림(피해자), ScheduleTime = 코어 대기 — 12-09 저녁 Q4 모름, V2 모름(JOIN Active vs AGG Pending)"
+    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅ / 12-06 저녁 V2 ❌(기본인데 필터 — 3번째), V3(켜짐) ✅, 변형 2개 ✅ → 연속 리셋. 암기: strict=버린다/기본=NULL / 12-09 아침 Q7(기본·NOT NULL→에러) ✅, Q8(strict+max_filter_ratio 0→전체 실패) ✅(연속 1회) / 12-09 저녁 Q6 ❌(기본·nullable인데 전체 실패), V3 ❌(기본인데 999행 필터) → 연속 리셋. 비유: MySQL non-strict sql_mode처럼 기본은 관대(NULL), 막으려면 strict 켜기 / 12-10 저녁 Q14(기본·nullable→NULL 적재) ✅, Q15(strict+ratio 0→전체 실패) ✅ (연속 1회)",
+    "Flink 커넥터 읽기는 checkpoint 미지원 → 실패 시 작업 재생성(쓰기만 checkpoint+2PC exactly-once) — 12-06 저녁 자료 Q6 ❌(checkpoint 재개), 변형1 ❌(둘 다 exactly-once), 변형2 ✅ / 12-09 아침 Q10 ✅(연속 1회) / 12-09 저녁 Q9 ❌(checkpoint 재개) → 연속 리셋 / 12-10 저녁 Q16 ❌(checkpoint 재개) — 4번째 오답, 변형으로 재확인",
+    "S14 Profile 설정 구분: enable_profile·big_query_profile_threshold = 남길지, pipeline_profile_level(1 합침/2 펼침) = 어떻게 보여줄지 — 12-09 저녁 Q3 ❌(enable_profile), 변형 V1 ✅ / 12-10 저녁 Q10 ✅(연속 1회)",
+    "S14 Pipeline 시간: ActiveTime 큼 = 범인(계산), PendingTime 큼 = 앞·뒤 기다림(피해자), ScheduleTime = 코어 대기 — 12-09 저녁 Q4 모름, V2 모름(JOIN Active vs AGG Pending) / 12-10 저녁 Q11 ✅(SCAN Active 큼이 범인, 연속 1회)",
+    "S15 Colocate Unstable = 장애 복구·균형 조정으로 버킷 복제본 이동 중 → 일반 조인으로 떨어짐(버킷 컬럼 이름·파티션 수는 달라도 됨) — 12-11 자료 Q3 모름, 예시 재설명",
+    "S15 Runtime Filter 방향 = Build(오른쪽·작은 쪽) 키로 Probe(왼쪽·큰 쪽) 스캔을 미리 거름 — 12-11 자료 Q4 모름, 예시 재설명",
+    "S15 Join 힌트 쓰면 Join Reorder 안 함 → 작은 표를 직접 오른쪽에 — 12-11 자료 Q5 ❌(통계 수집 안 함 고름)",
+    "S15 Skew Join V2 = 쏠린 값만 Broadcast(큰 쪽 행 제자리·작은 쪽 짝 복사) + 나머지 Shuffle → UNION — 12-11 자료 Q6 모름",
+    "S15 테이블 프루닝 조건 = 제거될 표 조인 키 UK/PK 제약(INNER면 +FK) + 세션 변수(기본 꺼짐), 크기 무관 — 12-11 자료 Q7 ❌(B가 작아야 고름)",
+    "S15 Hybrid Short Circuit = WHERE에 PK 컬럼 전부 + =/IN(범위·비PK X) — 12-11 자료 Q8 모름"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -622,7 +634,8 @@
     "해제(12-09 아침, 연속 2회 정답): Routine Load STOP 비가역 → PAUSE/RESUME 구분(12-06 V1 ✅, 12-09 Q11 ✅)",
     "해제(12-09 아침, 연속 2회 정답): Spark Load는 PK 테이블 미지원(12-06 V9 ✅, 12-09 Q6 ✅)",
     "해제(12-09 저녁): 압축 CREATE 때만 — 12-09 아침 V3 ✅, 저녁 Q7 ✅",
-    "해제(12-09 저녁, 연속 2회): Spark filter.query StarRocks 먼저 거름 + in.max.count 100"
+    "해제(12-09 저녁, 연속 2회): Spark filter.query StarRocks 먼저 거름 + in.max.count 100",
+    "해제(12-11, 연속 2회 정답): S14 Fragment 경계=EXCHANGE(12-09 저녁 Q1, 12-10 저녁 Q12), EXPLAIN ANALYZE 실제 실행+INSERT abort(12-09 저녁 Q2, 12-10 저녁 Q13)"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
@@ -651,13 +664,5 @@
     "Best practices: 파티셔닝·버킷팅·PK 테이블",
     "Rejected records: _statistics_.rejected_records(불량 행 저장·재적재, 12-07 재대조로 추가)"
   ],
-  "evening_supplements_note": "2026-12-09: evening_supplements는 '아침 보충 대기열'로 쓴다 — 다음 아침 학습자료에 보충 섹션으로 넣고 자료 문제로 출제한 뒤 목록에서 지운다. 다음 아침 우선: Hybrid row-column(Q10·Q11 미학습 제외됨), Rejected records(Q12 ✅지만 설명 없었음), Vector index, Inverted index(GIN) 재확인, Best practices. / 12-10: Hybrid row-column은 S15 자료 보충 섹션으로 설명·출제(대기열에서 제거).",
-  "pending_lesson": {
-    "file": "starrocks/lessons/S15-join-strategies-runtime-filter-hints.md",
-    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S15-join-strategies-runtime-filter-hints/",
-    "unit": "S15",
-    "created": "2026-12-10",
-    "questions": 8,
-    "answered": []
-  }
+  "evening_supplements_note": "2026-12-09: evening_supplements는 '아침 보충 대기열'로 쓴다 — 다음 아침 학습자료에 보충 섹션으로 넣고 자료 문제로 출제한 뒤 목록에서 지운다. 다음 아침 우선: Hybrid row-column(Q10·Q11 미학습 제외됨), Rejected records(Q12 ✅지만 설명 없었음), Vector index, Inverted index(GIN) 재확인, Best practices. / 12-10: Hybrid row-column은 S15 자료 보충 섹션으로 설명·출제(대기열에서 제거)."
 }
