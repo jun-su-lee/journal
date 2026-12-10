@@ -480,6 +480,16 @@
       "lesson_done": true,
       "note": "S15 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S11 +7·S14 +1, weak Fragment·EXPLAIN ANALYZE·profile_level·Active/Pending·strict 2·Flink 읽기, 밀린 0). 한 메시지 묶음. 문서 조회 없음(새 자료 없음) / 사용자 요청 '팝업 ㄱ'으로 AskUserQuestion 4개씩 진행(12-11 새벽 응답). Q13 차례에 '오답 풀이 이해 못함, 예시로 해설' 요청 → Q3~Q8 예시 재설명 후 진행. S15 완료 → next S16 / 이후 '틀린 것 하나씩 개념부터' 요청 → ①Colocate ②RF(+Build/Probe·Shuffle·좌우·RF3BE3·Fragment 질문) ③힌트 ④Skew(+조인 키·Bucket Shuffle 질문) ⑤프루닝 ⑥Hybrid ⑦Flink 개념 설명, 변형 V1~V4 3/4(V3 프루닝 ❌)",
       "file": "starrocks/sessions/2026-12-10-s15-evening.md"
+    },
+    {
+      "date": "2026-12-11",
+      "unit": "S16",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "복습 6(밀린 0, 오늘 S7 +14·S15 +0, weak Colocate Unstable·Skew V2·프루닝·Hybrid·Flink 읽기) → S16 자료 8문항(보충 Rejected records 포함, pending 0/8). 문서: GitHub docs/en clone 성공",
+      "file": "starrocks/sessions/2026-12-11-S16-morning.md"
     }
   ],
   "topics": {
@@ -661,8 +671,15 @@
   "evening_supplements": [
     "Vector index",
     "Inverted index(GIN) 재확인",
-    "Best practices: 파티셔닝·버킷팅·PK 테이블",
-    "Rejected records: _statistics_.rejected_records(불량 행 저장·재적재, 12-07 재대조로 추가)"
+    "Best practices: 파티셔닝·버킷팅·PK 테이블"
   ],
-  "evening_supplements_note": "2026-12-09: evening_supplements는 '아침 보충 대기열'로 쓴다 — 다음 아침 학습자료에 보충 섹션으로 넣고 자료 문제로 출제한 뒤 목록에서 지운다. 다음 아침 우선: Hybrid row-column(Q10·Q11 미학습 제외됨), Rejected records(Q12 ✅지만 설명 없었음), Vector index, Inverted index(GIN) 재확인, Best practices. / 12-10: Hybrid row-column은 S15 자료 보충 섹션으로 설명·출제(대기열에서 제거)."
+  "evening_supplements_note": "2026-12-09: evening_supplements는 '아침 보충 대기열'로 쓴다 — 다음 아침 학습자료에 보충 섹션으로 넣고 자료 문제로 출제한 뒤 목록에서 지운다. 다음 아침 우선: Hybrid row-column(Q10·Q11 미학습 제외됨), Rejected records(Q12 ✅지만 설명 없었음), Vector index, Inverted index(GIN) 재확인, Best practices. / 12-10: Hybrid row-column은 S15 자료 보충 섹션으로 설명·출제(대기열에서 제거). / 12-11: Rejected records는 S16 자료 보충 섹션으로 설명·출제(대기열에서 제거).",
+  "pending_lesson": {
+    "file": "starrocks/lessons/S16-materialized-views-rewrite.md",
+    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S16-materialized-views-rewrite/",
+    "unit": "S16",
+    "created": "2026-12-11",
+    "questions": 8,
+    "answered": []
+  }
 }
