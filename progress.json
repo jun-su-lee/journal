@@ -1221,6 +1221,22 @@
       "review_score": "12/13",
       "lesson_score": "5/6",
       "config_drill": "4/5"
+    },
+    {
+      "date": "2026-12-10",
+      "day": 24,
+      "slot": "bonus",
+      "topics": [
+        "record-batch-format",
+        "page-cache-mmap",
+        "batching-throughput-latency",
+        "produce-request-wire"
+      ],
+      "file": "sessions/2026-12-10-bonus-storage.md",
+      "graded": false,
+      "lesson_done": null,
+      "incomplete": [],
+      "note": "사용자 질문 세션(문제 없음). RecordBatch v2 바이트 구조·hexdump, 페이지 캐시·mmap, JVM 힙에 직접 못 쓰는 이유, 1장 요약, 처리량-지연 트레이드오프, 헤더/데이터 비율, ProduceRequest 네트워크 포장"
     }
   ],
   "topics": {

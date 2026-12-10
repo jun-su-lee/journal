@@ -316,6 +316,8 @@ LSO ≤ HW ≤ LEO
 **내가 헷갈렸던 점**
 - 원인(활성 세그먼트)은 맞혔지만 해결책을 브로커용 `log.segment.bytes`로 답했다. 같은 실수가 이후 복습에서 3회 반복됐다. → "토픽이면 log. 빼고, 한가하면 ms". 정답은 토픽 `segment.ms`.
 
+**더 깊이**: RecordBatch 실제 바이트(hexdump), 페이지 캐시·mmap, 헤더/데이터 비율, 네트워크 포장 → [D24 보너스 — 저장 구조 딥다이브](../../sessions/2026-12-10-bonus-storage.md)
+
 ---
 
 ## 인덱스: .index와 .timeindex
