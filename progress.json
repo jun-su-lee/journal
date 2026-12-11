@@ -1273,6 +1273,41 @@
       "lesson_done": false,
       "lesson": "lessons/kafka/D25-mock1-headers-rest-proxy.md",
       "note": "미참여 — 카드 5·복습 6·모의고사 20 미채점, 저녁으로 이월"
+    },
+    {
+      "date": "2026-12-11",
+      "day": 25,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-1",
+        "review-reliability",
+        "review-security",
+        "review-streams-part2",
+        "review-ksqldb"
+      ],
+      "file": "sessions/2026-12-11-evening.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "미참여 — 카드 5·모의고사 20·복습 8 미채점, 12-12 아침으로 이월"
+    },
+    {
+      "date": "2026-12-12",
+      "day": 26,
+      "slot": "morning",
+      "topics": [
+        "mock-exam-1",
+        "review-reliability",
+        "review-security",
+        "review-streams-part2",
+        "review-ksqldb",
+        "review-schema-registry",
+        "review-streams-part3"
+      ],
+      "file": "sessions/2026-12-12-morning.md",
+      "graded": false,
+      "lesson_done": false,
+      "lesson": "lessons/kafka/D25-mock1-headers-rest-proxy.md",
+      "note": "준비 완료(카드 5·복습 10·모의고사 20), 응답 대기"
     }
   ],
   "topics": {
