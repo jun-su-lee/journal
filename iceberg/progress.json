@@ -10,6 +10,15 @@
       "graded": false,
       "lesson_done": false,
       "file": "iceberg/sessions/2026-12-11-I1-morning.md"
+    },
+    {
+      "date": "2026-12-11",
+      "unit": "I1",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "file": "iceberg/sessions/2026-12-11-I1-evening.md"
     }
   ],
   "topics": {},
