@@ -1308,6 +1308,32 @@
       "lesson_done": false,
       "lesson": "lessons/kafka/D25-mock1-headers-rest-proxy.md",
       "note": "준비 완료(카드 5·복습 10·모의고사 20), 응답 대기"
+    },
+    {
+      "date": "2026-12-11",
+      "day": 25,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-1",
+        "ccdak-exam-strategy",
+        "record-headers",
+        "rest-proxy",
+        "review-reliability",
+        "review-security",
+        "review-streams-part2",
+        "review-ksqldb"
+      ],
+      "file": "sessions/2026-12-11-evening.md",
+      "lesson": "lessons/kafka/D25-mock1-headers-rest-proxy.md",
+      "graded": true,
+      "lesson_done": true,
+      "score": "23/33",
+      "mock_score": "15/20",
+      "review_score": "6/8",
+      "config_drill": "2/5",
+      "score_with_variants": "32/47",
+      "incomplete": [],
+      "note": "18:49 시작, 팝업 진행 중 8시간 공백 후 12-12 새벽 이어서 완료 → 12-11 저녁으로 기록. 모의고사 1회 15/20(자료 완료). 질문: Q31 윈도우 상황 이해 못함, Q25' 설정 이름, REST Proxy 유료 여부. 약점 해제 2(advertised-listeners-name, sasl-plain-vs-scram), 신규 5"
     }
   ],
   "topics": {
@@ -1839,35 +1865,40 @@
       "learned": "2026-11-27",
       "reviews_done": [
         "2026-11-27",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-11"
       ]
     },
     "replication-factor-rack": {
       "learned": "2026-11-27",
       "reviews_done": [
         "2026-11-27",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-11"
       ]
     },
     "unclean-leader-election": {
       "learned": "2026-11-27",
       "reviews_done": [
         "2026-11-27",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-11"
       ]
     },
     "min-insync-replicas": {
       "learned": "2026-11-27",
       "reviews_done": [
         "2026-11-27",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-11"
       ]
     },
     "flush-persistence": {
       "learned": "2026-11-27",
       "reviews_done": [
         "2026-11-27",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-11"
       ]
     },
     "eos-idempotent-producer-limits": {
@@ -2122,35 +2153,40 @@
       "learned": "2026-12-04",
       "reviews_done": [
         "2026-12-06",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-11"
       ]
     },
     "ssl-tls-encryption-mtls": {
       "learned": "2026-12-04",
       "reviews_done": [
         "2026-12-05",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-11"
       ]
     },
     "sasl-mechanisms": {
       "learned": "2026-12-04",
       "reviews_done": [
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-11"
       ]
     },
     "authorization-acls": {
       "learned": "2026-12-04",
       "reviews_done": [
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-11"
       ]
     },
     "delegation-tokens-reauth-audit": {
       "learned": "2026-12-04",
       "reviews_done": [
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-11"
       ]
     },
     "sr-compatibility-modes": {
@@ -2221,31 +2257,36 @@
     "streams-join-types": {
       "learned": "2026-12-08",
       "reviews_done": [
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ]
     },
     "streams-join-copartitioning": {
       "learned": "2026-12-08",
       "reviews_done": [
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ]
     },
     "streams-windowing": {
       "learned": "2026-12-08",
       "reviews_done": [
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ]
     },
     "streams-window-grace-suppress": {
       "learned": "2026-12-08",
       "reviews_done": [
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ]
     },
     "streams-state-store-changelog": {
       "learned": "2026-12-08",
       "reviews_done": [
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ]
     },
     "streams-processing-guarantee": {
@@ -2269,20 +2310,35 @@
     "ksqldb-stream-table-runtime": {
       "learned": "2026-12-10",
       "reviews_done": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     "ksqldb-query-types": {
       "learned": "2026-12-10",
       "reviews_done": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     "ccdak-scope-check": {
       "learned": "2026-12-10",
       "reviews_done": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
+    },
+    "ccdak-exam-strategy": {
+      "learned": "2026-12-11",
+      "reviews_done": []
+    },
+    "record-headers": {
+      "learned": "2026-12-11",
+      "reviews_done": []
+    },
+    "rest-proxy": {
+      "learned": "2026-12-11",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -2356,7 +2412,7 @@
       "topic": "isr-time-based-reason",
       "source": "2026-11-25-lunch S7",
       "curriculum_day": 12,
-      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회)"
+      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회) / D25 저녁 모의 Q25 ISR 제외 기준 Don't know → replica.lag.time.max.ms 30초(개수 아님), 변형 Q25' ✅ → 연속 끊김, 유지"
     },
     {
       "topic": "idempotence-explicit-vs-implicit-conflict",
@@ -2407,18 +2463,6 @@
       "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅"
     },
     {
-      "topic": "advertised-listeners-name",
-      "source": "2026-11-21-evening Q11",
-      "curriculum_day": 2,
-      "note": "advertisement.servers로 답(부분) — bootstrap.servers와 섞임 / D9 저녁 Q11 ✅(연속 1회) / D16 저녁 Q12 객관식 ✅였으나 직후 사용자가 이름을 'advertisement.listener.address'로 적음 → 이름 미정착, 졸업 취소. 요령: advertis**ed** + listener**s**, 2단어·주소는 값(PLAINTEXT://host:9092)에 / D19 저녁 C5(객관식) ✅(연속 1회)"
-    },
-    {
-      "topic": "sasl-plain-vs-scram",
-      "source": "2026-12-04-morning Q3",
-      "curriculum_day": 21,
-      "note": "평문 미전송+재시작 없이 사용자 추가 → SCRAM인데 PLAIN 선택. 변형(PLAIN이면 SASL_SSL 필수) 정답. 요령: PLAIN=평문, SCRAM=계산 결과만 / D19 저녁 Q10 ✅(연속 1회)"
-    },
-    {
       "topic": "inflight-ordering-without-idempotence",
       "curriculum_day": 4,
       "note": "12-05 보충 Q11: idempotence=false·in-flight 5·retries>0이면 순서 뒤바뀔 수 있는데 '보존'으로 ❌ → 시퀀스 번호 검사는 멱등일 때만(번호표 비유), 변형 Q11'(in-flight 5 유지+순서 → enable.idempotence=true) ✅"
@@ -2445,7 +2489,7 @@
       "topic": "acks-all-page-cache-not-fsync",
       "source": "2026-12-06-evening R3",
       "curriculum_day": 16,
-      "note": "acks=all 응답 시점을 ISR 전체 fsync로 ❌ → ISR 페이지 캐시, 내구성은 복제. 변형 R3'(전원 손실 방어=복제) ✅"
+      "note": "acks=all 응답 시점을 ISR 전체 fsync로 ❌ → ISR 페이지 캐시, 내구성은 복제. 변형 R3'(전원 손실 방어=복제) ✅ / D25 저녁 Q27 ✅(연속 1회)"
     },
     {
       "topic": "connect-converter-not-serializer",
@@ -2547,7 +2591,7 @@
       "topic": "ksqldb-push-vs-pull",
       "source": "2026-12-10-morning Q20",
       "curriculum_day": 24,
-      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회)"
+      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회) / D25 저녁 Q33 pull 쿼리에 EMIT CHANGES 필요로 ❌ → pull=현재 값 한 번·종료, 변형 Q33' ✅ → 연속 끊김, 유지"
     },
     {
       "topic": "produce-to-non-leader-no-forward",
@@ -2560,6 +2604,36 @@
       "source": "2026-12-10-evening Q12",
       "curriculum_day": 17,
       "note": "레코드+토픽 설정+ACL 복사 커넥터 Don't know, 변형 Q12'(us.orders만 멈춤, checkpoint·heartbeat 정상) 또 Don't know → Source=짐(데이터), Checkpoint=책갈피, Heartbeat=맥박. 변형 Q12'' ✅"
+    },
+    {
+      "topic": "record-headers-bytes-multi",
+      "source": "2026-12-11-evening Q9",
+      "curriculum_day": 25,
+      "note": "헤더 특성 Don't know → 값 byte[]·같은 키 여러 개 허용·파티셔너는 키만 봄. 변형 Q9'(같은 키 두 번 → 둘 다 유지) ✅"
+    },
+    {
+      "topic": "rest-proxy-consumer-instance-affinity",
+      "source": "2026-12-11-evening Q10",
+      "curriculum_day": 25,
+      "note": "LB 뒤 REST Proxy 컨슈머 404 Don't know, 설명 후 Q10'(sticky/base_uri)·Q10''(node-2 base_uri) 모두 Don't know → 은행 창구 번호표 비유. 다음 아침 맨 앞 재출제. 질문: REST Proxy 유료? → Confluent Community License(자체 사용 무료, SaaS 경쟁 금지), Apache Kafka엔 없음"
+    },
+    {
+      "topic": "rest-proxy-content-type",
+      "source": "2026-12-11-evening Q11",
+      "curriculum_day": 25,
+      "note": "v2 Avro Content-Type·binary Don't know → 공식 application/vnd.kafka.{binary|json|avro|protobuf|jsonschema}.v2+json 설명 후 Q11''(json) ✅"
+    },
+    {
+      "topic": "idempotence-default-on-4x",
+      "source": "2026-12-11-evening Q12",
+      "curriculum_day": 4,
+      "note": "기본 설정 재시도 중복을 '가능, in-flight=1 아니면'으로 ❌ → 3.0+ 기본 enable.idempotence=true·acks=all, in-flight≤5까지 중복·순서 안전. 변형 Q12' ✅"
+    },
+    {
+      "topic": "streams-window-grace-close",
+      "source": "2026-12-11-evening Q31",
+      "curriculum_day": 22,
+      "note": "윈도우 상황 자체를 이해 못함('뭘 하고 싶은 건데') → 5분마다 주문 수 세기·늦은 데이터·시험 추가 제출 비유로 설명, 닫힘=칸 끝+grace, stream time=본 것 중 최대 event time. 재질문 Q31 '새 윈도우'로 ❌, 변형 Q31'(grace 2분·10:06 도착 → 포함) ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2582,9 +2656,10 @@
       "ch14 1부 (D21 아침: 토폴로지·application.id·태스크/스레드, KStream/KTable/GlobalKTable, 상태 없는 변환·리파티션)",
       "ch14 2부 (D22 아침: 조인 4종·코-파티셔닝, 윈도우 4종·grace·suppress, 상태 저장소·changelog·standby)",
       "ch14 3부 (D23 아침: 처리 보장 at_least_once/exactly_once_v2·commit.interval.ms, Processor API·펑추에이션, TopologyTestDriver)",
-      "[보충] ksqlDB 핵심 + CCDAK 범위 점검 (D24 아침: STREAM/TABLE·실행 모델·ksql.service.id, 쿼리 3종 persistent/push/pull)"
+      "[보충] ksqlDB 핵심 + CCDAK 범위 점검 (D24 아침: STREAM/TABLE·실행 모델·ksql.service.id, 쿼리 3종 persistent/push/pull)",
+      "[보충] CCDAK 시험 전략·Record Headers·REST Proxy + 모의고사 1회 15/20 (D25 저녁 완료, 실제 12-12 새벽)"
     ],
-    "next": "D25~: 모의고사(회차당 20문항, 영어 객관식) + 오답 개념 재설명. 미다룬 소주제(Headers·REST Proxy)는 모의고사 해설에서 보충 — 모의고사는 ops/ccdak-mock-sources.md 문제 은행 참고(tutor_rules 12-10)"
+    "next": "D26~: 모의고사 2회(20문항, 영어 객관식) + 오답 개념 재설명. 1회 오답 영역: REST Proxy(컨슈머 인스턴스 노드 고정·Content-Type), Headers, 멱등 기본값, ISR 시간 기준. 문제 은행 ops/ccdak-mock-sources.md 참고(tutor_rules 12-10). 정답 위치를 A에 몰지 말고 섞을 것."
   },
   "config_cards": {
     "num.partitions": {
@@ -2758,9 +2833,15 @@
     },
     "delivery.timeout.ms": {
       "learned": "2026-11-19",
-      "stage": 3,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 4,
+      "next_due": "2026-12-25",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "max.in.flight.requests.per.connection": {
       "learned": "2026-11-19",
@@ -2776,9 +2857,15 @@
     },
     "linger.ms": {
       "learned": "2026-11-19",
-      "stage": 3,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 4,
+      "next_due": "2026-12-25",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "enable.idempotence": {
       "learned": "2026-11-20",
@@ -3117,9 +3204,9 @@
       ]
     },
     "max.poll.interval.ms": {
-      "learned": "2026-11-25",
-      "stage": 1,
-      "next_due": "2026-11-26",
+      "learned": "2026-12-11",
+      "stage": 0,
+      "next_due": "2026-12-12",
       "history": [
         {
           "date": "2026-11-25",
@@ -3140,6 +3227,11 @@
           "date": "2026-11-26",
           "slot": "morning",
           "result": "✅"
+        },
+        {
+          "date": "2026-12-11",
+          "slot": "evening",
+          "result": "❌"
         }
       ]
     },
@@ -3513,10 +3605,16 @@
       ]
     },
     "log.roll.hours": {
-      "learned": "2026-11-26",
+      "learned": "2026-12-11",
       "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "next_due": "2026-12-12",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "segment.ms": {
       "learned": "2026-11-26",
@@ -3573,10 +3671,16 @@
       ]
     },
     "min.compaction.lag.ms": {
-      "learned": "2026-11-26",
+      "learned": "2026-12-11",
       "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "next_due": "2026-12-12",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "max.compaction.lag.ms": {
       "learned": "2026-11-26",
@@ -3979,17 +4083,5 @@
     "(사용자 요청 2026-12-07) 문제는 다시 팝업(AskUserQuestion)으로 — 한 번 호출에 4문항씩 묶어서 내고, 채점·해설은 묶음이 끝난 뒤 한 메시지로. 예약 직후 팝업 도구가 없으면 순서·링크·문항 수만 알리고 사용자가 답장하면 팝업 시작. 12-06 '한 메시지 일괄' 규칙은 팝업이 없을 때만 대체 수단.",
     "(사용자 요청 2026-12-10) 모의고사(D25~)는 CCDAK 문제 은행·자료(ops/ccdak-mock-sources.md 목록)를 회차마다 1~2곳 WebFetch로 읽고 출제 경향·함정·형식을 참고해 만든다. 문항은 그대로 옮기지 않고 새로 쓰며, 옛 ZooKeeper/옛 기본값 문항은 Kafka 4.x 기준으로 고치고 해설에서 차이를 짚는다. 지금의 문제 형태(영어 문제·짧은 label·팝업 4문항·Don't know·한국어 해설)는 그대로 유지(사용자 만족). 참고한 출처는 sessions 기록에 남긴다."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D25-mock1-headers-rest-proxy.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D25-mock1-headers-rest-proxy/",
-    "created": "2026-12-11",
-    "topics": [
-      "ccdak-exam-strategy",
-      "record-headers",
-      "rest-proxy"
-    ],
-    "questions": 20,
-    "answered": [],
-    "note": "모의고사 1회 20문항(Q12~Q31) = 자료 문제"
-  }
+  "pending_lesson": null
 }

@@ -351,7 +351,18 @@
 
 - 실행 = ksqlDB 서버 안의 Kafka Streams(브로커·Connect 아님). 쿼리 정의는 command topic. headless 모드 = queries.file, REST 제출 불가
 
+## CCDAK 보충 — Headers·REST Proxy (D25)
+
+| 항목 | 값 | 메모 |
+|---|---|---|
+| Record Header | (String key, byte[] value) | 같은 키 여러 개 허용, 파티셔닝·컴팩션에 영향 없음, KIP-82(0.11) |
+| REST Proxy v2 Content-Type | application/vnd.kafka.{binary\|json\|avro\|protobuf\|jsonschema}.v2+json | binary 값은 base64 |
+| REST Proxy v3 | /v3/clusters/{id}/topics/{t}/records, application/json | 컨슈머 엔드포인트 없음 |
+| REST Proxy 컨슈머 인스턴스 | 만든 노드에 고정 | base_uri로 호출(LB sticky), 다 쓰면 DELETE |
+| replica.lag.time.max.ms | 30000 | ISR 제외 기준 = 시간(개수 아님) |
+
 ## 외우기
+- (D25) REST Proxy 컨슈머 = 은행 창구 번호표(받은 창구=base_uri로). Content-Type = vnd.kafka.**형식**.v2+json. 윈도우 grace = 시험 종료 + 추가 제출 시간, 닫힌 뒤 답안지는 버림(새 칸 X). log.roll.hours = 새 봉투 꺼내기 / log.retention.hours = 봉투 버리기(둘 다 168). 3.0+ 프로듀서는 멱등·acks=all이 기본
 - (D24 저녁) MM2 커넥터 = Source 짐(레코드·설정·ACL) / Checkpoint 책갈피(us.checkpoints.internal) / Heartbeat 맥박. 비리더 브로커는 '여기 아니에요'만(NOT_LEADER_OR_FOLLOWER → 클라이언트가 재시도, 브로커 전달 X)
 - (D24) push = 알림 구독(EMIT CHANGES, 계속 옴), pull = 한 번 검색(답 받고 끝). metadata.max.age.ms = 메타데이터 유통기한 5분. forward = 우체통(process()는 void)
 - (D23) 브로커는 message로 시작(message.max.bytes), 토픽은 max로 시작(max.message.bytes). 네트워크 3 받고 I/O 8 처리, 요청 큐 500. "Values"가 붙으면 리파티션 없음(mapValues·flatMapValues·processValues). STREAM_TIME=손님 와야 넘어가는 번호표 / WALL_CLOCK=벽시계. forward=우체통에 넣어야 배달. 테스트 드라이버 벽시계는 가짜 → advanceWallClockTime

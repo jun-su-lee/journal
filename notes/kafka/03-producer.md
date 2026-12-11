@@ -428,6 +428,7 @@ flowchart TB
 - "Headers와 ProducerInterceptor가 뭔데" → 공항 수하물 비유와 코드 예시로 기초부터 다시 봄.
 - 콜백 두 개 중 onSend만 쓰고 onAcknowledgement와 "I/O 스레드라서 가벼워야 함" 이유를 누락(D5 저녁, 부분 정답).
 - 설정 카드에서 interceptor.classes 기본값(빈 리스트)을 두 번 누락.
+- (D25 모의고사) 헤더 특성 모름 → 값은 **byte[]**(키만 String), **같은 키 여러 개 허용**(`lastHeader(key)`로 마지막 것), 기본 파티셔너는 헤더 안 봄. Connect SMT: InsertHeader·DropHeaders·HeaderFrom. KIP-82(0.11).
 
 ## 14. Avro + Schema Registry
 
@@ -571,6 +572,8 @@ flowchart LR
 ## 복습에서 새로 헷갈린 점
 
 - (D20 저녁 복습) FULL 모드에서 'default 없는 필드 추가'를 허용으로 고름 → FULL = BACKWARD+FORWARD라 **default 있는 필드의 추가·삭제만** 허용. default 없는 필드 추가는 새 스키마로 옛 데이터를 못 읽어 BACKWARD 위반.
+
+- (D25 모의고사 Q12) "기본 설정 재시도 → in-flight=1 아니면 중복 가능"으로 ❌ → 3.0+는 **enable.idempotence=true·acks=all이 기본**이라 중복 없음, in-flight ≤ 5까지 순서도 안전. in-flight=1은 멱등 없던 시절 해법.
 
 ## 관련 노트
 

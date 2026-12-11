@@ -495,3 +495,7 @@ flowchart LR
 - [Apache Kafka — Testing a Streams Application](https://kafka.apache.org/43/streams/developer-guide/testing/)
 - [KIP-820: Extend KStream process with new Processor API](https://cwiki.apache.org/confluence/display/KAFKA/KIP-820%3A+Extend+KStream+process+with+new+Processor+API)
 
+
+### D25 저녁 복습에서 헷갈린 점 (윈도우 grace)
+
+- 윈도우 문제 상황 자체를 이해 못함 → **목적 = 5분마다 주문 수 세기**, 문제 = 늦게 오는 레코드. 닫힘 = 칸 끝 + grace, 판단 시계 = stream time(본 것 중 최대 event time). 닫힌 뒤 온 레코드는 **버림**(새 칸을 열지 않음 — 원래 칸 소속). 비유: 시험 종료 + 추가 제출 1분.

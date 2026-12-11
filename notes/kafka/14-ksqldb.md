@@ -55,9 +55,27 @@ flowchart LR
 
 시험 90분, 객관식(단일·복수)·매칭·순서 배열, 영어. 약한 칸: 설정 이름(브로커 vs 토픽, 파티셔너/인터셉터), `seek` 시그니처, Connect 오프셋 리셋, Streams Processor API·테스트. 아직 안 다룬 것: 레코드 Headers, REST Proxy, Flink SQL(개념만).
 
+## 5. Confluent REST Proxy (D25 보충)
+
+**한 줄 정의**: 카프카 클라이언트를 못 쓰는 앱이 **HTTP로** produce·consume·관리하게 해 주는 Confluent 서버. **비유**: 은행 창구(금고=브로커).
+
+| 항목 | 내용 |
+|---|---|
+| API v2 | produce(`POST /topics/{t}`) + **컨슈머 인스턴스**(생성 → subscribe → `GET records` → 커밋 → DELETE) |
+| API v3 | `/v3/clusters/{id}/...` 관리 중심 + produce(`.../records`), Content-Type `application/json`, 컨슈머 없음 |
+| v2 Content-Type | `application/vnd.kafka.{binary\|json\|avro\|protobuf\|jsonschema}.v2+json` (binary 값은 base64) |
+| 컨슈머 인스턴스 | **만든 노드 메모리에만** 존재 → 응답 `base_uri`로 계속 호출(LB sticky). 안 쓰면 `consumer.instance.timeout.ms` 후 정리 |
+| 라이선스 | Confluent Community License: 자체 사용 무료, 경쟁 SaaS 금지. Apache Kafka 본체엔 없음, MSK에도 내장 X |
+
+**시험 함정**: LB 뒤에서 다른 노드로 간 요청 → 404 instance not found. avro/protobuf/jsonschema 형식은 Schema Registry 필요.
+
 ## 내가 헷갈렸던 점
 
 - (D24 아침 Q20) "이벤트가 올 때마다 계속 받는 대시보드"에 pull을 고름 → **계속 = push(EMIT CHANGES)**, 지금 값 한 번 = pull. 변형 정답.
+
+- (D25 저녁 Q33) pull 쿼리에 EMIT CHANGES가 필요하다고 ❌ → EMIT CHANGES가 붙으면 push. pull은 지금 값 한 번·종료. 변형 ✅.
+- (D25 저녁 Q10) REST Proxy 컨슈머 404 원인·해결 모름(변형 2번도 모름) → 번호표 받은 창구(base_uri)로 가야 함.
+- (D25 저녁 질문) REST Proxy는 유료? → Community License, 자체 사용 무료.
 
 ## 관련 노트 · 출처
 
@@ -65,3 +83,4 @@ flowchart LR
 - [Confluent — Queries in ksqlDB](https://docs.confluent.io/platform/8.1/ksqldb/concepts/queries.html)
 - [Confluent — SELECT (Push Query)](https://docs.confluent.io/platform/8.4/ksqldb/developer-guide/ksqldb-reference/select-push-query.html)
 - [Confluent Certification](https://confluent.io/certification)
+- [Confluent — REST Proxy API Reference](https://docs.confluent.io/platform/current/kafka-rest/api.html)

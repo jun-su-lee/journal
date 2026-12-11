@@ -52,7 +52,8 @@ PREFIX_NOTE = [
     (("streams-topology", "streams-kstream", "streams-stateless", "streams-join", "streams-window", "streams-state", "streams-test"), "13-streams.md"),
     (("ksqldb-", "ccdak-"), "14-ksqldb.md"),
     (("admin-",), "05-admin-client.md"),
-    (("producer-", "sr-"), "03-producer.md"),
+    (("producer-", "sr-", "record-headers", "idempotence-"), "03-producer.md"),
+    (("rest-proxy",), "14-ksqldb.md"),
 ]
 
 

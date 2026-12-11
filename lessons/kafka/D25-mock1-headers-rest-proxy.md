@@ -152,6 +152,51 @@ sequenceDiagram
 
 ---
 
+## 모의고사 1회 오답 다시 보기 (D25 저녁)
+
+1회 결과 **15/20**. 틀린 5개는 아래 네 묶음이에요.
+
+### 윈도우 grace — "언제 칸이 닫히나"
+
+하고 싶은 일은 **"5분마다 주문 수 세기"**. 늦게 도착한 주문을 언제까지 받아 줄지가 grace예요.
+
+```mermaid
+flowchart LR
+  A["칸 10:00~10:05"] --> B["10:05 칸 끝"] --> C["+ grace 1분<br/>10:06 닫힘"]
+  C --> D{"도착 시점의<br/>stream time"}
+  D -- "10:06 전" --> E["칸에 더함"]
+  D -- "10:06 이후" --> F["버림(late)"]
+```
+
+| 용어 | 뜻 |
+|---|---|
+| event time | 주문이 실제 일어난 시각(레코드 타임스탬프) |
+| stream time | 지금까지 본 레코드 중 **가장 큰** event time (벽시계 아님) |
+| 닫힘 시각 | 칸 끝 + grace |
+
+비유: 시험 종료 10:05 + 추가 제출 1분 → 10:06 지나 온 답안지는 안 받음. 늦은 레코드는 **새 칸을 열지 않아요** — 원래 칸 소속이라 갈 곳이 없어요.
+
+### 프로듀서 기본값 — 멱등은 이미 켜져 있다
+
+| 버전 | enable.idempotence | acks | 재시도 중복 |
+|---|---|---|---|
+| 3.0 이전 | false | 1 | 가능(순서 보장하려면 in-flight=1) |
+| **3.0+ / 4.x** | **true** | **all** | **없음**, in-flight ≤ 5까지 순서도 안전 |
+
+### ISR — 개수가 아니라 시간
+
+`replica.lag.time.max.ms`(기본 **30 s**) 동안 리더 로그 끝까지 못 따라오면 ISR에서 빠져요. 트래픽 폭주로 몇만 개 뒤처져도 30초 안에 따라잡으면 그대로 ISR.
+
+### REST Proxy — 번호표 받은 창구로
+
+- 컨슈머 인스턴스는 **만든 프록시 노드 메모리**에만 있음 → 응답의 `base_uri`로 계속 호출(또는 LB sticky 세션). 다른 노드로 가면 404.
+- Content-Type 공식: `application/vnd.kafka.{binary|json|avro|protobuf|jsonschema}.v2+json`
+- 라이선스: Confluent Community License(자체 설치·사용 무료, 경쟁 SaaS 금지). Apache Kafka 본체엔 없음.
+
+### pull vs push (ksqlDB)
+
+pull = `SELECT ... WHERE key=...;` 지금 값 한 번 받고 끝 / push = `... EMIT CHANGES;` 계속 흘러옴.
+
 ## 한눈에 요약
 
 1. 문제는 **순서/유실/중복/지연** 중 무엇을 지키는지 먼저 찾고, 그 보장을 지키는 보기를 고른다.
