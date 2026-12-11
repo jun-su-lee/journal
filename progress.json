@@ -1257,6 +1257,22 @@
       "lesson_done": null,
       "incomplete": [],
       "note": "자정 넘어(12-11 00:25 KST) 응답 — 12-10 저녁 회차로 기록. 예정 복습 17개 전부 처리. 오답 4: 비리더 produce(브로커 전달 X), MM2 Checkpoint·Source 역할, 태스크 수=파티션 수. 신규 약점 2(produce-to-non-leader-no-forward, mm2-source-connector-copies-data). 카드 5/5(metadata.max.age.ms 회복). 질문 없음"
+    },
+    {
+      "date": "2026-12-11",
+      "day": 25,
+      "slot": "morning",
+      "topics": [
+        "ccdak-exam-strategy",
+        "record-headers",
+        "rest-proxy",
+        "mock-exam-1"
+      ],
+      "file": "sessions/2026-12-11-morning.md",
+      "graded": false,
+      "lesson_done": false,
+      "lesson": "lessons/kafka/D25-mock1-headers-rest-proxy.md",
+      "note": "미참여 — 카드 5·복습 6·모의고사 20 미채점, 저녁으로 이월"
     }
   ],
   "topics": {
