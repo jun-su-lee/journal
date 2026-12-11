@@ -500,6 +500,16 @@
       "lesson_done": false,
       "note": "S16 자료 8(pending 0/8, 아침 미응답) + 복습 11(오늘 S7 +14·S15 +0, weak S15 6개·strict·Flink 읽기·Profile·Active/Pending, 밀린 0). 한 메시지 묶음. 새 자료 없음(문서 조회 없음)",
       "file": "starrocks/sessions/2026-12-11-S16-evening.md"
+    },
+    {
+      "date": "2026-12-12",
+      "unit": "review",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "밀린 2(S7 +14·S15 +0) + 오늘(S12 +7·S14 +3·S15 +1) + weak → 복습 12, 이어서 S16 자료 8(pending 0/8, 12-11 미응답). 새 자료 없음(문서 조회 없음)",
+      "file": "starrocks/sessions/2026-12-12-review-morning.md"
     }
   ],
   "topics": {
