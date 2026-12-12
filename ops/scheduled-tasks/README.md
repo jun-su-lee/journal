@@ -7,6 +7,7 @@ claude.ai 예약 작업(scheduled task) 설정을 백업해 둔 폴더예요. �
 | Kafka 학습 | 매일 07:47, 18:47 (`CRON_TZ=Asia/Seoul 47 7,18 * * *`) | [kafka.md](kafka.md) |
 | StarRocks 학습 | 매일 08:47, 19:47 (`CRON_TZ=Asia/Seoul 47 8,19 * * *`) | [starrocks.md](starrocks.md) |
 | Iceberg 학습 | 매일 09:47, 20:47 (`CRON_TZ=Asia/Seoul 47 9,20 * * *`), 2026-12-11 시작 | [iceberg.md](iceberg.md) |
+| Spark 학습 | 매일 10:47, 21:47 (`CRON_TZ=Asia/Seoul 47 10,21 * * *`), 2026-12-13 시작 | [spark.md](spark.md) |
 
 - 백업 날짜: 2026-12-05
 - 공통 설정: 알림 push, 권한 자동 승인, 저장소 `jun-su-lee/journal` (2026-12-05 `healingpaper-owl/ccdak`에서 이전)

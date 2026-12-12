@@ -1,0 +1,13 @@
+{
+  "start_date": "2026-12-13",
+  "next_unit": "SP1",
+  "sessions": [],
+  "topics": {},
+  "weak_points": [],
+  "watch": [],
+  "pending_lesson": null,
+  "tutor_rules": [
+    "(사용자 요청 2026-12-12) 교재는 『러닝 스파크』 2판(Learning Spark 2nd ed.) 목차를 따르고, 공식 문서(GitHub apache/spark 최신 릴리스 태그의 docs/)로 Spark 4.x 기준을 보충한다. 비중은 내부 동작·튜닝 위주, MLlib은 짧게.",
+    "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 한 메시지에 묶어서 한 번에."
+  ]
+}

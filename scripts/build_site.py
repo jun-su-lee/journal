@@ -5,7 +5,7 @@
 - lessons/kafka/, starrocks/lessons/ — 아침 학습자료(목록 페이지 자동 생성)
 - 홈(index.md)은 Kafka·StarRocks 개요, kafka.md는 Kafka 진도 대시보드
 - progress.json으로 복습 일정, 약점 페이지를 생성
-- starrocks/, iceberg/ 는 TRACKS에 따라 별도 섹션으로 복사(학습자료 목록·복습 일정·약점·회차 기록 자동 생성)
+- starrocks/, iceberg/, spark/ 는 TRACKS에 따라 별도 섹션으로 복사(학습자료 목록·복습 일정·약점·회차 기록 자동 생성)
 
 사용: python3 scripts/build_site.py && mkdocs build
 """
@@ -257,7 +257,7 @@ def overview(kp: dict, tracks: list) -> str:
     kday = (TODAY - d(kp["start_date"])).days + 1
     kg, kt = ratio_sum(kp["sessions"])
     out = ["# Owl의 학습 노트", "",
-           "Kafka(CCDAK 준비)·StarRocks·Iceberg를 병행해서 배우는 개념 노트와 회차 기록이에요. "
+           "Kafka(CCDAK 준비)·StarRocks·Iceberg·Spark를 병행해서 배우는 개념 노트와 회차 기록이에요. "
            "**복습이 신규 진도보다 우선**이라 매 회차 밀린 복습부터 해요.", "",
            '<div class="grid cards" markdown>', "",
            "-   :material-apache-kafka: **Kafka (CCDAK)**\n\n    ---\n\n"
@@ -298,6 +298,7 @@ def overview(kp: dict, tracks: list) -> str:
 TRACKS = [
     ("starrocks", "StarRocks", "S", "material-database"),
     ("iceberg", "Iceberg", "I", "material-snowflake"),
+    ("spark", "Spark", "SP", "material-fire"),
 ]
 
 

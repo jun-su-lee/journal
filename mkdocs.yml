@@ -99,3 +99,10 @@ nav:
       - 개념 노트:
           - 1장 레이크하우스·테이블 포맷: iceberg/notes/ch01-introduction.md
       - 회차 기록: iceberg/sessions/index.md
+  - Spark:
+      - 개요: spark/index.md
+      - 학습자료: spark/lessons/index.md
+      - 복습 일정: spark/review.md
+      - 약점: spark/weak-points.md
+      - 커리큘럼: spark/curriculum.md
+      - 회차 기록: spark/sessions/index.md
