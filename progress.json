@@ -1333,7 +1333,7 @@
       "config_drill": "2/5",
       "score_with_variants": "32/47",
       "incomplete": [],
-      "note": "18:49 시작, 팝업 진행 중 8시간 공백 후 12-12 새벽 이어서 완료 → 12-11 저녁으로 기록. 모의고사 1회 15/20(자료 완료). 질문: Q31 윈도우 상황 이해 못함, Q25' 설정 이름, REST Proxy 유료 여부. 약점 해제 2(advertised-listeners-name, sasl-plain-vs-scram), 신규 5"
+      "note": "18:49 시작, 팝업 진행 중 8시간 공백 후 12-12 새벽 이어서 완료 → 12-11 저녁으로 기록. 모의고사 1회 15/20(자료 완료). 질문: Q31 윈도우 상황 이해 못함, Q25' 설정 이름, REST Proxy 유료 여부. 약점 해제 2(advertised-listeners-name, sasl-plain-vs-scram), 신규 5 / 이어서 사용자 요청 \"오답 하나씩 이해될 때까지 해설\": 10개 개념 해설+확인 문제 10/10 ✅(질문 7개)"
     }
   ],
   "topics": {
@@ -2412,7 +2412,7 @@
       "topic": "isr-time-based-reason",
       "source": "2026-11-25-lunch S7",
       "curriculum_day": 12,
-      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회) / D25 저녁 모의 Q25 ISR 제외 기준 Don't know → replica.lag.time.max.ms 30초(개수 아님), 변형 Q25' ✅ → 연속 끊김, 유지"
+      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회) / D25 저녁 모의 Q25 ISR 제외 기준 Don't know → replica.lag.time.max.ms 30초(개수 아님), 변형 Q25' ✅ → 연속 끊김, 유지 / 확인 ⑧(저트래픽 팔로워 크래시 → 30초) ✅"
     },
     {
       "topic": "idempotence-explicit-vs-implicit-conflict",
@@ -2591,7 +2591,7 @@
       "topic": "ksqldb-push-vs-pull",
       "source": "2026-12-10-morning Q20",
       "curriculum_day": 24,
-      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회) / D25 저녁 Q33 pull 쿼리에 EMIT CHANGES 필요로 ❌ → pull=현재 값 한 번·종료, 변형 Q33' ✅ → 연속 끊김, 유지"
+      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회) / D25 저녁 Q33 pull 쿼리에 EMIT CHANGES 필요로 ❌ → pull=현재 값 한 번·종료, 변형 Q33' ✅ → 연속 끊김, 유지 / 확인 ⑩(대시보드 → push) ✅"
     },
     {
       "topic": "produce-to-non-leader-no-forward",
@@ -2609,31 +2609,31 @@
       "topic": "record-headers-bytes-multi",
       "source": "2026-12-11-evening Q9",
       "curriculum_day": 25,
-      "note": "헤더 특성 Don't know → 값 byte[]·같은 키 여러 개 허용·파티셔너는 키만 봄. 변형 Q9'(같은 키 두 번 → 둘 다 유지) ✅"
+      "note": "헤더 특성 Don't know → 값 byte[]·같은 키 여러 개 허용·파티셔너는 키만 봄. 변형 Q9'(같은 키 두 번 → 둘 다 유지) ✅ / 확인 ④(같은 키·다른 헤더 → 같은 파티션) ✅. 질문: 카프카 메시지 헤더 맞나? → 요청 헤더/배치 헤더/Record Headers 3종 구분"
     },
     {
       "topic": "rest-proxy-consumer-instance-affinity",
       "source": "2026-12-11-evening Q10",
       "curriculum_day": 25,
-      "note": "LB 뒤 REST Proxy 컨슈머 404 Don't know, 설명 후 Q10'(sticky/base_uri)·Q10''(node-2 base_uri) 모두 Don't know → 은행 창구 번호표 비유. 다음 아침 맨 앞 재출제. 질문: REST Proxy 유료? → Confluent Community License(자체 사용 무료, SaaS 경쟁 금지), Apache Kafka엔 없음"
+      "note": "LB 뒤 REST Proxy 컨슈머 404 Don't know, 설명 후 Q10'(sticky/base_uri)·Q10''(node-2 base_uri) 모두 Don't know → 은행 창구 번호표 비유. 다음 아침 맨 앞 재출제. 질문: REST Proxy 유료? → Confluent Community License(자체 사용 무료, SaaS 경쟁 금지), Apache Kafka엔 없음 / 오답 해설 세션 확인 ⑤ ✅(LB·base_uri 처음부터 재설명 후). 질문: node-2 죽으면? → 인스턴스·미커밋 진행분은 잃고 커밋 오프셋은 __consumer_offsets에 남음, 다른 노드에 새로 만들어 이어 읽기(중복 가능)"
     },
     {
       "topic": "rest-proxy-content-type",
       "source": "2026-12-11-evening Q11",
       "curriculum_day": 25,
-      "note": "v2 Avro Content-Type·binary Don't know → 공식 application/vnd.kafka.{binary|json|avro|protobuf|jsonschema}.v2+json 설명 후 Q11''(json) ✅"
+      "note": "v2 Avro Content-Type·binary Don't know → 공식 application/vnd.kafka.{binary|json|avro|protobuf|jsonschema}.v2+json 설명 후 Q11''(json) ✅ / 확인 ⑥(protobuf) ✅. 질문: 바이트로 보낸다는 의미? 바이트가 뭐냐 → 0~255 숫자, 모든 데이터는 바이트 줄, 카프카는 바이트만 저장·해석은 (De)Serializer, JSON엔 날 바이트를 못 넣어 base64"
     },
     {
       "topic": "idempotence-default-on-4x",
       "source": "2026-12-11-evening Q12",
       "curriculum_day": 4,
-      "note": "기본 설정 재시도 중복을 '가능, in-flight=1 아니면'으로 ❌ → 3.0+ 기본 enable.idempotence=true·acks=all, in-flight≤5까지 중복·순서 안전. 변형 Q12' ✅"
+      "note": "기본 설정 재시도 중복을 '가능, in-flight=1 아니면'으로 ❌ → 3.0+ 기본 enable.idempotence=true·acks=all, in-flight≤5까지 중복·순서 안전. 변형 Q12' ✅ / 확인 ⑦(PID+시퀀스, 배치 헤더) ✅"
     },
     {
       "topic": "streams-window-grace-close",
       "source": "2026-12-11-evening Q31",
       "curriculum_day": 22,
-      "note": "윈도우 상황 자체를 이해 못함('뭘 하고 싶은 건데') → 5분마다 주문 수 세기·늦은 데이터·시험 추가 제출 비유로 설명, 닫힘=칸 끝+grace, stream time=본 것 중 최대 event time. 재질문 Q31 '새 윈도우'로 ❌, 변형 Q31'(grace 2분·10:06 도착 → 포함) ✅"
+      "note": "윈도우 상황 자체를 이해 못함('뭘 하고 싶은 건데') → 5분마다 주문 수 세기·늦은 데이터·시험 추가 제출 비유로 설명, 닫힘=칸 끝+grace, stream time=본 것 중 최대 event time. 재질문 Q31 '새 윈도우'로 ❌, 변형 Q31'(grace 2분·10:06 도착 → 포함) ✅ / 확인 ⑨(grace 0) ✅. 질문: stream time=event time 최대값? 맞음(뒤로 안 감, 레코드 와야 전진), 윈도우는 스트림 개념? → KStream groupByKey.windowedBy → 윈도우 KTable, 4종"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",

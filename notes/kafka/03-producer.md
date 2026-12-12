@@ -574,6 +574,8 @@ flowchart LR
 - (D20 저녁 복습) FULL 모드에서 'default 없는 필드 추가'를 허용으로 고름 → FULL = BACKWARD+FORWARD라 **default 있는 필드의 추가·삭제만** 허용. default 없는 필드 추가는 새 스키마로 옛 데이터를 못 읽어 BACKWARD 위반.
 
 - (D25 모의고사 Q12) "기본 설정 재시도 → in-flight=1 아니면 중복 가능"으로 ❌ → 3.0+는 **enable.idempotence=true·acks=all이 기본**이라 중복 없음, in-flight ≤ 5까지 순서도 안전. in-flight=1은 멱등 없던 시절 해법.
+- (D25 오답 해설 질문) "바이트가 뭐냐" → 1바이트=0~255 숫자 하나, 글자·숫자·사진 모두 바이트 줄. 카프카는 바이트만 저장, 해석은 Serializer/Deserializer 약속. JSON은 글자만 담으니 날 바이트는 base64로(REST Proxy binary 형식).
+- (D25 질문) "헤더"는 3종: 요청 헤더(api_key 등) / 배치 헤더(PID·epoch·baseSequence — 멱등 중복 판정은 여기) / Record Headers(개발자가 붙이는 메타데이터).
 
 ## 관련 노트
 

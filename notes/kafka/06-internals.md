@@ -432,3 +432,6 @@ LSO ≤ HW ≤ LEO
 - 로그 컴팩션: https://kafka.apache.org/documentation/#compaction
 - 프로토콜(요청 헤더·API key): https://kafka.apache.org/protocol
 - KIP-810 콘솔 프로듀서 null 값: https://cwiki.apache.org/confluence/display/KAFKA/KIP-810
+
+### D25 오답 해설 질문 — 저트래픽과 컴팩션
+- 컴팩션은 닫힌 세그먼트만 + `min.cleanable.dirty.ratio`(0.5) 넘은 로그만 → 저트래픽이면 몇 주씩 안 돌 수 있음. `max.compaction.lag.ms`로 마감일 지정(필요하면 활성 세그먼트 강제 roll). 쓰레기통 반 차야 수거 vs "하루 한 번은 무조건 수거".
