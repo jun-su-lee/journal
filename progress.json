@@ -1351,9 +1351,14 @@
         "streams-topology-test-driver"
       ],
       "file": "sessions/2026-12-12-evening.md",
-      "graded": false,
+      "graded": true,
       "lesson_done": false,
-      "note": "준비 완료(카드 5·복습 12), 응답 대기"
+      "note": "전부 복습(새 자료 없음). Q16 개념 재학습 요청 → 설명 후 재질문·변형 ✅. 질문: 토폴로지란? 약점 해제: streams-processor-forward",
+      "score": "16/17",
+      "review_score": "11/12",
+      "config_drill": "5/5",
+      "score_with_variants": "17/18",
+      "incomplete": []
     }
   ],
   "topics": {
@@ -2213,21 +2218,24 @@
       "learned": "2026-12-05",
       "reviews_done": [
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-12"
       ]
     },
     "sr-upgrade-order-transitive": {
       "learned": "2026-12-05",
       "reviews_done": [
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-12"
       ]
     },
     "sr-subject-name-strategy": {
       "learned": "2026-12-05",
       "reviews_done": [
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-12"
       ]
     },
     "ops-cli-topics-configs-groups": {
@@ -2312,19 +2320,22 @@
     "streams-processing-guarantee": {
       "learned": "2026-12-09",
       "reviews_done": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ]
     },
     "streams-processor-api": {
       "learned": "2026-12-09",
       "reviews_done": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ]
     },
     "streams-topology-test-driver": {
       "learned": "2026-12-09",
       "reviews_done": [
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ]
     },
     "ksqldb-stream-table-runtime": {
@@ -2350,15 +2361,21 @@
     },
     "ccdak-exam-strategy": {
       "learned": "2026-12-11",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-12"
+      ]
     },
     "record-headers": {
       "learned": "2026-12-11",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-12"
+      ]
     },
     "rest-proxy": {
       "learned": "2026-12-11",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-12"
+      ]
     }
   },
   "weak_points": [
@@ -2569,7 +2586,7 @@
       "topic": "streams-tasks-equal-partitions",
       "source": "2026-12-07-evening Q14",
       "curriculum_day": 23,
-      "note": "파티션 4·인스턴스 2×스레드 1 → 태스크 2로 ❌ → 태스크 수=입력 파티션 수(스레드 수 무관), 남는 스레드는 논다. 변형 Q14'(6파티션·12스레드→6태스크·6 유휴) ✅ / D23 아침 Q14 6파티션·3×4스레드→6태스크·6 유휴 ✅(연속 1회) / D24 저녁 Q16 8파티션·2×2스레드→4로 ❌(스레드 수와 혼동) → 태스크=파티션 수, 변형 Q16'(6파티션·3×4→6태스크·6 유휴) ✅ → 연속 끊김, 유지"
+      "note": "파티션 4·인스턴스 2×스레드 1 → 태스크 2로 ❌ → 태스크 수=입력 파티션 수(스레드 수 무관), 남는 스레드는 논다. 변형 Q14'(6파티션·12스레드→6태스크·6 유휴) ✅ / D23 아침 Q14 6파티션·3×4스레드→6태스크·6 유휴 ✅(연속 1회) / D24 저녁 Q16 8파티션·2×2스레드→4로 ❌(스레드 수와 혼동) → 태스크=파티션 수, 변형 Q16'(6파티션·3×4→6태스크·6 유휴) ✅ → 연속 끊김, 유지 / D26 저녁 Q17 10파티션·3×2스레드→10태스크·유휴 없음 ✅(연속 1회)"
     },
     {
       "topic": "leader-imbalance-percentage",
@@ -2593,19 +2610,13 @@
       "topic": "streams-punctuation-stream-vs-wall-clock",
       "source": "2026-12-09-morning Q21",
       "curriculum_day": 23,
-      "note": "데이터 없어도 1분마다 실행 → Don't know(정답 WALL_CLOCK_TIME). 변형 Q21'(STREAM_TIME·10분 무입력 → 0번)도 10번으로 ❌, Q21''도 모름. 설명: 스트림 시간=들어온 레코드 최대 타임스탬프, 번호표 vs 벽시계 / D24 아침 Q16 WALL_CLOCK_TIME ✅(연속 1회)"
-    },
-    {
-      "topic": "streams-processor-forward",
-      "source": "2026-12-09-morning Q22",
-      "curriculum_day": 23,
-      "note": "process()에서 하류로 보내는 호출 모름(정답 context.forward(r), process는 void). 변형 Q22'(forward 안 하면 버려짐)·Q22'' 모름. 비유: 우체통에 넣어야 배달 / D24 아침 Q17 또 Don't know → process()는 void, 우체통 비유 재설명, 변형 Q17'(paid만 context.forward) ✅ → 유지 / D24 저녁 Q19 context().forward(r) ✅(연속 1회)"
+      "note": "데이터 없어도 1분마다 실행 → Don't know(정답 WALL_CLOCK_TIME). 변형 Q21'(STREAM_TIME·10분 무입력 → 0번)도 10번으로 ❌, Q21''도 모름. 설명: 스트림 시간=들어온 레코드 최대 타임스탬프, 번호표 vs 벽시계 / D24 아침 Q16 WALL_CLOCK_TIME ✅(연속 1회) / D26 저녁 Q16 ❌(개념 다시 공부) → 변형 Q16' ✅ → 연속 끊김, 유지"
     },
     {
       "topic": "streams-topology-test-driver",
       "source": "2026-12-09-morning Q23",
       "curriculum_day": 23,
-      "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅ / D24 아침 Q18 test-utils·브로커 없음 ✅(연속 1회)"
+      "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅ / D24 아침 Q18 test-utils·브로커 없음 ✅(연속 1회) / D26 저녁 Q16 WALL_CLOCK 펑추에이터 트리거를 '개념 다시 공부'(❌) → 번호표 vs 벽시계 재설명, 재질문 advanceWallClockTime ✅, 변형 Q16'(STREAM_TIME→늦은 타임스탬프 레코드) ✅ → 연속 끊김, 유지. 질문: 토폴로지가 뭐냐 → 공장 설계도(source→processor→sink, store), 태스크=파티션별 복사본"
     },
     {
       "topic": "ksqldb-push-vs-pull",
@@ -2629,25 +2640,25 @@
       "topic": "record-headers-bytes-multi",
       "source": "2026-12-11-evening Q9",
       "curriculum_day": 25,
-      "note": "헤더 특성 Don't know → 값 byte[]·같은 키 여러 개 허용·파티셔너는 키만 봄. 변형 Q9'(같은 키 두 번 → 둘 다 유지) ✅ / 확인 ④(같은 키·다른 헤더 → 같은 파티션) ✅. 질문: 카프카 메시지 헤더 맞나? → 요청 헤더/배치 헤더/Record Headers 3종 구분"
+      "note": "헤더 특성 Don't know → 값 byte[]·같은 키 여러 개 허용·파티셔너는 키만 봄. 변형 Q9'(같은 키 두 번 → 둘 다 유지) ✅ / 확인 ④(같은 키·다른 헤더 → 같은 파티션) ✅. 질문: 카프카 메시지 헤더 맞나? → 요청 헤더/배치 헤더/Record Headers 3종 구분 / D26 저녁 Q8 컴팩션은 키만 봄(헤더 무관) ✅(연속 1회)"
     },
     {
       "topic": "rest-proxy-consumer-instance-affinity",
       "source": "2026-12-11-evening Q10",
       "curriculum_day": 25,
-      "note": "LB 뒤 REST Proxy 컨슈머 404 Don't know, 설명 후 Q10'(sticky/base_uri)·Q10''(node-2 base_uri) 모두 Don't know → 은행 창구 번호표 비유. 다음 아침 맨 앞 재출제. 질문: REST Proxy 유료? → Confluent Community License(자체 사용 무료, SaaS 경쟁 금지), Apache Kafka엔 없음 / 오답 해설 세션 확인 ⑤ ✅(LB·base_uri 처음부터 재설명 후). 질문: node-2 죽으면? → 인스턴스·미커밋 진행분은 잃고 커밋 오프셋은 __consumer_offsets에 남음, 다른 노드에 새로 만들어 이어 읽기(중복 가능)"
+      "note": "LB 뒤 REST Proxy 컨슈머 404 Don't know, 설명 후 Q10'(sticky/base_uri)·Q10''(node-2 base_uri) 모두 Don't know → 은행 창구 번호표 비유. 다음 아침 맨 앞 재출제. 질문: REST Proxy 유료? → Confluent Community License(자체 사용 무료, SaaS 경쟁 금지), Apache Kafka엔 없음 / 오답 해설 세션 확인 ⑤ ✅(LB·base_uri 처음부터 재설명 후). 질문: node-2 죽으면? → 인스턴스·미커밋 진행분은 잃고 커밋 오프셋은 __consumer_offsets에 남음, 다른 노드에 새로 만들어 이어 읽기(중복 가능) / D26 저녁 Q6 base_uri 고정 ✅(연속 1회)"
     },
     {
       "topic": "rest-proxy-content-type",
       "source": "2026-12-11-evening Q11",
       "curriculum_day": 25,
-      "note": "v2 Avro Content-Type·binary Don't know → 공식 application/vnd.kafka.{binary|json|avro|protobuf|jsonschema}.v2+json 설명 후 Q11''(json) ✅ / 확인 ⑥(protobuf) ✅. 질문: 바이트로 보낸다는 의미? 바이트가 뭐냐 → 0~255 숫자, 모든 데이터는 바이트 줄, 카프카는 바이트만 저장·해석은 (De)Serializer, JSON엔 날 바이트를 못 넣어 base64"
+      "note": "v2 Avro Content-Type·binary Don't know → 공식 application/vnd.kafka.{binary|json|avro|protobuf|jsonschema}.v2+json 설명 후 Q11''(json) ✅ / 확인 ⑥(protobuf) ✅. 질문: 바이트로 보낸다는 의미? 바이트가 뭐냐 → 0~255 숫자, 모든 데이터는 바이트 줄, 카프카는 바이트만 저장·해석은 (De)Serializer, JSON엔 날 바이트를 못 넣어 base64 / D26 저녁 Q7 binary.v2+json ✅(연속 1회)"
     },
     {
       "topic": "idempotence-default-on-4x",
       "source": "2026-12-11-evening Q12",
       "curriculum_day": 4,
-      "note": "기본 설정 재시도 중복을 '가능, in-flight=1 아니면'으로 ❌ → 3.0+ 기본 enable.idempotence=true·acks=all, in-flight≤5까지 중복·순서 안전. 변형 Q12' ✅ / 확인 ⑦(PID+시퀀스, 배치 헤더) ✅"
+      "note": "기본 설정 재시도 중복을 '가능, in-flight=1 아니면'으로 ❌ → 3.0+ 기본 enable.idempotence=true·acks=all, in-flight≤5까지 중복·순서 안전. 변형 Q12' ✅ / 확인 ⑦(PID+시퀀스, 배치 헤더) ✅ / D26 저녁 Q10 기본 acks=all·멱등 ✅(연속 1회)"
     },
     {
       "topic": "streams-window-grace-close",
@@ -2913,8 +2924,8 @@
     },
     "buffer.memory": {
       "learned": "2026-11-23",
-      "stage": 2,
-      "next_due": "2026-11-26",
+      "stage": 3,
+      "next_due": "2026-11-30",
       "history": [
         {
           "date": "2026-11-23",
@@ -2928,6 +2939,11 @@
         },
         {
           "date": "2026-12-06",
+          "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-12",
           "slot": "evening",
           "result": "✅"
         }
@@ -3225,7 +3241,7 @@
     },
     "max.poll.interval.ms": {
       "learned": "2026-12-11",
-      "stage": 0,
+      "stage": 1,
       "next_due": "2026-12-12",
       "history": [
         {
@@ -3252,6 +3268,11 @@
           "date": "2026-12-11",
           "slot": "evening",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-12",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -3532,12 +3553,17 @@
     },
     "client.rack": {
       "learned": "2026-11-25",
-      "stage": 1,
-      "next_due": "2026-11-26",
+      "stage": 2,
+      "next_due": "2026-11-28",
       "history": [
         {
           "date": "2026-12-07",
           "slot": "morning",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-12",
+          "slot": "evening",
           "result": "✅"
         }
       ]
@@ -3626,13 +3652,18 @@
     },
     "log.roll.hours": {
       "learned": "2026-12-11",
-      "stage": 0,
+      "stage": 1,
       "next_due": "2026-12-12",
       "history": [
         {
           "date": "2026-12-11",
           "slot": "evening",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-12",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -3692,13 +3723,18 @@
     },
     "min.compaction.lag.ms": {
       "learned": "2026-12-11",
-      "stage": 0,
+      "stage": 1,
       "next_due": "2026-12-12",
       "history": [
         {
           "date": "2026-12-11",
           "slot": "evening",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-12",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },

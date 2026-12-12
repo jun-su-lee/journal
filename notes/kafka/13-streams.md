@@ -460,6 +460,7 @@ flowchart LR
 - **시험 함정**: 레코드 1건씩 동기 처리, 벽시계는 저절로 안 감, close() 필수.
 
 ## 내가 헷갈렸던 점
+- (D26 저녁) TopologyTestDriver에서 WALL_CLOCK 펑추에이터 트리거 방법을 잊음 → 드라이버 안의 시계는 가짜라 `Thread.sleep()`은 소용없음. 번호표(STREAM_TIME)는 **더 늦은 타임스탬프 레코드**로, 벽시계(WALL_CLOCK_TIME)는 **`advanceWallClockTime(Duration)`**으로 민다. 질문 '토폴로지가 뭐냐' → source→processor(+state store)→sink로 이어진 공장 설계도(`builder.build()`), 태스크 = 파티션마다 한 벌씩 복사한 작업 라인.
 - (D24 저녁) 8파티션·2인스턴스×2스레드 → 태스크 4로 답함(스레드 수와 혼동). **태스크 수 = 입력 파티션 수(8)**, 스레드 4개가 2개씩 나눠 맡는다.
 
 - **map vs mapValues** (D21 아침 ❌): 키를 그대로 돌려주는 `map()`도 Streams는 "키가 바뀌었을 수 있음"으로 보고 뒤의 `groupByKey()`에서 리파티션한다. 값만 바꿀 땐 `mapValues()`. 요령: **Values가 붙으면 키는 안전**.
