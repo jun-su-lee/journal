@@ -54,6 +54,7 @@ flowchart TB
 - (I1 자료 문제 8/8, 첫 복습 8/8 — 틀린 개념 없음)
 
 ## 복습 때 질문해서 더 본 것 (2026-12-12 저녁)
+- **Hive 격리 수준**: 일반 Hive 테이블엔 트랜잭션이 없어 ANSI 격리 수준이 딱 맞지 않음. 실행 중 태스크 출력은 숨김 경로(`.hive-staging`·`_temporary`)라 대체로 안 보이지만, 커밋(삭제+이동, S3는 copy+delete)이 비원자적이라 반쯤 커밋된 상태·빈 파티션이 보이고, 파티션 간 일관성 없음, 긴 쿼리 중 파일 삭제로 실패 가능. 예외: 포인터 교체(`SET LOCATION`)는 파티션 하나만 원자적, `hive.support.concurrency` 락(기본 꺼짐, Spark·Trino 무시), Hive ACID는 스냅샷 격리. Iceberg: 읽기는 스냅샷 고정, 쓰기는 CAS + `write.*.isolation-level`(기본 serializable).
 - **정정 — "행 몇 개 수정에도 파티션 전체 재작성"은 과장**: 파일만 직접 바꿀 수는 있지만 원자성이 없음, Hive ACID(transactional, ORC)는 delta/delete_delta로 행 수준 변경 가능. 정확한 요지는 "포맷이 보장하는 원자적 교체 단위가 파티션뿐".
 - **계획 단계 LIST 비용**: Hive는 파일 목록이 어디에도 적혀 있지 않음 → 파티션마다 S3 LIST(한 번에 최대 1,000개) → 계획 비용 O(파티션 + 파일). 통계는 footer를 또 열어야 함. Iceberg는 manifest에 경로·파일별 통계가 있어 LIST 없이 manifest list 요약 → manifest 순으로 건너뜀(스펙 Goals "O(1) 원격 호출").
 - **다중 파티션 원자성**: Hive Metastore는 파티션마다 위치 포인터가 따로 있음 → 하나는 원자적이지만 여러 개를 한 단위로 바꿀 장치가 없음 → 중간 상태가 보이고 실패하면 그대로 남음. Iceberg는 테이블당 포인터 하나(현재 metadata.json)를 CAS로 바꿔 스냅샷 단위로 커밋.
