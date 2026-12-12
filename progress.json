@@ -1307,7 +1307,7 @@
       "graded": false,
       "lesson_done": false,
       "lesson": "lessons/kafka/D25-mock1-headers-rest-proxy.md",
-      "note": "준비 완료(카드 5·복습 10·모의고사 20), 응답 대기"
+      "note": "출제 안 함 — 사용자가 이 시간에 12-11 저녁 회차(모의고사 1회)를 이어서 완료. 노트 문항은 폐기(복습은 12-11 저녁에서 처리)"
     },
     {
       "date": "2026-12-11",
@@ -1334,6 +1334,26 @@
       "score_with_variants": "32/47",
       "incomplete": [],
       "note": "18:49 시작, 팝업 진행 중 8시간 공백 후 12-12 새벽 이어서 완료 → 12-11 저녁으로 기록. 모의고사 1회 15/20(자료 완료). 질문: Q31 윈도우 상황 이해 못함, Q25' 설정 이름, REST Proxy 유료 여부. 약점 해제 2(advertised-listeners-name, sasl-plain-vs-scram), 신규 5 / 이어서 사용자 요청 \"오답 하나씩 이해될 때까지 해설\": 10개 개념 해설+확인 문제 10/10 ✅(질문 7개)"
+    },
+    {
+      "date": "2026-12-12",
+      "day": 26,
+      "slot": "evening",
+      "topics": [
+        "record-headers",
+        "rest-proxy",
+        "ccdak-exam-strategy",
+        "sr-compatibility-modes",
+        "sr-upgrade-order-transitive",
+        "sr-subject-name-strategy",
+        "streams-processing-guarantee",
+        "streams-processor-api",
+        "streams-topology-test-driver"
+      ],
+      "file": "sessions/2026-12-12-evening.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "준비 완료(카드 5·복습 12), 응답 대기"
     }
   ],
   "topics": {
