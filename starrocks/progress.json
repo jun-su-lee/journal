@@ -515,10 +515,10 @@
       "date": "2026-12-12",
       "unit": "S16",
       "slot": "evening",
-      "score": null,
-      "graded": false,
+      "score": "9/10 복습 + 변형 1/1",
+      "graded": true,
       "lesson_done": false,
-      "note": "S16 자료 8(pending 0/8, 아침 미응답) + 복습 10(밀린 S7 +14·S15 +0, 오늘 S12 +7·S14 +3·S15 +1, weak S15 6개·strict·Active/Pending·Flink 읽기). 한 메시지 묶음, 보기 순서 섞음. 새 자료 없음(문서 조회 없음)",
+      "note": "S16 자료 8(pending 0/8, 아침 미응답) + 복습 10(밀린 S7 +14·S15 +0, 오늘 S12 +7·S14 +3·S15 +1, weak S15 6개·strict·Active/Pending·Flink 읽기). 한 메시지 묶음, 보기 순서 섞음. 새 자료 없음(문서 조회 없음) / 사용자 'S16는 내일 아침, 지금은 복습만' + 팝업 요청 → 복습 10만 AskUserQuestion(4·4·2+변형1). S16 자료 pending 0/8 유지",
       "file": "starrocks/sessions/2026-12-12-S16-evening.md"
     }
   ],
@@ -585,7 +585,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-12"
       ]
     },
     "S8-routine-load": {
@@ -626,39 +627,39 @@
         "2026-12-05",
         "2026-12-06",
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ]
     },
     "S13-loading-synthesis-readers": {
       "learned": "2026-12-06",
       "reviews_done": [
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ]
     },
     "S14-query-plan-profile-cbo": {
       "learned": "2026-12-09",
       "reviews_done": [
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ]
     },
     "S15-join-strategies-runtime-filter-hints": {
       "learned": "2026-12-11",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-12"
+      ]
     }
   },
   "weak_points": [
-    "strict mode 켜짐/꺼짐 동작: 기본 꺼짐(false) → 변환 실패 값 NULL 적재(NOT NULL 컬럼이면 에러), 켜짐 → 행 필터(max_filter_ratio에 포함). INSERT는 v3.4+ enable_insert_strict 기본 true — 12-05 저녁 Q3 ❌(켜짐인데 NULL), 변형 ❌(꺼짐인데 필터), 추가 변형 ✅ / 12-06 저녁 V2 ❌(기본인데 필터 — 3번째), V3(켜짐) ✅, 변형 2개 ✅ → 연속 리셋. 암기: strict=버린다/기본=NULL / 12-09 아침 Q7(기본·NOT NULL→에러) ✅, Q8(strict+max_filter_ratio 0→전체 실패) ✅(연속 1회) / 12-09 저녁 Q6 ❌(기본·nullable인데 전체 실패), V3 ❌(기본인데 999행 필터) → 연속 리셋. 비유: MySQL non-strict sql_mode처럼 기본은 관대(NULL), 막으려면 strict 켜기 / 12-10 저녁 Q14(기본·nullable→NULL 적재) ✅, Q15(strict+ratio 0→전체 실패) ✅ (연속 1회)",
-    "Flink 커넥터 읽기는 checkpoint 미지원 → 실패 시 작업 재생성(쓰기만 checkpoint+2PC exactly-once) — 12-06 저녁 자료 Q6 ❌(checkpoint 재개), 변형1 ❌(둘 다 exactly-once), 변형2 ✅ / 12-09 아침 Q10 ✅(연속 1회) / 12-09 저녁 Q9 ❌(checkpoint 재개) → 연속 리셋 / 12-10 저녁 Q16 ❌(checkpoint 재개) — 4번째 오답, 변형으로 재확인 / 12-11 재설명 후 변형 V4 ✅(쓰기만) — 외우기: 쓰기는 지켜 주고 읽기는 다시 한다",
     "S14 Profile 설정 구분: enable_profile·big_query_profile_threshold = 남길지, pipeline_profile_level(1 합침/2 펼침) = 어떻게 보여줄지 — 12-09 저녁 Q3 ❌(enable_profile), 변형 V1 ✅ / 12-10 저녁 Q10 ✅(연속 1회)",
-    "S14 Pipeline 시간: ActiveTime 큼 = 범인(계산), PendingTime 큼 = 앞·뒤 기다림(피해자), ScheduleTime = 코어 대기 — 12-09 저녁 Q4 모름, V2 모름(JOIN Active vs AGG Pending) / 12-10 저녁 Q11 ✅(SCAN Active 큼이 범인, 연속 1회)",
-    "S15 Colocate Unstable = 장애 복구·균형 조정으로 버킷 복제본 이동 중 → 일반 조인으로 떨어짐(버킷 컬럼 이름·파티션 수는 달라도 됨) — 12-11 자료 Q3 모름, 예시 재설명",
-    "S15 Runtime Filter 방향 = Build(오른쪽·작은 쪽) 키로 Probe(왼쪽·큰 쪽) 스캔을 미리 거름 — 12-11 자료 Q4 모름, 예시 재설명 / 12-11 개념 재설명(Build/Probe·Shuffle·Fragment 포함) 후 변형 V1 ✅",
-    "S15 Join 힌트 쓰면 Join Reorder 안 함 → 작은 표를 직접 오른쪽에 — 12-11 자료 Q5 ❌(통계 수집 안 함 고름) / 12-11 좌우·Join Reorder 재설명 후 변형 V2 ✅",
-    "S15 Skew Join V2 = 쏠린 값만 Broadcast(큰 쪽 행 제자리·작은 쪽 짝 복사) + 나머지 Shuffle → UNION — 12-11 자료 Q6 모름",
-    "S15 테이블 프루닝 조건 = 제거될 표 조인 키 UK/PK 제약(INNER면 +FK) + 세션 변수(기본 꺼짐), 크기 무관 — 12-11 자료 Q7 ❌(B가 작아야 고름) / 12-11 변형 V3 ❌(Duplicate 표·제약 없음인데 '빠짐' 고름) — 컬럼 안 씀은 필요조건일 뿐",
-    "S15 Hybrid Short Circuit = WHERE에 PK 컬럼 전부 + =/IN(범위·비PK X) — 12-11 자료 Q8 모름"
+    "S15 Colocate Unstable = 장애 복구·균형 조정으로 버킷 복제본 이동 중 → 일반 조인으로 떨어짐(버킷 컬럼 이름·파티션 수는 달라도 됨) — 12-11 자료 Q3 모름, 예시 재설명 / 12-12 저녁 ✅(연속 1)",
+    "S15 Skew Join V2 = 쏠린 값만 Broadcast(큰 쪽 행 제자리·작은 쪽 짝 복사) + 나머지 Shuffle → UNION — 12-11 자료 Q6 모름 / 12-12 저녁 ✅(연속 1)",
+    "S15 테이블 프루닝 조건 = 제거될 표 조인 키 UK/PK 제약(INNER면 +FK) + 세션 변수(기본 꺼짐), 크기 무관 — 12-11 자료 Q7 ❌(B가 작아야 고름) / 12-11 변형 V3 ❌(Duplicate 표·제약 없음인데 '빠짐' 고름) — 컬럼 안 씀은 필요조건일 뿐 / 12-12 저녁 ✅(PK 표·변수 켬, 연속 1)",
+    "S15 Hybrid Short Circuit = WHERE에 PK 컬럼 전부 + =/IN(범위·비PK X) — 12-11 자료 Q8 모름 / 12-12 저녁 ❌(user_id만 = 고름 — PK 앞부분만이면 안 됨), 변형 ✅((order_id,item_no) 둘 다 =)"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -675,7 +676,8 @@
     "해제(12-09 아침, 연속 2회 정답): Spark Load는 PK 테이블 미지원(12-06 V9 ✅, 12-09 Q6 ✅)",
     "해제(12-09 저녁): 압축 CREATE 때만 — 12-09 아침 V3 ✅, 저녁 Q7 ✅",
     "해제(12-09 저녁, 연속 2회): Spark filter.query StarRocks 먼저 거름 + in.max.count 100",
-    "해제(12-11, 연속 2회 정답): S14 Fragment 경계=EXCHANGE(12-09 저녁 Q1, 12-10 저녁 Q12), EXPLAIN ANALYZE 실제 실행+INSERT abort(12-09 저녁 Q2, 12-10 저녁 Q13)"
+    "해제(12-11, 연속 2회 정답): S14 Fragment 경계=EXCHANGE(12-09 저녁 Q1, 12-10 저녁 Q12), EXPLAIN ANALYZE 실제 실행+INSERT abort(12-09 저녁 Q2, 12-10 저녁 Q13)",
+    "해제(12-12 저녁, 연속 2회 정답): strict mode 켜짐/꺼짐(12-10 Q14·Q15, 12-12 strict+ratio→필터), Flink 읽기 재실행(12-11 V4, 12-12), Active/Pending(12-10, 12-12), RF 방향(12-11 V1, 12-12), Join 힌트 Reorder 안 함(12-11 V2, 12-12) — strict·Flink 읽기는 오답 이력 많아 가끔 재확인"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
