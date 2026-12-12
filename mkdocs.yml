@@ -96,4 +96,6 @@ nav:
       - 복습 일정: iceberg/review.md
       - 약점: iceberg/weak-points.md
       - 커리큘럼: iceberg/curriculum.md
+      - 개념 노트:
+          - 1장 레이크하우스·테이블 포맷: iceberg/notes/ch01-introduction.md
       - 회차 기록: iceberg/sessions/index.md
