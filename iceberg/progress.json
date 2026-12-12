@@ -28,12 +28,23 @@
       "graded": true,
       "lesson_done": true,
       "file": "iceberg/sessions/2026-12-12-I1-morning.md"
+    },
+    {
+      "date": "2026-12-12",
+      "unit": "review",
+      "slot": "evening",
+      "score": "8/8",
+      "graded": true,
+      "lesson_done": false,
+      "file": "iceberg/sessions/2026-12-12-review-evening.md"
     }
   ],
   "topics": {
     "I1-introduction": {
       "learned": "2026-12-12",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-12"
+      ]
     }
   },
   "weak_points": [],

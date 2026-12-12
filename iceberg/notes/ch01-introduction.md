@@ -51,7 +51,12 @@ flowchart TB
 - 내 스택: S3(스토리지) · Parquet(파일) · Iceberg(테이블 포맷) · Glue/REST(카탈로그) · Snowflake·Spark·Flink(엔진). Kafka Connect Iceberg Sink의 분 단위 커밋 + 동시 조회는 파일 단위 추적·원자적 커밋이 전제.
 
 ## 내가 헷갈렸던 점
-- (I1 자료 문제 8/8 정답 — 아직 없음)
+- (I1 자료 문제 8/8, 첫 복습 8/8 — 틀린 개념 없음)
+
+## 복습 때 질문해서 더 본 것 (2026-12-12 저녁)
+- **계획 단계 LIST 비용**: Hive는 파일 목록이 어디에도 적혀 있지 않음 → 파티션마다 S3 LIST(한 번에 최대 1,000개) → 계획 비용 O(파티션 + 파일). 통계는 footer를 또 열어야 함. Iceberg는 manifest에 경로·파일별 통계가 있어 LIST 없이 manifest list 요약 → manifest 순으로 건너뜀(스펙 Goals "O(1) 원격 호출").
+- **다중 파티션 원자성**: Hive Metastore는 파티션마다 위치 포인터가 따로 있음 → 하나는 원자적이지만 여러 개를 한 단위로 바꿀 장치가 없음 → 중간 상태가 보이고 실패하면 그대로 남음. Iceberg는 테이블당 포인터 하나(현재 metadata.json)를 CAS로 바꿔 스냅샷 단위로 커밋.
+- **S3 throttling**: S3 한도는 접두사별(대략 PUT 3,500/s, GET 5,500/s, 초과 시 503 SlowDown). Hive는 "경로 = 파티션"이라 핫 파티션이 곧 핫 접두사. Iceberg는 경로를 manifest에 적으므로 `write.object-storage.enabled=true`로 해시 디렉터리를 앞에 붙여 분산(I10).
 
 ## 관련 노트 · 출처
 - 다음: I2 Iceberg 아키텍처(파일 단위 추적)
