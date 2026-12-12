@@ -41,6 +41,6 @@
   "pending_lesson": null,
   "tutor_rules": [
     "(사용자 요청 2026-12-11) 교재는 『Apache Iceberg: The Definitive Guide』(사용자 표기 『아파치 아이스버그 완벽 가이드』) 목차를 따르고, 공식 문서(GitHub apache/iceberg의 docs/docs·format)로 최신 버전·스펙을 보충한다.",
-    "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 한 메시지에 묶어서 한 번에."
+    "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 AskUserQuestion 팝업으로 4문항씩 묶어서(사용자 요청 2026-12-12, 한 메시지 묶음 방식 대체)."
   ]
 }
