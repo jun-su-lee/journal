@@ -41,7 +41,7 @@ flowchart TB
 
 ### Hive 테이블 포맷의 한계
 - **정의**: 디렉터리 = 테이블, 하위 디렉터리 = 파티션, 위치는 Hive Metastore.
-- **한계**: 파티션 단위 원자성(행 몇 개 수정에도 파티션 재작성), 여러 파티션 원자 갱신 불가, 동시 쓰기 불안전, 파일 목록 LIST O(n), 사용자가 파티션 컬럼을 알아야 함(`event_ts` 조건만으론 `event_month` 가지치기 안 됨), 낡은 통계, S3 prefix throttling.
+- **한계**: 원자적 교체 단위가 파티션뿐(파일 단위 원자 교체 불가 → 일반 테이블에서 행 수정은 보통 파티션 `INSERT OVERWRITE`; Hive ACID 테이블은 delta 디렉터리로 행 수준 변경 가능하나 ORC·Hive에 묶임), 여러 파티션 원자 갱신 불가, 동시 쓰기 불안전, 파일 목록 LIST O(n), 사용자가 파티션 컬럼을 알아야 함(`event_ts` 조건만으론 `event_month` 가지치기 안 됨), 낡은 통계, S3 prefix throttling.
 - **함정**: 엔진(Hive) 문제가 아니라 테이블 포맷(디렉터리 기반 추적) 문제.
 
 ## 책(2024) → 현재
@@ -54,6 +54,7 @@ flowchart TB
 - (I1 자료 문제 8/8, 첫 복습 8/8 — 틀린 개념 없음)
 
 ## 복습 때 질문해서 더 본 것 (2026-12-12 저녁)
+- **정정 — "행 몇 개 수정에도 파티션 전체 재작성"은 과장**: 파일만 직접 바꿀 수는 있지만 원자성이 없음, Hive ACID(transactional, ORC)는 delta/delete_delta로 행 수준 변경 가능. 정확한 요지는 "포맷이 보장하는 원자적 교체 단위가 파티션뿐".
 - **계획 단계 LIST 비용**: Hive는 파일 목록이 어디에도 적혀 있지 않음 → 파티션마다 S3 LIST(한 번에 최대 1,000개) → 계획 비용 O(파티션 + 파일). 통계는 footer를 또 열어야 함. Iceberg는 manifest에 경로·파일별 통계가 있어 LIST 없이 manifest list 요약 → manifest 순으로 건너뜀(스펙 Goals "O(1) 원격 호출").
 - **다중 파티션 원자성**: Hive Metastore는 파티션마다 위치 포인터가 따로 있음 → 하나는 원자적이지만 여러 개를 한 단위로 바꿀 장치가 없음 → 중간 상태가 보이고 실패하면 그대로 남음. Iceberg는 테이블당 포인터 하나(현재 metadata.json)를 CAS로 바꿔 스냅샷 단위로 커밋.
 - **S3 throttling**: S3 한도는 접두사별(대략 PUT 3,500/s, GET 5,500/s, 초과 시 503 SlowDown). Hive는 "경로 = 파티션"이라 핫 파티션이 곧 핫 접두사. Iceberg는 경로를 manifest에 적으므로 `write.object-storage.enabled=true`로 해시 디렉터리를 앞에 붙여 분산(I10).
