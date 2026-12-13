@@ -9,18 +9,18 @@ updated: 2026-12-13
 
 ## 개요
 
-미리 계산해 두고 다시 계산하지 않는 두 가지 MV. 동기 MV는 원본 표 하나에 붙는 미리 집계한 인덱스, 비동기 MV는 새로고침 때만 다시 계산하는 진짜 테이블. 자동 쿼리 리라이트는 S16b. 학습자료: [S16 학습자료](../lessons/S16-materialized-views-rewrite.md) (1~3절 + 보충)
+미리 계산해 두고 다시 계산하지 않는 두 가지 MV. 동기 MV는 원본 테이블 하나에 붙는 미리 집계한 인덱스, 비동기 MV는 새로고침 때만 다시 계산하는 진짜 테이블. 자동 쿼리 리라이트는 S16b. 학습자료: [S16 학습자료](../lessons/S16-materialized-views-rewrite.md) (1~3절 + 보충)
 
 ## 그림으로 보기
 
 ```mermaid
 flowchart LR
   subgraph SYNC["동기 MV (Rollup)"]
-    L["적재 1건"] --> T["원본 표"]
+    L["적재 1건"] --> T["원본 테이블"]
     L --> R["Rollup 인덱스"]
   end
   subgraph ASYNC["비동기 MV"]
-    B1["내부 표"] & B2["Iceberg 등 외부 표"] --> J["JOIN·집계 SQL"]
+    B1["내부 테이블"] & B2["Iceberg 등 외부 테이블"] --> J["JOIN·집계 SQL"]
     J -->|"새로고침 때만<br/>(INSERT OVERWRITE task)"| M["물리 테이블"]
   end
 ```
@@ -34,19 +34,19 @@ flowchart LR
 | | 동기 MV | 비동기 MV |
 |---|---|---|
 | 갱신 | 적재와 같은 트랜잭션(항상 최신) | ON_CHANGE / SCHEDULE / MANUAL |
-| 원본 | 내부 표 1개(Duplicate·Aggregate) | 여러 표·외부 카탈로그(v2.5)·MV(중첩, v2.5)·뷰(v3.1) |
+| 원본 | 내부 테이블 1개(Duplicate·Aggregate) | 여러 테이블·외부 카탈로그(v2.5)·MV(중첩, v2.5)·뷰(v3.1) |
 | JOIN | 불가 | 가능 |
 | 직접 조회 | `[_SYNC_MV_]` 필요 | 그냥 SELECT |
 
 **동기 MV 제약**: JOIN 불가, `SUM(a+b)`(함수 1개 ← 컬럼 2개) 불가, `SUM(a), MIN(a)`(컬럼 1개 → 함수 2개) 불가, GROUP BY 없는 집계 불가. count(distinct) → `bitmap_union(to_bitmap(x))`, ndv → `hll_union(hll_hash(x))`.
 
-**함정**: 동기 MV n개면 적재가 표 n+1개에 쓰는 만큼 느려짐. MV가 쓰는 컬럼은 바로 DROP COLUMN 불가.
+**함정**: 동기 MV n개면 적재가 테이블 n+1개에 쓰는 만큼 느려짐. MV가 쓰는 컬럼은 바로 DROP COLUMN 불가.
 
-**실무 연결**: Snowflake MV(단일 표, 백그라운드 유지)와 비슷하지만 StarRocks 동기 MV는 적재 트랜잭션 안. 비동기 MV는 dbt table 모델·Snowflake Dynamic Table과 목적이 비슷하고, 차이는 자동 쿼리 리라이트(S16b).
+**실무 연결**: Snowflake MV(단일 테이블, 백그라운드 유지)와 비슷하지만 StarRocks 동기 MV는 적재 트랜잭션 안. 비동기 MV는 dbt table 모델·Snowflake Dynamic Table과 목적이 비슷하고, 차이는 자동 쿼리 리라이트(S16b).
 
 **내가 헷갈렸던 점**
 - (12-13 자료 Q3 모름) 비동기 MV만 되는 것 = 조인·외부 카탈로그·중첩. "적재 때 같이 갱신돼 항상 최신"은 동기 MV 쪽. 변형(중첩 MV) ✅
-- (12-13) "한 컬럼에 집계 함수 여러 개"가 행 아니냐고 질문 → 컬럼 맞음. 동기 MV는 Aggregate 표처럼 값 컬럼마다 집계 방식이 하나(이유는 추정, 문서엔 없음).
+- (12-13) "한 컬럼에 집계 함수 여러 개"가 행 아니냐고 질문 → 컬럼 맞음. 동기 MV는 Aggregate 테이블처럼 값 컬럼마다 집계 방식이 하나(이유는 추정, 문서엔 없음).
 
 ## 2. 비동기 MV 새로고침
 
@@ -54,7 +54,7 @@ flowchart LR
 
 | 방식 | 쓰임 | 메모 |
 |---|---|---|
-| ON_CHANGE | 내부 표 변경 즉시 반영 | 외부 카탈로그면 생성 실패 |
+| ON_CHANGE | 내부 테이블 변경 즉시 반영 | 외부 카탈로그면 생성 실패 |
 | SCHEDULE … EVERY | 주기 배치 | EVERY 기본 10 MINUTE, 외부 카탈로그 OK |
 | MANUAL | Airflow 등이 호출 | `WITH SYNC MODE`(v3.1+) |
 

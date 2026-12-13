@@ -4,7 +4,7 @@
 
 1. **동기 MV**(Rollup)와 **비동기 MV**가 "언제 갱신되나 · 무엇으로 만들 수 있나 · 어디에 저장되나"에서 어떻게 다른지 표로 구분한다.
 2. 비동기 MV의 새로고침 3가지(ON_CHANGE · SCHEDULE · MANUAL)와 "언제 처음 채우나"(IMMEDIATE · DEFERRED)를 안다.
-3. **자동 쿼리 리라이트**: 사용자가 원본 표에 쿼리해도 옵티마이저가 MV로 바꿔 읽는 원리와, MV가 **낡았을 때 쓰지 않는 규칙**을 안다.
+3. **자동 쿼리 리라이트**: 사용자가 원본 테이블에 쿼리해도 옵티마이저가 MV로 바꿔 읽는 원리와, MV가 **낡았을 때 쓰지 않는 규칙**을 안다.
 
 !!! note "분량 조정 (12-13)"
     이 페이지는 둘로 나눠 배운다. **S16a = 1~3절 + 보충**(지금 문제), **S16b = 4절 자동 쿼리 리라이트**(다음 아침 따로 짧은 자료로 다시 설명). 4절은 지금 건너뛰어도 된다.
@@ -16,13 +16,13 @@
 ```mermaid
 flowchart LR
   subgraph SYNC["동기 MV (Rollup)"]
-    L1["적재 (Stream Load 등)"] --> B1["원본 표 sales"]
+    L1["적재 (Stream Load 등)"] --> B1["원본 테이블 sales"]
     L1 -->|"같은 트랜잭션에서 함께 기록"| R1["Rollup 인덱스<br/>store_id별 SUM"]
   end
   subgraph ASYNC["비동기 MV"]
-    B2["orders"] & B3["goods"] & B4["Iceberg 표"] -->|"새로고침 작업<br/>(INSERT OVERWRITE)"| M2["MV = 진짜 물리 테이블"]
+    B2["orders"] & B3["goods"] & B4["Iceberg 테이블"] -->|"새로고침 작업<br/>(INSERT OVERWRITE)"| M2["MV = 진짜 물리 테이블"]
   end
-  Q["사용자 쿼리<br/>(원본 표에 SELECT)"] --> O{"옵티마이저:<br/>MV로 대신 답할 수 있나?<br/>MV가 최신인가?"}
+  Q["사용자 쿼리<br/>(원본 테이블에 SELECT)"] --> O{"옵티마이저:<br/>MV로 대신 답할 수 있나?<br/>MV가 최신인가?"}
   O -->|예| R1
   O -->|예| M2
   O -->|아니오| B1
@@ -30,8 +30,8 @@ flowchart LR
 
 | | 동기 MV (Rollup) | 비동기 MV |
 |---|---|---|
-| 정체 | 원본 표에 딸린 **특수 인덱스** | 별도의 **물리 테이블** |
-| 원본 | **표 1개**(default catalog, Duplicate·Aggregate 표) | 여러 표 조인 OK, 외부 카탈로그(Iceberg·Hive 등), 다른 MV·View 위에도 |
+| 정체 | 원본 테이블에 딸린 **특수 인덱스** | 별도의 **물리 테이블** |
+| 원본 | **테이블 1개**(default catalog, Duplicate·Aggregate 테이블) | 여러 테이블 조인 OK, 외부 카탈로그(Iceberg·Hive 등), 다른 MV·View 위에도 |
 | 갱신 시점 | **적재할 때 같이**(항상 최신) | 새로고침할 때만(그 사이엔 낡을 수 있음) |
 | 집계 함수 | 제한적(SUM·MIN·MAX·COUNT·bitmap_union·hll_union) | 모든 집계 함수 |
 | 직접 SELECT | 힌트 `[_SYNC_MV_]` 있어야 | 일반 테이블처럼 가능 |
@@ -51,18 +51,18 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  A["영수증 1억 장<br/>(원본 표)"] -->|"매번 SUM"| V["View: 느림"]
+  A["영수증 1억 장<br/>(원본 테이블)"] -->|"매번 SUM"| V["View: 느림"]
   A -->|"미리 SUM 해 둠"| M["MV: 매장 300줄"]
   M --> F["쿼리: 300줄만 읽음 → 빠름"]
 ```
 
-**왜 원본 표를 그대로 두고 MV를 따로 두나**: 원본은 상세 분석용으로 남겨 두고, 자주 하는 무거운 계산(집계·조인)만 결과를 저장한다. 대가는 **저장 공간**과 **갱신 비용**.
+**왜 원본 테이블을 그대로 두고 MV를 따로 두나**: 원본은 상세 분석용으로 남겨 두고, 자주 하는 무거운 계산(집계·조인)만 결과를 저장한다. 대가는 **저장 공간**과 **갱신 비용**.
 
 ---
 
 ## 2. 동기 MV (Rollup)
 
-**한 줄 정의**: 원본 표 **하나**에 붙는 "미리 집계한 인덱스". 원본에 데이터가 들어오는 **그 적재 안에서 같이** 갱신된다(Rollup = 예전 이름).
+**한 줄 정의**: 원본 테이블 **하나**에 붙는 "미리 집계한 인덱스". 원본에 데이터가 들어오는 **그 적재 안에서 같이** 갱신된다(Rollup = 예전 이름).
 
 **예시로 보기** — 매장별 매출 합계:
 
@@ -90,7 +90,7 @@ sequenceDiagram
 | 특징 | 내용 |
 |---|---|
 | 갱신 | 자동·동기. 손으로 새로고침할 일 없음 → **항상 최신** |
-| 원본 표 타입 | Duplicate Key 표, Aggregate 표 (문서 기준) |
+| 원본 테이블 타입 | Duplicate Key 테이블, Aggregate 테이블 (문서 기준) |
 | 만들기 | `CREATE MATERIALIZED VIEW` 실행은 "작업 제출"일 뿐 → `SHOW ALTER MATERIALIZED VIEW`에서 `State: FINISHED` 확인 |
 | 한 번에 하나 | 앞의 동기 MV 생성이 끝나야 다음 것을 만들 수 있음 |
 | 직접 조회 | `SELECT * FROM store_amt [_SYNC_MV_];` (괄호까지 필수) |
@@ -107,7 +107,7 @@ sequenceDiagram
 
 > "컬럼"이 맞다(행 아님). 집계 함수는 **여러 행**을 한 값으로 묶지만, 함수에 **넣는 대상**은 컬럼이다. 위 두 줄은 서로 거울 관계: `SUM(a+b)` = 함수 1개 ← 컬럼 2개, `SUM(a), MIN(a)` = 컬럼 1개 → 함수 2개. 다른 컬럼에 각각 거는 `SUM(a), MIN(b)`는 괜찮다.
 >
-> 왜 안 되나(추정, 문서에 이유는 없음): 동기 MV는 Aggregate 표처럼 저장돼 **값 컬럼마다 집계 방식이 하나**로 정해진다. a를 SUM으로 저장하면 같은 a를 MIN으로도 저장할 자리가 없다.
+> 왜 안 되나(추정, 문서에 이유는 없음): 동기 MV는 Aggregate 테이블처럼 저장돼 **값 컬럼마다 집계 방식이 하나**로 정해진다. a를 SUM으로 저장하면 같은 a를 MIN으로도 저장할 자리가 없다.
 
 **집계 함수 대응** — 쿼리의 함수가 왼쪽이면 MV는 오른쪽 함수로 만들어 둔다:
 
@@ -122,15 +122,15 @@ sequenceDiagram
 **또 다른 쓰임: 정렬 키 하나 더** — 원본 정렬 키가 (k1, k2)인데 `WHERE k3 = x`가 잦으면 `SELECT k3, k2, k1 FROM t`로 MV를 만들어 k3가 앞에 오는 복사본을 둔다(S4 정렬 키·prefix index 복습).
 
 !!! warning "함정"
-    - 동기 MV가 n개면 적재는 **표 n+1개에 쓰는 것**과 비슷하게 느려진다. "많이 만들수록 좋다"가 아니다.
+    - 동기 MV가 n개면 적재는 **테이블 n+1개에 쓰는 것**과 비슷하게 느려진다. "많이 만들수록 좋다"가 아니다.
     - 동기 MV가 쓰는 컬럼은 원본에서 바로 `DROP COLUMN` 못 한다 → MV를 먼저 지워야 한다.
     - "MV"라는 이름이지만 별도 테이블이 아니라 **인덱스**라서 그냥 `SELECT * FROM store_amt`는 안 된다.
 
 !!! tip "실무 비교"
     | | 비슷한 것 | 차이 |
     |---|---|---|
-    | Snowflake | Materialized View(단일 표, 백그라운드 자동 유지) | Snowflake MV도 조인 불가·단일 표. 다만 Snowflake는 비동기 백그라운드 유지, StarRocks 동기 MV는 적재 트랜잭션 안에서 |
-    | S3 Aggregate 표 | 적재 때 미리 합침 | Aggregate 표는 **원본 자체**가 합쳐짐(상세 행 없음). 동기 MV는 상세 원본 + 합친 복사본 둘 다 |
+    | Snowflake | Materialized View(단일 테이블, 백그라운드 자동 유지) | Snowflake MV도 조인 불가·단일 테이블. 다만 Snowflake는 비동기 백그라운드 유지, StarRocks 동기 MV는 적재 트랜잭션 안에서 |
+    | S3 Aggregate 테이블 | 적재 때 미리 합침 | Aggregate 테이블은 **원본 자체**가 합쳐짐(상세 행 없음). 동기 MV는 상세 원본 + 합친 복사본 둘 다 |
 
 ---
 
@@ -138,7 +138,7 @@ sequenceDiagram
 
 **한 줄 정의**: 쿼리 결과를 담은 **진짜 물리 테이블**. 정해진 때(새로고침)에만 다시 계산한다. 조인·외부 카탈로그·중첩 MV가 다 된다(v2.4+).
 
-**예시로 보기** — 주문별 합계(두 표 조인):
+**예시로 보기** — 주문별 합계(두 테이블 조인):
 
 ```sql
 CREATE MATERIALIZED VIEW order_mv
@@ -157,14 +157,14 @@ flowchart TD
   W -->|"IMMEDIATE (기본)"| N["만들자마자 새로고침 1회<br/>(자원 사용 주의)"]
   W -->|DEFERRED| D["비어 있는 채로 둠"]
   N & D --> S{"그 다음 갱신 방식"}
-  S -->|ON_CHANGE| A["원본 표가 바뀔 때마다 자동<br/>(내부 표만 — 외부 카탈로그면 생성 실패)"]
+  S -->|ON_CHANGE| A["원본 테이블이 바뀔 때마다 자동<br/>(내부 테이블만 — 외부 카탈로그면 생성 실패)"]
   S -->|"SCHEDULE ... EVERY"| B["주기마다<br/>(EVERY 기본 10 MINUTE)"]
   S -->|MANUAL| M["REFRESH MATERIALIZED VIEW 를<br/>직접 실행할 때만"]
 ```
 
 | 방식 | 언제 쓰나 | 메모 |
 |---|---|---|
-| `ON_CHANGE` | 내부 표 기반, 원본 변경을 바로 반영하고 싶을 때 | 예전 문법 `ASYNC`(EVERY 없이)도 받아 줌 |
+| `ON_CHANGE` | 내부 테이블 기반, 원본 변경을 바로 반영하고 싶을 때 | 예전 문법 `ASYNC`(EVERY 없이)도 받아 줌 |
 | `SCHEDULE ... EVERY (INTERVAL n ...)` | 일·시간 배치 마트 | 예전 문법 `ASYNC ... EVERY`도 받아 줌. 외부 카탈로그 MV는 이것 또는 MANUAL만 |
 | `MANUAL` | Airflow 등 바깥 스케줄러가 적재 끝나고 호출 | `REFRESH MATERIALIZED VIEW order_mv WITH SYNC MODE;`(v3.1+)면 끝날 때까지 기다림 |
 
@@ -177,8 +177,8 @@ flowchart TD
 | 새로고침 자원 | 기본 resource group `default_mv_wg`(cpu_core_limit 1, mem_limit 0.8)에서 돎 |
 | 중첩 MV | MV 위에 MV 가능(v2.5+). 단계 제한은 없지만 운영은 **3단 이하** 권장 |
 | 직접 조회 | 그냥 `SELECT * FROM order_mv` 가능 — 단, 새로고침 전이면 **원본과 결과가 다를 수 있음** |
-| 큰 MV | 원본이 파티션 표면 MV도 파티션으로 만들어 **바뀐 파티션만** 새로고침 → 다음 단원(S17) |
-| 비활성화 | 원본 표 스키마 변경 등으로 inactive가 되면 `ALTER MATERIALIZED VIEW ... ACTIVE` |
+| 큰 MV | 원본이 파티션 테이블이면 MV도 파티션으로 만들어 **바뀐 파티션만** 새로고침 → 다음 단원(S17) |
+| 비활성화 | 원본 테이블 스키마 변경 등으로 inactive가 되면 `ALTER MATERIALIZED VIEW ... ACTIVE` |
 
 !!! warning "함정"
     - 기본 `IMMEDIATE`라서 큰 MV를 만들면 **만드는 순간** 무거운 계산이 돈다. 업무 시간이면 `DEFERRED`로 만들고 나중에 새로고침.
@@ -190,7 +190,7 @@ flowchart TD
     |---|---|---|
     | dbt | `materialized='table'` 모델 + 스케줄 | 비동기 MV는 SQL 정의·새로고침 스케줄·의존 관계를 **DB가 관리**. 그리고 결정적 차이: **쿼리 리라이트**(4절) — dbt 테이블은 사용자가 그 테이블 이름으로 쿼리해야 쓰인다 |
     | Snowflake | Dynamic Table(TARGET_LAG로 주기 갱신, 조인 가능) | 목적이 가장 비슷. Snowflake Dynamic Table은 쿼리 리라이트가 없고, StarRocks 비동기 MV는 원본 쿼리를 자동으로 바꿔 준다 |
-    | Iceberg 위 가속 | Iceberg 표 위에 비동기 MV(SCHEDULE/MANUAL) | 레이크 원본은 그대로 두고 StarRocks 안에 결과만 캐시 → S17·S21에서 자세히 |
+    | Iceberg 위 가속 | Iceberg 테이블 위에 비동기 MV(SCHEDULE/MANUAL) | 레이크 원본은 그대로 두고 StarRocks 안에 결과만 캐시 → S17·S21에서 자세히 |
 
 ---
 
@@ -199,14 +199,14 @@ flowchart TD
 !!! note "S16b에서 다시 배움"
     이 절은 다음 아침 S16b 자료에서 짧게 다시 설명한다. 지금은 읽지 않아도 된다.
 
-**한 줄 정의**: 사용자는 **원본 표**에 쿼리하는데, 옵티마이저가 "이 MV로 같은 답을 낼 수 있다"고 판단하면 몰래 MV를 읽도록 계획을 바꾸는 것. 쿼리를 고칠 필요가 없다(투명한 가속).
+**한 줄 정의**: 사용자는 **원본 테이블**에 쿼리하는데, 옵티마이저가 "이 MV로 같은 답을 낼 수 있다"고 판단하면 몰래 MV를 읽도록 계획을 바꾸는 것. 쿼리를 고칠 필요가 없다(투명한 가속).
 
 **비유**: 손님이 "영수증 다 더해 주세요"라고 해도, 점원이 **최신 합계 장부**가 있으면 장부를 보고 답한다. 장부가 오래됐으면(어제 이후 영수증이 들어옴) 장부를 쓰지 않고 영수증을 직접 더한다.
 
 ```mermaid
 flowchart TD
   Q["SELECT order_id, SUM(price)<br/>FROM order_list JOIN goods ...<br/>GROUP BY order_id"] --> M{"1) 모양이 맞나?<br/>(MV로 같은 답을 만들 수 있나)"}
-  M -->|아니오| BASE["원본 표로 실행"]
+  M -->|아니오| BASE["원본 테이블로 실행"]
   M -->|예| F{"2) MV가 신선한가?<br/>query_rewrite_consistency"}
   F -->|"낡음 (checked 기본)"| BASE
   F -->|"최신 또는 허용 범위 안"| MV["MV로 실행<br/>EXPLAIN: TABLE: order_mv"]
@@ -241,7 +241,7 @@ MV:     매장 × 날짜별 매출 합계   (store, day, SUM)
 
 ### 4-2. "신선한가" — 일관성 규칙
 
-**내부 표** 기반 MV는 기본적으로 **강한 일관성**: MV가 원본보다 낡았으면 후보에서 빼고 원본을 읽는다 → MV를 써도 결과가 원본 쿼리와 같다. **외부 카탈로그** MV는 StarRocks가 원본 변화를 알 수 없어 강한 일관성을 보장하지 않는다.
+**내부 테이블** 기반 MV는 기본적으로 **강한 일관성**: MV가 원본보다 낡았으면 후보에서 빼고 원본을 읽는다 → MV를 써도 결과가 원본 쿼리와 같다. **외부 카탈로그** MV는 StarRocks가 원본 변화를 알 수 없어 강한 일관성을 보장하지 않는다.
 
 | MV 속성 `query_rewrite_consistency` (v3.2+) | 동작 |
 |---|---|
@@ -282,7 +282,7 @@ MV:     매장 × 날짜별 매출 합계   (store, day, SUM)
 
 ```mermaid
 flowchart LR
-  S["Stream / Routine / Broker Load,<br/>INSERT (FILES() 포함)"] -->|정상 행| T["대상 표"]
+  S["Stream / Routine / Broker Load,<br/>INSERT (FILES() 포함)"] -->|정상 행| T["대상 테이블"]
   S -->|"걸러진 행<br/>(형변환 실패·strict 필터·NOT NULL 위반 등)"| R["_statistics_.rejected_records<br/>raw_record(JSON), error_code, load_label ..."]
   R -->|"고쳐서 INSERT ... SELECT"| T
 ```
@@ -307,7 +307,7 @@ flowchart LR
 2. 비동기 MV는 **물리 테이블**: 조인·외부 카탈로그·중첩 가능, 새로고침은 IMMEDIATE/DEFERRED × ON_CHANGE/SCHEDULE/MANUAL.
 3. 동기 MV가 많으면 적재가 느려지고, 비동기 MV는 새로고침 비용·신선도가 대가다.
 4. 쿼리 리라이트 = 원본에 쿼리해도 옵티마이저가 MV로 바꿔 읽음. 잘게 집계한 MV로 크게 집계한 쿼리를 답할 수 있다(Aggregation Rollup).
-5. 기본 `checked`: 낡은 MV는 리라이트에 안 씀(내부 표 강한 일관성). 허용하려면 `mv_rewrite_staleness_second`·`loose`. EXPLAIN의 `TABLE:`/`rollup:`으로 확인.
+5. 기본 `checked`: 낡은 MV는 리라이트에 안 씀(내부 테이블 강한 일관성). 허용하려면 `mv_rewrite_staleness_second`·`loose`. EXPLAIN의 `TABLE:`/`rollup:`으로 확인.
 
 ## 출처
 
