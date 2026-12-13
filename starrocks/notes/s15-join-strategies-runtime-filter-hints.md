@@ -71,6 +71,7 @@ flowchart TD
 **내가 헷갈렸던 점**
 - (12-11 자료 Q3 모름) not stable 이유 = 복제본 이동 중. 예: BE2 장애 → 0번 버킷을 BE4로 복사하는 동안 orders 0번과 users 0번이 같은 BE에 있다고 보장 못 함.
 - (12-13 복습 Q13 ❌) 복제본 수 3 vs 1이면 colocate 가능하다고 고름 → 복제 수도 CGS에 포함(N번 버킷의 모든 복제본이 같은 BE 집합에 있어야 하므로). 달라도 되는 건 파티션 수·버킷 컬럼 이름. 변형 ✅
+  - 왜? 그룹에 '버킷 번호 → BE 목록' 배치표가 하나뿐이고, 한 칸의 BE 개수 = 복제 수. 예: orders 복제 3(BE1·2·3), users 복제 1(BE1) → FE가 orders 0번을 BE2 복제본으로 고르면 users 0번이 BE2에 없어 이동 필요 / BE1 장애 시 users 0번만 재복제돼 버킷 위치가 갈라짐(Unstable).
 
 ## 3. Runtime Filter
 
