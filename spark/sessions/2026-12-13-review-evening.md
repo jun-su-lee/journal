@@ -38,3 +38,8 @@
 - https://spark.apache.org/docs/latest/sql-performance-tuning.html
 
 ## 결과
+- 진행: 사용자 "ㄱㄱ" → 팝업 2회(4+4) + 변형 1문항. 질문 없음.
+- 문항별(전부 복습 SP1·객관식·복습 0회 기준): Q1 ✅ / Q2 ✅ / Q3 ✅ / Q4 ✅ / Q5 ✅(아침 🔺였던 스테이지 경계 개념 정답) / Q6 ❌(A 선택 — 읽기 스테이지 파티션 수와 셔플 뒤 파티션 수 혼동) / Q7 ✅ / Q8 ✅
+- 변형: Q6-변형(4GB 읽기→셔플 조인, 읽기 ≈32 / 셔플 뒤 200) ✅ (점수 미반영)
+- 점수: 7/8. 오답: Q6. 못 푼 문항 없음.
+- 기록: SP1 reviews_done += 2026-12-13, weak_points += 셔플 뒤 파티션 수(spark.sql.shuffle.partitions).

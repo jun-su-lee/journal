@@ -10,15 +10,28 @@
       "graded": true,
       "lesson_done": true,
       "file": "spark/sessions/2026-12-13-SP1-morning.md"
+    },
+    {
+      "date": "2026-12-13",
+      "unit": "review",
+      "slot": "evening",
+      "score": "7/8",
+      "graded": true,
+      "lesson_done": false,
+      "file": "spark/sessions/2026-12-13-review-evening.md"
     }
   ],
   "topics": {
     "SP1-distributed-execution": {
       "learned": "2026-12-13",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-13"
+      ]
     }
   },
-  "weak_points": [],
+  "weak_points": [
+    "SP1: 셔플 뒤 스테이지 파티션 수 = spark.sql.shuffle.partitions(기본 200), 입력 크기(maxPartitionBytes)는 읽기 스테이지에만 적용"
+  ],
   "watch": [],
   "pending_lesson": null,
   "tutor_rules": [
