@@ -1411,6 +1411,19 @@
       "score_with_variants": "28.5/33",
       "incomplete": [],
       "note": "아침 미참여분 이월. 모의고사 2회 17/20(자료 완료). 사용자 요청 '틀린 문제 하나씩 해설' → 5개 해설+확인 5/5. 질문 2(로그 하나당 인덱스 하나?, 인덱스 10MB 할당·roll·trim 이해 못함). 약점 해제 5, 신규 3"
+    },
+    {
+      "date": "2026-12-14",
+      "day": 28,
+      "slot": "morning",
+      "topics": [
+        "mock-exam-3"
+      ],
+      "file": "sessions/2026-12-14-morning.md",
+      "lesson": "lessons/kafka/D28-mock3-checkpoint-globalktable-lag.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "준비 완료 — 카드 5·복습 8·모의고사 3회 20, 사용자 응답 대기"
     }
   ],
   "topics": {
@@ -4230,5 +4243,15 @@
     "(사용자 요청 2026-12-10) 모의고사(D25~)는 CCDAK 문제 은행·자료(ops/ccdak-mock-sources.md 목록)를 회차마다 1~2곳 WebFetch로 읽고 출제 경향·함정·형식을 참고해 만든다. 문항은 그대로 옮기지 않고 새로 쓰며, 옛 ZooKeeper/옛 기본값 문항은 Kafka 4.x 기준으로 고치고 해설에서 차이를 짚는다. 지금의 문제 형태(영어 문제·짧은 label·팝업 4문항·Don't know·한국어 해설)는 그대로 유지(사용자 만족). 참고한 출처는 sessions 기록에 남긴다.",
     "(사용자 요청 2026-12-13) D30 이후에도 종료하지 않고, 사용자가 마음에 들 때까지(그만하자고 할 때까지) 모의고사를 계속한다. D31~: 아침 = 설정 카드 + 복습 블록 + 모의고사 20문항(자료 = 직전 모의고사 오답 개념 재설명, pending_lesson 게이트 동일), 저녁 = 미완료 모의고사 문항 + 복습. '예약 작업을 꺼도 됨' 알림은 사용자가 끝내겠다고 할 때만."
   ],
-  "pending_lesson": null
+  "pending_lesson": {
+    "file": "lessons/kafka/D28-mock3-checkpoint-globalktable-lag.md",
+    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D28-mock3-checkpoint-globalktable-lag/",
+    "created": "2026-12-14",
+    "topics": [
+      "mock-exam-3"
+    ],
+    "questions": 20,
+    "question_numbers": "Q14-Q33",
+    "answered": []
+  }
 }
