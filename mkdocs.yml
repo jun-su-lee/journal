@@ -105,4 +105,6 @@ nav:
       - 복습 일정: spark/review.md
       - 약점: spark/weak-points.md
       - 커리큘럼: spark/curriculum.md
+      - 개념 노트:
+          - 1장 소개·분산 실행 구조: spark/notes/ch01-intro.md
       - 회차 기록: spark/sessions/index.md
