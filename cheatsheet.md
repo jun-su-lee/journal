@@ -360,8 +360,11 @@
 | REST Proxy v3 | /v3/clusters/{id}/topics/{t}/records, application/json | 컨슈머 엔드포인트 없음 |
 | REST Proxy 컨슈머 인스턴스 | 만든 노드에 고정 | base_uri로 호출(LB sticky), 다 쓰면 DELETE |
 | replica.lag.time.max.ms | 30000 | ISR 제외 기준 = 시간(개수 아님) |
+| records-lag / records-lag-max | — (컨슈머 JMX) | 파티션별 뒤처진 레코드 수 / 그 최댓값(알람용) |
+| segment.index.bytes (토픽) | 10485760 | 브로커 log.index.size.max.bytes의 토픽 이름 |
 
 ## 외우기
+- (D27 저녁) 인덱스 = 목차 공책: interval 4KB마다 한 줄(간격), size.max 10MB 공책 두께(꽉 차면 새 권=roll), 세그먼트마다 공책 따로(.index/.timeindex). MM2 Source=짐+대응표(재료), Checkpoint=책갈피 번역. small table + no co-partitioning → GlobalKTable. lag=건수(records-lag-max), latency=시간, rate=속도. ksqlDB 판별: CREATE AS→persistent / EMIT CHANGES→push / 둘 다 없음→pull
 - (D26 저녁) 토폴로지 = 공장 설계도(입고 source → 작업대 processor·창고 store → 출고 sink), 태스크 = 파티션별 설계도 복사본. 테스트 드라이버: 번호표는 레코드로 밀고, 벽시계는 advanceWallClockTime으로 돌린다. 컴팩션은 키만 본다(헤더 무관)
 - (D25) REST Proxy 컨슈머 = 은행 창구 번호표(받은 창구=base_uri로). Content-Type = vnd.kafka.**형식**.v2+json. 윈도우 grace = 시험 종료 + 추가 제출 시간, 닫힌 뒤 답안지는 버림(새 칸 X). log.roll.hours = 새 봉투 꺼내기 / log.retention.hours = 봉투 버리기(둘 다 168). 3.0+ 프로듀서는 멱등·acks=all이 기본
 - (D24 저녁) MM2 커넥터 = Source 짐(레코드·설정·ACL) / Checkpoint 책갈피(us.checkpoints.internal) / Heartbeat 맥박. 비리더 브로커는 '여기 아니에요'만(NOT_LEADER_OR_FOLLOWER → 클라이언트가 재시도, 브로커 전달 X)

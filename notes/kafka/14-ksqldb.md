@@ -71,6 +71,8 @@ flowchart LR
 
 ## 내가 헷갈렸던 점
 
+- (D27 저녁 Q31) `CREATE TABLE … AS SELECT … EMIT CHANGES`를 push로 ❌ → **CREATE … AS로 시작하면 persistent**(결과 토픽, TERMINATE까지). 변형에서 push/pull 뒤바꿈 🔺. 3단계 판별: ① CREATE AS → persistent ② EMIT CHANGES → push ③ 둘 다 없음 → pull. 비유: 채널 만들기 / 구독 알림 / 검색.
+
 - (D24 아침 Q20) "이벤트가 올 때마다 계속 받는 대시보드"에 pull을 고름 → **계속 = push(EMIT CHANGES)**, 지금 값 한 번 = pull. 변형 정답.
 
 - (D25 저녁 Q33) pull 쿼리에 EMIT CHANGES가 필요하다고 ❌ → EMIT CHANGES가 붙으면 push. pull은 지금 값 한 번·종료. 변형 ✅.

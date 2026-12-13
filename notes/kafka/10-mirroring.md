@@ -260,6 +260,7 @@ replication.factor = 3
 ---
 
 ## 복습에서 새로 헷갈린 점
+- (D27 저녁 모의고사 Q14) 그룹 오프셋 번역을 Source로 고름 → Source는 **offset-syncs 대응표(재료)** 만 남기고, 그걸로 컨슈머 오프셋을 **번역해 `<src>.checkpoints.internal`에 쓰는 건 Checkpoint**. 클러스터마다 같은 메시지 오프셋 번호가 다르기 때문(A 1000 ↔ B 640). 확인 문제 ✅.
 - (D24 저녁) 데이터(us.orders)를 복사하는 커넥터와 그룹 오프셋을 번역하는 커넥터를 구분 못 함 → **Source = 짐(레코드·토픽 설정·ACL), Checkpoint = 책갈피(`us.checkpoints.internal`), Heartbeat = 맥박(`heartbeats`)**. "us.orders만 멈춤" → Source 고장.
 
 - (D20 저녁 복습) 오프셋 변환 커넥터를 존재하지 않는 'MirrorOffsetConnector'로, 변환된 그룹 오프셋 토픽을 `mm2-offsets.<src>.internal`로 고름 → **MirrorCheckpointConnector**가 `<src>.checkpoints.internal`에 기록(컨슈머 책갈피). `mm2-offsets`는 Source 커넥터 자신의 복제 진행 위치. MM2 커넥터는 Source·Checkpoint·Heartbeat 3개뿐.

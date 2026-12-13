@@ -1376,6 +1376,41 @@
       "lesson_done": false,
       "lesson": "lessons/kafka/D27-mock2-wide-review.md",
       "note": "미참여 — 카드 5·복습 6·모의고사 20 미채점, 저녁으로 이월(번호 재배치)"
+    },
+    {
+      "date": "2026-12-13",
+      "day": 27,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-2",
+        "eos-idempotent-producer-limits",
+        "eos-why-transactions",
+        "eos-transactional-id-fencing",
+        "eos-transaction-api-flow",
+        "eos-read-committed-lso",
+        "reliable-producer-config",
+        "producer-error-handling",
+        "reliable-consumer-commit",
+        "consumer-retry-patterns",
+        "validating-reliability",
+        "ops-cli-topics-configs-groups",
+        "ops-preferred-election-reassign",
+        "monitoring-jmx-consumer-lag",
+        "ksqldb-stream-table-runtime",
+        "ksqldb-query-types",
+        "ccdak-scope-check"
+      ],
+      "file": "sessions/2026-12-13-evening.md",
+      "lesson": "lessons/kafka/D27-mock2-wide-review.md",
+      "graded": true,
+      "lesson_done": true,
+      "score": "22/26",
+      "mock_score": "17/20",
+      "review_score": "5/6",
+      "config_drill": "3/5",
+      "score_with_variants": "28.5/33",
+      "incomplete": [],
+      "note": "아침 미참여분 이월. 모의고사 2회 17/20(자료 완료). 사용자 요청 '틀린 문제 하나씩 해설' → 5개 해설+확인 5/5. 질문 2(로그 하나당 인덱스 하나?, 인덱스 10MB 할당·roll·trim 이해 못함). 약점 해제 5, 신규 3"
     }
   ],
   "topics": {
@@ -1948,7 +1983,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-13"
       ]
     },
     "eos-why-transactions": {
@@ -1956,7 +1992,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-13"
       ]
     },
     "eos-transactional-id-fencing": {
@@ -1964,7 +2001,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-13"
       ]
     },
     "eos-transaction-api-flow": {
@@ -1972,7 +2010,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-13"
       ]
     },
     "eos-read-committed-lso": {
@@ -1980,7 +2019,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-13"
       ]
     },
     "reliable-producer-config": {
@@ -1988,7 +2028,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-13"
       ]
     },
     "producer-error-handling": {
@@ -1996,7 +2037,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-13"
       ]
     },
     "reliable-consumer-commit": {
@@ -2004,7 +2046,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-13"
       ]
     },
     "consumer-retry-patterns": {
@@ -2012,7 +2055,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-13"
       ]
     },
     "validating-reliability": {
@@ -2020,7 +2064,8 @@
       "reviews_done": [
         "2026-11-29",
         "2026-12-02",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-13"
       ]
     },
     "eos-transaction-coordinator": {
@@ -2259,21 +2304,24 @@
       "learned": "2026-12-06",
       "reviews_done": [
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ]
     },
     "ops-preferred-election-reassign": {
       "learned": "2026-12-06",
       "reviews_done": [
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ]
     },
     "monitoring-jmx-consumer-lag": {
       "learned": "2026-12-06",
       "reviews_done": [
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-13"
       ]
     },
     "streams-topology-application-id": {
@@ -2359,21 +2407,24 @@
       "learned": "2026-12-10",
       "reviews_done": [
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-13"
       ]
     },
     "ksqldb-query-types": {
       "learned": "2026-12-10",
       "reviews_done": [
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-13"
       ]
     },
     "ccdak-scope-check": {
       "learned": "2026-12-10",
       "reviews_done": [
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-13"
       ]
     },
     "ccdak-exam-strategy": {
@@ -2393,15 +2444,13 @@
       "reviews_done": [
         "2026-12-12"
       ]
+    },
+    "mock-exam-2": {
+      "learned": "2026-12-13",
+      "reviews_done": []
     }
   },
   "weak_points": [
-    {
-      "topic": "idempotent-producer-vs-transactions",
-      "source": "2026-11-16-morning Q8",
-      "curriculum_day": 17,
-      "note": "D0 저녁 Q3 오답: read-process-write에서 sendOffsetsToTransaction 필요 / D13 점심 Q7 주관식 sendOffsetsToTransaction(offsets, consumer.groupMetadata()) 모름 → 0~6단계 전체 흐름 설명 후 변형 객관식 정답 → 유지 / D13 저녁 Q2 주관식 인자(offsets, groupMetadata)는 맞고 이름을 commitOffsetToTransaction으로(부분) → 변형(실제 확정은 commitTransaction) 정답 → 유지. 요령: 보내고(send) 커밋은 마지막에 한 번 / D14 아침 Q5'(sendOffsetsToTransaction(offsets, consumer.groupMetadata()) 객관식) ✅ — 관련 약점 kip447-groupmetadata-fencing 신규 / D21 아침 Q11 멱등만으로 못 푸는 것=다중 파티션 원자성+오프셋 ✅(연속 1회)"
-    },
     {
       "topic": "partitioner-interceptor-config-names",
       "source": "2026-11-21-lunch Q7",
@@ -2460,7 +2509,7 @@
       "topic": "metadata-quorum-tool-vs-kafka-topics",
       "source": "2026-11-25-lunch S6",
       "curriculum_day": 12,
-      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication"
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회)"
     },
     {
       "topic": "isr-time-based-reason",
@@ -2485,12 +2534,6 @@
       "source": "2026-11-29-lunch 설정 카드",
       "curriculum_day": 7,
       "note": "auto.commit.interval.ms 이름 ✅, 기본값 1분으로 오답(정답 5초) / D13 저녁 카드 기본 5초 ✅, 의미를 enable.auto.commit처럼 \"자동 커밋 옵션\"으로(주기 누락, 부분) → interval=주기 / 12-05 보충 Q6(5초·poll 안) ✅(연속 1회)"
-    },
-    {
-      "topic": "kip447-groupmetadata-fencing",
-      "source": "2026-11-30-morning Q5",
-      "curriculum_day": 17,
-      "note": "Q5 주관식 모름 + '다시 쉽게' 3회(옛 방식 파티션별 transactional.id vs 지금 인스턴스당 id + groupMetadata 세대 펜싱). 질문: transactional.id는 컨슈머 것인가?(아님, 프로듀서) / 번호판 등록처는?(코디네이터 initTransactions epoch+1). 택배 비유(번호판=transactional.id, 배차표 버전=groupMetadata) 후 Q5' 객관식 ✅ / D15 저녁 Q5 groupMetadata generation ✅(연속 1회)"
     },
     {
       "topic": "consumer-heartbeat-default",
@@ -2525,7 +2568,7 @@
       "topic": "quota-throttle-not-error",
       "source": "2026-12-05-morning R2",
       "curriculum_day": 5,
-      "note": "쿼터 초과 시 QuotaExceededException으로 오답 → 브로커는 에러 없이 응답을 지연(throttle)시키고 throttle time을 알려 줌, 연결도 유지. 변형(fetch-throttle-time 지표로 확인) ✅. 요령: 톨게이트가 돌려보내지 않고 '잠깐 기다려요'"
+      "note": "쿼터 초과 시 QuotaExceededException으로 오답 → 브로커는 에러 없이 응답을 지연(throttle)시키고 throttle time을 알려 줌, 연결도 유지. 변형(fetch-throttle-time 지표로 확인) ✅. 요령: 톨게이트가 돌려보내지 않고 '잠깐 기다려요' / D27 저녁 Q16 ✅(연속 1회)"
     },
     {
       "topic": "kip890-transactions-v2",
@@ -2549,13 +2592,13 @@
       "topic": "connect-converter-not-serializer",
       "source": "2026-12-06-evening R4",
       "curriculum_day": 18,
-      "note": "레코드→바이트를 Serializer/프로듀서 설정으로 ❌, 변형 R4'(커넥터별 Avro)도 value.serializer로 ❌ → Connect엔 serializer 없음, value.converter를 커넥터 설정에서 덮어씀. 변형 R4'' ✅"
+      "note": "레코드→바이트를 Serializer/프로듀서 설정으로 ❌, 변형 R4'(커넥터별 Avro)도 value.serializer로 ❌ → Connect엔 serializer 없음, value.converter를 커넥터 설정에서 덮어씀. 변형 R4'' ✅ / D27 저녁 Q12 ✅(연속 1회)"
     },
     {
       "topic": "mm2-checkpoint-connector-topics",
       "source": "2026-12-06-evening R8",
       "curriculum_day": 21,
-      "note": "없는 MirrorOffsetConnector 선택 ❌, 변형 R8'(변환된 그룹 오프셋 토픽)도 mm2-offsets.<src>.internal로 ❌ → MirrorCheckpointConnector → <src>.checkpoints.internal(컨슈머 책갈피), mm2-offsets=복사기 진행 위치. 변형 R8''(장애 조치 후 재개=checkpoints) ✅ / D24 저녁 Q11 Don't know(Checkpoint→us.checkpoints.internal) → 표·요령(책갈피 옮기는 사람) 재설명, 변형 Q11'(페일오버 후 재개=us.checkpoints.internal) ✅ → 유지"
+      "note": "없는 MirrorOffsetConnector 선택 ❌, 변형 R8'(변환된 그룹 오프셋 토픽)도 mm2-offsets.<src>.internal로 ❌ → MirrorCheckpointConnector → <src>.checkpoints.internal(컨슈머 책갈피), mm2-offsets=복사기 진행 위치. 변형 R8''(장애 조치 후 재개=checkpoints) ✅ / D24 저녁 Q11 Don't know(Checkpoint→us.checkpoints.internal) → 표·요령(책갈피 옮기는 사람) 재설명, 변형 Q11'(페일오버 후 재개=us.checkpoints.internal) ✅ → 유지 / D27 저녁 Q14 오프셋 번역을 Source로 ❌ → Source는 offset-syncs 대응표(재료)만, 번역·기록은 Checkpoint(A.checkpoints.internal). 확인 문제 ✅ → 유지"
     },
     {
       "topic": "delegation-token-scram",
@@ -2567,25 +2610,19 @@
       "topic": "sr-full-requires-default",
       "source": "2026-12-06-evening R10",
       "curriculum_day": 20,
-      "note": "FULL에서 default 없는 필드 추가 허용으로 ❌ → default 있는 필드 추가·삭제만. 변형(거부되는 변경=required 필드 추가) ✅"
+      "note": "FULL에서 default 없는 필드 추가 허용으로 ❌ → default 있는 필드 추가·삭제만. 변형(거부되는 변경=required 필드 추가) ✅ / D27 저녁 Q23 ✅(연속 1회)"
     },
     {
       "topic": "consumer-retry-pause-or-retry-topic",
       "source": "2026-12-07-morning Q10",
       "curriculum_day": 11,
-      "note": "일시적 DB 오류 처리 패턴 Don't know + 문제 이해 못함 → poll 루프에서 sleep하면 max.poll.interval.ms 초과로 쫓겨남, 재시작은 같은 레코드 무한 실패 → ①마지막 성공 오프셋 커밋+재시도 토픽 ②pause()+poll 계속+resume(). 식당 '나중에 바구니'/'주문 잠깐 멈춤 팻말' 비유, 변형 Q10'(pause) ✅"
+      "note": "일시적 DB 오류 처리 패턴 Don't know + 문제 이해 못함 → poll 루프에서 sleep하면 max.poll.interval.ms 초과로 쫓겨남, 재시작은 같은 레코드 무한 실패 → ①마지막 성공 오프셋 커밋+재시도 토픽 ②pause()+poll 계속+resume(). 식당 '나중에 바구니'/'주문 잠깐 멈춤 팻말' 비유, 변형 Q10'(pause) ✅ / D27 저녁 Q29 ✅(연속 1회)"
     },
     {
       "topic": "default-replication-factor-name",
       "source": "2026-12-07-morning C5",
       "curriculum_day": 2,
       "note": "자동 생성 토픽 RF 브로커 설정을 replication.factor=3으로 ❌ → default.replication.factor=1(3은 MSK 기본, replication.factor는 Streams/Connect/MM2 이름). 요령: 브로커 기본값은 default. 접두어, num.partitions와 함께 둘 다 1. 변형 Q5' ✅ / D21 저녁 카드 C2 default.replication.factor=1 ✅(연속 1회)"
-    },
-    {
-      "topic": "streams-map-vs-mapvalues-repartition",
-      "source": "2026-12-07-morning Q24",
-      "curriculum_day": 21,
-      "note": "키 유지 변환 후 groupByKey에서 리파티션 피하는 연산을 map()으로 ❌ → mapValues(). Streams는 람다를 못 보므로 map()은 키가 같아도 '바뀌었을 수 있음'으로 보고 리파티션. 요령: Values가 붙으면 키는 안전. 변형 Q24' ✅ / D21 저녁 Q15 selectKey→-repartition 토픽 ✅(연속 1회) / D23 아침 Q15 리파티션 생기는 조합을 mapValues+groupByKey로 ❌ → selectKey/map처럼 키를 바꿀 수 있는 연산 뒤에만, 변형 Q15'(flatMapValues는 리파티션 없음) ✅ → 연속 끊김, 유지 / D24 저녁 Q15 selectKey→리파티션 ✅(연속 1회)"
     },
     {
       "topic": "broker-metric-offline-vs-underminisr",
@@ -2604,18 +2641,6 @@
       "source": "2026-12-07-evening Q14",
       "curriculum_day": 23,
       "note": "파티션 4·인스턴스 2×스레드 1 → 태스크 2로 ❌ → 태스크 수=입력 파티션 수(스레드 수 무관), 남는 스레드는 논다. 변형 Q14'(6파티션·12스레드→6태스크·6 유휴) ✅ / D23 아침 Q14 6파티션·3×4스레드→6태스크·6 유휴 ✅(연속 1회) / D24 저녁 Q16 8파티션·2×2스레드→4로 ❌(스레드 수와 혼동) → 태스크=파티션 수, 변형 Q16'(6파티션·3×4→6태스크·6 유휴) ✅ → 연속 끊김, 유지 / D26 저녁 Q17 10파티션·3×2스레드→10태스크·유휴 없음 ✅(연속 1회)"
-    },
-    {
-      "topic": "leader-imbalance-percentage",
-      "source": "2026-12-07-evening C4",
-      "curriculum_day": 22,
-      "note": "leader.imbalance.per.broker.percentage 모름 → 10% 넘으면 300초마다 완장 회수(auto.leader.rebalance.enable=true). 변형 Q4' ✅ / D22 아침 카드 C1 이름+10 ✅(연속 1회)"
-    },
-    {
-      "topic": "retention-bytes-per-partition",
-      "source": "2026-12-08-morning Q5",
-      "curriculum_day": 2,
-      "note": "retention.bytes를 '토픽 전체, 1 GiB'로 ❌(segment.bytes 기본값과 혼동) → 파티션당 한도, 기본 -1(무제한). 창고가 아니라 선반 하나. 변형 Q5'(4파티션×5GB≈20GB) ✅ / D23 아침 카드 Q2 파티션당·-1 ✅(연속 1회)"
     },
     {
       "topic": "streams-eos-commit-interval-latency",
@@ -2639,19 +2664,19 @@
       "topic": "ksqldb-push-vs-pull",
       "source": "2026-12-10-morning Q20",
       "curriculum_day": 24,
-      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회) / D25 저녁 Q33 pull 쿼리에 EMIT CHANGES 필요로 ❌ → pull=현재 값 한 번·종료, 변형 Q33' ✅ → 연속 끊김, 유지 / 확인 ⑩(대시보드 → push) ✅"
+      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회) / D25 저녁 Q33 pull 쿼리에 EMIT CHANGES 필요로 ❌ → pull=현재 값 한 번·종료, 변형 Q33' ✅ → 연속 끊김, 유지 / 확인 ⑩(대시보드 → push) ✅ / D27 저녁 Q31 CTAS+EMIT CHANGES를 push로 ❌(정답 persistent), 변형 Q31' push/pull 뒤바꿈 🔺 → 3단계 판별(CREATE AS→persistent, EMIT CHANGES→push, 둘 다 없음→pull), Q31'' pull ✅ → 유지"
     },
     {
       "topic": "produce-to-non-leader-no-forward",
       "source": "2026-12-10-evening Q6",
       "curriculum_day": 10,
-      "note": "리더 아닌 브로커에 produce → '브로커가 리더에게 대신 전달'로 ❌. 정답: NOT_LEADER_OR_FOLLOWER 에러 → 클라이언트가 메타데이터 갱신 후 재시도(브로커는 전달 안 함). 비유: 잘못 찾아간 집은 '여기 아니에요'만 말함. 변형 Q6' ✅"
+      "note": "리더 아닌 브로커에 produce → '브로커가 리더에게 대신 전달'로 ❌. 정답: NOT_LEADER_OR_FOLLOWER 에러 → 클라이언트가 메타데이터 갱신 후 재시도(브로커는 전달 안 함). 비유: 잘못 찾아간 집은 '여기 아니에요'만 말함. 변형 Q6' ✅ / D27 저녁 Q20 ✅(연속 1회)"
     },
     {
       "topic": "mm2-source-connector-copies-data",
       "source": "2026-12-10-evening Q12",
       "curriculum_day": 17,
-      "note": "레코드+토픽 설정+ACL 복사 커넥터 Don't know, 변형 Q12'(us.orders만 멈춤, checkpoint·heartbeat 정상) 또 Don't know → Source=짐(데이터), Checkpoint=책갈피, Heartbeat=맥박. 변형 Q12'' ✅"
+      "note": "레코드+토픽 설정+ACL 복사 커넥터 Don't know, 변형 Q12'(us.orders만 멈춤, checkpoint·heartbeat 정상) 또 Don't know → Source=짐(데이터), Checkpoint=책갈피, Heartbeat=맥박. 변형 Q12'' ✅ / D27 저녁 Q14 Source가 오프셋 번역까지 한다고 오해 → 유지"
     },
     {
       "topic": "record-headers-bytes-multi",
@@ -2682,6 +2707,24 @@
       "source": "2026-12-11-evening Q31",
       "curriculum_day": 22,
       "note": "윈도우 상황 자체를 이해 못함('뭘 하고 싶은 건데') → 5분마다 주문 수 세기·늦은 데이터·시험 추가 제출 비유로 설명, 닫힘=칸 끝+grace, stream time=본 것 중 최대 event time. 재질문 Q31 '새 윈도우'로 ❌, 변형 Q31'(grace 2분·10:06 도착 → 포함) ✅ / 확인 ⑨(grace 0) ✅. 질문: stream time=event time 최대값? 맞음(뒤로 안 감, 레코드 와야 전진), 윈도우는 스트림 개념? → KStream groupByKey.windowedBy → 윈도우 KTable, 4종"
+    },
+    {
+      "topic": "streams-globalktable-copartitioning",
+      "source": "2026-12-13-evening Q18",
+      "curriculum_day": 22,
+      "note": "12파티션 스트림+3파티션 작은 테이블, 코-파티셔닝 없이 → KTable 조인('파티션 수 무관')으로 ❌. KTable 조인은 파티션 수·키·파티셔너 같아야(TopologyException), GlobalKTable=전체 사본·key selector. 확인 문제(6→4 파티션 변경 시 실패) ✅. 요령: small table + without co-partitioning → GlobalKTable"
+    },
+    {
+      "topic": "consumer-records-lag-metric",
+      "source": "2026-12-13-evening Q19",
+      "curriculum_day": 20,
+      "note": "파티션별 뒤처진 건수 지표 Don't know → records-lag / records-lag-max(클라이언트 JMX). lag=건수, latency=시간, rate=속도. 확인 문제(10만 건 알람) ✅"
+    },
+    {
+      "topic": "log-index-interval-vs-size",
+      "source": "2026-12-13-evening Q1·Q2 카드",
+      "curriculum_day": 10,
+      "note": "log.index.interval.bytes(4KB 간격)·log.index.size.max.bytes(10MB 상한, 꽉 차면 roll) 둘 다 Don't know. 질문: 로그 하나당 인덱스 하나? → 세그먼트당 .index/.timeindex 세트. 10MB 미리 할당·꽉 차면 roll·닫힐 때 trim 이해 못함 → 목차 공책 비유·숫자(1GB÷4KB≈26만 줄×8B≈2MB) 재설명 후 확인 2문제 ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2705,9 +2748,10 @@
       "ch14 2부 (D22 아침: 조인 4종·코-파티셔닝, 윈도우 4종·grace·suppress, 상태 저장소·changelog·standby)",
       "ch14 3부 (D23 아침: 처리 보장 at_least_once/exactly_once_v2·commit.interval.ms, Processor API·펑추에이션, TopologyTestDriver)",
       "[보충] ksqlDB 핵심 + CCDAK 범위 점검 (D24 아침: STREAM/TABLE·실행 모델·ksql.service.id, 쿼리 3종 persistent/push/pull)",
-      "[보충] CCDAK 시험 전략·Record Headers·REST Proxy + 모의고사 1회 15/20 (D25 저녁 완료, 실제 12-12 새벽)"
+      "[보충] CCDAK 시험 전략·Record Headers·REST Proxy + 모의고사 1회 15/20 (D25 저녁 완료, 실제 12-12 새벽)",
+      "[보충] 모의고사 2회 17/20 + 넓은 범위 정리(D27 자료, 12-13 저녁 완료)"
     ],
-    "next": "D26~: 모의고사 2회(20문항, 영어 객관식) + 오답 개념 재설명. 1회 오답 영역: REST Proxy(컨슈머 인스턴스 노드 고정·Content-Type), Headers, 멱등 기본값, ISR 시간 기준. 문제 은행 ops/ccdak-mock-sources.md 참고(tutor_rules 12-10). 정답 위치를 A에 몰지 말고 섞을 것."
+    "next": "D28~: 모의고사 3회(20문항, 영어 객관식, 정답 위치 섞기) + 오답 개념 재설명. 2회 오답 영역: MM2 Checkpoint vs Source, GlobalKTable vs KTable 코-파티셔닝, records-lag-max 지표. 아직 안 다룬 영역 위주(프로듀서 배치·압축, 컨슈머 커밋·리스너, Connect SMT/DLQ, 보안 SASL/SSL, Streams 윈도우·EOS, SR 업그레이드 순서). 문제 은행 ops/ccdak-mock-sources.md 1~2곳 참고. D30(12-16) 최종 정리·체크리스트."
   },
   "config_cards": {
     "num.partitions": {
@@ -3219,8 +3263,8 @@
     },
     "session.timeout.ms": {
       "learned": "2026-11-25",
-      "stage": 1,
-      "next_due": "2026-11-26",
+      "stage": 2,
+      "next_due": "2026-11-28",
       "history": [
         {
           "date": "2026-11-25",
@@ -3230,6 +3274,11 @@
         {
           "date": "2026-11-25",
           "slot": "lunch",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-13",
+          "slot": "evening",
           "result": "✅"
         }
       ]
@@ -3697,16 +3746,28 @@
       ]
     },
     "log.index.interval.bytes": {
-      "learned": "2026-11-26",
+      "learned": "2026-12-13",
       "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "next_due": "2026-12-14",
+      "history": [
+        {
+          "date": "2026-12-13",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "log.index.size.max.bytes": {
-      "learned": "2026-11-26",
+      "learned": "2026-12-13",
       "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "next_due": "2026-12-14",
+      "history": [
+        {
+          "date": "2026-12-13",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "cleanup.policy": {
       "learned": "2026-11-26",
@@ -3722,9 +3783,15 @@
     },
     "min.cleanable.dirty.ratio": {
       "learned": "2026-11-26",
-      "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-12-13",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "delete.retention.ms": {
       "learned": "2026-11-26",
@@ -3757,9 +3824,15 @@
     },
     "max.compaction.lag.ms": {
       "learned": "2026-11-26",
-      "stage": 0,
-      "next_due": "2026-11-26",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-27",
+      "history": [
+        {
+          "date": "2026-12-13",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "unclean.leader.election.enable": {
       "learned": "2026-11-27",
@@ -4156,14 +4229,5 @@
     "(사용자 요청 2026-12-07) 문제는 다시 팝업(AskUserQuestion)으로 — 한 번 호출에 4문항씩 묶어서 내고, 채점·해설은 묶음이 끝난 뒤 한 메시지로. 예약 직후 팝업 도구가 없으면 순서·링크·문항 수만 알리고 사용자가 답장하면 팝업 시작. 12-06 '한 메시지 일괄' 규칙은 팝업이 없을 때만 대체 수단.",
     "(사용자 요청 2026-12-10) 모의고사(D25~)는 CCDAK 문제 은행·자료(ops/ccdak-mock-sources.md 목록)를 회차마다 1~2곳 WebFetch로 읽고 출제 경향·함정·형식을 참고해 만든다. 문항은 그대로 옮기지 않고 새로 쓰며, 옛 ZooKeeper/옛 기본값 문항은 Kafka 4.x 기준으로 고치고 해설에서 차이를 짚는다. 지금의 문제 형태(영어 문제·짧은 label·팝업 4문항·Don't know·한국어 해설)는 그대로 유지(사용자 만족). 참고한 출처는 sessions 기록에 남긴다."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D27-mock2-wide-review.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D27-mock2-wide-review/",
-    "created": "2026-12-13",
-    "topics": [
-      "mock-exam-2"
-    ],
-    "questions": 20,
-    "answered": []
-  }
+  "pending_lesson": null
 }

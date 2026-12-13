@@ -221,6 +221,8 @@ consumer lag 보는 3가지 방법:
 - **(D21 저녁) 리더 없는 파티션 지표를 UnderMinIsrPartitionCount로 고름** → **OfflinePartitionsCount**. 신호등: 🔴 Offline(리더 없음, 읽기·쓰기 불가) > 🟠 UnderMinIsr(리더 있음, acks=all 쓰기만 실패) > 🟡 UnderReplicated(팔로워 지연).
 - **(D21 저녁) `leader.imbalance.per.broker.percentage` 모름** → 브로커별 리더 불균형이 **10%** 넘으면 `leader.imbalance.check.interval.seconds`(300초)마다 자동 선호 리더 선출. "10% 넘으면 300초마다 완장 회수".
 
+- **(D27 저녁 모의고사 Q19) 파티션별 뒤처진 건수 지표 모름** → 컨슈머 JMX **`records-lag`(파티션별) / `records-lag-max`(최댓값, 알람용)**. lag=건수, latency=시간, rate=속도. 브로커·외부에서 보면 `kafka-consumer-groups --describe`의 LAG, MSK CloudWatch `MaxOffsetLag`.
+
 ## 관련 노트
 - [2장 브로커·토픽·KRaft](02-broker-topic-kraft.md) — `auto.leader.rebalance.enable`, 브로커 설정
 - [6장 내부 메커니즘](06-internals.md) — ISR, 컨트롤러, 요청 처리 스레드

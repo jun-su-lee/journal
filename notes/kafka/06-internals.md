@@ -349,6 +349,9 @@ LSO ≤ HW ≤ LEO
 **실무 연결**
 - Iceberg sink를 "어제 09시부터" 재처리할 때 `--reset-offsets --to-datetime`이 빠른 이유가 timeindex다.
 
+**내가 헷갈렸던 점**
+- (D27 저녁 카드) `log.index.interval.bytes`·`log.index.size.max.bytes` 둘 다 모름. 질문: "로그 하나당 인덱스 하나?" → **세그먼트마다** .index/.timeindex 세트(파일명 = base offset). 인덱스는 세그먼트 생성 때 10MB로 미리 할당(mmap) → 꽉 차면 .log가 1GB 전이어도 roll → 닫힐 때 쓴 만큼만 남기고 trim. 숫자: 한 줄 8B, 1GB÷4KB≈26만 줄≈2MB라 기본값에선 인덱스 때문에 roll되는 일은 드묾. 요령: interval = 목차 간격(4KB), size.max = 목차 공책 두께(10MB). 토픽 이름은 `segment.index.bytes`.
+
 ---
 
 ## 로그 컴팩션과 툼스톤
