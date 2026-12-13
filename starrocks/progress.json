@@ -540,6 +540,16 @@
       "lesson_done": true,
       "note": "S16 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S8 +14·S13 +7, weak Profile·Colocate·Skew V2·프루닝·Hybrid, 밀린 0). 한 메시지 묶음. 새 자료 없음(문서 조회 없음) / 사용자 'MV 학습량이 많다' → S16을 S16a(동기·비동기 MV+보충)·S16b(쿼리 리라이트)로 분할, 오늘 자료 문제는 Q1~Q5·Q8(6개)만, Q6·Q7은 S16b로. 앞으로 자료는 개념 3~4개(tutor_rules) / 사용자 팝업 요청 → 14문항 AskUserQuestion(4·4·4·2, Q16 잘못 눌러 재질문). S16a 완료 → next_unit S16b",
       "file": "starrocks/sessions/2026-12-13-S16-evening.md"
+    },
+    {
+      "date": "2026-12-14",
+      "unit": "S16b",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "복습 5(밀린 S16a +0, 오늘 S16a +1·S15 +3, weak Colocate·S8 max_batch_rows·S16a 비동기 전용) → S16b 자료 6(신규 생성, 12-13 Q6·Q7 이월 포함). 문서 조회: GitHub docs sparse clone 성공",
+      "file": "starrocks/sessions/2026-12-14-S16b-morning.md"
     }
   ],
   "topics": {
@@ -735,5 +745,14 @@
     "Best practices: 파티셔닝·버킷팅·PK 테이블"
   ],
   "evening_supplements_note": "2026-12-09: evening_supplements는 '아침 보충 대기열'로 쓴다 — 다음 아침 학습자료에 보충 섹션으로 넣고 자료 문제로 출제한 뒤 목록에서 지운다. 다음 아침 우선: Hybrid row-column(Q10·Q11 미학습 제외됨), Rejected records(Q12 ✅지만 설명 없었음), Vector index, Inverted index(GIN) 재확인, Best practices. / 12-10: Hybrid row-column은 S15 자료 보충 섹션으로 설명·출제(대기열에서 제거). / 12-11: Rejected records는 S16 자료 보충 섹션으로 설명·출제(대기열에서 제거).",
-  "next_unit_after": "S16b = 자동 쿼리 리라이트(SPJG·Aggregation Rollup·Union 리라이트·query_rewrite_consistency/staleness). 새 짧은 자료 starrocks/lessons/S16b-*.md(기존 S16 페이지 4절 재사용, 개념 3~4개). 12-13 저녁에 넘긴 Q6(Aggregation Rollup)·Q7(checked 일관성)을 자료 문제에 포함 → 완료 후 S17"
+  "next_unit_after": "S16b = 자동 쿼리 리라이트(SPJG·Aggregation Rollup·Union 리라이트·query_rewrite_consistency/staleness). 새 짧은 자료 starrocks/lessons/S16b-*.md(기존 S16 페이지 4절 재사용, 개념 3~4개). 12-13 저녁에 넘긴 Q6(Aggregation Rollup)·Q7(checked 일관성)을 자료 문제에 포함 → 완료 후 S17",
+  "pending_lesson": {
+    "file": "starrocks/lessons/S16b-mv-query-rewrite.md",
+    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S16b-mv-query-rewrite/",
+    "unit": "S16b",
+    "created": "2026-12-14",
+    "questions": 6,
+    "answered": [],
+    "session_qnums": "Q6~Q11"
+  }
 }
