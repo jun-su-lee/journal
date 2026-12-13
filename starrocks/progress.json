@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S16a",
+  "next_unit": "S16b",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -535,10 +535,10 @@
       "date": "2026-12-13",
       "unit": "S16",
       "slot": "evening",
-      "score": null,
-      "graded": false,
-      "lesson_done": false,
-      "note": "S16 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S8 +14·S13 +7, weak Profile·Colocate·Skew V2·프루닝·Hybrid, 밀린 0). 한 메시지 묶음. 새 자료 없음(문서 조회 없음) / 사용자 'MV 학습량이 많다' → S16을 S16a(동기·비동기 MV+보충)·S16b(쿼리 리라이트)로 분할, 오늘 자료 문제는 Q1~Q5·Q8(6개)만, Q6·Q7은 S16b로. 앞으로 자료는 개념 3~4개(tutor_rules)",
+      "score": "자료 5/6 + 복습 6/8 = 11/14, 변형 2/3",
+      "graded": true,
+      "lesson_done": true,
+      "note": "S16 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S8 +14·S13 +7, weak Profile·Colocate·Skew V2·프루닝·Hybrid, 밀린 0). 한 메시지 묶음. 새 자료 없음(문서 조회 없음) / 사용자 'MV 학습량이 많다' → S16을 S16a(동기·비동기 MV+보충)·S16b(쿼리 리라이트)로 분할, 오늘 자료 문제는 Q1~Q5·Q8(6개)만, Q6·Q7은 S16b로. 앞으로 자료는 개념 3~4개(tutor_rules) / 사용자 팝업 요청 → 14문항 AskUserQuestion(4·4·4·2, Q16 잘못 눌러 재질문). S16a 완료 → next_unit S16b",
       "file": "starrocks/sessions/2026-12-13-S16-evening.md"
     }
   ],
@@ -614,7 +614,8 @@
       "reviews_done": [
         "2026-12-05",
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-13"
       ]
     },
     "S9-broker-pipe-flink-spark": {
@@ -656,7 +657,8 @@
       "reviews_done": [
         "2026-12-09",
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ]
     },
     "S14-query-plan-profile-cbo": {
@@ -664,22 +666,26 @@
       "reviews_done": [
         "2026-12-09",
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ]
     },
     "S15-join-strategies-runtime-filter-hints": {
       "learned": "2026-12-11",
       "reviews_done": [
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ]
+    },
+    "S16a-mv-sync-async": {
+      "learned": "2026-12-13",
+      "reviews_done": []
     }
   },
   "weak_points": [
-    "S14 Profile 설정 구분: enable_profile·big_query_profile_threshold = 남길지, pipeline_profile_level(1 합침/2 펼침) = 어떻게 보여줄지 — 12-09 저녁 Q3 ❌(enable_profile), 변형 V1 ✅ / 12-10 저녁 Q10 ✅(연속 1회)",
-    "S15 Colocate Unstable = 장애 복구·균형 조정으로 버킷 복제본 이동 중 → 일반 조인으로 떨어짐(버킷 컬럼 이름·파티션 수는 달라도 됨) — 12-11 자료 Q3 모름, 예시 재설명 / 12-12 저녁 ✅(연속 1)",
-    "S15 Skew Join V2 = 쏠린 값만 Broadcast(큰 쪽 행 제자리·작은 쪽 짝 복사) + 나머지 Shuffle → UNION — 12-11 자료 Q6 모름 / 12-12 저녁 ✅(연속 1)",
-    "S15 테이블 프루닝 조건 = 제거될 표 조인 키 UK/PK 제약(INNER면 +FK) + 세션 변수(기본 꺼짐), 크기 무관 — 12-11 자료 Q7 ❌(B가 작아야 고름) / 12-11 변형 V3 ❌(Duplicate 표·제약 없음인데 '빠짐' 고름) — 컬럼 안 씀은 필요조건일 뿐 / 12-12 저녁 ✅(PK 표·변수 켬, 연속 1)",
-    "S15 Hybrid Short Circuit = WHERE에 PK 컬럼 전부 + =/IN(범위·비PK X) — 12-11 자료 Q8 모름 / 12-12 저녁 ❌(user_id만 = 고름 — PK 앞부분만이면 안 됨), 변형 ✅((order_id,item_no) 둘 다 =)"
+    "S15 Colocate 조건(CGS) = 버킷 수·버킷 컬럼 타입·복제본 수 같아야, 파티션 수·버킷 컬럼 이름은 달라도 됨 / Unstable = 복제본 이동 중 → 일반 조인 — 12-12 ✅(Unstable), 12-13 복습 Q13 ❌(복제 3 vs 1 고름), 변형 ✅(복제 수 같아야)",
+    "S8 Routine Load 커밋 = routine_load_task_consume_second·max_routine_load_batch_size 중 먼저 / max_batch_rows = 오류 검출 윈도우 — 12-13 복습 Q9 모름, 변형 ❌(max_batch_rows 늘리면 더 오래 소비 후 커밋 고름)",
+    "S16a 비동기 MV만 = 조인·외부 카탈로그·중첩 MV (동기 MV = 내부 표 1개·적재와 같은 트랜잭션) — 12-13 자료 Q3 모름, 변형 ✅(중첩 MV)"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -697,7 +703,8 @@
     "해제(12-09 저녁): 압축 CREATE 때만 — 12-09 아침 V3 ✅, 저녁 Q7 ✅",
     "해제(12-09 저녁, 연속 2회): Spark filter.query StarRocks 먼저 거름 + in.max.count 100",
     "해제(12-11, 연속 2회 정답): S14 Fragment 경계=EXCHANGE(12-09 저녁 Q1, 12-10 저녁 Q12), EXPLAIN ANALYZE 실제 실행+INSERT abort(12-09 저녁 Q2, 12-10 저녁 Q13)",
-    "해제(12-12 저녁, 연속 2회 정답): strict mode 켜짐/꺼짐(12-10 Q14·Q15, 12-12 strict+ratio→필터), Flink 읽기 재실행(12-11 V4, 12-12), Active/Pending(12-10, 12-12), RF 방향(12-11 V1, 12-12), Join 힌트 Reorder 안 함(12-11 V2, 12-12) — strict·Flink 읽기는 오답 이력 많아 가끔 재확인"
+    "해제(12-12 저녁, 연속 2회 정답): strict mode 켜짐/꺼짐(12-10 Q14·Q15, 12-12 strict+ratio→필터), Flink 읽기 재실행(12-11 V4, 12-12), Active/Pending(12-10, 12-12), RF 방향(12-11 V1, 12-12), Join 힌트 Reorder 안 함(12-11 V2, 12-12) — strict·Flink 읽기는 오답 이력 많아 가끔 재확인",
+    "해제(12-13 저녁, 연속 2회 정답): S14 Profile 설정 구분(12-10 Q10, 12-13 Q12), S15 Skew Join V2(12-12, 12-13 Q14), S15 테이블 프루닝(12-12, 12-13 Q15 세션 변수 각도), S15 Hybrid Short Circuit(12-12 변형, 12-13 Q16) — Hybrid는 오답 이력 있어 가끔 재확인"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
@@ -727,22 +734,5 @@
     "Best practices: 파티셔닝·버킷팅·PK 테이블"
   ],
   "evening_supplements_note": "2026-12-09: evening_supplements는 '아침 보충 대기열'로 쓴다 — 다음 아침 학습자료에 보충 섹션으로 넣고 자료 문제로 출제한 뒤 목록에서 지운다. 다음 아침 우선: Hybrid row-column(Q10·Q11 미학습 제외됨), Rejected records(Q12 ✅지만 설명 없었음), Vector index, Inverted index(GIN) 재확인, Best practices. / 12-10: Hybrid row-column은 S15 자료 보충 섹션으로 설명·출제(대기열에서 제거). / 12-11: Rejected records는 S16 자료 보충 섹션으로 설명·출제(대기열에서 제거).",
-  "pending_lesson": {
-    "file": "starrocks/lessons/S16-materialized-views-rewrite.md",
-    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S16-materialized-views-rewrite/",
-    "unit": "S16a",
-    "created": "2026-12-11",
-    "questions": 6,
-    "answered": [],
-    "question_numbers": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      8
-    ],
-    "note": "12-13 저녁 분할: S16a = 1~3절+보충(12-13 저녁 Q1~Q5·Q8). Q6·Q7(쿼리 리라이트)은 S16b로 넘김. S16a 완료 시 topics에 S16a-mv-sync-async 추가, next_unit=S16b"
-  },
-  "next_unit_after": "S16b (자동 쿼리 리라이트: SPJG·Aggregation Rollup·Union 리라이트·query_rewrite_consistency/staleness — 새 짧은 자료 starrocks/lessons/S16b-*.md, 기존 S16 페이지 4절 재사용) → S17"
+  "next_unit_after": "S16b = 자동 쿼리 리라이트(SPJG·Aggregation Rollup·Union 리라이트·query_rewrite_consistency/staleness). 새 짧은 자료 starrocks/lessons/S16b-*.md(기존 S16 페이지 4절 재사용, 개념 3~4개). 12-13 저녁에 넘긴 Q6(Aggregation Rollup)·Q7(checked 일관성)을 자료 문제에 포함 → 완료 후 S17"
 }
