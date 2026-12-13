@@ -26,7 +26,7 @@
 | S13 | 적재 종합 + 복습 + ★Spark·Flink 커넥터로 읽기(Unloading 섹션, 짧게)·Arrow Flight best practices(12-04 목차 대조에서 발견) |
 | S14 | 쿼리 실행 구조, EXPLAIN, Query Profile + ★CBO 통계 수집 + ★Query Profile 텍스트 분석·연산자 지표·튜닝 레시피(Best practices) |
 | S15 | 조인 전략(broadcast, shuffle, bucket shuffle, colocate), runtime filter + ★Skew Join V2, ★조인 테이블 프루닝, ★Query Hint |
-| S16 | 동기 MV(rollup)와 비동기 MV, 자동 쿼리 리라이트 |
+| S16 | 동기 MV(rollup)와 비동기 MV, 자동 쿼리 리라이트 — 12-13 사용자 요청으로 분할: S16a 동기·비동기 MV(+보충 Rejected records), S16b 자동 쿼리 리라이트(SPJG·일관성) |
 | S17 | 비동기 MV 심화(파티션 리프레시, 외부 카탈로그 위 MV) |
 | S18 | 캐시(Data Cache, Query Cache), 튜닝 기본 + ★Query Feedback, ★SQL Plan Manager, ★JIT 컴파일·Sorted streaming aggregate(짧게), ★Data Cache 워밍업·관측·트러블슈팅, ★스키마 튜닝·Table clustering(Best practices), ☆Virtual columns(행의 tablet·rowset 위치 — skew 진단) |
 | S19 | ★반정형 데이터: JSON 타입 + ★Flat JSON(JSON 자동 컬럼화, Beta) + ARRAY/MAP/STRUCT + ★Lateral Join(unnest) |

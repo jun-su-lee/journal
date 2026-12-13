@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S16",
+  "next_unit": "S16a",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -538,7 +538,7 @@
       "score": null,
       "graded": false,
       "lesson_done": false,
-      "note": "S16 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S8 +14·S13 +7, weak Profile·Colocate·Skew V2·프루닝·Hybrid, 밀린 0). 한 메시지 묶음. 새 자료 없음(문서 조회 없음)",
+      "note": "S16 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S8 +14·S13 +7, weak Profile·Colocate·Skew V2·프루닝·Hybrid, 밀린 0). 한 메시지 묶음. 새 자료 없음(문서 조회 없음) / 사용자 'MV 학습량이 많다' → S16을 S16a(동기·비동기 MV+보충)·S16b(쿼리 리라이트)로 분할, 오늘 자료 문제는 Q1~Q5·Q8(6개)만, Q6·Q7은 S16b로. 앞으로 자료는 개념 3~4개(tutor_rules)",
       "file": "starrocks/sessions/2026-12-13-S16-evening.md"
     }
   ],
@@ -717,7 +717,8 @@
     "(사용자 요청 2026-12-05) 문제는 하나씩 말고 묶어서 — 객관식은 AskUserQuestion 한 번에 최대 4문제, 주관식은 한 메시지에 번호 붙여 묶음. 채점도 묶음 단위. 예약 작업 프롬프트에도 반영함.",
     "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로.",
     "(사용자 요청 2026-12-09) 틀린 문제·부분 정답 해설은 문항마다 ① 문제 문장(보기 포함 요지) ② 사용자가 고른 답(보기 문장까지) ③ 정답(보기 문장까지) ④ 해설(왜 정답인지 + 고른 답·다른 보기가 왜 틀렸는지) ⑤ 변형 결과·자료 링크 순서로 쓴다. 맞힌 문항은 한 줄로 짧게.",
-    "(사용자 요청 2026-12-09) 아직 배우지 않은 개념(evening_supplements 포함)은 저녁 문제로 내지 않는다 — 다음 날 아침 학습자료(새 단원 페이지의 '보충' 섹션 또는 별도 보충 페이지)에서 먼저 설명한 뒤 문제를 낸다. 저녁은 배운 것만 복습."
+    "(사용자 요청 2026-12-09) 아직 배우지 않은 개념(evening_supplements 포함)은 저녁 문제로 내지 않는다 — 다음 날 아침 학습자료(새 단원 페이지의 '보충' 섹션 또는 별도 보충 페이지)에서 먼저 설명한 뒤 문제를 낸다. 저녁은 배운 것만 복습.",
+    "(사용자 요청 2026-12-13, 'MV 학습량이 좀 많은듯') 학습자료 분량을 줄인다 — 하루 자료는 개념 3~4개(예약 프롬프트의 '보통 4~6개'보다 우선), 폰에서 10분 안쪽. 단원 범위가 크면 SNNa/SNNb로 나눠 이틀에 걸쳐 진행하고 curriculum.md에 분할을 적는다. 자료 문제도 개념당 1~2개로 4~6개."
   ],
   "curriculum_version": "2026-12-02 재설계: 32단원(S10 이후 번호 변경, 최종 단원 S32). curriculum.md가 기준. 예약 작업 프롬프트의 S1–S30 목록보다 curriculum.md를 따른다.",
   "evening_supplements": [
@@ -729,9 +730,19 @@
   "pending_lesson": {
     "file": "starrocks/lessons/S16-materialized-views-rewrite.md",
     "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S16-materialized-views-rewrite/",
-    "unit": "S16",
+    "unit": "S16a",
     "created": "2026-12-11",
-    "questions": 8,
-    "answered": []
-  }
+    "questions": 6,
+    "answered": [],
+    "question_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "note": "12-13 저녁 분할: S16a = 1~3절+보충(12-13 저녁 Q1~Q5·Q8). Q6·Q7(쿼리 리라이트)은 S16b로 넘김. S16a 완료 시 topics에 S16a-mv-sync-async 추가, next_unit=S16b"
+  },
+  "next_unit_after": "S16b (자동 쿼리 리라이트: SPJG·Aggregation Rollup·Union 리라이트·query_rewrite_consistency/staleness — 새 짧은 자료 starrocks/lessons/S16b-*.md, 기존 S16 페이지 4절 재사용) → S17"
 }
