@@ -1,6 +1,7 @@
-# 1장 · 웨어하우스 → 레이크 → 레이크하우스, 테이블 포맷, Hive 한계
+# 1장 · 레이크하우스·테이블 포맷·Hive 한계 + Iceberg 아키텍처·핵심 기능
 
 > 학습: I1 (2026-12-12 완료) · 자료: [I1 학습자료](../lessons/I01-warehouse-lake-lakehouse-table-format.md)
+> 학습: I2 (2026-12-13 완료) · 자료: [I2 학습자료](../lessons/I02-iceberg-architecture-features.md) — 아래 "Part 2"
 
 ## 그림으로 보기
 
@@ -63,3 +64,65 @@ flowchart TB
 ## 관련 노트 · 출처
 - 다음: I2 Iceberg 아키텍처(파일 단위 추적)
 - 책 1장 · <https://iceberg.apache.org/spec/> · <https://iceberg.apache.org/terms/>
+
+---
+
+# Part 2 · Iceberg 아키텍처와 핵심 기능 (I2)
+
+## 그림으로 보기
+
+```mermaid
+flowchart TB
+  Cat["카탈로그<br/>db.t → 현재 metadata.json 위치"]
+  M["metadata.json (테이블 단위, 커밋마다 새로)<br/>스키마·spec·properties·스냅샷 목록·current-snapshot-id"]
+  ML["manifest list snap-….avro (스냅샷 단위)<br/>manifest마다 한 줄: 경로·파티션 범위 요약·파일 수·sequence number"]
+  MF["manifest (Avro)<br/>데이터·delete 파일마다 한 줄: 경로·파티션·컬럼 통계"]
+  D["데이터 파일 · delete 파일 (Parquet 등)"]
+  Cat --> M --> ML --> MF --> D
+```
+
+## 개념
+
+### 핵심 아이디어
+- **정의**: 테이블 = 디렉터리가 아니라 **메타데이터에 적힌 파일 목록**. Iceberg는 파일 포맷도 엔진도 아닌 스펙 + 라이브러리(Netflix 2017 → ASF TLP 2020).
+
+### 3계층과 읽기 경로
+| 층 | 들고 있는 것 |
+|---|---|
+| 카탈로그 | 현재 metadata.json 위치(포인터)만 |
+| metadata.json | 테이블 단위 상태: 스키마·partition spec·sort order·properties·스냅샷 목록·refs |
+| manifest list | 스냅샷 하나를 이루는 manifest 목록 + manifest별 요약 |
+| manifest | 데이터·delete 파일 목록 + 파일별 통계 |
+- 읽기: 카탈로그 → metadata.json → manifest list(파티션 요약으로 manifest 건너뜀) → manifest(파일 통계로 파일 건너뜀) → 데이터 파일.
+
+### ACID와 낙관적 동시성
+- 커밋 = 새 metadata.json 작성 + 카탈로그 포인터 **CAS**("지금도 v5일 때만 v6로"). 지면 최신 버전을 다시 읽고 → 충돌 검사 → 그 위에 다시 얹어 재시도(`commit.retry.num-retries` 기본 4). 실제로 겹치는 변경일 때만 실패.
+
+### 숨은 파티셔닝 · 파티션 진화
+- `days(event_ts)`처럼 **변환으로 파티션 정의** → `WHERE event_ts …`만으로 가지치기.
+- spec 변경은 메타데이터 연산: 옛 파일은 옛 spec 그대로(파일마다 `partition_spec_id`), 새 파일만 새 spec, 쿼리는 spec별로 나눠 계획.
+
+### 스키마 진화
+- 컬럼을 **field ID**로 추적 → drop 후 같은 이름으로 add해도 새 ID라 옛 값이 되살아나지 않음(이름 기준이면 un-delete, 위치 기준이면 값 밀림).
+
+### 타임 트래블 · 롤백 · 행 수준 연산
+- 스냅샷이 남아 있어 `VERSION/TIMESTAMP AS OF`, `rollback_to_snapshot`(포인터만 옮기는 새 커밋).
+| | 쓰기 | 읽기 | 맞는 곳 |
+|---|---|---|---|
+| COW | 파일 통째로 재작성(비쌈) | 빠름 | 수정 드묾 |
+| MOR | delete file로 표시(쌈) | 읽을 때 병합(느림) | CDC·스트리밍 upsert |
+
+## 실무 연결
+- Kafka Connect Iceberg Sink의 upsert = equality delete 기반 MOR → delete file 누적 → 주기적 컴팩션 필요. Sink와 Spark 컴팩션 동시 커밋 = CAS 재시도 상황.
+
+## 내가 헷갈렸던 점
+- (I2 자료 문제 8/8 — 틀린 개념 없음)
+
+## 질문해서 더 본 것 (2026-12-13 저녁)
+- **metadata.json vs manifest list를 나눈 이유**: 범위가 다름(테이블 전체 vs 스냅샷 하나). metadata.json은 커밋마다 통째로 다시 쓰므로 작아야 함 → 스냅샷당 manifest list 경로 한 줄만. manifest list는 불변·스냅샷 1:1, 기존 manifest를 참조로 공유. 쿼리는 고른 스냅샷의 list 하나만 열고 파티션 요약으로 manifest를 안 열고 건너뜀. JSON(작고 읽기 쉬움) vs Avro(행 많고 정형). 스펙: v1은 snapshot에 `manifests`(경로 목록 인라인) 허용, **v2부터 `manifest-list` 필수**. v4(개발 중)는 manifest list를 스냅샷당 root manifest로 대체.
+- **이름**: metadata = 테이블에 대한 데이터(`v3.metadata.json` / `00003-<uuid>.metadata.json`), manifest = 적하 목록(무엇이 들었나), manifest list = 목록들의 목록(`snap-<snapshot-id>-<attempt>-<uuid>.avro`, 스펙의 "snapshot root file"). 유래는 공식 설명 없음, 단어 뜻 기준 해석.
+- **manifest list 한 줄 = 참조 + 요약**: `manifest_path`·`manifest_length`·`partition_spec_id`·`content`·`sequence_number`·`min_sequence_number`·`added_snapshot_id`·파일/행 수·`partitions`(lower/upper bound, contains_null). manifest 안의 파일 항목은 복사하지 않음. v6 = v5의 [m1,m2,m3] 줄 + 새 m4, m1~m3 파일은 공유.
+- **커밋 재시도와 sequence number 상속**: 재시도 때 데이터 파일·새 manifest는 재사용, manifest list와 metadata.json만 다시 씀. 커밋 번호가 6→7로 밀려도 manifest 안 항목은 sequence number가 null이고 manifest list 줄의 값을 물려받으므로 manifest list만 새로 쓰면 됨. Java: `SnapshotProducer.commit()` 재시도 루프 → `refresh` → `apply()`가 새 manifest list 작성, 파일 이름의 `<attempt>`가 시도 번호.
+
+## 출처
+- 책 1장 · https://iceberg.apache.org/spec/ (Snapshots, Manifest Lists, Sequence Number Inheritance, Version 2) · https://iceberg.apache.org/docs/latest/reliability/ · https://iceberg.apache.org/docs/latest/evolution/ · https://iceberg.apache.org/docs/latest/configuration/
