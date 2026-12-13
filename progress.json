@@ -1359,6 +1359,23 @@
       "config_drill": "5/5",
       "score_with_variants": "17/18",
       "incomplete": []
+    },
+    {
+      "date": "2026-12-13",
+      "day": 27,
+      "slot": "morning",
+      "topics": [
+        "mock-exam-2",
+        "review-eos",
+        "review-reliability",
+        "review-ops-monitoring",
+        "review-ksqldb"
+      ],
+      "file": "sessions/2026-12-13-morning.md",
+      "graded": false,
+      "lesson_done": false,
+      "lesson": "lessons/kafka/D27-mock2-wide-review.md",
+      "note": "미참여 — 카드 5·복습 6·모의고사 20 미채점, 저녁으로 이월(번호 재배치)"
     }
   ],
   "topics": {
