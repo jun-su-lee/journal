@@ -106,7 +106,7 @@ flowchart TB
 
 | 특성 | 뜻 | 그걸 가능하게 하는 내부 장치 | 이 과목 단원 |
 |---|---|---|---|
-| **속도(Speed)** | 같은 일을 더 빨리 | ① DAG로 계획 후 스테이지 단위 병렬 실행 ② 중간 결과 메모리 유지 ③ **Catalyst** 옵티마이저 ④ **Tungsten**(바이너리 행 포맷·전체 스테이지 코드 생성) | SP2, SP4, SP9 |
+| **속도(Speed)** | 같은 일을 더 빨리 | ① 연산 전체를 DAG로 계획 → 셔플 경계에서 스테이지로 나누고, 스테이지 안에서는 파티션별 태스크를 병렬로(태스크 하나는 여러 연산을 파이프라인으로 한 번에) 실행 ② 중간 결과 메모리 유지 ③ **Catalyst** 옵티마이저 ④ **Tungsten**(바이너리 행 포맷·전체 스테이지 코드 생성) | SP2, SP4, SP9 |
 | **쉬운 사용(Ease of use)** | 분산을 몰라도 쓰게 | RDD 위에 **DataFrame·Dataset** 추상화, 트랜스포메이션·액션 단순 모델 | SP2, SP3 |
 | **모듈성(Modularity)** | 한 엔진에서 여러 워크로드 | Spark SQL · Structured Streaming · MLlib · GraphX가 **같은 코어 엔진** 위 라이브러리 | 이 단원 3절 |
 | **확장성(Extensibility)** | 저장소와 분리, 커넥터로 확장 | 스토리지를 소유하지 않음 → **DataSource API**로 Parquet·Kafka·JDBC·Iceberg 등 연결 | SP5, SP19 |
