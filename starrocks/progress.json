@@ -530,6 +530,16 @@
       "lesson_done": false,
       "note": "복습 6(밀린 0, 오늘 S8 +14·S13 +7, weak Profile·Colocate·프루닝·Hybrid) → S16 자료 8(pending 0/8, 12-11 생성 링크 재전송). 새 자료 없음(문서 조회 없음)",
       "file": "starrocks/sessions/2026-12-13-S16-morning.md"
+    },
+    {
+      "date": "2026-12-13",
+      "unit": "S16",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "S16 자료 8(pending 0/8, 아침 미응답) + 복습 8(오늘 S8 +14·S13 +7, weak Profile·Colocate·Skew V2·프루닝·Hybrid, 밀린 0). 한 메시지 묶음. 새 자료 없음(문서 조회 없음)",
+      "file": "starrocks/sessions/2026-12-13-S16-evening.md"
     }
   ],
   "topics": {
