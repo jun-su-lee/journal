@@ -482,3 +482,6 @@
 - (D28 아침) 키 없는 메시지 = "한 바구니 꽉 채우고 다음 바구니"(sticky). 레코드별 round-robin은 2.3 이전 또는 RoundRobinPartitioner 명시
 - (D28 아침) 본문 공책 log.segment.bytes 1GB / 목차 공책 log.index.size.max.bytes 10MB / 목차 줄 간격 log.index.interval.bytes 4KB — 이름에 index 있어야 목차
 - (D28 아침) ACL: 멱등은 공짜(Topic WRITE면 끝), 트랜잭션은 출입증 추가(TransactionalId WRITE)
+- 트랜잭션 타임아웃: "프로듀서는 1분짜리 시험 신청(transaction.timeout.ms 60 s), 학교(브로커)는 최대 15분만 허락(transaction.max.timeout.ms)" — max 붙으면 브로커 상한, 넘으면 initTransactions() 실패
+- flush = 변기 물 내리기: Kafka는 직접 안 누름(log.flush.interval.messages = Long.MAX) → OS가 write-back(dirty 페이지 ~30초 안), 내구성은 복제. acks=all ≠ fsync
+- 트랜잭션 = 장바구니: 담기(출력 쓰기 + 오프셋, '결제 전') → 결제(commit) 때 트랜잭션 코디네이터가 목록에 있는 파티션 전부에 ✅ 도장. hanging = 목록 밖에 늦게 들어온 '결제 전' → 도장 영원히 없음 → LSO 정지

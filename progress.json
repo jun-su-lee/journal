@@ -1460,11 +1460,21 @@
       ],
       "file": "sessions/2026-12-14-evening.md",
       "graded": true,
-      "note": "18:49 준비 → 사용자 ㄱ. 카드 3/5, 복습 11/12. 사용자 요청 '틀린거 하나씩 설명' → Q4·Q5·Q9 해설, 변형 Q4' ✅ Q5' ✅(질문: 페이지 캐시→OS가 디스크에? 답변), Q9' 진행 중(KIP-890 이해 못함 → 재설명 3회). 피드백: 채점 시 고른 답 표시, 채팅에서 Mermaid 깨짐 → 텍스트 그림, 코디네이터 종류 명시. 약점 해제 4, 신규 0",
+      "note": "18:49 준비 → 사용자 ㄱ. 카드 3/5, 복습 11/12. 사용자 요청 '틀린거 하나씩 설명' → Q4·Q5·Q9 해설, 변형 Q4' ✅ Q5' ✅(질문: 페이지 캐시→OS가 디스크에? 답변), Q9' 사용자 '이해 못함' → 트랜잭션 절차 기초부터(중복 문제→장바구니 비유), 질문 4개(마커가 주문·오프셋 둘 다?, 문제 이슈 다시, initTransactions 왜·언제, transactional.id란) 답변 후 전체 절차 재정리 → Q9' ✅ Q9'' ✅. 피드백: 채점 시 고른 답 표시, 채팅에서 Mermaid 깨짐 → 텍스트 그림, 코디네이터 종류 명시. 약점 해제 4, 신규 0",
       "score": "11/12",
       "review_score": "11/12",
       "config_drill": "3/5",
-      "lesson_done": false
+      "lesson_done": false,
+      "score_with_variants": "15/16",
+      "variants": "4/4",
+      "questions": [
+        "페이지 캐시→OS가 디스크에?",
+        "트랜잭션 절차 이해 못함",
+        "마커가 주문·오프셋 둘 다?",
+        "KIP-890 문제 다시",
+        "initTransactions 왜·언제",
+        "transactional.id란"
+      ]
     }
   ],
   "topics": {
@@ -2665,7 +2675,7 @@
       "topic": "kip890-transactions-v2",
       "source": "2026-12-05-evening Q5",
       "curriculum_day": 17,
-      "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅ / D21 저녁 Q11 목적 Don't know(2회째) → 회차 번호표 비유 재설명, 변형 Q11'(늦은 옛 요청→old epoch 거부) ✅ → 유지 / D28 저녁 Q9 Don't know(3회째) → 트랜잭션 절차 전체(트랜잭션 코디네이터 vs 그룹 코디네이터 명시)·실제 로그 예시(타임아웃→abort→늦은 쓰기→LSO 정지) 재설명, 사용자 \"이해 못하겠음\" → 3단계(read_committed는 미정에서 멈춤 / 장부 없는 미정=hanging / 890=문 앞 확인+번호 새로) 재설명. 정정: 재시도분 먼저 도착 시나리오는 시퀀스로 중복 거절돼 hanging 아님 → 유지"
+      "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅ / D21 저녁 Q11 목적 Don't know(2회째) → 회차 번호표 비유 재설명, 변형 Q11'(늦은 옛 요청→old epoch 거부) ✅ → 유지 / D28 저녁 Q9 Don't know(3회째) → 트랜잭션 절차 전체(트랜잭션 코디네이터 vs 그룹 코디네이터 명시)·실제 로그 예시(타임아웃→abort→늦은 쓰기→LSO 정지) 재설명, 사용자 \"이해 못하겠음\" → 3단계(read_committed는 미정에서 멈춤 / 장부 없는 미정=hanging / 890=문 앞 확인+번호 새로) 재설명. 정정: 재시도분 먼저 도착 시나리오는 시퀀스로 중복 거절돼 hanging 아님 → 유지 → 장바구니 비유·전체 절차 재정리 후 Q9'(hanging→LSO 정지) ✅, Q9''(마커=트랜잭션 코디네이터→등록 파티션 전부) ✅ → 유지(다음 복습에서 재확인)"
     },
     {
       "topic": "new-broker-no-auto-reassign",
