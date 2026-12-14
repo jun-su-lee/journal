@@ -19,6 +19,24 @@
       "graded": true,
       "lesson_done": false,
       "file": "spark/sessions/2026-12-13-review-evening.md"
+    },
+    {
+      "date": "2026-12-14",
+      "unit": "SP2",
+      "slot": "morning",
+      "score": "0/0",
+      "graded": false,
+      "lesson_done": false,
+      "file": "spark/sessions/2026-12-14-SP2-morning.md"
+    },
+    {
+      "date": "2026-12-14",
+      "unit": "SP2",
+      "slot": "evening",
+      "score": "0/0",
+      "graded": false,
+      "lesson_done": false,
+      "file": "spark/sessions/2026-12-14-SP2-evening.md"
     }
   ],
   "topics": {
