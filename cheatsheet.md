@@ -271,7 +271,7 @@
 | super.users | - | User:admin;User:broker — ACL 무시 |
 | connections.max.reauth.ms | 0 | 0 = 재인증 안 함 |
 | delegation.token.expiry.time.ms / max.lifetime.ms | 1일 / 7일 | 토큰 인증은 SCRAM으로 |
-- ACL: Deny > Allow. 프로듀서 Topic WRITE(+트랜잭션이면 TransactionalId WRITE), 컨슈머 Topic READ + Group READ. READ/WRITE는 DESCRIBE 포함. `kafka-acls --add --allow-principal User:a --consumer --topic t --group g`
+- ACL: Deny > Allow. 프로듀서 Topic WRITE(+트랜잭션이면 TransactionalId WRITE; 멱등만이면 추가 없음 — 3.0+ KIP-679, IDEMPOTENT_WRITE는 deprecated, 옛 문제 은행 주의), 컨슈머 Topic READ + Group READ. READ/WRITE는 DESCRIBE 포함. `kafka-acls --add --allow-principal User:a --consumer --topic t --group g`
 - SCRAM 사용자 추가(재시작 X): `kafka-configs --alter --add-config 'SCRAM-SHA-512=[password=..]' --entity-type users --entity-name alice`
 - TLS는 zero-copy(sendfile) 불가 → CPU↑. MSK 포트: 9092 평문 / 9094 TLS / 9096 SCRAM / 9098 IAM
 
@@ -362,6 +362,19 @@
 | replica.lag.time.max.ms | 30000 | ISR 제외 기준 = 시간(개수 아님) |
 | records-lag / records-lag-max | — (컨슈머 JMX) | 파티션별 뒤처진 레코드 수 / 그 최댓값(알람용) |
 | segment.index.bytes (토픽) | 10485760 | 브로커 log.index.size.max.bytes의 토픽 이름 |
+
+## 컴포넌트 역할 한 장 (D28 아침 질문)
+| 컴포넌트 | 정체 | 범위 | 역할 | 장부(내부 토픽) |
+|---|---|---|---|---|
+| 브로커 | 서버 | 파티션 레플리카 | 메시지 저장·읽기/쓰기 처리 | — |
+| KRaft 컨트롤러 | 관리 서버(활성 1 + standby) | **클러스터 전체** | 브로커 생존, 파티션 리더·ISR, 토픽·설정·ACL 결정 | `__cluster_metadata` |
+| 그룹 코디네이터 | 브로커(`hash(group.id)%50` 파티션 리더) | **그룹 하나** | 출석(하트비트)·리밸런스 진행·오프셋 저장 | `__consumer_offsets` |
+| 그룹 리더 (classic) | **컨슈머(내 앱) 하나** | 그룹 하나 | 파티션 배정 계산(KIP-848에선 없음, 코디네이터가 계산) | — |
+| 트랜잭션 코디네이터 | 브로커(`__transaction_state` 파티션 리더) | transactional.id 하나 | 트랜잭션 상태·마커 | `__transaction_state` |
+| Connect | Worker 프로세스 | 커넥터별 | 외부 시스템 ↔ 카프카(Converter·SMT) | `connect-configs/offsets/status` |
+| Schema Registry | Confluent 서버 | subject별 | 스키마 ID·호환성 검사 | `_schemas` |
+- 헷갈리면: "서버냐 내 앱이냐?"(그룹 리더만 내 앱) / "전체냐 그룹 하나냐?"(전체는 컨트롤러뿐)
+- `__consumer_offsets`: compact, 50 파티션, RF 3. 키 (group, topic, partition) → 커밋 오프셋·epoch·metadata·시각 / 키 (group) → generation·assignor·리더·멤버·배정 / KIP-848은 그룹 epoch·멤버·목표/현재 배정 / 값 null = 삭제·만료(offsets.retention.minutes 7일). lag·현재 position은 저장 안 함
 
 ## 외우기
 - (D27 저녁) 인덱스 = 목차 공책: interval 4KB마다 한 줄(간격), size.max 10MB 공책 두께(꽉 차면 새 권=roll), 세그먼트마다 공책 따로(.index/.timeindex). MM2 Source=짐+대응표(재료), Checkpoint=책갈피 번역. small table + no co-partitioning → GlobalKTable. lag=건수(records-lag-max), latency=시간, rate=속도. ksqlDB 판별: CREATE AS→persistent / EMIT CHANGES→push / 둘 다 없음→pull
@@ -465,3 +478,7 @@
 - (D21 저녁) Streams 태스크 수 = 입력 파티션 수 (작업표 수 = 일감 수, 직원 수 무관 → 남는 스레드는 논다)
 - (D21 저녁) leader.imbalance.per.broker.percentage=10: "10% 넘으면 300초마다 완장 회수"
 - (D21 저녁) 위임 토큰 = 임시 출입증: 같은 SCRAM 게이트(ScramLoginModule) + tokenauth="true" 스티커, 카프카가 직접 발급(OAuth 서버 X)
+- (D28 아침) 기본값 삼총사는 전부 1: num.partitions=1, default.replication.factor=1, min.insync.replicas=1 (2는 실무 권장, 3/2는 MSK)
+- (D28 아침) 키 없는 메시지 = "한 바구니 꽉 채우고 다음 바구니"(sticky). 레코드별 round-robin은 2.3 이전 또는 RoundRobinPartitioner 명시
+- (D28 아침) 본문 공책 log.segment.bytes 1GB / 목차 공책 log.index.size.max.bytes 10MB / 목차 줄 간격 log.index.interval.bytes 4KB — 이름에 index 있어야 목차
+- (D28 아침) ACL: 멱등은 공짜(Topic WRITE면 끝), 트랜잭션은 출입증 추가(TransactionalId WRITE)

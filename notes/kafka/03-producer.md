@@ -576,6 +576,7 @@ flowchart LR
 - (D25 모의고사 Q12) "기본 설정 재시도 → in-flight=1 아니면 중복 가능"으로 ❌ → 3.0+는 **enable.idempotence=true·acks=all이 기본**이라 중복 없음, in-flight ≤ 5까지 순서도 안전. in-flight=1은 멱등 없던 시절 해법.
 - (D25 오답 해설 질문) "바이트가 뭐냐" → 1바이트=0~255 숫자 하나, 글자·숫자·사진 모두 바이트 줄. 카프카는 바이트만 저장, 해석은 Serializer/Deserializer 약속. JSON은 글자만 담으니 날 바이트는 base64로(REST Proxy binary 형식).
 - (D25 질문) "헤더"는 3종: 요청 헤더(api_key 등) / 배치 헤더(PID·epoch·baseSequence — 멱등 중복 판정은 여기) / Record Headers(개발자가 붙이는 메타데이터).
+- (D28 아침 복습) null 키 파티션 선택을 레코드별 round-robin으로 고름 → 4.x 기본은 내장 adaptive sticky(배치 하나 채우고 다음 파티션). round-robin은 2.3 이전 동작이거나 `RoundRobinPartitioner`를 직접 지정할 때.
 
 ## 관련 노트
 

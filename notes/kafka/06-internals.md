@@ -412,6 +412,11 @@ LSO ≤ HW ≤ LEO
 
 ---
 
+## 복습에서 새로 헷갈린 점
+
+- (D28 아침 카드) 인덱스 파일 상한을 `log.segment.bytes`로 고름 → 본문(.log) 1 GB vs 목차(.index) `log.index.size.max.bytes` 10 MB. 이름에 index가 있어야 인덱스 설정, interval(4 KB)은 줄 간격.
+- (D28 아침 질문) 컨트롤러(클러스터 전체 메타데이터, `__cluster_metadata`) ≠ 그룹 코디네이터(그룹 하나 담당 브로커, `__consumer_offsets` 파티션 리더) ≠ 그룹 리더(classic에서 배정 계산하는 컨슈머). "서버냐 내 앱이냐 / 전체냐 그룹 하나냐".
+
 ## 관련 노트
 
 - [01-kafka-basics.md](01-kafka-basics.md) — 오프셋·파티션 기본

@@ -156,6 +156,7 @@ flowchart TD
 
 **내가 헷갈렸던 점**
 - "ISR이 min.isr 아래인 파티션"을 묻는 주관식에서 `--under-min-isr-partitions`를 몰랐다. "리더 없음"을 `--under-min-isr`로 고른 적도 있다. → min.insync에서 따온 'min-isr'. 리더가 있고 ISR만 부족하면 주황, 리더가 없으면 빨강 unavailable.
+- (D28 아침 카드) 기본값을 2로 고름 → Apache Kafka 기본은 **1**(2는 실무 권장, MSK 구성값). 기본값 삼총사 num.partitions·default.replication.factor·min.insync.replicas 전부 1. 기본값이면 ISR=리더 혼자여도 acks=all 성공.
 
 ---
 

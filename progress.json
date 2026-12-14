@@ -1417,13 +1417,27 @@
       "day": 28,
       "slot": "morning",
       "topics": [
-        "mock-exam-3"
+        "mock-exam-3",
+        "producer-send-flow",
+        "producer-send-modes",
+        "offset-commit-basics",
+        "rebalance-listener-seek",
+        "request-processing",
+        "physical-storage-segments",
+        "producer-key-partitioning",
+        "kraft-controller-metadata"
       ],
       "file": "sessions/2026-12-14-morning.md",
       "lesson": "lessons/kafka/D28-mock3-checkpoint-globalktable-lag.md",
-      "graded": false,
-      "lesson_done": false,
-      "note": "준비 완료 — 카드 5·복습 8·모의고사 3회 20, 사용자 응답 대기"
+      "graded": true,
+      "lesson_done": true,
+      "note": "07:49 준비 → 사용자 질문 5개(__consumer_offsets 내용, 그룹 코디네이터, 레코드 예시, 컨트롤러 역할, 코디네이터≠그룹 리더≠컨트롤러 이해 못함, 컴포넌트 전체 요약) 답한 뒤 진행. 카드 3/5, 복습 7/8, 오답 3개 하나씩 해설(사용자 요청) + 변형 3/3, 모의고사 3회 19/20(자료 완료), 변형 Q23' ✅. Q16을 질문 답변과 겹쳐 max.poll.interval.ms 문항으로 교체. 약점 해제 2(auto-commit-interval-default, produce-to-non-leader-no-forward), 신규 2(min-insync-replicas-default, idempotent-write-acl-4x)",
+      "score": "29/33",
+      "mock_score": "19/20",
+      "review_score": "7/8",
+      "config_drill": "3/5",
+      "score_with_variants": "33/37",
+      "incomplete": []
     }
   ],
   "topics": {
@@ -2485,6 +2499,10 @@
     "mock-exam-2": {
       "learned": "2026-12-13",
       "reviews_done": []
+    },
+    "mock-exam-3": {
+      "learned": "2026-12-14",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -2629,7 +2647,7 @@
       "topic": "mm2-checkpoint-connector-topics",
       "source": "2026-12-06-evening R8",
       "curriculum_day": 21,
-      "note": "없는 MirrorOffsetConnector 선택 ❌, 변형 R8'(변환된 그룹 오프셋 토픽)도 mm2-offsets.<src>.internal로 ❌ → MirrorCheckpointConnector → <src>.checkpoints.internal(컨슈머 책갈피), mm2-offsets=복사기 진행 위치. 변형 R8''(장애 조치 후 재개=checkpoints) ✅ / D24 저녁 Q11 Don't know(Checkpoint→us.checkpoints.internal) → 표·요령(책갈피 옮기는 사람) 재설명, 변형 Q11'(페일오버 후 재개=us.checkpoints.internal) ✅ → 유지 / D27 저녁 Q14 오프셋 번역을 Source로 ❌ → Source는 offset-syncs 대응표(재료)만, 번역·기록은 Checkpoint(A.checkpoints.internal). 확인 문제 ✅ → 유지"
+      "note": "없는 MirrorOffsetConnector 선택 ❌, 변형 R8'(변환된 그룹 오프셋 토픽)도 mm2-offsets.<src>.internal로 ❌ → MirrorCheckpointConnector → <src>.checkpoints.internal(컨슈머 책갈피), mm2-offsets=복사기 진행 위치. 변형 R8''(장애 조치 후 재개=checkpoints) ✅ / D24 저녁 Q11 Don't know(Checkpoint→us.checkpoints.internal) → 표·요령(책갈피 옮기는 사람) 재설명, 변형 Q11'(페일오버 후 재개=us.checkpoints.internal) ✅ → 유지 / D27 저녁 Q14 오프셋 번역을 Source로 ❌ → Source는 offset-syncs 대응표(재료)만, 번역·기록은 Checkpoint(A.checkpoints.internal). 확인 문제 ✅ → 유지 / D28 아침 모의 Q29 sync.group.offsets.enabled(Checkpoint) ✅(연속 1회)"
     },
     {
       "topic": "delegation-token-scram",
@@ -2701,7 +2719,7 @@
       "topic": "mm2-source-connector-copies-data",
       "source": "2026-12-10-evening Q12",
       "curriculum_day": 17,
-      "note": "레코드+토픽 설정+ACL 복사 커넥터 Don't know, 변형 Q12'(us.orders만 멈춤, checkpoint·heartbeat 정상) 또 Don't know → Source=짐(데이터), Checkpoint=책갈피, Heartbeat=맥박. 변형 Q12'' ✅ / D27 저녁 Q14 Source가 오프셋 번역까지 한다고 오해 → 유지"
+      "note": "레코드+토픽 설정+ACL 복사 커넥터 Don't know, 변형 Q12'(us.orders만 멈춤, checkpoint·heartbeat 정상) 또 Don't know → Source=짐(데이터), Checkpoint=책갈피, Heartbeat=맥박. 변형 Q12'' ✅ / D27 저녁 Q14 Source가 오프셋 번역까지 한다고 오해 → 유지 / D28 아침 Q29 ✅(연속 1회)"
     },
     {
       "topic": "record-headers-bytes-multi",
@@ -2737,13 +2755,13 @@
       "topic": "streams-globalktable-copartitioning",
       "source": "2026-12-13-evening Q18",
       "curriculum_day": 22,
-      "note": "12파티션 스트림+3파티션 작은 테이블, 코-파티셔닝 없이 → KTable 조인('파티션 수 무관')으로 ❌. KTable 조인은 파티션 수·키·파티셔너 같아야(TopologyException), GlobalKTable=전체 사본·key selector. 확인 문제(6→4 파티션 변경 시 실패) ✅. 요령: small table + without co-partitioning → GlobalKTable"
+      "note": "12파티션 스트림+3파티션 작은 테이블, 코-파티셔닝 없이 → KTable 조인('파티션 수 무관')으로 ❌. KTable 조인은 파티션 수·키·파티셔너 같아야(TopologyException), GlobalKTable=전체 사본·key selector. 확인 문제(6→4 파티션 변경 시 실패) ✅. 요령: small table + without co-partitioning → GlobalKTable / D28 아침 모의 Q30 ✅(연속 1회)"
     },
     {
       "topic": "consumer-records-lag-metric",
       "source": "2026-12-13-evening Q19",
       "curriculum_day": 20,
-      "note": "파티션별 뒤처진 건수 지표 Don't know → records-lag / records-lag-max(클라이언트 JMX). lag=건수, latency=시간, rate=속도. 확인 문제(10만 건 알람) ✅"
+      "note": "파티션별 뒤처진 건수 지표 Don't know → records-lag / records-lag-max(클라이언트 JMX). lag=건수, latency=시간, rate=속도. 확인 문제(10만 건 알람) ✅ / D28 아침 모의 Q31 ✅(연속 1회)"
     },
     {
       "topic": "log-index-interval-vs-size",
@@ -2756,6 +2774,12 @@
       "source": "2026-12-14-morning 카드 Q4",
       "curriculum_day": 15,
       "note": "의미 ✅, 기본값을 2(실무 권장)로 ❌ → Apache 기본 1, 기본값 삼총사 1·1·1. 변형 Q4'(기본값에서 ISR=리더만 + acks=all → 성공) ✅"
+    },
+    {
+      "topic": "idempotent-write-acl-4x",
+      "source": "2026-12-14-morning Q23",
+      "curriculum_day": 21,
+      "note": "4.x 기본(멱등) 프로듀서 최소 ACL을 WRITE+IDEMPOTENT_WRITE로 ❌ → 3.0+(KIP-679) Topic WRITE면 멱등 허용, IDEMPOTENT_WRITE deprecated. 트랜잭션이면 TransactionalId WRITE 추가. 요령: 멱등은 공짜, 트랜잭션은 출입증 추가. 변형 Q23' ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2780,9 +2804,10 @@
       "ch14 3부 (D23 아침: 처리 보장 at_least_once/exactly_once_v2·commit.interval.ms, Processor API·펑추에이션, TopologyTestDriver)",
       "[보충] ksqlDB 핵심 + CCDAK 범위 점검 (D24 아침: STREAM/TABLE·실행 모델·ksql.service.id, 쿼리 3종 persistent/push/pull)",
       "[보충] CCDAK 시험 전략·Record Headers·REST Proxy + 모의고사 1회 15/20 (D25 저녁 완료, 실제 12-12 새벽)",
-      "[보충] 모의고사 2회 17/20 + 넓은 범위 정리(D27 자료, 12-13 저녁 완료)"
+      "[보충] 모의고사 2회 17/20 + 넓은 범위 정리(D27 자료, 12-13 저녁 완료)",
+      "[보충] 모의고사 3회 19/20 + 2회 오답(MM2 Checkpoint·GlobalKTable·records-lag) 재설명 (D28 아침 완료)"
     ],
-    "next": "D28~: 모의고사 3회(20문항, 영어 객관식, 정답 위치 섞기) + 오답 개념 재설명. 2회 오답 영역: MM2 Checkpoint vs Source, GlobalKTable vs KTable 코-파티셔닝, records-lag-max 지표. 아직 안 다룬 영역 위주(프로듀서 배치·압축, 컨슈머 커밋·리스너, Connect SMT/DLQ, 보안 SASL/SSL, Streams 윈도우·EOS, SR 업그레이드 순서). 문제 은행 ops/ccdak-mock-sources.md 1~2곳 참고. D30(12-16) 최종 정리·체크리스트. D31~: 사용자가 만족할 때까지 모의고사 계속(회차당 20문항, 오답 개념 자료)."
+    "next": "D29~: 모의고사 4회(20문항, 영어 객관식, 정답 위치 섞기) + 오답 개념 재설명. 3회 오답: 멱등 프로듀서 ACL(4.x는 Topic WRITE만, IDEMPOTENT_WRITE 불필요). 카드·복습 오답: log.index.size.max.bytes, min.insync.replicas 기본 1, null 키 sticky 파티셔닝. 아직 덜 다룬 영역: Streams 상태 저장소·standby·interactive queries, Connect REST·distributed 리밸런스, 컨슈머 static membership·KIP-848 세부, 트랜잭션 API 순서, CLI(kafka-console-*, kafka-configs), SR 포맷(Protobuf/JSON Schema). D30(12-16) 최종 정리·체크리스트. D31~: 사용자가 만족할 때까지 모의고사 계속."
   },
   "config_cards": {
     "num.partitions": {
@@ -4275,6 +4300,12 @@
       "stage": 0,
       "next_due": "2026-12-10",
       "history": []
+    },
+    "records-lag-max": {
+      "learned": "2026-12-14",
+      "stage": 0,
+      "next_due": "2026-12-14",
+      "history": []
     }
   },
   "config_cards_rule": "회차마다 설정 주관식 3문항. 우선순위: ①직전 오답·부분 카드 ②next_due<=오늘(오래 밀린 순) ③그날 새로 배운 설정. 정답→stage+1, next_due=learned+[0,1,3,7,14,30][stage]. 오답·부분→stage=0, learned=오늘, next_due=다음 회차(같은 날 다음 슬롯 또는 다음날)",
@@ -4288,15 +4319,5 @@
     "(사용자 요청 2026-12-10) 모의고사(D25~)는 CCDAK 문제 은행·자료(ops/ccdak-mock-sources.md 목록)를 회차마다 1~2곳 WebFetch로 읽고 출제 경향·함정·형식을 참고해 만든다. 문항은 그대로 옮기지 않고 새로 쓰며, 옛 ZooKeeper/옛 기본값 문항은 Kafka 4.x 기준으로 고치고 해설에서 차이를 짚는다. 지금의 문제 형태(영어 문제·짧은 label·팝업 4문항·Don't know·한국어 해설)는 그대로 유지(사용자 만족). 참고한 출처는 sessions 기록에 남긴다.",
     "(사용자 요청 2026-12-13) D30 이후에도 종료하지 않고, 사용자가 마음에 들 때까지(그만하자고 할 때까지) 모의고사를 계속한다. D31~: 아침 = 설정 카드 + 복습 블록 + 모의고사 20문항(자료 = 직전 모의고사 오답 개념 재설명, pending_lesson 게이트 동일), 저녁 = 미완료 모의고사 문항 + 복습. '예약 작업을 꺼도 됨' 알림은 사용자가 끝내겠다고 할 때만."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D28-mock3-checkpoint-globalktable-lag.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D28-mock3-checkpoint-globalktable-lag/",
-    "created": "2026-12-14",
-    "topics": [
-      "mock-exam-3"
-    ],
-    "questions": 20,
-    "question_numbers": "Q14-Q33",
-    "answered": []
-  }
+  "pending_lesson": null
 }

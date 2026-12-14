@@ -274,6 +274,7 @@ kafka-acls --bootstrap-server b:9092 --command-config admin.properties \
 
 - (D20 저녁 복습) 위임 토큰 인증 메커니즘을 OAUTHBEARER로 고름 → **SCRAM**(토큰 ID + HMAC을 SCRAM 사용자명·비밀번호처럼, `tokenauth=true`). OAUTHBEARER는 외부 IdP의 JWT.
 - (D21 저녁 복습, 2회째) 또 OAUTHBEARER, JAAS 옵션도 `oauth.token`으로 고름 → 임시 출입증 비유: 같은 SCRAM 게이트(`ScramLoginModule`) + `tokenauth="true"` 스티커. 토큰은 **카프카가 직접 발급·검증**(외부 OAuth 서버 없음).
+- (D28 아침 모의고사) 4.x 기본(멱등) 프로듀서 최소 ACL에 IDEMPOTENT_WRITE를 넣음 → 3.0+(KIP-679)부터 **Topic WRITE면 멱등 쓰기 허용**, IDEMPOTENT_WRITE는 deprecated. 트랜잭션이면 TransactionalId WRITE 추가. "멱등은 공짜, 트랜잭션은 출입증 추가".
 
 ## 관련 노트
 - [01-kafka-basics.md](01-kafka-basics.md)
