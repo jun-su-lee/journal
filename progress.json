@@ -1438,6 +1438,30 @@
       "config_drill": "3/5",
       "score_with_variants": "33/37",
       "incomplete": []
+    },
+    {
+      "date": "2026-12-14",
+      "day": 28,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-2",
+        "mock-exam-3",
+        "eos-transaction-coordinator",
+        "eos-two-phase-commit-markers",
+        "eos-performance-limits",
+        "eos-kafka4-changes",
+        "streams-eos-v2",
+        "streams-topology-application-id",
+        "streams-kstream-ktable-globalktable",
+        "streams-stateless-repartition",
+        "record-headers",
+        "rest-proxy",
+        "ccdak-exam-strategy"
+      ],
+      "file": "sessions/2026-12-14-evening.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "18:49 준비 — 카드 5 + 복습 12, 사용자 답장 대기"
     }
   ],
   "topics": {
