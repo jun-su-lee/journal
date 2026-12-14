@@ -560,6 +560,16 @@
       "lesson_done": false,
       "note": "S16b 자료 6(pending 0/6, 아침 미응답) + 복습 8(밀린 S16a +0, 오늘 S16a +1·S15 +3, weak Colocate·Unstable·S8 커밋/max_batch_rows·S16a 동기/비동기). 아침 문제 이월 + 약점 3 추가. 새 자료 없음(문서 조회 없음)",
       "file": "starrocks/sessions/2026-12-14-S16b-evening.md"
+    },
+    {
+      "date": "2026-12-15",
+      "unit": "S16b",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "복습 8(밀린 S16a +1·S15 +3, 오늘 S9 +14, weak Colocate·Unstable·S8 커밋/max_batch_rows·S16a) → S16b 자료 6(pending 0/6, 12-14 링크 재전송). 새 자료 없음(문서 조회 없음)",
+      "file": "starrocks/sessions/2026-12-15-S16b-morning.md"
     }
   ],
   "topics": {
@@ -763,6 +773,6 @@
     "created": "2026-12-14",
     "questions": 6,
     "answered": [],
-    "session_qnums": "저녁 Q1~Q6"
+    "session_qnums": "12-15 아침 Q9~Q14"
   }
 }
