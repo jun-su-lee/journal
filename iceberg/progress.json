@@ -64,6 +64,15 @@
       "graded": false,
       "lesson_done": false,
       "file": "iceberg/sessions/2026-12-14-I3-morning.md"
+    },
+    {
+      "date": "2026-12-14",
+      "unit": "I3",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "file": "iceberg/sessions/2026-12-14-I3-evening.md"
     }
   ],
   "topics": {
