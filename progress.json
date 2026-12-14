@@ -1533,7 +1533,8 @@
         "2026-11-19",
         "2026-11-20",
         "2026-11-22",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-14"
       ]
     },
     "producer-send-modes": {
@@ -1542,7 +1543,8 @@
         "2026-11-19",
         "2026-11-20",
         "2026-11-22",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-14"
       ]
     },
     "producer-acks": {
@@ -1551,7 +1553,8 @@
         "2026-11-19",
         "2026-11-20",
         "2026-11-22",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-14"
       ]
     },
     "producer-retries-timeouts": {
@@ -1560,7 +1563,8 @@
         "2026-11-19",
         "2026-11-20",
         "2026-11-22",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-14"
       ]
     },
     "producer-inflight-ordering": {
@@ -1569,7 +1573,8 @@
         "2026-11-19",
         "2026-11-20",
         "2026-11-22",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-14"
       ]
     },
     "producer-linger-ms": {
@@ -1578,7 +1583,8 @@
         "2026-11-19",
         "2026-11-20",
         "2026-11-22",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-14"
       ]
     },
     "producer-idempotence": {
@@ -1627,7 +1633,8 @@
         "2026-11-21",
         "2026-11-22",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-14"
       ]
     },
     "producer-sticky-partitioner": {
@@ -1636,7 +1643,8 @@
         "2026-11-21",
         "2026-11-22",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-14"
       ]
     },
     "producer-partition-selection-order": {
@@ -1645,7 +1653,8 @@
         "2026-11-21",
         "2026-11-22",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-14"
       ]
     },
     "producer-serializers": {
@@ -1768,7 +1777,8 @@
         "2026-11-23",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-14"
       ]
     },
     "auto-commit": {
@@ -1777,7 +1787,8 @@
         "2026-11-23",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-14"
       ]
     },
     "commitsync-vs-commitasync": {
@@ -1786,7 +1797,8 @@
         "2026-11-23",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-14"
       ]
     },
     "auto-offset-reset": {
@@ -1795,7 +1807,8 @@
         "2026-11-23",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-14"
       ]
     },
     "rebalance-listener-seek": {
@@ -1804,7 +1817,8 @@
         "2026-11-23",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-14"
       ]
     },
     "standalone-consumer-deserializer-fetch": {
@@ -1813,7 +1827,8 @@
         "2026-11-23",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-14"
       ]
     },
     "admin-client-basics": {
@@ -1871,7 +1886,8 @@
       "reviews_done": [
         "2026-11-25",
         "2026-12-02",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "replication-leader-follower": {
@@ -1879,7 +1895,8 @@
       "reviews_done": [
         "2026-11-25",
         "2026-12-02",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "isr-replica-lag": {
@@ -1887,7 +1904,8 @@
       "reviews_done": [
         "2026-11-25",
         "2026-12-02",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "hw-leo": {
@@ -1895,7 +1913,8 @@
       "reviews_done": [
         "2026-11-25",
         "2026-12-02",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "follower-fetching-rack": {
@@ -1912,7 +1931,8 @@
         "2026-11-27",
         "2026-11-29",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "metadata-requests-zero-copy": {
@@ -1921,7 +1941,8 @@
         "2026-11-27",
         "2026-11-29",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "physical-storage-segments": {
@@ -1930,7 +1951,8 @@
         "2026-11-27",
         "2026-11-29",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "indexes": {
@@ -1939,7 +1961,8 @@
         "2026-11-27",
         "2026-11-29",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "log-compaction": {
@@ -1948,7 +1971,8 @@
         "2026-11-27",
         "2026-11-29",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "reliability-guarantees": {
@@ -2486,7 +2510,7 @@
       "topic": "partitioner-classes-by-version",
       "source": "2026-11-21-evening 질문",
       "curriculum_day": 5,
-      "note": "UniformStickyPartitioner를 기본으로 오해. 3.3+ 기본은 null(내장), UniformSticky는 키 무시·4.0 제거, 명시 가능한 내장은 RoundRobin / 12-05 보충 Q2 객관식 ✅(연속 1회)"
+      "note": "UniformStickyPartitioner를 기본으로 오해. 3.3+ 기본은 null(내장), UniformSticky는 키 무시·4.0 제거, 명시 가능한 내장은 RoundRobin / 12-05 보충 Q2 객관식 ✅(연속 1회) / D28 아침 Q12 null 키를 레코드별 round-robin으로 ❌ → 연속 끊김. 한 바구니 꽉 채우고 다음 바구니, round-robin은 2.3 이전·RoundRobinPartitioner 명시, 해설 후 변형 Q12' ✅ → 유지"
     },
     {
       "topic": "socket-buffer-bdp",
@@ -2543,12 +2567,6 @@
       "note": "정적 멤버십 설정을 group.protocol=consumer로 오답 → group.instance.id(고정 사원증). protocol=규칙서, instance.id=내 이름표 / D13 저녁 카드 이름 ✅(연속 1회)"
     },
     {
-      "topic": "auto-commit-interval-default",
-      "source": "2026-11-29-lunch 설정 카드",
-      "curriculum_day": 7,
-      "note": "auto.commit.interval.ms 이름 ✅, 기본값 1분으로 오답(정답 5초) / D13 저녁 카드 기본 5초 ✅, 의미를 enable.auto.commit처럼 \"자동 커밋 옵션\"으로(주기 누락, 부분) → interval=주기 / 12-05 보충 Q6(5초·poll 안) ✅(연속 1회)"
-    },
-    {
       "topic": "consumer-heartbeat-default",
       "source": "2026-12-01-morning 설정 카드",
       "curriculum_day": 7,
@@ -2575,7 +2593,7 @@
     {
       "topic": "inflight-ordering-without-idempotence",
       "curriculum_day": 4,
-      "note": "12-05 보충 Q11: idempotence=false·in-flight 5·retries>0이면 순서 뒤바뀔 수 있는데 '보존'으로 ❌ → 시퀀스 번호 검사는 멱등일 때만(번호표 비유), 변형 Q11'(in-flight 5 유지+순서 → enable.idempotence=true) ✅"
+      "note": "12-05 보충 Q11: idempotence=false·in-flight 5·retries>0이면 순서 뒤바뀔 수 있는데 '보존'으로 ❌ → 시퀀스 번호 검사는 멱등일 때만(번호표 비유), 변형 Q11'(in-flight 5 유지+순서 → enable.idempotence=true) ✅ / D28 아침 Q6 ✅(연속 1회)"
     },
     {
       "topic": "quota-throttle-not-error",
@@ -2647,7 +2665,7 @@
       "topic": "rebalance-revoked-vs-lost",
       "source": "2026-12-07-evening Q9",
       "curriculum_day": 8,
-      "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅"
+      "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅ / D28 아침 Q9 ✅(연속 1회)"
     },
     {
       "topic": "streams-tasks-equal-partitions",
@@ -2678,12 +2696,6 @@
       "source": "2026-12-10-morning Q20",
       "curriculum_day": 24,
       "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회) / D25 저녁 Q33 pull 쿼리에 EMIT CHANGES 필요로 ❌ → pull=현재 값 한 번·종료, 변형 Q33' ✅ → 연속 끊김, 유지 / 확인 ⑩(대시보드 → push) ✅ / D27 저녁 Q31 CTAS+EMIT CHANGES를 push로 ❌(정답 persistent), 변형 Q31' push/pull 뒤바꿈 🔺 → 3단계 판별(CREATE AS→persistent, EMIT CHANGES→push, 둘 다 없음→pull), Q31'' pull ✅ → 유지"
-    },
-    {
-      "topic": "produce-to-non-leader-no-forward",
-      "source": "2026-12-10-evening Q6",
-      "curriculum_day": 10,
-      "note": "리더 아닌 브로커에 produce → '브로커가 리더에게 대신 전달'로 ❌. 정답: NOT_LEADER_OR_FOLLOWER 에러 → 클라이언트가 메타데이터 갱신 후 재시도(브로커는 전달 안 함). 비유: 잘못 찾아간 집은 '여기 아니에요'만 말함. 변형 Q6' ✅ / D27 저녁 Q20 ✅(연속 1회)"
     },
     {
       "topic": "mm2-source-connector-copies-data",
@@ -2737,7 +2749,13 @@
       "topic": "log-index-interval-vs-size",
       "source": "2026-12-13-evening Q1·Q2 카드",
       "curriculum_day": 10,
-      "note": "log.index.interval.bytes(4KB 간격)·log.index.size.max.bytes(10MB 상한, 꽉 차면 roll) 둘 다 Don't know. 질문: 로그 하나당 인덱스 하나? → 세그먼트당 .index/.timeindex 세트. 10MB 미리 할당·꽉 차면 roll·닫힐 때 trim 이해 못함 → 목차 공책 비유·숫자(1GB÷4KB≈26만 줄×8B≈2MB) 재설명 후 확인 2문제 ✅"
+      "note": "log.index.interval.bytes(4KB 간격)·log.index.size.max.bytes(10MB 상한, 꽉 차면 roll) 둘 다 Don't know. 질문: 로그 하나당 인덱스 하나? → 세그먼트당 .index/.timeindex 세트. 10MB 미리 할당·꽉 차면 roll·닫힐 때 trim 이해 못함 → 목차 공책 비유·숫자(1GB÷4KB≈26만 줄×8B≈2MB) 재설명 후 확인 2문제 ✅ / D28 아침 카드 Q1 interval 4096 ✅, Q2 index 상한을 log.segment.bytes로 ❌ → 본문 공책 vs 목차 공책 해설, 변형 Q2' ✅ → 유지"
+    },
+    {
+      "topic": "min-insync-replicas-default",
+      "source": "2026-12-14-morning 카드 Q4",
+      "curriculum_day": 15,
+      "note": "의미 ✅, 기본값을 2(실무 권장)로 ❌ → Apache 기본 1, 기본값 삼총사 1·1·1. 변형 Q4'(기본값에서 ISR=리더만 + acks=all → 성공) ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2986,12 +3004,17 @@
     },
     "batch.size": {
       "learned": "2026-11-20",
-      "stage": 3,
-      "next_due": "2026-11-27",
+      "stage": 4,
+      "next_due": "2026-12-04",
       "history": [
         {
           "date": "2026-11-23",
           "slot": "lunch",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-14",
+          "slot": "morning",
           "result": "✅"
         }
       ]
@@ -3760,6 +3783,23 @@
     },
     "log.index.interval.bytes": {
       "learned": "2026-12-13",
+      "stage": 1,
+      "next_due": "2026-12-14",
+      "history": [
+        {
+          "date": "2026-12-13",
+          "slot": "evening",
+          "result": "❌"
+        },
+        {
+          "date": "2026-12-14",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
+    },
+    "log.index.size.max.bytes": {
+      "learned": "2026-12-14",
       "stage": 0,
       "next_due": "2026-12-14",
       "history": [
@@ -3767,17 +3807,10 @@
           "date": "2026-12-13",
           "slot": "evening",
           "result": "❌"
-        }
-      ]
-    },
-    "log.index.size.max.bytes": {
-      "learned": "2026-12-13",
-      "stage": 0,
-      "next_due": "2026-12-14",
-      "history": [
+        },
         {
-          "date": "2026-12-13",
-          "slot": "evening",
+          "date": "2026-12-14",
+          "slot": "morning",
           "result": "❌"
         }
       ]
@@ -3849,15 +3882,27 @@
     },
     "unclean.leader.election.enable": {
       "learned": "2026-11-27",
-      "stage": 0,
-      "next_due": "2026-11-27",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "min.insync.replicas": {
-      "learned": "2026-11-27",
+      "learned": "2026-12-14",
       "stage": 0,
-      "next_due": "2026-11-27",
-      "history": []
+      "next_due": "2026-12-14",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "slot": "morning",
+          "result": "❌"
+        }
+      ]
     },
     "log.flush.interval.messages": {
       "learned": "2026-11-27",
