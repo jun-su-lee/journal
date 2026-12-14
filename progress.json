@@ -1459,9 +1459,12 @@
         "ccdak-exam-strategy"
       ],
       "file": "sessions/2026-12-14-evening.md",
-      "graded": false,
-      "lesson_done": false,
-      "note": "18:49 준비 — 카드 5 + 복습 12, 사용자 답장 대기"
+      "graded": true,
+      "note": "18:49 준비 → 사용자 ㄱ. 카드 3/5, 복습 11/12. 사용자 요청 '틀린거 하나씩 설명' → Q4·Q5·Q9 해설, 변형 Q4' ✅ Q5' ✅(질문: 페이지 캐시→OS가 디스크에? 답변), Q9' 진행 중(KIP-890 이해 못함 → 재설명 3회). 피드백: 채점 시 고른 답 표시, 채팅에서 Mermaid 깨짐 → 텍스트 그림, 코디네이터 종류 명시. 약점 해제 4, 신규 0",
+      "score": "11/12",
+      "review_score": "11/12",
+      "config_drill": "3/5",
+      "lesson_done": false
     }
   ],
   "topics": {
@@ -2148,7 +2151,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-14"
       ]
     },
     "eos-two-phase-commit-markers": {
@@ -2156,7 +2160,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-14"
       ]
     },
     "eos-performance-limits": {
@@ -2164,7 +2169,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-05",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-14"
       ]
     },
     "eos-kafka4-changes": {
@@ -2172,7 +2178,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-05",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-14"
       ]
     },
     "streams-eos-v2": {
@@ -2180,7 +2187,8 @@
       "reviews_done": [
         "2026-12-01",
         "2026-12-05",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-14"
       ]
     },
     "pipeline-considerations": {
@@ -2404,14 +2412,16 @@
       "reviews_done": [
         "2026-12-07",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "streams-kstream-ktable-globalktable": {
       "learned": "2026-12-07",
       "reviews_done": [
         "2026-12-08",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "streams-stateless-repartition": {
@@ -2419,7 +2429,8 @@
       "reviews_done": [
         "2026-12-07",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ]
     },
     "streams-join-types": {
@@ -2505,28 +2516,35 @@
     "ccdak-exam-strategy": {
       "learned": "2026-12-11",
       "reviews_done": [
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-14"
       ]
     },
     "record-headers": {
       "learned": "2026-12-11",
       "reviews_done": [
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-14"
       ]
     },
     "rest-proxy": {
       "learned": "2026-12-11",
       "reviews_done": [
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-14"
       ]
     },
     "mock-exam-2": {
       "learned": "2026-12-13",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-14"
+      ]
     },
     "mock-exam-3": {
       "learned": "2026-12-14",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-14"
+      ]
     }
   },
   "weak_points": [
@@ -2647,7 +2665,7 @@
       "topic": "kip890-transactions-v2",
       "source": "2026-12-05-evening Q5",
       "curriculum_day": 17,
-      "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅ / D21 저녁 Q11 목적 Don't know(2회째) → 회차 번호표 비유 재설명, 변형 Q11'(늦은 옛 요청→old epoch 거부) ✅ → 유지"
+      "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅ / D21 저녁 Q11 목적 Don't know(2회째) → 회차 번호표 비유 재설명, 변형 Q11'(늦은 옛 요청→old epoch 거부) ✅ → 유지 / D28 저녁 Q9 Don't know(3회째) → 트랜잭션 절차 전체(트랜잭션 코디네이터 vs 그룹 코디네이터 명시)·실제 로그 예시(타임아웃→abort→늦은 쓰기→LSO 정지) 재설명, 사용자 \"이해 못하겠음\" → 3단계(read_committed는 미정에서 멈춤 / 장부 없는 미정=hanging / 890=문 앞 확인+번호 새로) 재설명. 정정: 재시도분 먼저 도착 시나리오는 시퀀스로 중복 거절돼 hanging 아님 → 유지"
     },
     {
       "topic": "new-broker-no-auto-reassign",
@@ -2659,19 +2677,13 @@
       "topic": "acks-all-page-cache-not-fsync",
       "source": "2026-12-06-evening R3",
       "curriculum_day": 16,
-      "note": "acks=all 응답 시점을 ISR 전체 fsync로 ❌ → ISR 페이지 캐시, 내구성은 복제. 변형 R3'(전원 손실 방어=복제) ✅ / D25 저녁 Q27 ✅(연속 1회)"
+      "note": "acks=all 응답 시점을 ISR 전체 fsync로 ❌ → ISR 페이지 캐시, 내구성은 복제. 변형 R3'(전원 손실 방어=복제) ✅ / D25 저녁 Q27 ✅(연속 1회) / D28 저녁 카드 Q5 log.flush.interval.messages Don't know → 기본 Long.MAX(fsync 안 함)·OS write-back(dirty 30초)·복제로 내구성 설명, 변형 Q5' ✅ → 연속 끊김, 유지"
     },
     {
       "topic": "connect-converter-not-serializer",
       "source": "2026-12-06-evening R4",
       "curriculum_day": 18,
       "note": "레코드→바이트를 Serializer/프로듀서 설정으로 ❌, 변형 R4'(커넥터별 Avro)도 value.serializer로 ❌ → Connect엔 serializer 없음, value.converter를 커넥터 설정에서 덮어씀. 변형 R4'' ✅ / D27 저녁 Q12 ✅(연속 1회)"
-    },
-    {
-      "topic": "mm2-checkpoint-connector-topics",
-      "source": "2026-12-06-evening R8",
-      "curriculum_day": 21,
-      "note": "없는 MirrorOffsetConnector 선택 ❌, 변형 R8'(변환된 그룹 오프셋 토픽)도 mm2-offsets.<src>.internal로 ❌ → MirrorCheckpointConnector → <src>.checkpoints.internal(컨슈머 책갈피), mm2-offsets=복사기 진행 위치. 변형 R8''(장애 조치 후 재개=checkpoints) ✅ / D24 저녁 Q11 Don't know(Checkpoint→us.checkpoints.internal) → 표·요령(책갈피 옮기는 사람) 재설명, 변형 Q11'(페일오버 후 재개=us.checkpoints.internal) ✅ → 유지 / D27 저녁 Q14 오프셋 번역을 Source로 ❌ → Source는 offset-syncs 대응표(재료)만, 번역·기록은 Checkpoint(A.checkpoints.internal). 확인 문제 ✅ → 유지 / D28 아침 모의 Q29 sync.group.offsets.enabled(Checkpoint) ✅(연속 1회)"
     },
     {
       "topic": "delegation-token-scram",
@@ -2710,16 +2722,10 @@
       "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅ / D28 아침 Q9 ✅(연속 1회)"
     },
     {
-      "topic": "streams-tasks-equal-partitions",
-      "source": "2026-12-07-evening Q14",
-      "curriculum_day": 23,
-      "note": "파티션 4·인스턴스 2×스레드 1 → 태스크 2로 ❌ → 태스크 수=입력 파티션 수(스레드 수 무관), 남는 스레드는 논다. 변형 Q14'(6파티션·12스레드→6태스크·6 유휴) ✅ / D23 아침 Q14 6파티션·3×4스레드→6태스크·6 유휴 ✅(연속 1회) / D24 저녁 Q16 8파티션·2×2스레드→4로 ❌(스레드 수와 혼동) → 태스크=파티션 수, 변형 Q16'(6파티션·3×4→6태스크·6 유휴) ✅ → 연속 끊김, 유지 / D26 저녁 Q17 10파티션·3×2스레드→10태스크·유휴 없음 ✅(연속 1회)"
-    },
-    {
       "topic": "streams-eos-commit-interval-latency",
       "source": "2026-12-08-morning Q8",
       "curriculum_day": 14,
-      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅ / D23 아침 자료 Q20 EOS commit.interval.ms 기본을 5000으로 ❌ → 30000→100, 변형 Q20' ✅ → 유지"
+      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅ / D23 아침 자료 Q20 EOS commit.interval.ms 기본을 5000으로 ❌ → 30000→100, 변형 Q20' ✅ → 유지 / D28 저녁 Q11 EOS 기본 100 ms ✅(연속 1회)"
     },
     {
       "topic": "streams-punctuation-stream-vs-wall-clock",
@@ -2746,22 +2752,10 @@
       "note": "레코드+토픽 설정+ACL 복사 커넥터 Don't know, 변형 Q12'(us.orders만 멈춤, checkpoint·heartbeat 정상) 또 Don't know → Source=짐(데이터), Checkpoint=책갈피, Heartbeat=맥박. 변형 Q12'' ✅ / D27 저녁 Q14 Source가 오프셋 번역까지 한다고 오해 → 유지 / D28 아침 Q29 ✅(연속 1회)"
     },
     {
-      "topic": "record-headers-bytes-multi",
-      "source": "2026-12-11-evening Q9",
-      "curriculum_day": 25,
-      "note": "헤더 특성 Don't know → 값 byte[]·같은 키 여러 개 허용·파티셔너는 키만 봄. 변형 Q9'(같은 키 두 번 → 둘 다 유지) ✅ / 확인 ④(같은 키·다른 헤더 → 같은 파티션) ✅. 질문: 카프카 메시지 헤더 맞나? → 요청 헤더/배치 헤더/Record Headers 3종 구분 / D26 저녁 Q8 컴팩션은 키만 봄(헤더 무관) ✅(연속 1회)"
-    },
-    {
       "topic": "rest-proxy-consumer-instance-affinity",
       "source": "2026-12-11-evening Q10",
       "curriculum_day": 25,
       "note": "LB 뒤 REST Proxy 컨슈머 404 Don't know, 설명 후 Q10'(sticky/base_uri)·Q10''(node-2 base_uri) 모두 Don't know → 은행 창구 번호표 비유. 다음 아침 맨 앞 재출제. 질문: REST Proxy 유료? → Confluent Community License(자체 사용 무료, SaaS 경쟁 금지), Apache Kafka엔 없음 / 오답 해설 세션 확인 ⑤ ✅(LB·base_uri 처음부터 재설명 후). 질문: node-2 죽으면? → 인스턴스·미커밋 진행분은 잃고 커밋 오프셋은 __consumer_offsets에 남음, 다른 노드에 새로 만들어 이어 읽기(중복 가능) / D26 저녁 Q6 base_uri 고정 ✅(연속 1회)"
-    },
-    {
-      "topic": "rest-proxy-content-type",
-      "source": "2026-12-11-evening Q11",
-      "curriculum_day": 25,
-      "note": "v2 Avro Content-Type·binary Don't know → 공식 application/vnd.kafka.{binary|json|avro|protobuf|jsonschema}.v2+json 설명 후 Q11''(json) ✅ / 확인 ⑥(protobuf) ✅. 질문: 바이트로 보낸다는 의미? 바이트가 뭐냐 → 0~255 숫자, 모든 데이터는 바이트 줄, 카프카는 바이트만 저장·해석은 (De)Serializer, JSON엔 날 바이트를 못 넣어 base64 / D26 저녁 Q7 binary.v2+json ✅(연속 1회)"
     },
     {
       "topic": "idempotence-default-on-4x",
@@ -2791,19 +2785,19 @@
       "topic": "log-index-interval-vs-size",
       "source": "2026-12-13-evening Q1·Q2 카드",
       "curriculum_day": 10,
-      "note": "log.index.interval.bytes(4KB 간격)·log.index.size.max.bytes(10MB 상한, 꽉 차면 roll) 둘 다 Don't know. 질문: 로그 하나당 인덱스 하나? → 세그먼트당 .index/.timeindex 세트. 10MB 미리 할당·꽉 차면 roll·닫힐 때 trim 이해 못함 → 목차 공책 비유·숫자(1GB÷4KB≈26만 줄×8B≈2MB) 재설명 후 확인 2문제 ✅ / D28 아침 카드 Q1 interval 4096 ✅, Q2 index 상한을 log.segment.bytes로 ❌ → 본문 공책 vs 목차 공책 해설, 변형 Q2' ✅ → 유지"
+      "note": "log.index.interval.bytes(4KB 간격)·log.index.size.max.bytes(10MB 상한, 꽉 차면 roll) 둘 다 Don't know. 질문: 로그 하나당 인덱스 하나? → 세그먼트당 .index/.timeindex 세트. 10MB 미리 할당·꽉 차면 roll·닫힐 때 trim 이해 못함 → 목차 공책 비유·숫자(1GB÷4KB≈26만 줄×8B≈2MB) 재설명 후 확인 2문제 ✅ / D28 아침 카드 Q1 interval 4096 ✅, Q2 index 상한을 log.segment.bytes로 ❌ → 본문 공책 vs 목차 공책 해설, 변형 Q2' ✅ → 유지 / D28 저녁 카드 Q2 10MB·roll ✅(연속 1회)"
     },
     {
       "topic": "min-insync-replicas-default",
       "source": "2026-12-14-morning 카드 Q4",
       "curriculum_day": 15,
-      "note": "의미 ✅, 기본값을 2(실무 권장)로 ❌ → Apache 기본 1, 기본값 삼총사 1·1·1. 변형 Q4'(기본값에서 ISR=리더만 + acks=all → 성공) ✅"
+      "note": "의미 ✅, 기본값을 2(실무 권장)로 ❌ → Apache 기본 1, 기본값 삼총사 1·1·1. 변형 Q4'(기본값에서 ISR=리더만 + acks=all → 성공) ✅ / D28 저녁 카드 Q1 기본 1 ✅(연속 1회)"
     },
     {
       "topic": "idempotent-write-acl-4x",
       "source": "2026-12-14-morning Q23",
       "curriculum_day": 21,
-      "note": "4.x 기본(멱등) 프로듀서 최소 ACL을 WRITE+IDEMPOTENT_WRITE로 ❌ → 3.0+(KIP-679) Topic WRITE면 멱등 허용, IDEMPOTENT_WRITE deprecated. 트랜잭션이면 TransactionalId WRITE 추가. 요령: 멱등은 공짜, 트랜잭션은 출입증 추가. 변형 Q23' ✅"
+      "note": "4.x 기본(멱등) 프로듀서 최소 ACL을 WRITE+IDEMPOTENT_WRITE로 ❌ → 3.0+(KIP-679) Topic WRITE면 멱등 허용, IDEMPOTENT_WRITE deprecated. 트랜잭션이면 TransactionalId WRITE 추가. 요령: 멱등은 공짜, 트랜잭션은 출입증 추가. 변형 Q23' ✅ / D28 저녁 Q7 트랜잭션 ACL(Topic WRITE+TransactionalId) ✅(연속 1회)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -3849,8 +3843,8 @@
     },
     "log.index.size.max.bytes": {
       "learned": "2026-12-14",
-      "stage": 0,
-      "next_due": "2026-12-14",
+      "stage": 1,
+      "next_due": "2026-12-15",
       "history": [
         {
           "date": "2026-12-13",
@@ -3861,6 +3855,11 @@
           "date": "2026-12-14",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-14",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -3943,21 +3942,32 @@
     },
     "min.insync.replicas": {
       "learned": "2026-12-14",
-      "stage": 0,
-      "next_due": "2026-12-14",
+      "stage": 1,
+      "next_due": "2026-12-15",
       "history": [
         {
           "date": "2026-12-14",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-14",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
     "log.flush.interval.messages": {
-      "learned": "2026-11-27",
+      "learned": "2026-12-14",
       "stage": 0,
-      "next_due": "2026-11-27",
-      "history": []
+      "next_due": "2026-12-15",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "log.flush.interval.ms": {
       "learned": "2026-11-27",
@@ -3972,16 +3982,28 @@
       "history": []
     },
     "transaction.timeout.ms": {
-      "learned": "2026-11-29",
+      "learned": "2026-12-14",
       "stage": 0,
-      "next_due": "2026-11-29",
-      "history": []
+      "next_due": "2026-12-15",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "slot": "evening",
+          "result": "❌"
+        }
+      ]
     },
     "isolation.level": {
       "learned": "2026-11-29",
-      "stage": 0,
-      "next_due": "2026-11-29",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "transaction.max.timeout.ms": {
       "learned": "2026-11-29",
@@ -4341,7 +4363,10 @@
     "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로.",
     "(사용자 요청 2026-12-07) 문제는 다시 팝업(AskUserQuestion)으로 — 한 번 호출에 4문항씩 묶어서 내고, 채점·해설은 묶음이 끝난 뒤 한 메시지로. 예약 직후 팝업 도구가 없으면 순서·링크·문항 수만 알리고 사용자가 답장하면 팝업 시작. 12-06 '한 메시지 일괄' 규칙은 팝업이 없을 때만 대체 수단.",
     "(사용자 요청 2026-12-10) 모의고사(D25~)는 CCDAK 문제 은행·자료(ops/ccdak-mock-sources.md 목록)를 회차마다 1~2곳 WebFetch로 읽고 출제 경향·함정·형식을 참고해 만든다. 문항은 그대로 옮기지 않고 새로 쓰며, 옛 ZooKeeper/옛 기본값 문항은 Kafka 4.x 기준으로 고치고 해설에서 차이를 짚는다. 지금의 문제 형태(영어 문제·짧은 label·팝업 4문항·Don't know·한국어 해설)는 그대로 유지(사용자 만족). 참고한 출처는 sessions 기록에 남긴다.",
-    "(사용자 요청 2026-12-13) D30 이후에도 종료하지 않고, 사용자가 마음에 들 때까지(그만하자고 할 때까지) 모의고사를 계속한다. D31~: 아침 = 설정 카드 + 복습 블록 + 모의고사 20문항(자료 = 직전 모의고사 오답 개념 재설명, pending_lesson 게이트 동일), 저녁 = 미완료 모의고사 문항 + 복습. '예약 작업을 꺼도 됨' 알림은 사용자가 끝내겠다고 할 때만."
+    "(사용자 요청 2026-12-13) D30 이후에도 종료하지 않고, 사용자가 마음에 들 때까지(그만하자고 할 때까지) 모의고사를 계속한다. D31~: 아침 = 설정 카드 + 복습 블록 + 모의고사 20문항(자료 = 직전 모의고사 오답 개념 재설명, pending_lesson 게이트 동일), 저녁 = 미완료 모의고사 문항 + 복습. '예약 작업을 꺼도 됨' 알림은 사용자가 끝내겠다고 할 때만.",
+    "(사용자 요청 2026-12-14) 채점 메시지에서 오답·부분 정답 문항은 '고른 답 → 정답' 형식으로 사용자가 고른 보기를 반드시 함께 적는다(Don't know 포함).",
+    "(사용자 피드백 2026-12-14) 채팅 메시지(SendUserMessage)에서는 Mermaid가 렌더링되지 않는다 → 대화에서는 코드블록 텍스트 그림·표로 그린다. Mermaid는 학습자료 페이지에서만.",
+    "(사용자 요청 2026-12-14) '코디네이터'를 쓸 때는 항상 트랜잭션 코디네이터 / 그룹 코디네이터 / (KRaft) 컨트롤러 중 무엇인지 이름을 붙인다."
   ],
   "pending_lesson": null
 }
