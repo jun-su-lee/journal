@@ -108,4 +108,5 @@ nav:
       - 커리큘럼: spark/curriculum.md
       - 개념 노트:
           - 1장 소개·분산 실행 구조: spark/notes/ch01-intro.md
+          - 2장 애플리케이션 개념: spark/notes/ch02-getting-started.md
       - 회차 기록: spark/sessions/index.md

@@ -1,6 +1,6 @@
 {
   "start_date": "2026-12-13",
-  "next_unit": "SP2",
+  "next_unit": "SP3",
   "sessions": [
     {
       "date": "2026-12-13",
@@ -51,9 +51,9 @@
       "date": "2026-12-15",
       "unit": "SP2",
       "slot": "evening",
-      "score": "0/0",
-      "graded": false,
-      "lesson_done": false,
+      "score": "12/13",
+      "graded": true,
+      "lesson_done": true,
       "file": "spark/sessions/2026-12-15-SP2-evening.md"
     }
   ],
@@ -61,22 +61,21 @@
     "SP1-distributed-execution": {
       "learned": "2026-12-13",
       "reviews_done": [
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-15"
       ]
+    },
+    "SP2-application-concepts": {
+      "learned": "2026-12-15",
+      "reviews_done": []
     }
   },
   "weak_points": [
-    "SP1: 셔플 뒤 스테이지 파티션 수 = spark.sql.shuffle.partitions(기본 200), 입력 크기(maxPartitionBytes)는 읽기 스테이지에만 적용"
+    "SP1: 셔플 뒤 스테이지 파티션 수 = spark.sql.shuffle.partitions(기본 200), 입력 크기(maxPartitionBytes)는 읽기 스테이지에만 적용",
+    "SP1: 동시 실행 슬롯 = 익스큐터 수 × ⌊executor.cores ÷ task.cpus⌋ (task.cpus는 곱하지 않고 나눔), 웨이브 = ⌈파티션 ÷ 슬롯⌉"
   ],
   "watch": [],
-  "pending_lesson": {
-    "file": "spark/lessons/SP02-application-concepts.md",
-    "url": "https://jun-su-lee.github.io/journal/spark/lessons/SP02-application-concepts/",
-    "unit": "SP2",
-    "created": "2026-12-14",
-    "questions": 8,
-    "answered": []
-  },
+  "pending_lesson": null,
   "tutor_rules": [
     "(사용자 요청 2026-12-12) 교재는 『러닝 스파크』 2판(Learning Spark 2nd ed.) 목차를 따르고, 공식 문서(GitHub apache/spark 최신 릴리스 태그의 docs/)로 Spark 4.x 기준을 보충한다. 비중은 내부 동작·튜닝 위주, MLlib은 짧게.",
     "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 한 메시지에 묶어서 한 번에.",

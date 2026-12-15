@@ -2,7 +2,7 @@
 title: Spark 소개와 분산 실행 구조 — 탄생·통합 스택·드라이버·익스큐터·배포 모드·파티션
 chapter: "1장 Introduction to Apache Spark: A Unified Analytics Engine"
 days: [SP1]
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # Spark 소개와 분산 실행 구조
@@ -121,6 +121,7 @@ flowchart LR
 - (질문) Py4J·직렬화·Spark RPC의 구분 — Py4J는 드라이버 안 Python↔JVM 명령 창구, Spark RPC는 드라이버 JVM↔익스큐터 JVM 메신저, 직렬화는 둘 다에서 경계를 넘을 때 바이트로 바꾸는 것.
 - (질문) 셔플에서 스테이지가 끊기는 이유 — "다음 단계에 의존성이 없어서"가 아니라 **파티션 간 의존성(좁은/넓은)** 때문.
 - (2026-12-13 저녁 복습, Q6 ❌) 셔플 뒤 스테이지 태스크 수 — 입력 크기로 정해지는 건 **읽기 스테이지**(`maxPartitionBytes` 128MB → 1GB면 ≈8)뿐이고, 셔플 뒤는 입력 크기와 무관하게 `spark.sql.shuffle.partitions`(기본 200). 코어 총합은 RDD의 `spark.default.parallelism` 이야기. UI에선 `Stage 0 8/8 → Stage 1 200/200`. 변형 문제(4GB → 32/200)는 ✅.
+- (2026-12-15 저녁 복습, R5 ❌) 동시 실행 슬롯 — `task.cpus`는 **나눈다**: 5 × ⌊4÷2⌋ = 10 (40은 곱한 오답). 웨이브 = ⌈파티션 ÷ 슬롯⌉. 변형(4×⌊6÷3⌋=8슬롯, 40파티션 → 5웨이브)은 ✅.
 
 ## 관련 노트·출처
 
