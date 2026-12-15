@@ -1499,6 +1499,29 @@
         "왜 v2가 있어",
         "changelog 토픽?"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "day": 29,
+      "slot": "evening",
+      "topics": [],
+      "file": "sessions/2026-12-15-evening.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "미참여 — 카드 5·복습 12 미출제, D30 아침으로 이월(일부 재사용)"
+    },
+    {
+      "date": "2026-12-16",
+      "day": 30,
+      "slot": "morning",
+      "topics": [
+        "mock-exam-5"
+      ],
+      "file": "sessions/2026-12-16-morning.md",
+      "lesson": "lessons/kafka/D30-mock5-final-review-checklist.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "07:49 준비, 사용자 답장 대기"
     }
   ],
   "topics": {
@@ -4435,5 +4458,15 @@
     "(사용자 피드백 2026-12-14) 채팅 메시지(SendUserMessage)에서는 Mermaid가 렌더링되지 않는다 → 대화에서는 코드블록 텍스트 그림·표로 그린다. Mermaid는 학습자료 페이지에서만.",
     "(사용자 요청 2026-12-14) '코디네이터'를 쓸 때는 항상 트랜잭션 코디네이터 / 그룹 코디네이터 / (KRaft) 컨트롤러 중 무엇인지 이름을 붙인다."
   ],
-  "pending_lesson": null
+  "pending_lesson": {
+    "file": "lessons/kafka/D30-mock5-final-review-checklist.md",
+    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D30-mock5-final-review-checklist/",
+    "created": "2026-12-16",
+    "topics": [
+      "mock-exam-5"
+    ],
+    "questions": 20,
+    "answered": [],
+    "question_numbers": "Q14-Q33"
+  }
 }
