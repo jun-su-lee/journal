@@ -1492,11 +1492,12 @@
       "mock_score": "18/20",
       "review_score": "8/8",
       "config_drill": "4/5",
-      "score_with_variants": "31/36",
-      "variants": "1/3 (Q5' ✅, Q14'·Q15' Don't know → 재설명, 재변형 대기)",
+      "score_with_variants": "34/38",
+      "variants": "4/5 (Q5' ✅, Q14'·Q15' 1차 Don't know → changelog 질문 답변 후 Q14' ✅ Q15' ✅ Q14'' ✅)",
       "questions": [
         "스트림즈 이해 못함 — 뭐 하는 애?",
-        "왜 v2가 있어"
+        "왜 v2가 있어",
+        "changelog 토픽?"
       ]
     }
   ],
@@ -2834,7 +2835,7 @@
       "topic": "streams-standby-interactive-queries",
       "source": "2026-12-15-morning Q14·Q15",
       "curriculum_day": 22,
-      "note": "num.standby.replicas(예비 메모장, 기본 0)·application.server(내 명함, IQ용 host:port) 둘 다 Don't know, 설명 후 변형 Q14'·Q15'도 Don't know → '서버 A·B + 고객별 메모장' 장면으로 재설명. Streams 상태 기초가 약함. 요령: standby=남의 메모장 복사본(복구 빠름), application.server=내 주소(다른 서버의 값 찾아가기)"
+      "note": "num.standby.replicas(예비 메모장, 기본 0)·application.server(내 명함, IQ용 host:port) 둘 다 Don't know, 설명 후 변형 Q14'·Q15'도 Don't know → '서버 A·B + 고객별 메모장' 장면으로 재설명. Streams 상태 기초가 약함. 요령: standby=남의 메모장 복사본(복구 빠름), application.server=내 주소(다른 서버의 값 찾아가기) / 질문 'changelog 토픽?' → 메모장 백업 일기장(compact, <app.id>-<store>-changelog, 복원·standby 원천) 설명 후 Q14' ✅ Q15' ✅ Q14''(changelog) ✅ → 유지(다음 회차 재확인)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
