@@ -105,6 +105,7 @@ flowchart LR
 **내가 헷갈렸던 점**
 - 처음 설명에서 커밋 조건을 "소비 시간·max_batch_rows·max_batch_interval 중 먼저"로 틀리게 배웠다 → 정정: max_routine_load_batch_size / routine_load_task_consume_second(watch).
 - (12-13 복습 Q9 모름, 변형 ❌) 커밋 시점 설정을 못 떠올렸고, 변형에서 "max_batch_rows를 늘리면 더 오래 소비 후 커밋"을 고름 → max_batch_rows는 오류 검출 윈도우(10 × max_batch_rows 행) 크기만 바꿈. 커밋 = consume_second·batch_size 중 먼저.
+- (12-15 복습 Q12 ❌) max_batch_rows 역할을 "커밋 시점"으로 고름(같은 회차 Q11 커밋 조건은 ✅) → 이름의 rows가 커밋을 떠올리게 함. 외우기: rows = 오류 세는 자, 커밋은 초·바이트. 변형 V3 ✅(max_error_number + max_batch_rows).
 
 ## 4. Exactly-once와 진행 확인
 
