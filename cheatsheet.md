@@ -315,6 +315,7 @@
 | 설정 | 기본값 | 메모 |
 |---|---|---|
 | num.standby.replicas | 0 | 상태 예비 사본 수. 처리는 안 하고 따라 적다가 장애 시 빠른 인수 |
+| application.server | "" (빈 값) | Interactive Queries용 이 인스턴스의 host:port. 다른 인스턴스가 키 주인을 찾아갈 때 씀 |
 | statestore.cache.max.bytes | 10485760 (10 MB) | 저장소 앞 레코드 캐시(스레드 합계). 옛 이름 cache.max.bytes.buffering. 0이면 갱신마다 하류로 |
 | windowstore.changelog.additional.retention.ms | 86400000 (1일) | 윈도우 changelog 여유 보존 |
 | changelog 토픽 | APPID-저장소-changelog | 키-값=compact / 윈도우=compact,delete |
@@ -485,3 +486,5 @@
 - 트랜잭션 타임아웃: "프로듀서는 1분짜리 시험 신청(transaction.timeout.ms 60 s), 학교(브로커)는 최대 15분만 허락(transaction.max.timeout.ms)" — max 붙으면 브로커 상한, 넘으면 initTransactions() 실패
 - flush = 변기 물 내리기: Kafka는 직접 안 누름(log.flush.interval.messages = Long.MAX) → OS가 write-back(dirty 페이지 ~30초 안), 내구성은 복제. acks=all ≠ fsync
 - 트랜잭션 = 장바구니: 담기(출력 쓰기 + 오프셋, '결제 전') → 결제(commit) 때 트랜잭션 코디네이터가 목록에 있는 파티션 전부에 ✅ 도장. hanging = 목록 밖에 늦게 들어온 '결제 전' → 도장 영원히 없음 → LSO 정지
+- (D29) Streams 상태 두 설정: **standby = 예비 메모장**(남의 메모장 복사본 → 장애 복구 빠름, 기본 0) / **application.server = 내 명함**(내 host:port → 다른 서버에 있는 키를 찾아감). bootstrap.servers는 브로커 주소, state.dir은 로컬 폴더
+- (D29) 커밋 주기 삼형제: 컨슈머 auto.commit.interval.ms 5초 / Connect offset.flush.interval.ms 60초 / Streams commit.interval.ms 30초(EOS v2면 100ms)

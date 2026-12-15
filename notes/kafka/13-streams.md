@@ -460,6 +460,8 @@ flowchart LR
 - **시험 함정**: 레코드 1건씩 동기 처리, 벽시계는 저절로 안 감, close() 필수.
 
 ## 내가 헷갈렸던 점
+- (D29 아침 모의고사 Q14·Q15, 변형도 모름) **standby replica vs application.server**. 장면: 서버 A·B가 파티션을 나눠 맡고, 각자 로컬 메모장(RocksDB)을 가짐. B가 죽으면 A가 changelog를 처음부터 읽어 메모장을 복원(수십 분) → `num.standby.replicas=1`이면 A가 B 메모장 복사본을 미리 갖고 있어 바로 재개. 'key 42는 B에 있음' → B의 주소를 알려면 각 인스턴스가 `application.server=host:port`를 설정(Interactive Queries, `queryMetadataForKey`). 요령: **standby=예비 메모장, application.server=내 명함**.
+- (D29 아침 질문) 'Streams가 뭐 하는 애?' → 앱 안에 넣는 라이브러리(컨슈머+가공+프로듀서+로컬 메모장). 커밋 1번 = 입력 오프셋 저장 + 메모장 flush + 출력 확정. 'v2는 왜?' → v1은 태스크(파티션)마다 트랜잭션 프로듀서(파티션 100개면 100개), v2(KIP-447)는 그룹 세대로 좀비를 막아 **스레드당 1개**. 4.x에선 v2만 남음.
 - (D27 저녁 모의고사 Q18) 12파티션 스트림 + 3파티션 작은 테이블을 코-파티셔닝 없이 → KTable 조인으로 ❌. KStream-KTable 조인은 **파티션 수·키·파티셔너가 같아야** 함(다르면 시작 시 TopologyException). **GlobalKTable**은 인스턴스마다 전체 사본 + key selector라 코-파티셔닝 불필요(대신 작은 테이블). 요령: small table + without co-partitioning → GlobalKTable.
 - (D26 저녁) TopologyTestDriver에서 WALL_CLOCK 펑추에이터 트리거 방법을 잊음 → 드라이버 안의 시계는 가짜라 `Thread.sleep()`은 소용없음. 번호표(STREAM_TIME)는 **더 늦은 타임스탬프 레코드**로, 벽시계(WALL_CLOCK_TIME)는 **`advanceWallClockTime(Duration)`**으로 민다. 질문 '토폴로지가 뭐냐' → source→processor(+state store)→sink로 이어진 공장 설계도(`builder.build()`), 태스크 = 파티션마다 한 벌씩 복사한 작업 라인.
 - (D24 저녁) 8파티션·2인스턴스×2스레드 → 태스크 4로 답함(스레드 수와 혼동). **태스크 수 = 입력 파티션 수(8)**, 스레드 4개가 2개씩 나눠 맡는다.

@@ -1485,9 +1485,19 @@
       ],
       "file": "sessions/2026-12-15-morning.md",
       "lesson": "lessons/kafka/D29-mock4-acl-txn-timeout-flush.md",
-      "graded": false,
-      "lesson_done": false,
-      "note": "07:49 준비 — 카드 5·복습 8·모의고사 4회 20 출제(미채점)"
+      "graded": true,
+      "lesson_done": true,
+      "note": "07:49 준비 → 사용자 ㄱㄱ. 카드 4/5, 복습 8/8, Q5' 전에 Streams 기초·EOS v1/v2 질문 답변 → Q5' ✅. 모의고사 4회 18/20(자료 완료). Q14·Q15(standby, application.server) ❌ → 해설 → 변형 둘 다 Don't know → 장면 하나로 재설명, 사용자 확인 대기. 약점 해제 5, 신규 1",
+      "score": "30/33",
+      "mock_score": "18/20",
+      "review_score": "8/8",
+      "config_drill": "4/5",
+      "score_with_variants": "31/36",
+      "variants": "1/3 (Q5' ✅, Q14'·Q15' Don't know → 재설명, 재변형 대기)",
+      "questions": [
+        "스트림즈 이해 못함 — 뭐 하는 애?",
+        "왜 v2가 있어"
+      ]
     }
   ],
   "topics": {
@@ -1727,7 +1737,8 @@
         "2026-11-21",
         "2026-11-22",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-15"
       ]
     },
     "producer-headers-interceptors": {
@@ -1736,7 +1747,8 @@
         "2026-11-21",
         "2026-11-22",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-15"
       ]
     },
     "producer-avro-schema-registry": {
@@ -1745,7 +1757,8 @@
         "2026-11-21",
         "2026-11-22",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-15"
       ]
     },
     "producer-client-id": {
@@ -1754,7 +1767,8 @@
         "2026-11-21",
         "2026-11-22",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-15"
       ]
     },
     "producer-socket-buffers": {
@@ -1763,7 +1777,8 @@
         "2026-11-21",
         "2026-11-22",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-15"
       ]
     },
     "producer-quotas-throttling": {
@@ -1772,7 +1787,8 @@
         "2026-11-21",
         "2026-11-22",
         "2026-11-24",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-15"
       ]
     },
     "consumer-group-ownership": {
@@ -1986,7 +2002,8 @@
       "reviews_done": [
         "2026-11-25",
         "2026-12-02",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-15"
       ]
     },
     "request-processing": {
@@ -2068,7 +2085,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-12-06",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-15"
       ]
     },
     "flush-persistence": {
@@ -2112,7 +2130,8 @@
         "2026-11-29",
         "2026-12-02",
         "2026-12-06",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-15"
       ]
     },
     "eos-read-committed-lso": {
@@ -2220,7 +2239,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-15"
       ]
     },
     "connect-worker-connector-task": {
@@ -2229,7 +2249,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-15"
       ]
     },
     "connect-standalone-vs-distributed": {
@@ -2238,7 +2259,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-15"
       ]
     },
     "connect-converters": {
@@ -2247,7 +2269,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-15"
       ]
     },
     "connect-rest-api": {
@@ -2256,7 +2279,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-15"
       ]
     },
     "connect-smt": {
@@ -2371,7 +2395,8 @@
       "reviews_done": [
         "2026-12-05",
         "2026-12-07",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-15"
       ]
     },
     "delegation-tokens-reauth-audit": {
@@ -2387,7 +2412,8 @@
       "reviews_done": [
         "2026-12-06",
         "2026-12-09",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-15"
       ]
     },
     "sr-upgrade-order-transitive": {
@@ -2411,7 +2437,8 @@
       "reviews_done": [
         "2026-12-07",
         "2026-12-10",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-15"
       ]
     },
     "ops-preferred-election-reassign": {
@@ -2460,21 +2487,24 @@
       "learned": "2026-12-08",
       "reviews_done": [
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-15"
       ]
     },
     "streams-join-copartitioning": {
       "learned": "2026-12-08",
       "reviews_done": [
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-15"
       ]
     },
     "streams-windowing": {
       "learned": "2026-12-08",
       "reviews_done": [
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-15"
       ]
     },
     "streams-window-grace-suppress": {
@@ -2488,7 +2518,8 @@
       "learned": "2026-12-08",
       "reviews_done": [
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-15"
       ]
     },
     "streams-processing-guarantee": {
@@ -2502,7 +2533,8 @@
       "learned": "2026-12-09",
       "reviews_done": [
         "2026-12-10",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-15"
       ]
     },
     "streams-topology-test-driver": {
@@ -2525,7 +2557,8 @@
       "reviews_done": [
         "2026-12-10",
         "2026-12-11",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-15"
       ]
     },
     "ccdak-scope-check": {
@@ -2566,8 +2599,13 @@
     "mock-exam-3": {
       "learned": "2026-12-14",
       "reviews_done": [
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ]
+    },
+    "mock-exam-4": {
+      "learned": "2026-12-15",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -2584,22 +2622,10 @@
       "note": "process.roles(broker/controller/broker,controller) 주관식 모름, 설명 직후 변형도 모름, 두 번째 변형 정답 / D8 저녁 Q12 broker,controller ✅(연속 1회) / D20 저녁 카드 C4(객관식) node.roles로 ❌ → '이 프로세스의 역할들' = process.roles, controller.quorum.voters는 투표권 명단 → 유지 / D21 아침 카드 C1 process.roles ✅(연속 1회)"
     },
     {
-      "topic": "interceptor-onack-thread",
-      "source": "2026-11-21-evening Q7",
-      "curriculum_day": 5,
-      "note": "onAcknowledgement 이름·I/O 스레드 이유 누락(부분 정답), 변형 정답 / 12-05 보충 Q4 객관식 ✅(연속 1회)"
-    },
-    {
       "topic": "partitioner-classes-by-version",
       "source": "2026-11-21-evening 질문",
       "curriculum_day": 5,
       "note": "UniformStickyPartitioner를 기본으로 오해. 3.3+ 기본은 null(내장), UniformSticky는 키 무시·4.0 제거, 명시 가능한 내장은 RoundRobin / 12-05 보충 Q2 객관식 ✅(연속 1회) / D28 아침 Q12 null 키를 레코드별 round-robin으로 ❌ → 연속 끊김. 한 바구니 꽉 채우고 다음 바구니, round-robin은 2.3 이전·RoundRobinPartitioner 명시, 해설 후 변형 Q12' ✅ → 유지"
-    },
-    {
-      "topic": "socket-buffer-bdp",
-      "source": "2026-11-21-bonus",
-      "curriculum_day": 5,
-      "note": "send/receive.buffer.bytes가 왜 지연 큰 링크에서 중요한지 4회 재설명 후 스스로 정리. Q4 정답. 시험용 결론: 크로스 리전→키움, -1=OS 기본 / D19 저녁 C1 send.buffer.bytes 128KB ✅(연속 1회)"
     },
     {
       "topic": "seek-signature",
@@ -2679,12 +2705,6 @@
       "note": "12-05 보충 Q11: idempotence=false·in-flight 5·retries>0이면 순서 뒤바뀔 수 있는데 '보존'으로 ❌ → 시퀀스 번호 검사는 멱등일 때만(번호표 비유), 변형 Q11'(in-flight 5 유지+순서 → enable.idempotence=true) ✅ / D28 아침 Q6 ✅(연속 1회)"
     },
     {
-      "topic": "quota-throttle-not-error",
-      "source": "2026-12-05-morning R2",
-      "curriculum_day": 5,
-      "note": "쿼터 초과 시 QuotaExceededException으로 오답 → 브로커는 에러 없이 응답을 지연(throttle)시키고 throttle time을 알려 줌, 연결도 유지. 변형(fetch-throttle-time 지표로 확인) ✅. 요령: 톨게이트가 돌려보내지 않고 '잠깐 기다려요' / D27 저녁 Q16 ✅(연속 1회)"
-    },
-    {
       "topic": "kip890-transactions-v2",
       "source": "2026-12-05-evening Q5",
       "curriculum_day": 17,
@@ -2701,12 +2721,6 @@
       "source": "2026-12-06-evening R3",
       "curriculum_day": 16,
       "note": "acks=all 응답 시점을 ISR 전체 fsync로 ❌ → ISR 페이지 캐시, 내구성은 복제. 변형 R3'(전원 손실 방어=복제) ✅ / D25 저녁 Q27 ✅(연속 1회) / D28 저녁 카드 Q5 log.flush.interval.messages Don't know → 기본 Long.MAX(fsync 안 함)·OS write-back(dirty 30초)·복제로 내구성 설명, 변형 Q5' ✅ → 연속 끊김, 유지"
-    },
-    {
-      "topic": "connect-converter-not-serializer",
-      "source": "2026-12-06-evening R4",
-      "curriculum_day": 18,
-      "note": "레코드→바이트를 Serializer/프로듀서 설정으로 ❌, 변형 R4'(커넥터별 Avro)도 value.serializer로 ❌ → Connect엔 serializer 없음, value.converter를 커넥터 설정에서 덮어씀. 변형 R4'' ✅ / D27 저녁 Q12 ✅(연속 1회)"
     },
     {
       "topic": "delegation-token-scram",
@@ -2748,13 +2762,13 @@
       "topic": "streams-eos-commit-interval-latency",
       "source": "2026-12-08-morning Q8",
       "curriculum_day": 14,
-      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅ / D23 아침 자료 Q20 EOS commit.interval.ms 기본을 5000으로 ❌ → 30000→100, 변형 Q20' ✅ → 유지 / D28 저녁 Q11 EOS 기본 100 ms ✅(연속 1회)"
+      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅ / D23 아침 자료 Q20 EOS commit.interval.ms 기본을 5000으로 ❌ → 30000→100, 변형 Q20' ✅ → 유지 / D28 저녁 Q11 EOS 기본 100 ms ✅(연속 1회) / D29 아침 카드 Q5 commit.interval.ms 이름·기본 Don't know ❌ → Streams 기초(라이브러리·커밋 3가지)·v1/v2 차이 설명 후 Q5' 100 ms ✅ → 연속 끊김, 유지"
     },
     {
       "topic": "streams-punctuation-stream-vs-wall-clock",
       "source": "2026-12-09-morning Q21",
       "curriculum_day": 23,
-      "note": "데이터 없어도 1분마다 실행 → Don't know(정답 WALL_CLOCK_TIME). 변형 Q21'(STREAM_TIME·10분 무입력 → 0번)도 10번으로 ❌, Q21''도 모름. 설명: 스트림 시간=들어온 레코드 최대 타임스탬프, 번호표 vs 벽시계 / D24 아침 Q16 WALL_CLOCK_TIME ✅(연속 1회) / D26 저녁 Q16 ❌(개념 다시 공부) → 변형 Q16' ✅ → 연속 끊김, 유지"
+      "note": "데이터 없어도 1분마다 실행 → Don't know(정답 WALL_CLOCK_TIME). 변형 Q21'(STREAM_TIME·10분 무입력 → 0번)도 10번으로 ❌, Q21''도 모름. 설명: 스트림 시간=들어온 레코드 최대 타임스탬프, 번호표 vs 벽시계 / D24 아침 Q16 WALL_CLOCK_TIME ✅(연속 1회) / D26 저녁 Q16 ❌(개념 다시 공부) → 변형 Q16' ✅ → 연속 끊김, 유지 / D29 아침 모의 Q30 STREAM_TIME 무입력 → 안 울림 ✅(연속 1회)"
     },
     {
       "topic": "streams-topology-test-driver",
@@ -2766,7 +2780,7 @@
       "topic": "ksqldb-push-vs-pull",
       "source": "2026-12-10-morning Q20",
       "curriculum_day": 24,
-      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회) / D25 저녁 Q33 pull 쿼리에 EMIT CHANGES 필요로 ❌ → pull=현재 값 한 번·종료, 변형 Q33' ✅ → 연속 끊김, 유지 / 확인 ⑩(대시보드 → push) ✅ / D27 저녁 Q31 CTAS+EMIT CHANGES를 push로 ❌(정답 persistent), 변형 Q31' push/pull 뒤바꿈 🔺 → 3단계 판별(CREATE AS→persistent, EMIT CHANGES→push, 둘 다 없음→pull), Q31'' pull ✅ → 유지"
+      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회) / D25 저녁 Q33 pull 쿼리에 EMIT CHANGES 필요로 ❌ → pull=현재 값 한 번·종료, 변형 Q33' ✅ → 연속 끊김, 유지 / 확인 ⑩(대시보드 → push) ✅ / D27 저녁 Q31 CTAS+EMIT CHANGES를 push로 ❌(정답 persistent), 변형 Q31' push/pull 뒤바꿈 🔺 → 3단계 판별(CREATE AS→persistent, EMIT CHANGES→push, 둘 다 없음→pull), Q31'' pull ✅ → 유지 / D29 아침 모의 Q33 pull ✅(연속 1회)"
     },
     {
       "topic": "mm2-source-connector-copies-data",
@@ -2817,10 +2831,10 @@
       "note": "의미 ✅, 기본값을 2(실무 권장)로 ❌ → Apache 기본 1, 기본값 삼총사 1·1·1. 변형 Q4'(기본값에서 ISR=리더만 + acks=all → 성공) ✅ / D28 저녁 카드 Q1 기본 1 ✅(연속 1회)"
     },
     {
-      "topic": "idempotent-write-acl-4x",
-      "source": "2026-12-14-morning Q23",
-      "curriculum_day": 21,
-      "note": "4.x 기본(멱등) 프로듀서 최소 ACL을 WRITE+IDEMPOTENT_WRITE로 ❌ → 3.0+(KIP-679) Topic WRITE면 멱등 허용, IDEMPOTENT_WRITE deprecated. 트랜잭션이면 TransactionalId WRITE 추가. 요령: 멱등은 공짜, 트랜잭션은 출입증 추가. 변형 Q23' ✅ / D28 저녁 Q7 트랜잭션 ACL(Topic WRITE+TransactionalId) ✅(연속 1회)"
+      "topic": "streams-standby-interactive-queries",
+      "source": "2026-12-15-morning Q14·Q15",
+      "curriculum_day": 22,
+      "note": "num.standby.replicas(예비 메모장, 기본 0)·application.server(내 명함, IQ용 host:port) 둘 다 Don't know, 설명 후 변형 Q14'·Q15'도 Don't know → '서버 A·B + 고객별 메모장' 장면으로 재설명. Streams 상태 기초가 약함. 요령: standby=남의 메모장 복사본(복구 빠름), application.server=내 주소(다른 서버의 값 찾아가기)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2846,9 +2860,10 @@
       "[보충] ksqlDB 핵심 + CCDAK 범위 점검 (D24 아침: STREAM/TABLE·실행 모델·ksql.service.id, 쿼리 3종 persistent/push/pull)",
       "[보충] CCDAK 시험 전략·Record Headers·REST Proxy + 모의고사 1회 15/20 (D25 저녁 완료, 실제 12-12 새벽)",
       "[보충] 모의고사 2회 17/20 + 넓은 범위 정리(D27 자료, 12-13 저녁 완료)",
-      "[보충] 모의고사 3회 19/20 + 2회 오답(MM2 Checkpoint·GlobalKTable·records-lag) 재설명 (D28 아침 완료)"
+      "[보충] 모의고사 3회 19/20 + 2회 오답(MM2 Checkpoint·GlobalKTable·records-lag) 재설명 (D28 아침 완료)",
+      "[보충] 모의고사 4회 18/20 + 3회 오답(멱등 ACL)·카드 오답(트랜잭션 타임아웃·flush) 재설명 (D29 아침 완료)"
     ],
-    "next": "D29~: 모의고사 4회(20문항, 영어 객관식, 정답 위치 섞기) + 오답 개념 재설명. 3회 오답: 멱등 프로듀서 ACL(4.x는 Topic WRITE만, IDEMPOTENT_WRITE 불필요). 카드·복습 오답: log.index.size.max.bytes, min.insync.replicas 기본 1, null 키 sticky 파티셔닝. 아직 덜 다룬 영역: Streams 상태 저장소·standby·interactive queries, Connect REST·distributed 리밸런스, 컨슈머 static membership·KIP-848 세부, 트랜잭션 API 순서, CLI(kafka-console-*, kafka-configs), SR 포맷(Protobuf/JSON Schema). D30(12-16) 최종 정리·체크리스트. D31~: 사용자가 만족할 때까지 모의고사 계속."
+    "next": "D30(12-16): 전 범위 최종 정리 + 시험 당일 체크리스트 (+ 모의고사 5회). 4회 오답: Streams standby replica·application.server(Interactive Queries) — Streams 상태 기초부터 다시. 카드 오답: commit.interval.ms(Streams, 30 s / EOS 100 ms). D31~: 사용자가 만족할 때까지 모의고사 계속."
   },
   "config_cards": {
     "num.partitions": {
@@ -3982,21 +3997,32 @@
     },
     "log.flush.interval.messages": {
       "learned": "2026-12-14",
-      "stage": 0,
+      "stage": 1,
       "next_due": "2026-12-15",
       "history": [
         {
           "date": "2026-12-14",
           "slot": "evening",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-15",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
     "log.flush.interval.ms": {
       "learned": "2026-11-27",
-      "stage": 0,
-      "next_due": "2026-11-27",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "transactional.id": {
       "learned": "2026-11-29",
@@ -4006,13 +4032,18 @@
     },
     "transaction.timeout.ms": {
       "learned": "2026-12-14",
-      "stage": 0,
+      "stage": 1,
       "next_due": "2026-12-15",
       "history": [
         {
           "date": "2026-12-14",
           "slot": "evening",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-15",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
@@ -4030,9 +4061,15 @@
     },
     "transaction.max.timeout.ms": {
       "learned": "2026-11-29",
-      "stage": 0,
-      "next_due": "2026-11-29",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "slot": "morning",
+          "result": "✅"
+        }
+      ]
     },
     "transaction.state.log.num.partitions": {
       "learned": "2026-11-30",
@@ -4065,10 +4102,16 @@
       "history": []
     },
     "commit.interval.ms": {
-      "learned": "2026-11-30",
+      "learned": "2026-12-15",
       "stage": 0,
-      "next_due": "2026-11-30",
-      "history": []
+      "next_due": "2026-12-15",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "slot": "morning",
+          "result": "❌"
+        }
+      ]
     },
     "tasks.max": {
       "learned": "2026-12-01",
@@ -4391,15 +4434,5 @@
     "(사용자 피드백 2026-12-14) 채팅 메시지(SendUserMessage)에서는 Mermaid가 렌더링되지 않는다 → 대화에서는 코드블록 텍스트 그림·표로 그린다. Mermaid는 학습자료 페이지에서만.",
     "(사용자 요청 2026-12-14) '코디네이터'를 쓸 때는 항상 트랜잭션 코디네이터 / 그룹 코디네이터 / (KRaft) 컨트롤러 중 무엇인지 이름을 붙인다."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D29-mock4-acl-txn-timeout-flush.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D29-mock4-acl-txn-timeout-flush/",
-    "created": "2026-12-15",
-    "topics": [
-      "mock-exam-4"
-    ],
-    "questions": 20,
-    "question_numbers": "Q14-Q33",
-    "answered": []
-  }
+  "pending_lesson": null
 }
