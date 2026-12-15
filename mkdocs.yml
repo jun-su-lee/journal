@@ -100,6 +100,7 @@ nav:
       - 커리큘럼: iceberg/curriculum.md
       - 개념 노트:
           - 1장 레이크하우스·Iceberg 아키텍처: iceberg/notes/ch01-introduction.md
+          - 2장 데이터 레이어·삭제 파일: iceberg/notes/ch02-architecture.md
       - 회차 기록: iceberg/sessions/index.md
   - Spark:
       - 개요: spark/index.md

@@ -87,9 +87,9 @@
       "date": "2026-12-15",
       "unit": "I3",
       "slot": "evening",
-      "score": null,
-      "graded": false,
-      "lesson_done": false,
+      "score": "13/13",
+      "graded": true,
+      "lesson_done": true,
       "file": "iceberg/sessions/2026-12-15-I3-evening.md"
     }
   ],
@@ -98,7 +98,8 @@
       "learned": "2026-12-12",
       "reviews_done": [
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-16"
       ]
     },
     "I2-architecture-features": {
