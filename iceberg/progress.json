@@ -91,6 +91,15 @@
       "graded": true,
       "lesson_done": true,
       "file": "iceberg/sessions/2026-12-15-I3-evening.md"
+    },
+    {
+      "date": "2026-12-16",
+      "unit": "I4",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "file": "iceberg/sessions/2026-12-16-I4-morning.md"
     }
   ],
   "topics": {
@@ -115,7 +124,14 @@
   },
   "weak_points": [],
   "watch": [],
-  "pending_lesson": null,
+  "pending_lesson": {
+    "file": "iceberg/lessons/I04-metadata-layer.md",
+    "url": "https://jun-su-lee.github.io/journal/iceberg/lessons/I04-metadata-layer/",
+    "unit": "I4",
+    "created": "2026-12-16",
+    "questions": 8,
+    "answered": []
+  },
   "tutor_rules": [
     "(사용자 요청 2026-12-11) 교재는 『Apache Iceberg: The Definitive Guide』(사용자 표기 『아파치 아이스버그 완벽 가이드』) 목차를 따르고, 공식 문서(GitHub apache/iceberg의 docs/docs·format)로 최신 버전·스펙을 보충한다.",
     "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 AskUserQuestion 팝업으로 4문항씩 묶어서(사용자 요청 2026-12-12, 한 메시지 묶음 방식 대체)."
