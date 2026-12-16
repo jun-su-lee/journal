@@ -1,6 +1,6 @@
 {
   "start_date": "2026-12-11",
-  "next_unit": "I4",
+  "next_unit": "I5",
   "sessions": [
     {
       "date": "2026-12-11",
@@ -96,9 +96,9 @@
       "date": "2026-12-16",
       "unit": "I4",
       "slot": "morning",
-      "score": null,
-      "graded": false,
-      "lesson_done": false,
+      "score": "9/12",
+      "graded": true,
+      "lesson_done": true,
       "file": "iceberg/sessions/2026-12-16-I4-morning.md"
     }
   ],
@@ -122,28 +122,23 @@
       "reviews_done": [
         "2026-12-16"
       ]
+    },
+    "I4-metadata-layer": {
+      "learned": "2026-12-16",
+      "reviews_done": []
     }
   },
   "weak_points": [
     "I3: position delete·DV는 데이터 seq ≤ 삭제 seq(같은 커밋 적용), equality는 <",
-    "I3: v3 DV는 파일당 1개 — 기존 position delete를 흡수해 합친 DV로 교체"
+    "I3: v3 DV는 파일당 1개 — 기존 position delete를 흡수해 합친 DV로 교체",
+    "I4: manifest status DELETED = 이 스냅샷에서 목록에서 빠진 기록(파일은 남음, 스캔 미사용)"
   ],
   "watch": [],
-  "pending_lesson": {
-    "file": "iceberg/lessons/I04-metadata-layer.md",
-    "url": "https://jun-su-lee.github.io/journal/iceberg/lessons/I04-metadata-layer/",
-    "unit": "I4",
-    "created": "2026-12-16",
-    "questions": 8,
-    "answered": [
-      1,
-      2,
-      3,
-      4
-    ]
-  },
+  "pending_lesson": null,
   "tutor_rules": [
     "(사용자 요청 2026-12-11) 교재는 『Apache Iceberg: The Definitive Guide』(사용자 표기 『아파치 아이스버그 완벽 가이드』) 목차를 따르고, 공식 문서(GitHub apache/iceberg의 docs/docs·format)로 최신 버전·스펙을 보충한다.",
-    "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 AskUserQuestion 팝업으로 4문항씩 묶어서(사용자 요청 2026-12-12, 한 메시지 묶음 방식 대체)."
+    "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 AskUserQuestion 팝업으로 4문항씩 묶어서(사용자 요청 2026-12-12, 한 메시지 묶음 방식 대체).",
+    "(사용자 요청 2026-12-16) 팝업 문제는 question 본문에 보기 전문(A) B) C))을 넣고 label도 '기호) 요약'으로 쓴다. 다시 설명할 때는 문제 → 선택지 → 풀이 순서. 설명은 추상어보다 실제 데이터(행·파일·메타데이터 내용) 예시로.",
+    "(사용자 요청 2026-12-16) 사용자가 '시작'이라고 할 때 문제를 시작한다. 그 전에는 질문에 답한다."
   ]
 }

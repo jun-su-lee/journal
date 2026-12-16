@@ -327,6 +327,18 @@ sequenceDiagram
 4. **manifest**(Avro) = 파일별 파티션 값·field ID 기준 통계·status(EXISTING/ADDED/DELETED) → 파일 단위 2차 가지치기. seq는 null로 써서 상속 → 재시도 때 재사용.
 5. **Puffin** = NDV 스케치·DV 같은 blob 파일(읽기 정확성엔 불필요). 카탈로그는 metadata.json 포인터를 **CAS로 교체**해 커밋을 원자적으로 만든다.
 
+## 질문 모음 (2026-12-16 대화)
+
+| 질문 | 짧은 답 |
+|---|---|
+| operation 1개 = 스냅샷 1개? | 데이터를 바꾸는 **커밋 1번 → 스냅샷 1개 → operation 1개**. MERGE도 1개(`overwrite`). 스키마·속성 변경은 metadata.json만 새로 쓰고 스냅샷은 없음 |
+| 커밋 한 번에 avro를 몇 개 쓰나? | manifest list **1개** + manifest **0~N개**(바뀐 부분만, 옛 것은 재사용) |
+| manifest는 데이터 파일 몇 개당 1개? | 고정 규칙 없음. 커밋에서 추가된 파일을 한 manifest에 담고 `commit.manifest.target-size-bytes`(8MB)를 넘으면 나눔. spec이 다르거나 data/delete면 따로 |
+| 둘 다 v5를 보고 커밋하면 파일 번호는? | 둘 다 `00006-<uuid>`를 만들고, 포인터 CAS에 성공한 쪽만 테이블이 됨. 진 쪽은 재시도 때 `00007-<uuid>` |
+| 스키마 변경과 INSERT가 겹치면? | 데이터 커밋은 자동 재시도로 성공(옛 파일의 새 컬럼은 NULL). 스키마 변경(`SchemaUpdate`)은 재시도 없이 실패 → 다시 실행 |
+| seq null은 언제 실제 값이 되나? | 읽을 때 메모리에서(manifest list 값 상속). 그 항목이 새 manifest로 옮겨 적힐 때(EXISTING·DELETED) 실제 숫자로 기록 |
+| DELETED는 왜 남기나? | 스캔엔 안 씀. "이번 스냅샷에서 빠진 파일" 기록 → `expire_snapshots`(물리 삭제 후보), 동시 커밋 충돌 검사, changelog가 전체 목록 비교 없이 변경분을 앎. 다음에 manifest를 다시 쓸 때 사라짐 |
+
 ## 출처
 
 - 책: 『Apache Iceberg: The Definitive Guide』 2장 *The Architecture of Apache Iceberg* — The Metadata Layer(Manifest Files, Manifest Lists, Metadata Files, Puffin Files), The Catalog

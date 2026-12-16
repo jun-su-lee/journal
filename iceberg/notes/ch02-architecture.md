@@ -1,7 +1,6 @@
 # 2장 · Iceberg 아키텍처: 데이터 레이어 → 메타데이터 레이어
 
-> 학습: I3 (2026-12-16 완료) · 자료: [I3 학습자료](../lessons/I03-data-layer-delete-files.md)
-> I4(메타데이터 레이어)를 마치면 이 노트에 이어서 정리한다.
+> 학습: I3 (2026-12-16 완료) · I4 (2026-12-16 완료) · 자료: [I3 학습자료](../lessons/I03-data-layer-delete-files.md) · [I4 학습자료](../lessons/I04-metadata-layer.md)
 
 ## 그림으로 보기
 
@@ -60,15 +59,71 @@ flowchart TB
 - rename: ID가 그대로라 옛 파일도 그대로 읽힌다.
 - field ID가 없는 파일(migrate·`add_files`)은 `schema.name-mapping.default`로 보정한다.
 
+## 메타데이터 레이어 (I4)
+
+```mermaid
+flowchart TB
+  C["카탈로그<br/>현재 metadata.json 포인터(CAS로 교체)"] --> M["metadata.json<br/>스키마·spec·속성·스냅샷 목록·refs"]
+  M --> L["manifest list (스냅샷당 1개, Avro)<br/>manifest별 파티션 범위·파일 수·seq"]
+  L --> MA["manifest (Avro)<br/>파일별 status·파티션 값·field ID 통계"]
+  MA --> D["데이터 / 삭제 파일"]
+  M -.-> P["Puffin 통계(NDV 스케치)"]
+```
+
+### 층별 한 줄 정의
+| 층 | 담는 것 | 비유 |
+|---|---|---|
+| 카탈로그 | 테이블 이름 → 현재 metadata.json 위치 | 안내 데스크 |
+| metadata.json | 테이블 전체 상태(스키마·spec·정렬·속성·스냅샷 목록·refs·metadata-log) | 오늘자 안내판 |
+| 스냅샷 | metadata.json 안 항목: id·부모·seq·시각·manifest-list·summary.operation | 장부 한 줄 |
+| manifest list | 스냅샷의 manifest 목록 + 파티션 lower/upper·파일 수·seq | 서가 배치도 |
+| manifest | 파일별 status(0 EXISTING·1 ADDED·2 DELETED)·파티션 값·행 수·통계(field ID 키) | 서가별 책 카드 |
+| Puffin | 통계·인덱스 blob(`apache-datasketches-theta-v1`, `deletion-vector-v1`) | 부록 |
+
+### 커밋이 쓰는 파일
+- 데이터를 바꾸는 커밋 1번 = 스냅샷 1개 = operation 1개(`append`·`replace`·`overwrite`·`delete`). MERGE도 스냅샷 1개(`overwrite`).
+- 매번: metadata.json 1개 + manifest list 1개 + manifest 0~N개(바뀐 부분만, 옛 manifest 재사용). 스키마·속성 변경은 metadata.json만(스냅샷·avro 없음).
+- manifest는 "파일 N개당 1개" 규칙이 없다: 커밋에서 추가된 파일을 한 manifest에 담고 `commit.manifest.target-size-bytes`(8MB)를 넘으면 나눈다. spec이 다르거나 data/delete면 따로.
+- 자동 병합: `commit.manifest-merge.enabled`(true), `commit.manifest.min-count-to-merge`(100).
+
+### sequence number 상속
+- 새로 ADDED된 파일은 manifest에 seq = null → 읽을 때 manifest list의 그 manifest seq를 물려받는다(메모리에서만, 파일은 불변).
+- 그 항목이 새 manifest로 옮겨 적힐 때(EXISTING·DELETED) 원래 숫자를 실제로 적는다(안 그러면 새 manifest의 seq를 잘못 물려받음).
+- 효과: CAS 실패 후 재시도 때 manifest는 재사용하고 manifest list·metadata.json만 다시 쓴다.
+
+### metadata.json 파일 이름과 동시 커밋
+- Java: `<버전>-<uuid>.metadata.json`. 동시에 두 작업이 v5를 보고 둘 다 `00006-…`을 만들 수 있고, 포인터 CAS에 성공한 쪽만 테이블이 된다. 진 쪽은 재시도 때 `00007-…`을 만든다. 실패한 파일은 지워지거나(확실한 실패) 고아로 남는다.
+- 정리: `write.metadata.delete-after-commit.enabled`(false) + `write.metadata.previous-versions-max`(100).
+
+### 스키마 변경과 쓰기가 겹칠 때(Java 구현)
+| 먼저 커밋 | 나중 커밋 | 결과 |
+|---|---|---|
+| 컬럼 추가 | INSERT | INSERT 자동 재시도(`SnapshotProducer`, `commit.retry.num-retries` 4) 성공, 그 행의 새 컬럼은 NULL |
+| INSERT | 컬럼 추가 | `SchemaUpdate.commit()`은 재시도 없음 → CommitFailedException, 다시 실행 |
+| DROP COLUMN | 그 컬럼에 값을 쓴 INSERT | 둘 다 성공, 결과는 "INSERT → DROP" 순서와 같다(문제 아님) |
+| 스키마 변경 | 스키마 변경 | 나중 것 실패 → 다시 실행 |
+
+### 가지치기 3단
+manifest list 파티션 요약(manifest 단위) → manifest의 파티션 값·min/max(파일 단위) → Parquet footer(row group 단위).
+
 ## 실무 연결
 - Kafka Connect Iceberg Sink에서 커밋 직전 재시작 → S3에 고아 Parquet이 남는다.
+- Kafka Connect 5분 커밋 → 테이블당 하루 288개의 metadata.json·작은 manifest → delete-after-commit 설정 + `rewrite_manifests`.
+- Spark Structured Streaming 읽기는 `replace`(컴팩션) 스냅샷을 건너뛰고, `overwrite`·`delete`는 기본 에러(`streaming-skip-*-snapshots`로 무시).
+- Snowflake 외부 카탈로그 연동은 특정 metadata.json을 읽으므로 refresh가 필요하다.
 - CDC(upsert) 테이블은 equality delete가 쌓여 읽기가 느려진다 → 주기적인 `rewrite_data_files`와 `rewrite_position_delete_files` 필요(I14).
 
 ## 내가 헷갈렸던 점
 - drop 후 같은 이름으로 re-add해도 옛 값이 안 보이는 이유 → field ID가 새로 할당되기 때문(2026-12-16 질문).
 - equality delete 예시 표 읽는 법(`1: id`는 field ID 1번 컬럼, 여러 컬럼은 AND, NULL은 IS NULL) (2026-12-16 질문).
 
+- position delete·DV는 같은 커밋(seq 같음)에도 적용(≤), equality는 <. 같은 커밋에서 넣은 id=3까지 지우면 안 되기 때문(2026-12-16 복습 오답).
+- v3에서 기존 position delete가 붙은 파일에 새 삭제 → 기존 삭제까지 합친 DV 1개. DV가 있으면 옛 position delete는 무시하므로 합치지 않으면 지운 행이 되살아남(2026-12-16 복습 오답).
+- manifest status DELETED = "이 스냅샷에서 목록에서 빠짐" 기록. 파일은 남아 있고 옛 스냅샷 타임 트래블에서 보인다. 스캔에는 안 쓰지만 expire_snapshots(물리 삭제 후보)·충돌 검사·changelog가 전체 목록 비교 없이 변경분을 알게 해 준다(2026-12-16 I4 오답·질문).
+- seq null이 실제 값이 되는 때: 읽을 때(메모리), 그리고 항목이 새 manifest로 옮겨 적힐 때(2026-12-16 질문).
+- replace 스냅샷과 스트리밍 읽기(컴팩션이 중복을 만들지 않는 이유) (2026-12-16 질문).
+
 ## 관련 노트·출처
 - [1장 노트](ch01-introduction.md)
-- 책 2장 *The Data Layer*
-- https://iceberg.apache.org/spec/ · https://iceberg.apache.org/puffin-spec/ · https://iceberg.apache.org/docs/latest/evolution/
+- 책 2장 *The Data Layer* · *The Metadata Layer* · *The Catalog*
+- https://iceberg.apache.org/spec/ · https://iceberg.apache.org/puffin-spec/ · https://iceberg.apache.org/docs/latest/evolution/ · https://iceberg.apache.org/docs/latest/configuration/ · https://iceberg.apache.org/docs/latest/maintenance/
