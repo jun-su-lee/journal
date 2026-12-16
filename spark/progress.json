@@ -64,6 +64,15 @@
       "graded": false,
       "lesson_done": false,
       "file": "spark/sessions/2026-12-16-SP3-morning.md"
+    },
+    {
+      "date": "2026-12-16",
+      "unit": "SP3",
+      "slot": "evening",
+      "score": "0/0",
+      "graded": false,
+      "lesson_done": false,
+      "file": "spark/sessions/2026-12-16-SP3-evening.md"
     }
   ],
   "topics": {
