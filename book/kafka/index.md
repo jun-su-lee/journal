@@ -5,7 +5,7 @@
 | 장 | 제목 | 요약 | 날짜 |
 |---|---|---|---|
 | 1 | Meet Kafka | [요약](ch01-meet-kafka.md) | 2026-12-16 |
-| 2 | Installing Kafka | 예정 | 2026-12-17 |
+| 2 | Installing Kafka | [요약](ch02-installing-kafka.md) | 2026-12-17 |
 | 3 | Kafka Producers | 예정 | 2026-12-18 |
 | 4 | Kafka Consumers | 예정 | 2026-12-19 |
 | 5 | Managing Apache Kafka Programmatically | 예정 | 2026-12-20 |

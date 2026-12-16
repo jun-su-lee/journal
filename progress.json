@@ -1534,6 +1534,16 @@
         "팝업 한 번에 20개 안됨?"
       ],
       "incomplete": []
+    },
+    {
+      "date": "2026-12-16",
+      "day": 30,
+      "slot": "evening",
+      "topics": [],
+      "file": "sessions/2026-12-16-evening.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "미참여 — 카드 5·복습 13 미출제, D31 아침으로 이월(카드 5 + 복습 11 재사용)"
     }
   ],
   "topics": {
@@ -4532,7 +4542,16 @@
     "(사용자 요청 2026-12-16) 채점 메시지에 이어 변형 문제를 낼 때, 틀린 문항의 원문(문제·보기·고른 답·정답)도 함께 보여 준다.",
     "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판을 1장씩 요약한 페이지를 book/kafka/에 올리고 링크를 준다(progress.json book_summary 참고). 모의고사·복습과 별개, 문제 없음."
   ],
-  "pending_lesson": null,
+  "pending_lesson": {
+    "file": "lessons/kafka/D31-mock6-acl-deny-commit-interval-cleanup.md",
+    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D31-mock6-acl-deny-commit-interval-cleanup/",
+    "created": "2026-12-17",
+    "topics": [
+      "mock-exam-6"
+    ],
+    "questions": 20,
+    "answered": []
+  },
   "book_summary": {
     "rule": "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판 1장씩 요약 페이지(book/kafka/chNN-*.md, 5분 분량) + book/kafka/index.md 표 갱신. 문제 없음·게이트 없음. 14장까지 끝나면 중단.",
     "done": [
@@ -4540,9 +4559,14 @@
         "ch": 1,
         "file": "book/kafka/ch01-meet-kafka.md",
         "date": "2026-12-16"
+      },
+      {
+        "ch": 2,
+        "file": "book/kafka/ch02-installing-kafka.md",
+        "date": "2026-12-17"
       }
     ],
-    "next_chapter": 2,
+    "next_chapter": 3,
     "chapters": {
       "1": "Meet Kafka",
       "2": "Installing Kafka",
