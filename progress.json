@@ -1521,7 +1521,7 @@
       "lesson": "lessons/kafka/D30-mock5-final-review-checklist.md",
       "graded": false,
       "lesson_done": false,
-      "note": "07:49 준비, 사용자 답장 대기"
+      "note": "07:49 준비 → 사용자 ㄱㄱ. 카드 3/5, 복습 7/8, 오답 원문 다시 보기 요청 → 원문 표시 후 변형 3/3. 모의고사는 사용자 요청으로 20문항 한 메시지 일괄 출제, 답 대기"
     }
   ],
   "topics": {
@@ -2312,7 +2312,8 @@
       "reviews_done": [
         "2026-12-02",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-16"
       ]
     },
     "connect-predicates-filter": {
@@ -2320,7 +2321,8 @@
       "reviews_done": [
         "2026-12-02",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-16"
       ]
     },
     "connect-error-handling-dlq": {
@@ -2328,7 +2330,8 @@
       "reviews_done": [
         "2026-12-02",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-16"
       ]
     },
     "connect-offset-management-dev-api": {
@@ -2336,7 +2339,8 @@
       "reviews_done": [
         "2026-12-02",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-16"
       ]
     },
     "connect-exactly-once-source": {
@@ -2344,7 +2348,8 @@
       "reviews_done": [
         "2026-12-02",
         "2026-12-05",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-16"
       ]
     },
     "mirroring-use-cases-architectures": {
@@ -2535,7 +2540,8 @@
       "learned": "2026-12-08",
       "reviews_done": [
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-16"
       ]
     },
     "streams-state-store-changelog": {
@@ -2550,7 +2556,8 @@
       "learned": "2026-12-09",
       "reviews_done": [
         "2026-12-10",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-16"
       ]
     },
     "streams-processor-api": {
@@ -2558,14 +2565,16 @@
       "reviews_done": [
         "2026-12-10",
         "2026-12-12",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-16"
       ]
     },
     "streams-topology-test-driver": {
       "learned": "2026-12-09",
       "reviews_done": [
         "2026-12-10",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-16"
       ]
     },
     "ksqldb-stream-table-runtime": {
@@ -2617,7 +2626,8 @@
     "mock-exam-2": {
       "learned": "2026-12-13",
       "reviews_done": [
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-16"
       ]
     },
     "mock-exam-3": {
@@ -2786,19 +2796,13 @@
       "topic": "streams-eos-commit-interval-latency",
       "source": "2026-12-08-morning Q8",
       "curriculum_day": 14,
-      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅ / D23 아침 자료 Q20 EOS commit.interval.ms 기본을 5000으로 ❌ → 30000→100, 변형 Q20' ✅ → 유지 / D28 저녁 Q11 EOS 기본 100 ms ✅(연속 1회) / D29 아침 카드 Q5 commit.interval.ms 이름·기본 Don't know ❌ → Streams 기초(라이브러리·커밋 3가지)·v1/v2 차이 설명 후 Q5' 100 ms ✅ → 연속 끊김, 유지"
-    },
-    {
-      "topic": "streams-punctuation-stream-vs-wall-clock",
-      "source": "2026-12-09-morning Q21",
-      "curriculum_day": 23,
-      "note": "데이터 없어도 1분마다 실행 → Don't know(정답 WALL_CLOCK_TIME). 변형 Q21'(STREAM_TIME·10분 무입력 → 0번)도 10번으로 ❌, Q21''도 모름. 설명: 스트림 시간=들어온 레코드 최대 타임스탬프, 번호표 vs 벽시계 / D24 아침 Q16 WALL_CLOCK_TIME ✅(연속 1회) / D26 저녁 Q16 ❌(개념 다시 공부) → 변형 Q16' ✅ → 연속 끊김, 유지 / D29 아침 모의 Q30 STREAM_TIME 무입력 → 안 울림 ✅(연속 1회)"
+      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅ / D23 아침 자료 Q20 EOS commit.interval.ms 기본을 5000으로 ❌ → 30000→100, 변형 Q20' ✅ → 유지 / D28 저녁 Q11 EOS 기본 100 ms ✅(연속 1회) / D29 아침 카드 Q5 commit.interval.ms 이름·기본 Don't know ❌ → Streams 기초(라이브러리·커밋 3가지)·v1/v2 차이 설명 후 Q5' 100 ms ✅ → 연속 끊김, 유지 / D30 아침 복습 Q9 EOS 지연=commit.interval.ms ✅, 그러나 카드 Q1 commit.interval.ms를 auto-commit 5000으로 ❌ → 커밋 3형제 요령, 변형 Q1'(auto.commit.interval.ms 5000) ✅ → 연속 끊김, 유지"
     },
     {
       "topic": "streams-topology-test-driver",
       "source": "2026-12-09-morning Q23",
       "curriculum_day": 23,
-      "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅ / D24 아침 Q18 test-utils·브로커 없음 ✅(연속 1회) / D26 저녁 Q16 WALL_CLOCK 펑추에이터 트리거를 '개념 다시 공부'(❌) → 번호표 vs 벽시계 재설명, 재질문 advanceWallClockTime ✅, 변형 Q16'(STREAM_TIME→늦은 타임스탬프 레코드) ✅ → 연속 끊김, 유지. 질문: 토폴로지가 뭐냐 → 공장 설계도(source→processor→sink, store), 태스크=파티션별 복사본"
+      "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅ / D24 아침 Q18 test-utils·브로커 없음 ✅(연속 1회) / D26 저녁 Q16 WALL_CLOCK 펑추에이터 트리거를 '개념 다시 공부'(❌) → 번호표 vs 벽시계 재설명, 재질문 advanceWallClockTime ✅, 변형 Q16'(STREAM_TIME→늦은 타임스탬프 레코드) ✅ → 연속 끊김, 유지. 질문: 토폴로지가 뭐냐 → 공장 설계도(source→processor→sink, store), 태스크=파티션별 복사본 / D30 아침 Q11 Don't know ❌ → 브로커 없이 메모리 실행·상태 저장 연산도 테스트 가능, 변형 Q11'(count() CI 테스트) ✅ → 유지"
     },
     {
       "topic": "ksqldb-push-vs-pull",
@@ -2828,19 +2832,13 @@
       "topic": "streams-window-grace-close",
       "source": "2026-12-11-evening Q31",
       "curriculum_day": 22,
-      "note": "윈도우 상황 자체를 이해 못함('뭘 하고 싶은 건데') → 5분마다 주문 수 세기·늦은 데이터·시험 추가 제출 비유로 설명, 닫힘=칸 끝+grace, stream time=본 것 중 최대 event time. 재질문 Q31 '새 윈도우'로 ❌, 변형 Q31'(grace 2분·10:06 도착 → 포함) ✅ / 확인 ⑨(grace 0) ✅. 질문: stream time=event time 최대값? 맞음(뒤로 안 감, 레코드 와야 전진), 윈도우는 스트림 개념? → KStream groupByKey.windowedBy → 윈도우 KTable, 4종"
+      "note": "윈도우 상황 자체를 이해 못함('뭘 하고 싶은 건데') → 5분마다 주문 수 세기·늦은 데이터·시험 추가 제출 비유로 설명, 닫힘=칸 끝+grace, stream time=본 것 중 최대 event time. 재질문 Q31 '새 윈도우'로 ❌, 변형 Q31'(grace 2분·10:06 도착 → 포함) ✅ / 확인 ⑨(grace 0) ✅. 질문: stream time=event time 최대값? 맞음(뒤로 안 감, 레코드 와야 전진), 윈도우는 스트림 개념? → KStream groupByKey.windowedBy → 윈도우 KTable, 4종 / D30 아침 Q12 10:06 닫힘 → 버림 ✅(연속 1회)"
     },
     {
       "topic": "streams-globalktable-copartitioning",
       "source": "2026-12-13-evening Q18",
       "curriculum_day": 22,
       "note": "12파티션 스트림+3파티션 작은 테이블, 코-파티셔닝 없이 → KTable 조인('파티션 수 무관')으로 ❌. KTable 조인은 파티션 수·키·파티셔너 같아야(TopologyException), GlobalKTable=전체 사본·key selector. 확인 문제(6→4 파티션 변경 시 실패) ✅. 요령: small table + without co-partitioning → GlobalKTable / D28 아침 모의 Q30 ✅(연속 1회)"
-    },
-    {
-      "topic": "consumer-records-lag-metric",
-      "source": "2026-12-13-evening Q19",
-      "curriculum_day": 20,
-      "note": "파티션별 뒤처진 건수 지표 Don't know → records-lag / records-lag-max(클라이언트 JMX). lag=건수, latency=시간, rate=속도. 확인 문제(10만 건 알람) ✅ / D28 아침 모의 Q31 ✅(연속 1회)"
     },
     {
       "topic": "log-index-interval-vs-size",
@@ -2859,6 +2857,12 @@
       "source": "2026-12-15-morning Q14·Q15",
       "curriculum_day": 22,
       "note": "num.standby.replicas(예비 메모장, 기본 0)·application.server(내 명함, IQ용 host:port) 둘 다 Don't know, 설명 후 변형 Q14'·Q15'도 Don't know → '서버 A·B + 고객별 메모장' 장면으로 재설명. Streams 상태 기초가 약함. 요령: standby=남의 메모장 복사본(복구 빠름), application.server=내 주소(다른 서버의 값 찾아가기) / 질문 'changelog 토픽?' → 메모장 백업 일기장(compact, <app.id>-<store>-changelog, 복원·standby 원천) 설명 후 Q14' ✅ Q15' ✅ Q14''(changelog) ✅ → 유지(다음 회차 재확인)"
+    },
+    {
+      "topic": "cleanup-policy-default-delete",
+      "source": "2026-12-16-morning Q4",
+      "curriculum_day": 13,
+      "note": "cleanup.policy 이름은 맞혔으나 기본값을 compact로 ❌ → 기본 delete(청소 기본은 버리기, compact는 따로 신청), 변형 Q4'(설정 없이 만든 토픽 → 7일 지나면 세그먼트 삭제) ✅ → 유지"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -3097,12 +3101,17 @@
     },
     "enable.idempotence": {
       "learned": "2026-11-20",
-      "stage": 3,
-      "next_due": "2026-11-27",
+      "stage": 4,
+      "next_due": "2026-12-23",
       "history": [
         {
           "date": "2026-11-23",
           "slot": "lunch",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-16",
+          "slot": "morning",
           "result": "✅"
         }
       ]
@@ -3180,12 +3189,17 @@
     },
     "compression.type": {
       "learned": "2026-11-20",
-      "stage": 3,
-      "next_due": "2026-11-27",
+      "stage": 4,
+      "next_due": "2026-12-23",
       "history": [
         {
           "date": "2026-11-23",
           "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-16",
+          "slot": "morning",
           "result": "✅"
         }
       ]
@@ -3926,14 +3940,19 @@
       ]
     },
     "cleanup.policy": {
-      "learned": "2026-11-26",
-      "stage": 1,
-      "next_due": "2026-11-27",
+      "learned": "2026-12-16",
+      "stage": 0,
+      "next_due": "2026-12-16",
       "history": [
         {
           "date": "2026-12-10",
           "slot": "morning",
           "result": "✅"
+        },
+        {
+          "date": "2026-12-16",
+          "slot": "morning",
+          "result": "❌"
         }
       ]
     },
@@ -3951,11 +3970,16 @@
     },
     "delete.retention.ms": {
       "learned": "2026-11-26",
-      "stage": 1,
-      "next_due": "2026-11-27",
+      "stage": 2,
+      "next_due": "2026-12-18",
       "history": [
         {
           "date": "2026-12-10",
+          "slot": "morning",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-16",
           "slot": "morning",
           "result": "✅"
         }
@@ -4126,12 +4150,17 @@
       "history": []
     },
     "commit.interval.ms": {
-      "learned": "2026-12-15",
+      "learned": "2026-12-16",
       "stage": 0,
-      "next_due": "2026-12-15",
+      "next_due": "2026-12-16",
       "history": [
         {
           "date": "2026-12-15",
+          "slot": "morning",
+          "result": "❌"
+        },
+        {
+          "date": "2026-12-16",
           "slot": "morning",
           "result": "❌"
         }
