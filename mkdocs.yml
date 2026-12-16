@@ -47,6 +47,7 @@ nav:
   - Kafka:
       - 개요: kafka.md
       - 학습자료: lessons/kafka/index.md
+      - 책 1장씩 요약: book/kafka/index.md
       - 개념 노트:
           - 1장 카프카 기본: notes/kafka/01-kafka-basics.md
           - 2장 브로커·토픽·KRaft: notes/kafka/02-broker-topic-kraft.md

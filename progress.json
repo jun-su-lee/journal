@@ -4529,7 +4529,35 @@
     "(사용자 요청 2026-12-14) 채점 메시지에서 오답·부분 정답 문항은 '고른 답 → 정답' 형식으로 사용자가 고른 보기를 반드시 함께 적는다(Don't know 포함).",
     "(사용자 피드백 2026-12-14) 채팅 메시지(SendUserMessage)에서는 Mermaid가 렌더링되지 않는다 → 대화에서는 코드블록 텍스트 그림·표로 그린다. Mermaid는 학습자료 페이지에서만.",
     "(사용자 요청 2026-12-14) '코디네이터'를 쓸 때는 항상 트랜잭션 코디네이터 / 그룹 코디네이터 / (KRaft) 컨트롤러 중 무엇인지 이름을 붙인다.",
-    "(사용자 요청 2026-12-16) 채점 메시지에 이어 변형 문제를 낼 때, 틀린 문항의 원문(문제·보기·고른 답·정답)도 함께 보여 준다."
+    "(사용자 요청 2026-12-16) 채점 메시지에 이어 변형 문제를 낼 때, 틀린 문항의 원문(문제·보기·고른 답·정답)도 함께 보여 준다.",
+    "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판을 1장씩 요약한 페이지를 book/kafka/에 올리고 링크를 준다(progress.json book_summary 참고). 모의고사·복습과 별개, 문제 없음."
   ],
-  "pending_lesson": null
+  "pending_lesson": null,
+  "book_summary": {
+    "rule": "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판 1장씩 요약 페이지(book/kafka/chNN-*.md, 5분 분량) + book/kafka/index.md 표 갱신. 문제 없음·게이트 없음. 14장까지 끝나면 중단.",
+    "done": [
+      {
+        "ch": 1,
+        "file": "book/kafka/ch01-meet-kafka.md",
+        "date": "2026-12-16"
+      }
+    ],
+    "next_chapter": 2,
+    "chapters": {
+      "1": "Meet Kafka",
+      "2": "Installing Kafka",
+      "3": "Kafka Producers: Writing Messages to Kafka",
+      "4": "Kafka Consumers: Reading Data from Kafka",
+      "5": "Managing Apache Kafka Programmatically",
+      "6": "Kafka Internals",
+      "7": "Reliable Data Delivery",
+      "8": "Exactly-Once Semantics",
+      "9": "Building Data Pipelines",
+      "10": "Cross-Cluster Data Mirroring",
+      "11": "Securing Kafka",
+      "12": "Administering Kafka",
+      "13": "Monitoring Kafka",
+      "14": "Stream Processing"
+    }
+  }
 }

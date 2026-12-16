@@ -311,6 +311,7 @@ def main() -> None:
     copy_tree(ROOT / "notes", OUT / "notes")
     copy_tree(ROOT / "sessions", OUT / "sessions")
     copy_tree(ROOT / "lessons", OUT / "lessons")
+    copy_tree(ROOT / "book", OUT / "book")
     (OUT / "lessons" / "kafka").mkdir(parents=True, exist_ok=True)
     (OUT / "lessons" / "kafka" / "index.md").write_text(lessons_index(ROOT / "lessons" / "kafka", "Kafka 학습자료", p.get("pending_lesson")))
     for f in ("cheatsheet.md", "curriculum.md"):
