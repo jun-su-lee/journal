@@ -119,10 +119,15 @@
     },
     "I3-data-layer-delete-files": {
       "learned": "2026-12-16",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-16"
+      ]
     }
   },
-  "weak_points": [],
+  "weak_points": [
+    "I3: position delete·DV는 데이터 seq ≤ 삭제 seq(같은 커밋 적용), equality는 <",
+    "I3: v3 DV는 파일당 1개 — 기존 position delete를 흡수해 합친 DV로 교체"
+  ],
   "watch": [],
   "pending_lesson": {
     "file": "iceberg/lessons/I04-metadata-layer.md",
@@ -130,7 +135,12 @@
     "unit": "I4",
     "created": "2026-12-16",
     "questions": 8,
-    "answered": []
+    "answered": [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   "tutor_rules": [
     "(사용자 요청 2026-12-11) 교재는 『Apache Iceberg: The Definitive Guide』(사용자 표기 『아파치 아이스버그 완벽 가이드』) 목차를 따르고, 공식 문서(GitHub apache/iceberg의 docs/docs·format)로 최신 버전·스펙을 보충한다.",
