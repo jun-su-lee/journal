@@ -460,6 +460,7 @@ flowchart LR
 - **시험 함정**: 레코드 1건씩 동기 처리, 벽시계는 저절로 안 감, close() 필수.
 
 ## 내가 헷갈렸던 점
+- (D30 아침 복습 Q11 Don't know → 변형 ✅) TopologyTestDriver가 무엇을 하는지 → **브로커 없이** 토폴로지를 메모리에서 동기 실행하는 단위 테스트 도구. TestInputTopic.pipeInput → TestOutputTopic.readKeyValue, 상태 저장 연산(count 등)도 `getKeyValueStore`로 확인. EmbeddedKafkaCluster는 통합 테스트. (같은 날 모의고사 Q26 standby·Q27 IQ는 ✅ — 4회 오답 극복)
 - (D29 아침 모의고사 Q14·Q15, 첫 변형도 모름 → changelog 설명 뒤 ✅) **standby replica vs application.server**. changelog 토픽 = 메모장 변경을 적는 백업 일기장(브로커에 있음, compact·복제) → 복원과 standby 모두 여기서 읽음. 장면: 서버 A·B가 파티션을 나눠 맡고, 각자 로컬 메모장(RocksDB)을 가짐. B가 죽으면 A가 changelog를 처음부터 읽어 메모장을 복원(수십 분) → `num.standby.replicas=1`이면 A가 B 메모장 복사본을 미리 갖고 있어 바로 재개. 'key 42는 B에 있음' → B의 주소를 알려면 각 인스턴스가 `application.server=host:port`를 설정(Interactive Queries, `queryMetadataForKey`). 요령: **standby=예비 메모장, application.server=내 명함**.
 - (D29 아침 질문) 'Streams가 뭐 하는 애?' → 앱 안에 넣는 라이브러리(컨슈머+가공+프로듀서+로컬 메모장). 커밋 1번 = 입력 오프셋 저장 + 메모장 flush + 출력 확정. 'v2는 왜?' → v1은 태스크(파티션)마다 트랜잭션 프로듀서(파티션 100개면 100개), v2(KIP-447)는 그룹 세대로 좀비를 막아 **스레드당 1개**. 4.x에선 v2만 남음.
 - (D27 저녁 모의고사 Q18) 12파티션 스트림 + 3파티션 작은 테이블을 코-파티셔닝 없이 → KTable 조인으로 ❌. KStream-KTable 조인은 **파티션 수·키·파티셔너가 같아야** 함(다르면 시작 시 TopologyException). **GlobalKTable**은 인스턴스마다 전체 사본 + key selector라 코-파티셔닝 불필요(대신 작은 테이블). 요령: small table + without co-partitioning → GlobalKTable.

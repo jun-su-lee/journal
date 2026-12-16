@@ -230,6 +230,7 @@ kafka-acls --bootstrap-server b:9092 --command-config admin.properties \
 **내가 헷갈렸던 점**
 - 틀린 생각: 컨슈머의 최소 권한은 Topic READ뿐이다.
   - 바로잡기: **Topic READ + Group READ**가 필요하다. 책 읽기 권한과 독서모임 출입증이 모두 있어야 한다. `--consumer --topic t --group g`로 한 번에 줄 수 있다.
+- (D30 아침 모의고사 Q31 Don't know → 변형 ✅) 같은 사용자·토픽에 ALLOW READ와 DENY READ가 함께 있으면? → **DENY가 이긴다**(만든 순서 무관). 판단 순서: 맞는 DENY 있으면 거부 → 맞는 ALLOW 있으면 허용 → 없으면 거부(allow.everyone.if.no.acl.found=false). 요령: 거부는 거부권(veto).
 
 ---
 

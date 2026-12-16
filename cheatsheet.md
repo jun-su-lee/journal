@@ -316,6 +316,8 @@
 |---|---|---|
 | num.standby.replicas | 0 | 상태 예비 사본 수. 처리는 안 하고 따라 적다가 장애 시 빠른 인수 |
 | application.server | "" (빈 값) | Interactive Queries용 이 인스턴스의 host:port. 다른 인스턴스가 키 주인을 찾아갈 때 씀 |
+| acceptable.recovery.lag | 10000 | 이만큼 이하로 뒤처진 인스턴스를 "따라잡음"으로 보고 active 배정 (D30) |
+| max.warmup.replicas | 2 | 리밸런스 중 미리 데우는 임시 사본 수 (D30) |
 | statestore.cache.max.bytes | 10485760 (10 MB) | 저장소 앞 레코드 캐시(스레드 합계). 옛 이름 cache.max.bytes.buffering. 0이면 갱신마다 하류로 |
 | windowstore.changelog.additional.retention.ms | 86400000 (1일) | 윈도우 changelog 여유 보존 |
 | changelog 토픽 | APPID-저장소-changelog | 키-값=compact / 윈도우=compact,delete |
@@ -488,3 +490,6 @@
 - 트랜잭션 = 장바구니: 담기(출력 쓰기 + 오프셋, '결제 전') → 결제(commit) 때 트랜잭션 코디네이터가 목록에 있는 파티션 전부에 ✅ 도장. hanging = 목록 밖에 늦게 들어온 '결제 전' → 도장 영원히 없음 → LSO 정지
 - (D29) Streams 상태 두 설정: **standby = 예비 메모장**(남의 메모장 복사본 → 장애 복구 빠름, 기본 0) / **application.server = 내 명함**(내 host:port → 다른 서버에 있는 키를 찾아감). bootstrap.servers는 브로커 주소, state.dir은 로컬 폴더
 - (D29) 커밋 주기 삼형제: 컨슈머 auto.commit.interval.ms 5초 / Connect offset.flush.interval.ms 60초 / Streams commit.interval.ms 30초(EOS v2면 100ms)
+- (D30) ACL DENY = **거부권(veto)**: 같은 요청에 DENY 하나라도 맞으면 ALLOW(와일드카드 User:* 포함)와 순서 상관없이 거부. 팀 전체 ALLOW + 특정 사용자 DENY로 예외 처리
+- (D30) cleanup.policy 기본 = **delete** — "청소 기본은 버리기, 정리(compact)는 따로 신청"
+- (D30) TopologyTestDriver = 가짜 카프카(브로커 X, 상태 저장 연산도 OK). 실제 클러스터 테스트는 EmbeddedKafka·Testcontainers(통합 테스트)

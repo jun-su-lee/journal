@@ -1519,9 +1519,21 @@
       ],
       "file": "sessions/2026-12-16-morning.md",
       "lesson": "lessons/kafka/D30-mock5-final-review-checklist.md",
-      "graded": false,
-      "lesson_done": false,
-      "note": "07:49 준비 → 사용자 ㄱㄱ. 카드 3/5, 복습 7/8, 오답 원문 다시 보기 요청 → 원문 표시 후 변형 3/3. 모의고사는 사용자 요청으로 20문항 한 메시지 일괄 출제, 답 대기"
+      "graded": true,
+      "lesson_done": true,
+      "note": "07:49 준비 → 사용자 ㄱㄱ. 카드 3/5, 복습 7/8, '오답 문제도 보여줘' → 원문 재표시 후 변형 3/3. 모의고사 '20문제 한번에' → 일괄 메시지 → '팝업' 요청, '팝업 한 번에 20개 안됨?' → 도구 한도 4문항 설명 후 4×5 연속 팝업. 모의고사 5회 19/20(자료 완료), Q31 ACL DENY ❌ → 변형 ✅. 약점 해제 2, 신규 2(cleanup-policy-default-delete, acl-deny-precedence)",
+      "score": "29/33",
+      "mock_score": "19/20",
+      "review_score": "7/8",
+      "config_drill": "3/5",
+      "score_with_variants": "33/37",
+      "variants": "4/4 (Q1' Q4' Q11' Q31')",
+      "questions": [
+        "오답 문제도 보여줘",
+        "20문제 한번에",
+        "팝업 한 번에 20개 안됨?"
+      ],
+      "incomplete": []
     }
   ],
   "topics": {
@@ -2639,6 +2651,12 @@
     },
     "mock-exam-4": {
       "learned": "2026-12-15",
+      "reviews_done": [
+        "2026-12-16"
+      ]
+    },
+    "mock-exam-5": {
+      "learned": "2026-12-16",
       "reviews_done": []
     }
   },
@@ -2856,13 +2874,19 @@
       "topic": "streams-standby-interactive-queries",
       "source": "2026-12-15-morning Q14·Q15",
       "curriculum_day": 22,
-      "note": "num.standby.replicas(예비 메모장, 기본 0)·application.server(내 명함, IQ용 host:port) 둘 다 Don't know, 설명 후 변형 Q14'·Q15'도 Don't know → '서버 A·B + 고객별 메모장' 장면으로 재설명. Streams 상태 기초가 약함. 요령: standby=남의 메모장 복사본(복구 빠름), application.server=내 주소(다른 서버의 값 찾아가기) / 질문 'changelog 토픽?' → 메모장 백업 일기장(compact, <app.id>-<store>-changelog, 복원·standby 원천) 설명 후 Q14' ✅ Q15' ✅ Q14''(changelog) ✅ → 유지(다음 회차 재확인)"
+      "note": "num.standby.replicas(예비 메모장, 기본 0)·application.server(내 명함, IQ용 host:port) 둘 다 Don't know, 설명 후 변형 Q14'·Q15'도 Don't know → '서버 A·B + 고객별 메모장' 장면으로 재설명. Streams 상태 기초가 약함. 요령: standby=남의 메모장 복사본(복구 빠름), application.server=내 주소(다른 서버의 값 찾아가기) / 질문 'changelog 토픽?' → 메모장 백업 일기장(compact, <app.id>-<store>-changelog, 복원·standby 원천) 설명 후 Q14' ✅ Q15' ✅ Q14''(changelog) ✅ → 유지(다음 회차 재확인) / D30 아침 모의 Q26 standby ✅, Q27 queryMetadataForKey·application.server ✅(연속 1회)"
     },
     {
       "topic": "cleanup-policy-default-delete",
       "source": "2026-12-16-morning Q4",
       "curriculum_day": 13,
       "note": "cleanup.policy 이름은 맞혔으나 기본값을 compact로 ❌ → 기본 delete(청소 기본은 버리기, compact는 따로 신청), 변형 Q4'(설정 없이 만든 토픽 → 7일 지나면 세그먼트 삭제) ✅ → 유지"
+    },
+    {
+      "topic": "acl-deny-precedence",
+      "source": "2026-12-16-morning Q31",
+      "curriculum_day": 21,
+      "note": "ALLOW+DENY 동시 → Don't know ❌. DENY가 항상 우선(순서 무관), 거부권 비유. 변형 Q31'(User:* ALLOW + intern DENY → 거부) ✅ → 유지"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2889,9 +2913,10 @@
       "[보충] CCDAK 시험 전략·Record Headers·REST Proxy + 모의고사 1회 15/20 (D25 저녁 완료, 실제 12-12 새벽)",
       "[보충] 모의고사 2회 17/20 + 넓은 범위 정리(D27 자료, 12-13 저녁 완료)",
       "[보충] 모의고사 3회 19/20 + 2회 오답(MM2 Checkpoint·GlobalKTable·records-lag) 재설명 (D28 아침 완료)",
-      "[보충] 모의고사 4회 18/20 + 3회 오답(멱등 ACL)·카드 오답(트랜잭션 타임아웃·flush) 재설명 (D29 아침 완료)"
+      "[보충] 모의고사 4회 18/20 + 3회 오답(멱등 ACL)·카드 오답(트랜잭션 타임아웃·flush) 재설명 (D29 아침 완료)",
+      "[보충] 모의고사 5회 19/20 + 전 범위 최종 정리·시험 당일 체크리스트 + 4회 오답(standby·IQ·commit.interval.ms) 재설명 (D30 아침 완료)"
     ],
-    "next": "D30(12-16): 전 범위 최종 정리 + 시험 당일 체크리스트 (+ 모의고사 5회). 4회 오답: Streams standby replica·application.server(Interactive Queries) — Streams 상태 기초부터 다시. 카드 오답: commit.interval.ms(Streams, 30 s / EOS 100 ms). D31~: 사용자가 만족할 때까지 모의고사 계속."
+    "next": "D31(12-17)~: 사용자가 만족할 때까지 모의고사 계속(6회~). D31 첫 회차에 마무리 요약(점수 추이 15→17→19→18→19, 남은 약점) 1회. 5회 오답: ACL DENY 우선. 카드 오답: commit.interval.ms·cleanup.policy 기본 delete."
   },
   "config_cards": {
     "num.partitions": {
@@ -4471,6 +4496,24 @@
       "stage": 0,
       "next_due": "2026-12-14",
       "history": []
+    },
+    "acceptable.recovery.lag": {
+      "learned": "2026-12-16",
+      "stage": 0,
+      "next_due": "2026-12-16",
+      "history": []
+    },
+    "max.warmup.replicas": {
+      "learned": "2026-12-16",
+      "stage": 0,
+      "next_due": "2026-12-16",
+      "history": []
+    },
+    "application.server": {
+      "learned": "2026-12-16",
+      "stage": 0,
+      "next_due": "2026-12-16",
+      "history": []
     }
   },
   "config_cards_rule": "회차마다 설정 주관식 3문항. 우선순위: ①직전 오답·부분 카드 ②next_due<=오늘(오래 밀린 순) ③그날 새로 배운 설정. 정답→stage+1, next_due=learned+[0,1,3,7,14,30][stage]. 오답·부분→stage=0, learned=오늘, next_due=다음 회차(같은 날 다음 슬롯 또는 다음날)",
@@ -4485,17 +4528,8 @@
     "(사용자 요청 2026-12-13) D30 이후에도 종료하지 않고, 사용자가 마음에 들 때까지(그만하자고 할 때까지) 모의고사를 계속한다. D31~: 아침 = 설정 카드 + 복습 블록 + 모의고사 20문항(자료 = 직전 모의고사 오답 개념 재설명, pending_lesson 게이트 동일), 저녁 = 미완료 모의고사 문항 + 복습. '예약 작업을 꺼도 됨' 알림은 사용자가 끝내겠다고 할 때만.",
     "(사용자 요청 2026-12-14) 채점 메시지에서 오답·부분 정답 문항은 '고른 답 → 정답' 형식으로 사용자가 고른 보기를 반드시 함께 적는다(Don't know 포함).",
     "(사용자 피드백 2026-12-14) 채팅 메시지(SendUserMessage)에서는 Mermaid가 렌더링되지 않는다 → 대화에서는 코드블록 텍스트 그림·표로 그린다. Mermaid는 학습자료 페이지에서만.",
-    "(사용자 요청 2026-12-14) '코디네이터'를 쓸 때는 항상 트랜잭션 코디네이터 / 그룹 코디네이터 / (KRaft) 컨트롤러 중 무엇인지 이름을 붙인다."
+    "(사용자 요청 2026-12-14) '코디네이터'를 쓸 때는 항상 트랜잭션 코디네이터 / 그룹 코디네이터 / (KRaft) 컨트롤러 중 무엇인지 이름을 붙인다.",
+    "(사용자 요청 2026-12-16) 채점 메시지에 이어 변형 문제를 낼 때, 틀린 문항의 원문(문제·보기·고른 답·정답)도 함께 보여 준다."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D30-mock5-final-review-checklist.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D30-mock5-final-review-checklist/",
-    "created": "2026-12-16",
-    "topics": [
-      "mock-exam-5"
-    ],
-    "questions": 20,
-    "answered": [],
-    "question_numbers": "Q14-Q33"
-  }
+  "pending_lesson": null
 }
