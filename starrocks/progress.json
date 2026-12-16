@@ -600,6 +600,16 @@
       "lesson_done": true,
       "note": "S17 자료 6(pending 0/6, 아침 미응답 이월) + 복습 6(밀린 S16b +0, 오늘 S10 +14·S14 +7·S16a +3·S16b +1, weak S16b 신선도·Rollup·S8 max_batch_rows). 아침 문제 보기 순서만 섞어 이월. 새 자료 없음(문서 조회 없음) / 결과(12-17 0시 넘어 응답): 9/12(오답 Q3 partition_refresh_number, Q7 checked 신선도 모름, Q8 고유 수 Rollup), 변형 3/3. S17 완료 → next_unit S18(구조 트랙 시작). 사용자 요청으로 구조 트랙 S18–S23 추가",
       "file": "starrocks/sessions/2026-12-16-S17-evening.md"
+    },
+    {
+      "date": "2026-12-17",
+      "unit": "S18",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "복습 5(오늘 S11 +14·S17 +0, weak S16b 신선도·Rollup·S17 partition_refresh_number) → S18 자료 5(신규 생성, 문항 Q6~Q10). 문서 조회: GitHub docs sparse clone 성공 + 소스 sparse checkout",
+      "file": "starrocks/sessions/2026-12-17-S18-morning.md"
     }
   ],
   "topics": {
@@ -817,5 +827,13 @@
     "Best practices: 파티셔닝·버킷팅·PK 테이블"
   ],
   "evening_supplements_note": "2026-12-09: evening_supplements는 '아침 보충 대기열'로 쓴다 — 다음 아침 학습자료에 보충 섹션으로 넣고 자료 문제로 출제한 뒤 목록에서 지운다. 다음 아침 우선: Hybrid row-column(Q10·Q11 미학습 제외됨), Rejected records(Q12 ✅지만 설명 없었음), Vector index, Inverted index(GIN) 재확인, Best practices. / 12-10: Hybrid row-column은 S15 자료 보충 섹션으로 설명·출제(대기열에서 제거). / 12-11: Rejected records는 S16 자료 보충 섹션으로 설명·출제(대기열에서 제거).",
-  "next_unit_after": "S17 = 비동기 MV 심화(파티션 리프레시, 외부 카탈로그 위 MV, force_mv·파티션 TTL). curriculum.md 기준. 자료는 개념 3~4개(tutor_rules)."
+  "next_unit_after": "S17 = 비동기 MV 심화(파티션 리프레시, 외부 카탈로그 위 MV, force_mv·파티션 TTL). curriculum.md 기준. 자료는 개념 3~4개(tutor_rules).",
+  "pending_lesson": {
+    "file": "starrocks/lessons/S18-storage-hierarchy.md",
+    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S18-storage-hierarchy/",
+    "unit": "S18",
+    "created": "2026-12-17",
+    "questions": 5,
+    "answered": []
+  }
 }
