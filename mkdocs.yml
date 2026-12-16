@@ -89,6 +89,7 @@ nav:
           - S15 조인 전략·Runtime Filter·힌트: starrocks/notes/s15-join-strategies-runtime-filter-hints.md
           - S16a 동기·비동기 MV: starrocks/notes/s16a-mv-sync-async.md
           - S16b MV 자동 쿼리 리라이트: starrocks/notes/s16b-mv-query-rewrite.md
+          - S17 MV 파티션 새로고침·외부 카탈로그: starrocks/notes/s17-mv-partition-refresh-external.md
       - 복습 일정: starrocks/review.md
       - 약점: starrocks/weak-points.md
       - 커리큘럼: starrocks/curriculum.md

@@ -2,7 +2,7 @@
 title: S16b 비동기 MV 자동 쿼리 리라이트
 unit: S16b
 learned: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # S16b 비동기 MV 자동 쿼리 리라이트
@@ -71,6 +71,8 @@ flowchart TD
 
 - (12-15 Q2 ❌) checked + staleness 없음 + 원본 새 적재 → "낡은 MV 그대로 씀"을 고름. 정답: MV 탈락 → 원본 실행. 낡은 MV를 쓰려면 staleness_second 또는 loose. 변형 V1 ✅(staleness 600).
 - (12-15 Q3 ❌) avg Rollup에 avg를 그대로 둔다고 고름. 정답: sum + count. 변형 V2 ✅(max는 다시 max로 Rollup 가능).
+- (12-17 Q7 모름) checked 상태에서 원본이 바뀐 직후 쿼리 → 정답: MV 탈락 → 원본 실행(쿼리가 새로고침을 일으키지 않음). 변형 V2 ✅(5분 지연 허용 = mv_rewrite_staleness_second=300).
+- (12-17 Q8 ❌) 고유 수 Rollup에 COUNT(DISTINCT)를 그대로 둔다고 고름. 정답: bitmap_union(to_bitmap(user_id)) — 고유 수끼리는 더할 수 없음. 변형 V3 ✅.
 
 ## 관련 노트
 

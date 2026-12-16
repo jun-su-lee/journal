@@ -1,6 +1,6 @@
 {
   "start_date": "2026-11-21",
-  "next_unit": "S17",
+  "next_unit": "S18",
   "sessions": [
     {
       "date": "2026-11-21",
@@ -595,10 +595,10 @@
       "date": "2026-12-16",
       "unit": "S17",
       "slot": "evening",
-      "score": null,
-      "graded": false,
-      "lesson_done": false,
-      "note": "S17 자료 6(pending 0/6, 아침 미응답 이월) + 복습 6(밀린 S16b +0, 오늘 S10 +14·S14 +7·S16a +3·S16b +1, weak S16b 신선도·Rollup·S8 max_batch_rows). 아침 문제 보기 순서만 섞어 이월. 새 자료 없음(문서 조회 없음)",
+      "score": "자료 5/6 + 복습 4/6 = 9/12, 변형 3/3",
+      "graded": true,
+      "lesson_done": true,
+      "note": "S17 자료 6(pending 0/6, 아침 미응답 이월) + 복습 6(밀린 S16b +0, 오늘 S10 +14·S14 +7·S16a +3·S16b +1, weak S16b 신선도·Rollup·S8 max_batch_rows). 아침 문제 보기 순서만 섞어 이월. 새 자료 없음(문서 조회 없음) / 결과(12-17 0시 넘어 응답): 9/12(오답 Q3 partition_refresh_number, Q7 checked 신선도 모름, Q8 고유 수 Rollup), 변형 3/3. S17 완료 → next_unit S18(구조 트랙 시작). 사용자 요청으로 구조 트랙 S18–S23 추가",
       "file": "starrocks/sessions/2026-12-16-S17-evening.md"
     }
   ],
@@ -676,7 +676,8 @@
         "2026-12-06",
         "2026-12-09",
         "2026-12-13",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-17"
       ]
     },
     "S9-broker-pipe-flink-spark": {
@@ -693,7 +694,8 @@
       "reviews_done": [
         "2026-12-05",
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-17"
       ]
     },
     "S11-cdc-ecosystem-sql-transaction": {
@@ -729,7 +731,8 @@
         "2026-12-09",
         "2026-12-11",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-17"
       ]
     },
     "S15-join-strategies-runtime-filter-hints": {
@@ -743,18 +746,25 @@
     "S16a-mv-sync-async": {
       "learned": "2026-12-13",
       "reviews_done": [
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-17"
       ]
     },
     "S16b-mv-query-rewrite": {
       "learned": "2026-12-15",
+      "reviews_done": [
+        "2026-12-17"
+      ]
+    },
+    "S17-mv-partition-refresh-external": {
+      "learned": "2026-12-17",
       "reviews_done": []
     }
   },
   "weak_points": [
-    "S8 Routine Load 커밋 = routine_load_task_consume_second·max_routine_load_batch_size 중 먼저 / max_batch_rows = 오류 검출 윈도우 — 12-13 복습 Q9 모름, 변형 ❌(max_batch_rows 늘리면 더 오래 소비 후 커밋 고름) / 12-15 Q11 커밋 ✅, Q12 max_batch_rows ❌(커밋 시점 고름), 변형 V3 ✅",
-    "S16b query_rewrite_consistency checked = 낡은 MV는 탈락 → 원본 실행(쿼리가 새로고침 안 일으킴), 낡아도 쓰려면 mv_rewrite_staleness_second 또는 loose — 12-15 자료 Q2 ❌(낡은 MV 그대로), 변형 V1 ✅",
-    "S16b avg Rollup = MV에 sum+count(평균의 평균 X), 고유 수 = bitmap_union/hll_union — 12-15 자료 Q3 ❌(avg 고름), 변형 V2 ✅(max)"
+    "S16b query_rewrite_consistency checked = 낡은 MV는 탈락 → 원본 실행(쿼리가 새로고침 안 일으킴), 낡아도 쓰려면 mv_rewrite_staleness_second 또는 loose — 12-15 자료 Q2 ❌(낡은 MV 그대로), 변형 V1 ✅ / 12-17 Q7 모름, 변형 V2 ✅(staleness 300)",
+    "S16b avg Rollup = MV에 sum+count(평균의 평균 X), 고유 수 = bitmap_union/hll_union — 12-15 자료 Q3 ❌(avg 고름), 변형 V2 ✅(max) / 12-17 Q8 ❌(COUNT(DISTINCT) 고름), 변형 V3 ✅",
+    "S17 partition_refresh_number = 한 번에 처리할 최대 파티션 수(배치 크기, v3.3+ 기본 1), 동시 실행 수 아님 — 12-17 자료 Q3 ❌(동시 태스크 수), 변형 V1 ✅"
   ],
   "watch": [
     "Bitmap index: 고카디널리티 또는 저카디널리티 다중 조합, =/IN/범위/IS NULL 가속·LIKE/!= 불가 — 11-24 재설명 이력",
@@ -774,7 +784,8 @@
     "해제(12-11, 연속 2회 정답): S14 Fragment 경계=EXCHANGE(12-09 저녁 Q1, 12-10 저녁 Q12), EXPLAIN ANALYZE 실제 실행+INSERT abort(12-09 저녁 Q2, 12-10 저녁 Q13)",
     "해제(12-12 저녁, 연속 2회 정답): strict mode 켜짐/꺼짐(12-10 Q14·Q15, 12-12 strict+ratio→필터), Flink 읽기 재실행(12-11 V4, 12-12), Active/Pending(12-10, 12-12), RF 방향(12-11 V1, 12-12), Join 힌트 Reorder 안 함(12-11 V2, 12-12) — strict·Flink 읽기는 오답 이력 많아 가끔 재확인",
     "해제(12-13 저녁, 연속 2회 정답): S14 Profile 설정 구분(12-10 Q10, 12-13 Q12), S15 Skew Join V2(12-12, 12-13 Q14), S15 테이블 프루닝(12-12, 12-13 Q15 세션 변수 각도), S15 Hybrid Short Circuit(12-12 변형, 12-13 Q16) — Hybrid는 오답 이력 있어 가끔 재확인",
-    "해제(12-15 저녁, 연속 2회 정답): S15 Colocate 조건(12-13 변형 ✅, 12-15 Q9 ✅)·Unstable(12-15 Q10 ✅), S16a 비동기 MV 전용(12-13 변형 ✅, 12-15 Q7 ✅) — Colocate는 오답 이력 있어 가끔 재확인"
+    "해제(12-15 저녁, 연속 2회 정답): S15 Colocate 조건(12-13 변형 ✅, 12-15 Q9 ✅)·Unstable(12-15 Q10 ✅), S16a 비동기 MV 전용(12-13 변형 ✅, 12-15 Q7 ✅) — Colocate는 오답 이력 있어 가끔 재확인",
+    "해제(12-17, 연속 2회 정답): S8 max_batch_rows = 오류 검출 윈도우(12-15 V3 ✅, 12-17 Q9 ✅) — 오답 이력 많아 가끔 재확인"
   ],
   "preferences": [
     "SQL 전문 작성 문제 X(문서 복붙이면 되는 문법 암기 불필요), 설정 이름·키워드 OK, 면접형 '왜/판단' 위주",
@@ -806,13 +817,5 @@
     "Best practices: 파티셔닝·버킷팅·PK 테이블"
   ],
   "evening_supplements_note": "2026-12-09: evening_supplements는 '아침 보충 대기열'로 쓴다 — 다음 아침 학습자료에 보충 섹션으로 넣고 자료 문제로 출제한 뒤 목록에서 지운다. 다음 아침 우선: Hybrid row-column(Q10·Q11 미학습 제외됨), Rejected records(Q12 ✅지만 설명 없었음), Vector index, Inverted index(GIN) 재확인, Best practices. / 12-10: Hybrid row-column은 S15 자료 보충 섹션으로 설명·출제(대기열에서 제거). / 12-11: Rejected records는 S16 자료 보충 섹션으로 설명·출제(대기열에서 제거).",
-  "next_unit_after": "S17 = 비동기 MV 심화(파티션 리프레시, 외부 카탈로그 위 MV, force_mv·파티션 TTL). curriculum.md 기준. 자료는 개념 3~4개(tutor_rules).",
-  "pending_lesson": {
-    "file": "starrocks/lessons/S17-mv-partition-refresh-external.md",
-    "url": "https://jun-su-lee.github.io/journal/starrocks/lessons/S17-mv-partition-refresh-external/",
-    "unit": "S17",
-    "created": "2026-12-16",
-    "questions": 6,
-    "answered": []
-  }
+  "next_unit_after": "S17 = 비동기 MV 심화(파티션 리프레시, 외부 카탈로그 위 MV, force_mv·파티션 TTL). curriculum.md 기준. 자료는 개념 3~4개(tutor_rules)."
 }
