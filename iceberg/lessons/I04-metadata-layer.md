@@ -150,7 +150,15 @@ flowchart TB
 | `delete` | 파일 제거 또는 삭제 파일 추가 | DELETE |
 
 !!! tip "실무 연결"
-    `replace` 스냅샷은 데이터가 안 바뀐 것이 보장되므로, Spark Structured Streaming 읽기는 이 스냅샷을 **건너뛴다**(append만 처리, overwrite·delete는 기본이 예외 — `streaming-skip-overwrite-snapshots` 등으로 무시 가능, I19). 컴팩션이 다운스트림 스트리밍 파이프라인에 중복을 만들지 않는 이유다.
+    스트리밍 읽기는 새 스냅샷마다 "새로 추가된 파일 = 새 행"으로 보고 다운스트림에 보낸다. 컴팩션은 이미 보낸 행을 **새 파일로 다시 쓰므로**, 그냥 두면 같은 행이 한 번 더 나간다(중복). 그래서 `operation` 라벨을 보고 다르게 처리한다.
+
+    | operation | 뜻 | Spark Structured Streaming 읽기 |
+    |---|---|---|
+    | `append` | 진짜 새 행 | 읽어서 보냄 |
+    | `replace` | 파일만 바뀜, 행 내용 그대로(컴팩션) | **건너뜀** → 중복 없음 |
+    | `overwrite` · `delete` | 기존 행이 바뀌거나 지워짐 | 기본은 **에러로 멈춤**(append 스트림으로 표현 불가). `streaming-skip-overwrite-snapshots=true` 등으로 무시 가능(I19) |
+
+    비유: 택배 수신함 — `append`는 새 택배라서 받고, `replace`는 같은 물건을 큰 상자로 다시 포장한 것이라 무시하고, `overwrite`는 "이미 보낸 물건을 바꿔 달라"는 요청이라 수신함으로는 처리할 수 없어 담당자를 부른다(에러).
 
 ---
 
