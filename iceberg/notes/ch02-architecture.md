@@ -122,6 +122,8 @@ manifest list 파티션 요약(manifest 단위) → manifest의 파티션 값·m
 - manifest status DELETED = "이 스냅샷에서 목록에서 빠짐" 기록. 파일은 남아 있고 옛 스냅샷 타임 트래블에서 보인다. 스캔에는 안 쓰지만 expire_snapshots(물리 삭제 후보)·충돌 검사·changelog가 전체 목록 비교 없이 변경분을 알게 해 준다(2026-12-16 I4 오답·질문).
 - seq null이 실제 값이 되는 때: 읽을 때(메모리), 그리고 항목이 새 manifest로 옮겨 적힐 때(2026-12-16 질문).
 - replace 스냅샷과 스트리밍 읽기(컴팩션이 중복을 만들지 않는 이유) (2026-12-16 질문).
+- equality <의 목적: seq 4 id=7 → seq 6 eq delete(id=7) → seq 7 새 id=7 INSERT면, 옛 행만 지워지고 새 행은 남는다. 값만 보고 지우면 CDC upsert로 다시 들어온 최신 행까지 사라진다(2026-12-17 저녁 복습 오답·변형 모름).
+- S3에도 조건부 쓰기(If-None-Match 2024-08, If-Match 2024-11)가 있지만, Iceberg Hadoop 카탈로그는 FileSystem.rename으로 커밋하고 S3에는 rename이 없으므로(S3A는 복사+삭제) 여전히 S3 동시 쓰기에 안전하지 않다(2026-12-17 사용자 지적).
 
 ## 관련 노트·출처
 - [1장 노트](ch01-introduction.md)

@@ -105,8 +105,8 @@
       "date": "2026-12-16",
       "unit": "review",
       "slot": "evening",
-      "score": null,
-      "graded": false,
+      "score": "7/8",
+      "graded": true,
       "lesson_done": false,
       "file": "iceberg/sessions/2026-12-16-review-evening.md"
     }
@@ -129,18 +129,19 @@
     "I3-data-layer-delete-files": {
       "learned": "2026-12-16",
       "reviews_done": [
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-17"
       ]
     },
     "I4-metadata-layer": {
       "learned": "2026-12-16",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-17"
+      ]
     }
   },
   "weak_points": [
-    "I3: position delete·DV는 데이터 seq ≤ 삭제 seq(같은 커밋 적용), equality는 <",
-    "I3: v3 DV는 파일당 1개 — 기존 position delete를 흡수해 합친 DV로 교체",
-    "I4: manifest status DELETED = 이 스냅샷에서 목록에서 빠진 기록(파일은 남음, 스캔 미사용)"
+    "I3: position delete·DV는 데이터 seq ≤ 삭제 seq(같은 커밋 적용), equality는 <(먼저 있던 데이터에만 — 새로 INSERT된 같은 키는 남음)"
   ],
   "watch": [],
   "pending_lesson": null,

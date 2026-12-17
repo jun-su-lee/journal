@@ -288,6 +288,8 @@ flowchart LR
 !!! warning "함정"
     Hadoop 카탈로그는 **원자적 rename**에 기대므로 S3 같은 오브젝트 스토리지에서는 동시 쓰기가 안전하지 않다. 운영에는 Glue·REST·JDBC 같은 카탈로그를 쓴다.
 
+    보충(2026-12-16 사용자 지적): S3도 이제 조건부 쓰기를 지원한다. 2024년 8월부터 `If-None-Match`(없을 때만 쓰기), 2024년 11월부터 `If-Match`(ETag가 같을 때만 덮어쓰기)를 쓸 수 있다. 그래도 S3에는 여전히 rename 연산이 없다(S3A rename = 복사 + 삭제). Iceberg Java의 Hadoop 카탈로그(`HadoopTableOperations`)는 조건부 PUT이 아니라 Hadoop `FileSystem.rename`으로 `v<N>.metadata.json`을 확정한다. 그래서 공식 문서도 "Concurrent writes with a Hadoop catalog are not safe with a local FS or S3"라고 적고 있다. S3의 put-if-absent로 "한 번만 만들어지는 파일"을 커밋 수단으로 쓸 수 있어도, 지금의 Hadoop 카탈로그는 그 방식으로 구현되어 있지 않다.
+
 !!! tip "실무 연결"
     Snowflake에서 외부(오브젝트 스토리지) 카탈로그로 Iceberg 테이블을 붙이면, Snowflake는 **특정 metadata.json 파일 경로**를 받아 그 트리를 읽는다. 그래서 다른 엔진이 커밋한 뒤 Snowflake 쪽은 새 metadata.json으로 **refresh**해야 최신 데이터가 보인다 — "어느 metadata.json을 보고 있나"가 엔진 간 데이터 차이의 첫 번째 확인 지점이다.
 
