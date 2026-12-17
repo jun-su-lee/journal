@@ -55,3 +55,4 @@
 - 점수: 7/8(변형 0/1 별도).
 - 약점: ① ≤/< 유지(오늘도 오답). ② DV 병합, ③ DELETED는 아침 변형 + 오늘 연속 2번 정답 → 제거.
 - 사용자 지적: Q8 — S3에 If-None-Match(조건부 쓰기)가 있다. → 정정: S3는 2024-08 If-None-Match, 2024-11 If-Match를 지원한다. 하지만 Iceberg Hadoop 카탈로그는 FileSystem.rename으로 커밋하고(S3A rename = 복사+삭제), 공식 문서도 "not safe with … S3"라고 적고 있으므로 정답 A는 유지. 보기 문장이 "S3로는 덮어쓰기를 막을 수 없다"로 읽힐 여지가 있었다. I4 자료 7절 함정에 보충, ch02 노트에 추가.
+- 변형 2 (사용자 요청 "변형 ㄱ"): Kafka Connect upsert — 한 커밋(seq 8)에 eq delete(id=5) + 새 data-z(id=5), 옛 행은 data-w(seq 3) → 새 행만 보임(A). 답 A ✅. ≤/< 약점은 변형 첫 정답이라 유지(다음 복습에서 한 번 더 맞히면 제거).
