@@ -1544,6 +1544,49 @@
       "graded": false,
       "lesson_done": false,
       "note": "미참여 — 카드 5·복습 13 미출제, D31 아침으로 이월(카드 5 + 복습 11 재사용)"
+    },
+    {
+      "date": "2026-12-17",
+      "day": 31,
+      "slot": "morning",
+      "topics": [
+        "auto-commit",
+        "offset-commit-basics",
+        "auto-offset-reset",
+        "indexes",
+        "physical-storage-segments",
+        "log-compaction",
+        "metadata-requests-zero-copy",
+        "request-processing",
+        "producer-acks",
+        "producer-inflight-ordering",
+        "producer-retries-timeouts",
+        "producer-send-flow",
+        "producer-linger-ms",
+        "producer-send-modes",
+        "rebalance-listener-seek",
+        "standalone-consumer-deserializer-fetch",
+        "producer-key-partitioning",
+        "producer-sticky-partitioner",
+        "mock-exam-6"
+      ],
+      "file": "sessions/2026-12-17-morning.md",
+      "lesson": "lessons/kafka/D31-mock6-acl-deny-commit-interval-cleanup.md",
+      "book_chapter": 2,
+      "graded": true,
+      "lesson_done": true,
+      "note": "07:49 준비 → 사용자 ㄱㄱ. 카드 5/5(commit.interval.ms·cleanup.policy 첫 정답), 복습 8/11. Q6' 첫 시도에 '두번째 폴링에서 처리하다 죽으면?' 질문 → 그림으로 답변, '원문 뭔데' → 오답 원문 3개 재표시(원문 누락 실수) 후 변형 3/3. 모의고사 6회 18/20(자료 완료), 변형 2/2. 약점 해제 2, 신규 4",
+      "score": "31/36",
+      "mock_score": "18/20",
+      "review_score": "8/11",
+      "config_drill": "5/5",
+      "score_with_variants": "36/41",
+      "variants": "5/5 (Q6' Q7' Q14' Q23' Q26')",
+      "questions": [
+        "두번째 폴링에서 처리하다가 죽었을 수 있잖아",
+        "Q6 질문이 뭔데"
+      ],
+      "incomplete": []
     }
   ],
   "topics": {
@@ -1654,7 +1697,8 @@
         "2026-11-20",
         "2026-11-22",
         "2026-12-05",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "producer-send-modes": {
@@ -1664,7 +1708,8 @@
         "2026-11-20",
         "2026-11-22",
         "2026-12-05",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "producer-acks": {
@@ -1674,7 +1719,8 @@
         "2026-11-20",
         "2026-11-22",
         "2026-12-05",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "producer-retries-timeouts": {
@@ -1684,7 +1730,8 @@
         "2026-11-20",
         "2026-11-22",
         "2026-12-05",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "producer-inflight-ordering": {
@@ -1694,7 +1741,8 @@
         "2026-11-20",
         "2026-11-22",
         "2026-12-05",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "producer-linger-ms": {
@@ -1704,7 +1752,8 @@
         "2026-11-20",
         "2026-11-22",
         "2026-12-05",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "producer-idempotence": {
@@ -1754,7 +1803,8 @@
         "2026-11-22",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "producer-sticky-partitioner": {
@@ -1764,7 +1814,8 @@
         "2026-11-22",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "producer-partition-selection-order": {
@@ -1904,7 +1955,8 @@
         "2026-11-24",
         "2026-12-05",
         "2026-12-07",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "auto-commit": {
@@ -1914,7 +1966,8 @@
         "2026-11-24",
         "2026-12-05",
         "2026-12-08",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "commitsync-vs-commitasync": {
@@ -1934,7 +1987,8 @@
         "2026-11-24",
         "2026-12-05",
         "2026-12-08",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "rebalance-listener-seek": {
@@ -1944,7 +1998,8 @@
         "2026-11-24",
         "2026-12-05",
         "2026-12-07",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "standalone-consumer-deserializer-fetch": {
@@ -1954,7 +2009,8 @@
         "2026-11-24",
         "2026-12-05",
         "2026-12-08",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "admin-client-basics": {
@@ -2059,7 +2115,8 @@
         "2026-11-29",
         "2026-12-05",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "metadata-requests-zero-copy": {
@@ -2069,7 +2126,8 @@
         "2026-11-29",
         "2026-12-05",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "physical-storage-segments": {
@@ -2079,7 +2137,8 @@
         "2026-11-29",
         "2026-12-05",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "indexes": {
@@ -2089,7 +2148,8 @@
         "2026-11-29",
         "2026-12-05",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "log-compaction": {
@@ -2099,7 +2159,8 @@
         "2026-11-29",
         "2026-12-05",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-17"
       ]
     },
     "reliability-guarantees": {
@@ -2668,6 +2729,10 @@
     "mock-exam-5": {
       "learned": "2026-12-16",
       "reviews_done": []
+    },
+    "mock-exam-6": {
+      "learned": "2026-12-17",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -2687,7 +2752,7 @@
       "topic": "partitioner-classes-by-version",
       "source": "2026-11-21-evening 질문",
       "curriculum_day": 5,
-      "note": "UniformStickyPartitioner를 기본으로 오해. 3.3+ 기본은 null(내장), UniformSticky는 키 무시·4.0 제거, 명시 가능한 내장은 RoundRobin / 12-05 보충 Q2 객관식 ✅(연속 1회) / D28 아침 Q12 null 키를 레코드별 round-robin으로 ❌ → 연속 끊김. 한 바구니 꽉 채우고 다음 바구니, round-robin은 2.3 이전·RoundRobinPartitioner 명시, 해설 후 변형 Q12' ✅ → 유지"
+      "note": "UniformStickyPartitioner를 기본으로 오해. 3.3+ 기본은 null(내장), UniformSticky는 키 무시·4.0 제거, 명시 가능한 내장은 RoundRobin / 12-05 보충 Q2 객관식 ✅(연속 1회) / D28 아침 Q12 null 키를 레코드별 round-robin으로 ❌ → 연속 끊김. 한 바구니 꽉 채우고 다음 바구니, round-robin은 2.3 이전·RoundRobinPartitioner 명시, 해설 후 변형 Q12' ✅ → 유지 / D31 아침 Q16 sticky·load-aware ✅(연속 1회)"
     },
     {
       "topic": "seek-signature",
@@ -2753,18 +2818,13 @@
       "topic": "kip848-session-timeout-default",
       "source": "2026-12-01-evening 카드 C3",
       "curriculum_day": 7,
-      "note": "group.consumer.session.timeout.ms 의미 ✅, 기본값 5분으로 오답(정답 45초; 5분은 max.poll.interval.ms). 요령: 사망 판정은 옛·새 프로토콜 모두 45초, 새 방식 하트비트만 5초 / D16 아침 카드 기본값 45초 ✅, 이름을 session.timeout.ms(클라이언트·classic)로 써서 🔺 — 요령: 브로커로 이사하며 group.consumer. 접두사 / D16 저녁 카드 group.session.timeout.ms(consumer 누락)·45초 ✅ 🔺 → group.+consumer.+원래 이름 요령 → 유지 / D17 아침 카드: 이름을 broker.session.timeout.ms(KRaft 9초 설정)로 ❌, 45초는 정답 — 누가 누구를 감시하나로 구분"
+      "note": "group.consumer.session.timeout.ms 의미 ✅, 기본값 5분으로 오답(정답 45초; 5분은 max.poll.interval.ms). 요령: 사망 판정은 옛·새 프로토콜 모두 45초, 새 방식 하트비트만 5초 / D16 아침 카드 기본값 45초 ✅, 이름을 session.timeout.ms(클라이언트·classic)로 써서 🔺 — 요령: 브로커로 이사하며 group.consumer. 접두사 / D16 저녁 카드 group.session.timeout.ms(consumer 누락)·45초 ✅ 🔺 → group.+consumer.+원래 이름 요령 → 유지 / D17 아침 카드: 이름을 broker.session.timeout.ms(KRaft 9초 설정)로 ❌, 45초는 정답 — 누가 누구를 감시하나로 구분 / D31 아침 Q25 브로커 group.consumer.session.timeout.ms ✅(연속 1회)"
     },
     {
       "topic": "fetch-bytes-partition-vs-total",
       "source": "2026-12-02-morning 설정 카드 C2·C3",
       "curriculum_day": 7,
-      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅"
-    },
-    {
-      "topic": "inflight-ordering-without-idempotence",
-      "curriculum_day": 4,
-      "note": "12-05 보충 Q11: idempotence=false·in-flight 5·retries>0이면 순서 뒤바뀔 수 있는데 '보존'으로 ❌ → 시퀀스 번호 검사는 멱등일 때만(번호표 비유), 변형 Q11'(in-flight 5 유지+순서 → enable.idempotence=true) ✅ / D28 아침 Q6 ✅(연속 1회)"
+      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅ / D31 아침 Q15 max.partition.fetch.bytes 1MB ✅(연속 1회)"
     },
     {
       "topic": "kip890-transactions-v2",
@@ -2818,13 +2878,13 @@
       "topic": "rebalance-revoked-vs-lost",
       "source": "2026-12-07-evening Q9",
       "curriculum_day": 8,
-      "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅ / D28 아침 Q9 ✅(연속 1회)"
+      "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅ / D28 아침 Q9 ✅(연속 1회) / D31 아침 Q14 이미 재할당된 경우를 onPartitionsRevoked·커밋으로 ❌ → 연속 끊김. Revoked=아직 내 것(커밋 OK), Lost=이미 남의 것(커밋 금지), 변형 Q14'(cooperative 정상 반납 → Revoked 커밋 OK) ✅ → 유지"
     },
     {
       "topic": "streams-eos-commit-interval-latency",
       "source": "2026-12-08-morning Q8",
       "curriculum_day": 14,
-      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅ / D23 아침 자료 Q20 EOS commit.interval.ms 기본을 5000으로 ❌ → 30000→100, 변형 Q20' ✅ → 유지 / D28 저녁 Q11 EOS 기본 100 ms ✅(연속 1회) / D29 아침 카드 Q5 commit.interval.ms 이름·기본 Don't know ❌ → Streams 기초(라이브러리·커밋 3가지)·v1/v2 차이 설명 후 Q5' 100 ms ✅ → 연속 끊김, 유지 / D30 아침 복습 Q9 EOS 지연=commit.interval.ms ✅, 그러나 카드 Q1 commit.interval.ms를 auto-commit 5000으로 ❌ → 커밋 3형제 요령, 변형 Q1'(auto.commit.interval.ms 5000) ✅ → 연속 끊김, 유지"
+      "note": "EOS에서 commit.interval.ms 기본 100ms·트레이드오프 Don't know → 커밋 1번=트랜잭션 1번, 키우면 처리량↑·read_committed 지연↑(택배 봉인 주기). 변형 Q8'(10초→최대 ~10초 지연) ✅ / D23 아침 자료 Q20 EOS commit.interval.ms 기본을 5000으로 ❌ → 30000→100, 변형 Q20' ✅ → 유지 / D28 저녁 Q11 EOS 기본 100 ms ✅(연속 1회) / D29 아침 카드 Q5 commit.interval.ms 이름·기본 Don't know ❌ → Streams 기초(라이브러리·커밋 3가지)·v1/v2 차이 설명 후 Q5' 100 ms ✅ → 연속 끊김, 유지 / D30 아침 복습 Q9 EOS 지연=commit.interval.ms ✅, 그러나 카드 Q1 commit.interval.ms를 auto-commit 5000으로 ❌ → 커밋 3형제 요령, 변형 Q1'(auto.commit.interval.ms 5000) ✅ → 연속 끊김, 유지 / D31 아침 카드 Q1 commit.interval.ms 100 ✅(연속 1회)"
     },
     {
       "topic": "streams-topology-test-driver",
@@ -2857,12 +2917,6 @@
       "note": "기본 설정 재시도 중복을 '가능, in-flight=1 아니면'으로 ❌ → 3.0+ 기본 enable.idempotence=true·acks=all, in-flight≤5까지 중복·순서 안전. 변형 Q12' ✅ / 확인 ⑦(PID+시퀀스, 배치 헤더) ✅ / D26 저녁 Q10 기본 acks=all·멱등 ✅(연속 1회)"
     },
     {
-      "topic": "streams-window-grace-close",
-      "source": "2026-12-11-evening Q31",
-      "curriculum_day": 22,
-      "note": "윈도우 상황 자체를 이해 못함('뭘 하고 싶은 건데') → 5분마다 주문 수 세기·늦은 데이터·시험 추가 제출 비유로 설명, 닫힘=칸 끝+grace, stream time=본 것 중 최대 event time. 재질문 Q31 '새 윈도우'로 ❌, 변형 Q31'(grace 2분·10:06 도착 → 포함) ✅ / 확인 ⑨(grace 0) ✅. 질문: stream time=event time 최대값? 맞음(뒤로 안 감, 레코드 와야 전진), 윈도우는 스트림 개념? → KStream groupByKey.windowedBy → 윈도우 KTable, 4종 / D30 아침 Q12 10:06 닫힘 → 버림 ✅(연속 1회)"
-    },
-    {
       "topic": "streams-globalktable-copartitioning",
       "source": "2026-12-13-evening Q18",
       "curriculum_day": 22,
@@ -2890,13 +2944,37 @@
       "topic": "cleanup-policy-default-delete",
       "source": "2026-12-16-morning Q4",
       "curriculum_day": 13,
-      "note": "cleanup.policy 이름은 맞혔으나 기본값을 compact로 ❌ → 기본 delete(청소 기본은 버리기, compact는 따로 신청), 변형 Q4'(설정 없이 만든 토픽 → 7일 지나면 세그먼트 삭제) ✅ → 유지"
+      "note": "cleanup.policy 이름은 맞혔으나 기본값을 compact로 ❌ → 기본 delete(청소 기본은 버리기, compact는 따로 신청), 변형 Q4'(설정 없이 만든 토픽 → 7일 지나면 세그먼트 삭제) ✅ → 유지 / D31 아침 카드 Q2 delete ✅(연속 1회)"
     },
     {
       "topic": "acl-deny-precedence",
       "source": "2026-12-16-morning Q31",
       "curriculum_day": 21,
       "note": "ALLOW+DENY 동시 → Don't know ❌. DENY가 항상 우선(순서 무관), 거부권 비유. 변형 Q31'(User:* ALLOW + intern DENY → 거부) ✅ → 유지"
+    },
+    {
+      "topic": "auto-commit-async-processing-loss",
+      "source": "2026-12-17-morning Q6",
+      "curriculum_day": 7,
+      "note": "자동 커밋 + 스레드 풀에 넘기고 바로 poll() → '중복만'으로 ❌. 다음 poll()이 처리 중인 것까지 커밋 → 유실. 질문: 두 번째 poll 처리 중 죽으면? → 그 묶음은 미커밋이라 재읽기=중복(루프 안 처리면 유실 없음). 변형 Q6' ✅"
+    },
+    {
+      "topic": "auto-offset-reset-none-exception",
+      "source": "2026-12-17-morning Q7",
+      "curriculum_day": 7,
+      "note": "auto.offset.reset=none을 latest로 ❌ → none=예외(NoOffsetForPartitionException), '알아서 하지 마'. 변형 Q7' ✅"
+    },
+    {
+      "topic": "connect-sink-offsets-consumer-offsets",
+      "source": "2026-12-17-morning Q23 (모의 6회)",
+      "curriculum_day": 15,
+      "note": "싱크 커넥터 진도를 offset.storage.topic으로 ❌ → 싱크=컨슈머 그룹 connect-<name> → __consumer_offsets, offset.storage.topic은 소스(Kafka 밖 위치)용. 변형 Q23'(소스→offset.storage.topic) ✅"
+    },
+    {
+      "topic": "reset-offsets-dry-run-default",
+      "source": "2026-12-17-morning Q26 (모의 6회)",
+      "curriculum_day": 20,
+      "note": "--reset-offsets를 --execute 없이 바로 리셋된다고 ❌ → 기본 dry run(계획만 출력), --execute 도장 + 그룹 비활성. 변형 Q26' ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -2924,9 +3002,10 @@
       "[보충] 모의고사 2회 17/20 + 넓은 범위 정리(D27 자료, 12-13 저녁 완료)",
       "[보충] 모의고사 3회 19/20 + 2회 오답(MM2 Checkpoint·GlobalKTable·records-lag) 재설명 (D28 아침 완료)",
       "[보충] 모의고사 4회 18/20 + 3회 오답(멱등 ACL)·카드 오답(트랜잭션 타임아웃·flush) 재설명 (D29 아침 완료)",
-      "[보충] 모의고사 5회 19/20 + 전 범위 최종 정리·시험 당일 체크리스트 + 4회 오답(standby·IQ·commit.interval.ms) 재설명 (D30 아침 완료)"
+      "[보충] 모의고사 5회 19/20 + 전 범위 최종 정리·시험 당일 체크리스트 + 4회 오답(standby·IQ·commit.interval.ms) 재설명 (D30 아침 완료)",
+      "[보충] 모의고사 6회 18/20 + 30일 결산·5회 오답(ACL DENY)·카드 오답(commit.interval.ms·cleanup.policy) 재설명 (D31 아침 완료)"
     ],
-    "next": "D31(12-17)~: 사용자가 만족할 때까지 모의고사 계속(6회~). D31 첫 회차에 마무리 요약(점수 추이 15→17→19→18→19, 남은 약점) 1회. 5회 오답: ACL DENY 우선. 카드 오답: commit.interval.ms·cleanup.policy 기본 delete."
+    "next": "D32(12-18)~: 모의고사 7회~ 계속(사용자가 그만할 때까지). 6회 오답: Connect 싱크 오프셋=__consumer_offsets(connect-<name>), --reset-offsets 기본 dry run. 복습 오답: 자동 커밋+스레드 풀=유실, auto.offset.reset=none 예외, onPartitionsLost."
   },
   "config_cards": {
     "num.partitions": {
@@ -3855,11 +3934,16 @@
     },
     "num.io.threads": {
       "learned": "2026-11-26",
-      "stage": 1,
-      "next_due": "2026-11-27",
+      "stage": 2,
+      "next_due": "2026-12-19",
       "history": [
         {
           "date": "2026-12-09",
+          "slot": "morning",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-17",
           "slot": "morning",
           "result": "✅"
         }
@@ -3867,11 +3951,16 @@
     },
     "num.network.threads": {
       "learned": "2026-11-26",
-      "stage": 1,
-      "next_due": "2026-11-27",
+      "stage": 2,
+      "next_due": "2026-12-19",
       "history": [
         {
           "date": "2026-12-09",
+          "slot": "morning",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-17",
           "slot": "morning",
           "result": "✅"
         }
@@ -3879,11 +3968,16 @@
     },
     "queued.max.requests": {
       "learned": "2026-11-26",
-      "stage": 1,
-      "next_due": "2026-11-27",
+      "stage": 2,
+      "next_due": "2026-12-19",
       "history": [
         {
           "date": "2026-12-09",
+          "slot": "morning",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-17",
           "slot": "morning",
           "result": "✅"
         }
@@ -3976,8 +4070,8 @@
     },
     "cleanup.policy": {
       "learned": "2026-12-16",
-      "stage": 0,
-      "next_due": "2026-12-16",
+      "stage": 1,
+      "next_due": "2026-12-18",
       "history": [
         {
           "date": "2026-12-10",
@@ -3988,6 +4082,11 @@
           "date": "2026-12-16",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-17",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
@@ -4186,8 +4285,8 @@
     },
     "commit.interval.ms": {
       "learned": "2026-12-16",
-      "stage": 0,
-      "next_due": "2026-12-16",
+      "stage": 1,
+      "next_due": "2026-12-18",
       "history": [
         {
           "date": "2026-12-15",
@@ -4198,6 +4297,11 @@
           "date": "2026-12-16",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-17",
+          "slot": "morning",
+          "result": "✅"
         }
       ]
     },
@@ -4542,16 +4646,7 @@
     "(사용자 요청 2026-12-16) 채점 메시지에 이어 변형 문제를 낼 때, 틀린 문항의 원문(문제·보기·고른 답·정답)도 함께 보여 준다.",
     "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판을 1장씩 요약한 페이지를 book/kafka/에 올리고 링크를 준다(progress.json book_summary 참고). 모의고사·복습과 별개, 문제 없음."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D31-mock6-acl-deny-commit-interval-cleanup.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D31-mock6-acl-deny-commit-interval-cleanup/",
-    "created": "2026-12-17",
-    "topics": [
-      "mock-exam-6"
-    ],
-    "questions": 20,
-    "answered": []
-  },
+  "pending_lesson": null,
   "book_summary": {
     "rule": "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판 1장씩 요약 페이지(book/kafka/chNN-*.md, 5분 분량) + book/kafka/index.md 표 갱신. 문제 없음·게이트 없음. 14장까지 끝나면 중단.",
     "done": [

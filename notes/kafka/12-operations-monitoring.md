@@ -222,6 +222,7 @@ consumer lag 보는 3가지 방법:
 - **(D21 저녁) `leader.imbalance.per.broker.percentage` 모름** → 브로커별 리더 불균형이 **10%** 넘으면 `leader.imbalance.check.interval.seconds`(300초)마다 자동 선호 리더 선출. "10% 넘으면 300초마다 완장 회수".
 
 - **(D27 저녁 모의고사 Q19) 파티션별 뒤처진 건수 지표 모름** → 컨슈머 JMX **`records-lag`(파티션별) / `records-lag-max`(최댓값, 알람용)**. lag=건수, latency=시간, rate=속도. 브로커·외부에서 보면 `kafka-consumer-groups --describe`의 LAG, MSK CloudWatch `MaxOffsetLag`.
+- **(D31 아침 모의고사 6회 Q26) `--reset-offsets`를 `--execute` 없이 실행하면 바로 리셋된다고 고름** → 기본은 **dry run**(새 오프셋 계획만 출력). 실제 적용은 `--execute`, 그룹에 활성 멤버가 없어야 함. `--export`는 CSV로 계획 저장.
 
 ## 관련 노트
 - [2장 브로커·토픽·KRaft](02-broker-topic-kraft.md) — `auto.leader.rebalance.enable`, 브로커 설정

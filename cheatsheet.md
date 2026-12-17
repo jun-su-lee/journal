@@ -380,6 +380,7 @@
 - `__consumer_offsets`: compact, 50 파티션, RF 3. 키 (group, topic, partition) → 커밋 오프셋·epoch·metadata·시각 / 키 (group) → generation·assignor·리더·멤버·배정 / KIP-848은 그룹 epoch·멤버·목표/현재 배정 / 값 null = 삭제·만료(offsets.retention.minutes 7일). lag·현재 position은 저장 안 함
 
 ## 외우기
+- (D31) 싱크 커넥터 = 평범한 컨슈머 그룹 connect-<name> → 진도는 __consumer_offsets / offset.storage.topic은 Kafka 밖 위치(소스: binlog 등). --reset-offsets는 기본 미리보기(dry run) → --execute 도장 + 그룹 비활성. 자동 커밋은 '처리 끝'이 아니라 '받은 것까지' → 다른 스레드로 넘기면 유실. auto.offset.reset=none = '알아서 하지 마' → 예외. Revoked=아직 내 것(커밋 OK) / Lost=이미 남의 것(커밋 금지)
 - (D27 저녁) 인덱스 = 목차 공책: interval 4KB마다 한 줄(간격), size.max 10MB 공책 두께(꽉 차면 새 권=roll), 세그먼트마다 공책 따로(.index/.timeindex). MM2 Source=짐+대응표(재료), Checkpoint=책갈피 번역. small table + no co-partitioning → GlobalKTable. lag=건수(records-lag-max), latency=시간, rate=속도. ksqlDB 판별: CREATE AS→persistent / EMIT CHANGES→push / 둘 다 없음→pull
 - (D26 저녁) 토폴로지 = 공장 설계도(입고 source → 작업대 processor·창고 store → 출고 sink), 태스크 = 파티션별 설계도 복사본. 테스트 드라이버: 번호표는 레코드로 밀고, 벽시계는 advanceWallClockTime으로 돌린다. 컴팩션은 키만 본다(헤더 무관)
 - (D25) REST Proxy 컨슈머 = 은행 창구 번호표(받은 창구=base_uri로). Content-Type = vnd.kafka.**형식**.v2+json. 윈도우 grace = 시험 종료 + 추가 제출 시간, 닫힌 뒤 답안지는 버림(새 칸 X). log.roll.hours = 새 봉투 꺼내기 / log.retention.hours = 봉투 버리기(둘 다 168). 3.0+ 프로듀서는 멱등·acks=all이 기본

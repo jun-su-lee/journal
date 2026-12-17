@@ -495,6 +495,12 @@ consumer.seek(new TopicPartition("orders", 0), 42L);
 - 오해: `max.partition.fetch.bytes`를 `max.fetch.bytes` / `max.fetch.partition.bytes`, 4MB로. → 정정: max.**partition**.fetch.bytes, 1MB. `fetch.max.bytes`는 50MB.
 - 질문: "1MB·50MB가 절대 상한이 아니다"의 뜻 → 첫 배치가 더 크면 막히지 않도록 그대로 준다.
 
+## 복습에서 새로 헷갈린 점 (D31 아침)
+
+- **자동 커밋 + 스레드 풀(poll 결과를 넘기고 바로 다시 poll)을 '중복만'으로 고름** → 다음 `poll()`이 "받은 것까지" 커밋하므로 처리 중인 레코드까지 커밋 → **유실** 가능. 처리를 poll 루프 안에서 끝내면 커밋되는 건 항상 처리 끝난 묶음이라 크래시 시 **중복**만(질문: 두 번째 poll 처리 중 죽으면? → 그 묶음은 아직 미커밋이라 다시 읽음).
+- **`auto.offset.reset=none`을 latest로 고름** → 커밋 오프셋이 없으면 `NoOffsetForPartitionException`("알아서 하지 마").
+- **이미 재할당된 뒤(세션 타임아웃)를 `onPartitionsRevoked`·커밋으로 고름** → `onPartitionsLost`, 커밋 금지(새 주인 진도를 덮음). Revoked는 정상 반납이라 커밋 OK.
+
 ## 관련 노트
 
 - [01-kafka-basics.md](01-kafka-basics.md) — 파티션·오프셋 기본
