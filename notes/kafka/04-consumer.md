@@ -523,3 +523,7 @@ consumer.seek(new TopicPartition("orders", 0), 42L);
 - KIP-429 (incremental cooperative rebalancing): https://cwiki.apache.org/confluence/display/KAFKA/KIP-429%3A+Kafka+Consumer+Incremental+Rebalance+Protocol
 - KIP-848: https://cwiki.apache.org/confluence/display/KAFKA/KIP-848%3A+The+Next+Generation+of+the+Consumer+Rebalance+Protocol
 - Confluent, manage consumer groups: https://docs.confluent.io/kafka/operations-tools/manage-consumer-groups.html
+
+## 복습에서 새로 헷갈린 점 (D32 아침)
+
+- **처리가 느려 그룹에서 쫓겨날 때 `session.timeout.ms`를 늘리면 된다고 고름** → 하트비트는 백그라운드 스레드가 보내서 처리 중에도 살아 있음. 걸리는 타이머는 poll 사이 간격 **`max.poll.interval.ms`(5분)** → `max.poll.records`(500)를 줄이거나 interval을 늘린다. 요령: "죽었나? = session, 멍때리나? = poll".

@@ -494,3 +494,6 @@
 - (D30) ACL DENY = **거부권(veto)**: 같은 요청에 DENY 하나라도 맞으면 ALLOW(와일드카드 User:* 포함)와 순서 상관없이 거부. 팀 전체 ALLOW + 특정 사용자 DENY로 예외 처리
 - (D30) cleanup.policy 기본 = **delete** — "청소 기본은 버리기, 정리(compact)는 따로 신청"
 - (D30) TopologyTestDriver = 가짜 카프카(브로커 X, 상태 저장 연산도 OK). 실제 클러스터 테스트는 EmbeddedKafka·Testcontainers(통합 테스트)
+- 쫓겨날 때 원인 가르기: "죽었나? = session.timeout.ms(45초, 하트비트 끊김) / 멍때리나? = max.poll.interval.ms(5분, poll 사이 처리 너무 김)" → 처리 느림이면 max.poll.records 줄이기
+- 압축 토픽 = 키 없으면 입장 불가(key=null → 브로커가 InvalidRecordException으로 거부). 톰스톤은 키 있음 + 값 null
+- 프로듀서 버퍼 가득: 넣는 속도 > 빼는 속도(브로커 다운·느린 네트워크·쿼터·버스트) → send()가 max.block.ms(60초) 막힌 뒤 TimeoutException(BufferExhaustedException)

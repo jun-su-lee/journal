@@ -1597,6 +1597,47 @@
       "graded": false,
       "lesson_done": false,
       "note": "미참여 — 카드 5·복습 11 미출제, D32 아침으로 이월(재사용)"
+    },
+    {
+      "date": "2026-12-18",
+      "day": 32,
+      "slot": "morning",
+      "topics": [
+        "broker-cluster",
+        "message-batch",
+        "producer-consumer",
+        "retention",
+        "topic-partition",
+        "mirroring-use-cases-architectures",
+        "mm2-config-acl-sync-filters",
+        "mm2-heartbeats-monitoring-alternatives",
+        "mm2-offset-translation-checkpoints",
+        "mm2-structure-connectors",
+        "mm2-topic-naming-replication-policy",
+        "ksqldb-query-types",
+        "ksqldb-stream-table-runtime",
+        "ccdak-scope-check",
+        "mock-exam-3",
+        "mock-exam-5",
+        "mock-exam-6",
+        "mock-exam-7"
+      ],
+      "file": "sessions/2026-12-18-morning.md",
+      "lesson": "lessons/kafka/D32-mock7-offset-five-traps.md",
+      "book_chapter": 3,
+      "graded": true,
+      "lesson_done": true,
+      "note": "07:49 준비 → 사용자 질문(버퍼 가득 → max.block.ms TimeoutException 언제?) 답변 후 시작. 카드 5/5, 복습 11/11, 모의고사 7회 18/20(자료 완료), 변형 2/2. 약점 해제 6, 신규 2",
+      "score": "34/36",
+      "mock_score": "18/20",
+      "review_score": "11/11",
+      "config_drill": "5/5",
+      "score_with_variants": "36/38",
+      "variants": "2/2 (Q28' Q35')",
+      "questions": [
+        "비동기로 너무 빨리 보내면 버퍼가 차서 max.block.ms 후 TimeoutException — 어떤 경우임?"
+      ],
+      "incomplete": []
     }
   ],
   "topics": {
@@ -1607,7 +1648,8 @@
         "2026-11-18",
         "2026-11-20",
         "2026-11-24",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-18"
       ]
     },
     "topic-partition": {
@@ -1617,7 +1659,8 @@
         "2026-11-18",
         "2026-11-20",
         "2026-11-24",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-18"
       ]
     },
     "producer-consumer": {
@@ -1627,7 +1670,8 @@
         "2026-11-18",
         "2026-11-20",
         "2026-11-24",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-18"
       ]
     },
     "broker-cluster": {
@@ -1637,7 +1681,8 @@
         "2026-11-18",
         "2026-11-20",
         "2026-11-24",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-18"
       ]
     },
     "retention": {
@@ -1647,7 +1692,8 @@
         "2026-11-18",
         "2026-11-20",
         "2026-11-24",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-18"
       ]
     },
     "broker-listeners": {
@@ -2449,14 +2495,16 @@
       "learned": "2026-12-03",
       "reviews_done": [
         "2026-12-06",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-18"
       ]
     },
     "mm2-structure-connectors": {
       "learned": "2026-12-03",
       "reviews_done": [
         "2026-12-06",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-18"
       ]
     },
     "mm2-topic-naming-replication-policy": {
@@ -2464,28 +2512,32 @@
       "reviews_done": [
         "2026-12-05",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-18"
       ]
     },
     "mm2-config-acl-sync-filters": {
       "learned": "2026-12-03",
       "reviews_done": [
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-18"
       ]
     },
     "mm2-offset-translation-checkpoints": {
       "learned": "2026-12-03",
       "reviews_done": [
         "2026-12-06",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-18"
       ]
     },
     "mm2-heartbeats-monitoring-alternatives": {
       "learned": "2026-12-03",
       "reviews_done": [
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-18"
       ]
     },
     "security-overview-listeners": {
@@ -2675,7 +2727,8 @@
       "reviews_done": [
         "2026-12-10",
         "2026-12-11",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-18"
       ]
     },
     "ksqldb-query-types": {
@@ -2684,7 +2737,8 @@
         "2026-12-10",
         "2026-12-11",
         "2026-12-13",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-18"
       ]
     },
     "ccdak-scope-check": {
@@ -2692,7 +2746,8 @@
       "reviews_done": [
         "2026-12-10",
         "2026-12-11",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-18"
       ]
     },
     "ccdak-exam-strategy": {
@@ -2727,7 +2782,8 @@
       "learned": "2026-12-14",
       "reviews_done": [
         "2026-12-14",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-18"
       ]
     },
     "mock-exam-4": {
@@ -2738,10 +2794,18 @@
     },
     "mock-exam-5": {
       "learned": "2026-12-16",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-18"
+      ]
     },
     "mock-exam-6": {
       "learned": "2026-12-17",
+      "reviews_done": [
+        "2026-12-18"
+      ]
+    },
+    "mock-exam-7": {
+      "learned": "2026-12-18",
       "reviews_done": []
     }
   },
@@ -2769,12 +2833,6 @@
       "source": "2026-11-23-lunch Q5",
       "curriculum_day": 8,
       "note": "seek() 이름만, 인자 (TopicPartition, long offset) 누락 — 부분 / D7 저녁 Q4 주관식 모름, 변형 객관식 seek(new TopicPartition(t,p), long) 정답 → 유지 / D8 저녁 Q5 seek(orders, 2, 1000) 인자 3개로 씀(부분) — TopicPartition 묶기 누락, 변형 객관식 정답 → 유지 / D13 저녁 Q10 assign(new Partition(\"orders\",2))로 오답(assign≠seek, TopicPartition, 오프셋 누락) → 책장 vs 쪽 펴기 비유, 변형 객관식 정답 → 유지 / D15 저녁 Q12 seek(\"orders\",2,1000) 오답 → TopicPartition 봉투 비유, 변형 시그니처 ✅ → 유지 / D21 아침 Q7 seek(new TopicPartition(\"orders\",2),1000L) 객관식 ✅(연속 1회)"
-    },
-    {
-      "topic": "broker-vs-topic-config-names",
-      "source": "2026-11-23-lunch 질문",
-      "curriculum_day": 2,
-      "note": "message.max.bytes(브로커) vs max.message.bytes(토픽) 외우기 어려움 — 규칙: 브로커=log.+토픽이름, 예외는 단어 순서 뒤집힘(브로커 M-M-B) / D9 저녁 Q12 토픽용으로 message.max.bytes 오답 → 변형(kafka-configs --entity-type topics) max.message.bytes 정답 → 유지 / D10 아침 Q5 저트래픽 리텐션 해결을 브로커용 log.segment.bytes로 씀(부분) — 토픽용 segment.ms가 정답(크기보다 시간) / D13 저녁 Q7 토픽 하나 고치는데 브로커 log.segment.bytes 선택(오답) → 쓰레기봉투 비유(활성 세그먼트는 수거 안 됨, 저트래픽은 수거일=segment.ms), 변형(kafka-configs topic segment.ms) 정답 → 유지 / D15 저녁 Q11 또 브로커 log.segment.bytes(3회째) → '토픽이면 log. 빼고, 한가하면 ms' 판단 순서, 변형(kafka-configs topics audit segment.ms) ✅ → 유지 / D19 저녁 Q7(저트래픽 audit → 토픽 segment.ms 객관식) ✅(연속 1회) / D22 아침 카드 C4 브로커 설정 이름을 max.message.bytes로 ❌ → 연속 끊김, M-M-B 재설명, 변형 Q4'(토픽=max.message.bytes) ✅ → 유지 / D23 아침 카드 Q1 브로커 설정을 max.message.bytes로 또 ❌ → 요령 '브로커는 message로 시작, 토픽은 max로 시작', 변형 Q1'(토픽=max.message.bytes) ✅ → 유지 / D24 아침 카드 Q1 message.max.bytes(브로커) ✅(연속 1회)"
     },
     {
       "topic": "broker-session-vs-heartbeat",
@@ -2903,18 +2961,6 @@
       "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅ / D24 아침 Q18 test-utils·브로커 없음 ✅(연속 1회) / D26 저녁 Q16 WALL_CLOCK 펑추에이터 트리거를 '개념 다시 공부'(❌) → 번호표 vs 벽시계 재설명, 재질문 advanceWallClockTime ✅, 변형 Q16'(STREAM_TIME→늦은 타임스탬프 레코드) ✅ → 연속 끊김, 유지. 질문: 토폴로지가 뭐냐 → 공장 설계도(source→processor→sink, store), 태스크=파티션별 복사본 / D30 아침 Q11 Don't know ❌ → 브로커 없이 메모리 실행·상태 저장 연산도 테스트 가능, 변형 Q11'(count() CI 테스트) ✅ → 유지"
     },
     {
-      "topic": "ksqldb-push-vs-pull",
-      "source": "2026-12-10-morning Q20",
-      "curriculum_day": 24,
-      "note": "'이벤트 올 때마다 계속 받는 대시보드'에 pull 선택 ❌ → 계속=push(EMIT CHANGES), 지금 값 한 번=pull. 요령: 알림 구독 vs 한 번 검색. 변형 Q20' ✅ / D24 저녁 Q17 실시간 상태 변화=push ✅(연속 1회) / D25 저녁 Q33 pull 쿼리에 EMIT CHANGES 필요로 ❌ → pull=현재 값 한 번·종료, 변형 Q33' ✅ → 연속 끊김, 유지 / 확인 ⑩(대시보드 → push) ✅ / D27 저녁 Q31 CTAS+EMIT CHANGES를 push로 ❌(정답 persistent), 변형 Q31' push/pull 뒤바꿈 🔺 → 3단계 판별(CREATE AS→persistent, EMIT CHANGES→push, 둘 다 없음→pull), Q31'' pull ✅ → 유지 / D29 아침 모의 Q33 pull ✅(연속 1회)"
-    },
-    {
-      "topic": "mm2-source-connector-copies-data",
-      "source": "2026-12-10-evening Q12",
-      "curriculum_day": 17,
-      "note": "레코드+토픽 설정+ACL 복사 커넥터 Don't know, 변형 Q12'(us.orders만 멈춤, checkpoint·heartbeat 정상) 또 Don't know → Source=짐(데이터), Checkpoint=책갈피, Heartbeat=맥박. 변형 Q12'' ✅ / D27 저녁 Q14 Source가 오프셋 번역까지 한다고 오해 → 유지 / D28 아침 Q29 ✅(연속 1회)"
-    },
-    {
       "topic": "rest-proxy-consumer-instance-affinity",
       "source": "2026-12-11-evening Q10",
       "curriculum_day": 25,
@@ -2925,12 +2971,6 @@
       "source": "2026-12-11-evening Q12",
       "curriculum_day": 4,
       "note": "기본 설정 재시도 중복을 '가능, in-flight=1 아니면'으로 ❌ → 3.0+ 기본 enable.idempotence=true·acks=all, in-flight≤5까지 중복·순서 안전. 변형 Q12' ✅ / 확인 ⑦(PID+시퀀스, 배치 헤더) ✅ / D26 저녁 Q10 기본 acks=all·멱등 ✅(연속 1회)"
-    },
-    {
-      "topic": "streams-globalktable-copartitioning",
-      "source": "2026-12-13-evening Q18",
-      "curriculum_day": 22,
-      "note": "12파티션 스트림+3파티션 작은 테이블, 코-파티셔닝 없이 → KTable 조인('파티션 수 무관')으로 ❌. KTable 조인은 파티션 수·키·파티셔너 같아야(TopologyException), GlobalKTable=전체 사본·key selector. 확인 문제(6→4 파티션 변경 시 실패) ✅. 요령: small table + without co-partitioning → GlobalKTable / D28 아침 모의 Q30 ✅(연속 1회)"
     },
     {
       "topic": "log-index-interval-vs-size",
@@ -2960,7 +3000,7 @@
       "topic": "acl-deny-precedence",
       "source": "2026-12-16-morning Q31",
       "curriculum_day": 21,
-      "note": "ALLOW+DENY 동시 → Don't know ❌. DENY가 항상 우선(순서 무관), 거부권 비유. 변형 Q31'(User:* ALLOW + intern DENY → 거부) ✅ → 유지"
+      "note": "ALLOW+DENY 동시 → Don't know ❌. DENY가 항상 우선(순서 무관), 거부권 비유. 변형 Q31'(User:* ALLOW + intern DENY → 거부) ✅ → 유지 / D32 아침 Q6 DENY 우선 ✅(연속 1회)"
     },
     {
       "topic": "auto-commit-async-processing-loss",
@@ -2975,16 +3015,16 @@
       "note": "auto.offset.reset=none을 latest로 ❌ → none=예외(NoOffsetForPartitionException), '알아서 하지 마'. 변형 Q7' ✅"
     },
     {
-      "topic": "connect-sink-offsets-consumer-offsets",
-      "source": "2026-12-17-morning Q23 (모의 6회)",
-      "curriculum_day": 15,
-      "note": "싱크 커넥터 진도를 offset.storage.topic으로 ❌ → 싱크=컨슈머 그룹 connect-<name> → __consumer_offsets, offset.storage.topic은 소스(Kafka 밖 위치)용. 변형 Q23'(소스→offset.storage.topic) ✅"
+      "topic": "consumer-max-poll-vs-session",
+      "source": "2026-12-18-morning Q28 (모의 7회)",
+      "curriculum_day": 7,
+      "note": "처리 느려서 쫓겨남 → session.timeout.ms 늘리기로 ❌. 하트비트는 백그라운드 스레드라 살아 있음, 걸리는 건 max.poll.interval.ms(5분) → max.poll.records 줄이기/interval 늘리기. 요령 '죽었나?=session, 멍때리나?=poll'. 변형 Q28' ✅"
     },
     {
-      "topic": "reset-offsets-dry-run-default",
-      "source": "2026-12-17-morning Q26 (모의 6회)",
-      "curriculum_day": 20,
-      "note": "--reset-offsets를 --execute 없이 바로 리셋된다고 ❌ → 기본 dry run(계획만 출력), --execute 도장 + 그룹 비활성. 변형 Q26' ✅"
+      "topic": "compact-topic-null-key-rejected",
+      "source": "2026-12-18-morning Q35 (모의 7회)",
+      "curriculum_day": 10,
+      "note": "압축 토픽에 key=null → '저장되고 영원히 남음'으로 ❌. 브로커가 InvalidRecordException으로 거부(키 없으면 컴팩션 기준 없음). 톰스톤=키 있음+값 null. 요령 '압축 토픽 = 키 없으면 입장 불가'. 변형 Q35' ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -3330,8 +3370,8 @@
     },
     "max.request.size": {
       "learned": "2026-11-25",
-      "stage": 2,
-      "next_due": "2026-11-28",
+      "stage": 3,
+      "next_due": "2026-12-22",
       "history": [
         {
           "date": "2026-11-24",
@@ -3351,6 +3391,11 @@
         {
           "date": "2026-12-06",
           "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-18",
+          "slot": "morning",
           "result": "✅"
         }
       ]
@@ -3898,8 +3943,8 @@
     },
     "client.rack": {
       "learned": "2026-11-25",
-      "stage": 2,
-      "next_due": "2026-11-28",
+      "stage": 3,
+      "next_due": "2026-12-22",
       "history": [
         {
           "date": "2026-12-07",
@@ -3909,6 +3954,11 @@
         {
           "date": "2026-12-12",
           "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-18",
+          "slot": "morning",
           "result": "✅"
         }
       ]
@@ -4029,11 +4079,16 @@
     },
     "segment.ms": {
       "learned": "2026-11-26",
-      "stage": 1,
-      "next_due": "2026-11-27",
+      "stage": 2,
+      "next_due": "2026-12-20",
       "history": [
         {
           "date": "2026-12-10",
+          "slot": "morning",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-18",
           "slot": "morning",
           "result": "✅"
         }
@@ -4102,12 +4157,17 @@
     },
     "min.cleanable.dirty.ratio": {
       "learned": "2026-11-26",
-      "stage": 1,
-      "next_due": "2026-11-27",
+      "stage": 2,
+      "next_due": "2026-12-20",
       "history": [
         {
           "date": "2026-12-13",
           "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-18",
+          "slot": "morning",
           "result": "✅"
         }
       ]
@@ -4148,12 +4208,17 @@
     },
     "max.compaction.lag.ms": {
       "learned": "2026-11-26",
-      "stage": 1,
-      "next_due": "2026-11-27",
+      "stage": 2,
+      "next_due": "2026-12-20",
       "history": [
         {
           "date": "2026-12-13",
           "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-18",
+          "slot": "morning",
           "result": "✅"
         }
       ]
@@ -4656,17 +4721,7 @@
     "(사용자 요청 2026-12-16) 채점 메시지에 이어 변형 문제를 낼 때, 틀린 문항의 원문(문제·보기·고른 답·정답)도 함께 보여 준다.",
     "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판을 1장씩 요약한 페이지를 book/kafka/에 올리고 링크를 준다(progress.json book_summary 참고). 모의고사·복습과 별개, 문제 없음."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D32-mock7-offset-five-traps.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D32-mock7-offset-five-traps/",
-    "created": "2026-12-18",
-    "topics": [
-      "mock-exam-7"
-    ],
-    "questions": 20,
-    "question_numbers": "Q17-Q36",
-    "answered": []
-  },
+  "pending_lesson": null,
   "book_summary": {
     "rule": "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판 1장씩 요약 페이지(book/kafka/chNN-*.md, 5분 분량) + book/kafka/index.md 표 갱신. 문제 없음·게이트 없음. 14장까지 끝나면 중단.",
     "done": [
