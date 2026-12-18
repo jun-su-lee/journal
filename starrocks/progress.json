@@ -630,6 +630,16 @@
       "lesson_done": false,
       "note": "복습 6(밀린 S11 +14, 오늘 S15 +7·S16b +3·S17 +1, weak S16b 신선도·Rollup·S17 partition_refresh_number) → S18 자료 5(pending 0/5 이월, 새 자료 없음, 문서 조회 없음). 팝업 4·4·3",
       "file": "starrocks/sessions/2026-12-18-S18-morning.md"
+    },
+    {
+      "date": "2026-12-18",
+      "unit": "S18",
+      "slot": "evening",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "S18 자료 5(pending 0/5) + 복습 6(밀린 S11 +14, 오늘 S15 +7·S16b +3·S17 +1, weak 신선도·Rollup·partition_refresh_number). 아침 미응답 이월, 보기 순서 섞음. 문서 조회 없음",
+      "file": "starrocks/sessions/2026-12-18-S18-evening.md"
     }
   ],
   "topics": {
