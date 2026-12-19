@@ -527,3 +527,7 @@ consumer.seek(new TopicPartition("orders", 0), 42L);
 ## 복습에서 새로 헷갈린 점 (D32 아침)
 
 - **처리가 느려 그룹에서 쫓겨날 때 `session.timeout.ms`를 늘리면 된다고 고름** → 하트비트는 백그라운드 스레드가 보내서 처리 중에도 살아 있음. 걸리는 타이머는 poll 사이 간격 **`max.poll.interval.ms`(5분)** → `max.poll.records`(500)를 줄이거나 interval을 늘린다. 요령: "죽었나? = session, 멍때리나? = poll".
+
+## 내가 헷갈렸던 점 (모의고사·복습)
+
+- (D33 저녁 모의 Q11) stop-the-world GC 60초 → 하트비트 스레드도 멈춤 → session.timeout.ms(45s)가 먼저 만료. max.poll.interval.ms는 '처리만 느리고 하트비트는 정상'일 때.

@@ -296,3 +296,7 @@ kafka-acls --bootstrap-server b:9092 --command-config admin.properties \
 - KIP-801 StandardAuthorizer for KRaft: https://cwiki.apache.org/confluence/display/KAFKA/KIP-801%3A+Implement+an+Authorizer+that+stores+metadata+in+__cluster_metadata
 - Amazon MSK 포트/인증: https://docs.aws.amazon.com/msk/latest/developerguide/port-info.html
 - Amazon MSK SASL/SCRAM: https://docs.aws.amazon.com/msk/latest/developerguide/msk-password.html
+
+## 내가 헷갈렸던 점 (모의고사·복습)
+
+- (D33 저녁 복습 Q29) mTLS, 매핑 규칙 없음 → principal = User:인증서 Subject DN 전체. 짧게 하려면 ssl.principal.mapping.rules.

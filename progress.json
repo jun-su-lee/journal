@@ -1660,6 +1660,49 @@
       "graded": false,
       "lesson_done": false,
       "note": "미참여 — 카드 5·복습 12·모의고사 8회 20 미채점, 같은 날 저녁으로 이월(번호 재배치: 모의 Q6–Q25, 복습 Q26–Q37)"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 33,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-8",
+        "broker-listeners",
+        "topic-defaults",
+        "retention-segments",
+        "message-size-limits",
+        "kraft",
+        "security-overview-listeners",
+        "ssl-tls-encryption-mtls",
+        "sasl-mechanisms",
+        "authorization-acls",
+        "delegation-tokens-reauth-audit",
+        "ccdak-exam-strategy",
+        "record-headers",
+        "rest-proxy",
+        "mock-exam-4",
+        "mock-exam-7"
+      ],
+      "file": "sessions/2026-12-19-evening.md",
+      "lesson": "lessons/kafka/D33-mock8-consumer-timers-compact-keys.md",
+      "graded": true,
+      "lesson_done": true,
+      "note": "아침 미참여분 이월. 사용자 ㄱ(12-20 00시대 진행). 카드 5/5, 모의고사 8회 16/20(자료 완료), 오답 해설 형식 개선 요청·변형은 ㄱ 후로 규칙 추가, 해설 재요청, 버퍼 자료구조·타임아웃 질문 답변. 변형 4/4, 복습 10/12. 약점 해제 6, 신규 5",
+      "score": "31/37",
+      "mock_score": "16/20",
+      "review_score": "10/12",
+      "config_drill": "5/5",
+      "variants": "4/4 (Q7' Q11' Q13' Q21'), Q29'·Q32' 대기",
+      "questions": [
+        "오답 해설에 문제·보기·내 답 표시해 달라(규칙 업데이트)",
+        "변형은 내가 ㄱ 할 때",
+        "해설 다시",
+        "Q7 버퍼는 메모리? 자료구조?",
+        "각 타임아웃을 명확히"
+      ],
+      "incomplete": [
+        "Q29' Q32' 변형(ㄱ 대기)"
+      ]
     }
   ],
   "topics": {
@@ -1725,7 +1768,8 @@
         "2026-11-19",
         "2026-11-21",
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-19"
       ]
     },
     "topic-defaults": {
@@ -1735,7 +1779,8 @@
         "2026-11-19",
         "2026-11-21",
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-19"
       ]
     },
     "retention-segments": {
@@ -1745,7 +1790,8 @@
         "2026-11-19",
         "2026-11-21",
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-19"
       ]
     },
     "message-size-limits": {
@@ -1755,7 +1801,8 @@
         "2026-11-19",
         "2026-11-21",
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-19"
       ]
     },
     "kraft": {
@@ -1765,7 +1812,8 @@
         "2026-11-19",
         "2026-11-21",
         "2026-11-25",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-19"
       ]
     },
     "producer-send-flow": {
@@ -2567,7 +2615,8 @@
       "reviews_done": [
         "2026-12-06",
         "2026-12-08",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-19"
       ]
     },
     "ssl-tls-encryption-mtls": {
@@ -2575,7 +2624,8 @@
       "reviews_done": [
         "2026-12-05",
         "2026-12-08",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-19"
       ]
     },
     "sasl-mechanisms": {
@@ -2583,7 +2633,8 @@
       "reviews_done": [
         "2026-12-05",
         "2026-12-07",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-19"
       ]
     },
     "authorization-acls": {
@@ -2592,7 +2643,8 @@
         "2026-12-05",
         "2026-12-07",
         "2026-12-11",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-19"
       ]
     },
     "delegation-tokens-reauth-audit": {
@@ -2600,7 +2652,8 @@
       "reviews_done": [
         "2026-12-06",
         "2026-12-07",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-19"
       ]
     },
     "sr-compatibility-modes": {
@@ -2776,21 +2829,24 @@
       "learned": "2026-12-11",
       "reviews_done": [
         "2026-12-12",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-19"
       ]
     },
     "record-headers": {
       "learned": "2026-12-11",
       "reviews_done": [
         "2026-12-12",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-19"
       ]
     },
     "rest-proxy": {
       "learned": "2026-12-11",
       "reviews_done": [
         "2026-12-12",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-19"
       ]
     },
     "mock-exam-2": {
@@ -2811,7 +2867,8 @@
     "mock-exam-4": {
       "learned": "2026-12-15",
       "reviews_done": [
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-19"
       ]
     },
     "mock-exam-5": {
@@ -2828,22 +2885,16 @@
     },
     "mock-exam-7": {
       "learned": "2026-12-18",
+      "reviews_done": [
+        "2026-12-19"
+      ]
+    },
+    "mock-exam-8": {
+      "learned": "2026-12-19",
       "reviews_done": []
     }
   },
   "weak_points": [
-    {
-      "topic": "partitioner-interceptor-config-names",
-      "source": "2026-11-21-lunch Q7",
-      "curriculum_day": 5,
-      "note": "partitioner.class(단수) / interceptor.classes(복수, 쉼표 리스트) — 주관식 모름, 객관식 변형 정답 / D5 저녁 Q2 정답(partition.class 철자 교정), Q30 RoundRobinPartitioner 설정 모름 → 유지 / D6 저녁 Q8 주관식 또 모름, 변형 객관식 정답 → 유지(외우기: 심판 1명=class, 검색대 여러 개=classes) / D8 저녁 Q9 주관식 둘 다 ✅(연속 1회) / D10 아침 카드 partitioner.class 이름 모름(기본값 null은 정답, 부분) → 연속 끊김 / D11 저녁 카드(객관식) partitioner.class 기본 null→내장 ✅(연속 1회)"
-    },
-    {
-      "topic": "kraft-process-roles",
-      "source": "2026-11-21-evening Q14",
-      "curriculum_day": 12,
-      "note": "process.roles(broker/controller/broker,controller) 주관식 모름, 설명 직후 변형도 모름, 두 번째 변형 정답 / D8 저녁 Q12 broker,controller ✅(연속 1회) / D20 저녁 카드 C4(객관식) node.roles로 ❌ → '이 프로세스의 역할들' = process.roles, controller.quorum.voters는 투표권 명단 → 유지 / D21 아침 카드 C1 process.roles ✅(연속 1회)"
-    },
     {
       "topic": "partitioner-classes-by-version",
       "source": "2026-11-21-evening 질문",
@@ -2887,12 +2938,6 @@
       "note": "명시 enable.idempotence=true + acks=1을 '조용히 off'로 오답 → 명시면 ConfigException, 미설정이면 조용히 off. 변형 정답 / D13 점심 Q6 transactional.id+명시 idempotence=false → ConfigException ✅(연속 1회)"
     },
     {
-      "topic": "static-membership-group-instance-id",
-      "source": "2026-11-29-lunch 설정 카드",
-      "curriculum_day": 7,
-      "note": "정적 멤버십 설정을 group.protocol=consumer로 오답 → group.instance.id(고정 사원증). protocol=규칙서, instance.id=내 이름표 / D13 저녁 카드 이름 ✅(연속 1회)"
-    },
-    {
       "topic": "consumer-heartbeat-default",
       "source": "2026-12-01-morning 설정 카드",
       "curriculum_day": 7,
@@ -2903,12 +2948,6 @@
       "source": "2026-12-01-morning 설정 카드",
       "curriculum_day": 7,
       "note": "poll.max.record로 씀(순서·s), 500 ✅ — max.poll.records / max.poll.interval.ms 짝으로 '맥스 폴' / D15 저녁 카드 ✅(연속 1회)"
-    },
-    {
-      "topic": "kip848-session-timeout-default",
-      "source": "2026-12-01-evening 카드 C3",
-      "curriculum_day": 7,
-      "note": "group.consumer.session.timeout.ms 의미 ✅, 기본값 5분으로 오답(정답 45초; 5분은 max.poll.interval.ms). 요령: 사망 판정은 옛·새 프로토콜 모두 45초, 새 방식 하트비트만 5초 / D16 아침 카드 기본값 45초 ✅, 이름을 session.timeout.ms(클라이언트·classic)로 써서 🔺 — 요령: 브로커로 이사하며 group.consumer. 접두사 / D16 저녁 카드 group.session.timeout.ms(consumer 누락)·45초 ✅ 🔺 → group.+consumer.+원래 이름 요령 → 유지 / D17 아침 카드: 이름을 broker.session.timeout.ms(KRaft 9초 설정)로 ❌, 45초는 정답 — 누가 누구를 감시하나로 구분 / D31 아침 Q25 브로커 group.consumer.session.timeout.ms ✅(연속 1회)"
     },
     {
       "topic": "fetch-bytes-partition-vs-total",
@@ -2938,7 +2977,7 @@
       "topic": "delegation-token-scram",
       "source": "2026-12-06-evening R9",
       "curriculum_day": 21,
-      "note": "위임 토큰 SASL 메커니즘을 OAUTHBEARER로 ❌ → SCRAM(토큰 ID+HMAC, tokenauth=true). 변형 ✅ / D21 저녁 Q13 OAUTHBEARER ❌(2회째), 변형 Q13' JAAS 옵션을 oauth.token으로 ❌ → 임시 출입증 비유(같은 SCRAM 게이트+tokenauth=\"true\" 스티커, 카프카가 직접 발급), Q13'' ✅ → 유지"
+      "note": "위임 토큰 SASL 메커니즘을 OAUTHBEARER로 ❌ → SCRAM(토큰 ID+HMAC, tokenauth=true). 변형 ✅ / D21 저녁 Q13 OAUTHBEARER ❌(2회째), 변형 Q13' JAAS 옵션을 oauth.token으로 ❌ → 임시 출입증 비유(같은 SCRAM 게이트+tokenauth=\"true\" 스티커, 카프카가 직접 발급), Q13'' ✅ → 유지 / D33 저녁 Q30 SCRAM+tokenauth ✅(연속 1회)"
     },
     {
       "topic": "sr-full-requires-default",
@@ -2983,12 +3022,6 @@
       "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅ / D24 아침 Q18 test-utils·브로커 없음 ✅(연속 1회) / D26 저녁 Q16 WALL_CLOCK 펑추에이터 트리거를 '개념 다시 공부'(❌) → 번호표 vs 벽시계 재설명, 재질문 advanceWallClockTime ✅, 변형 Q16'(STREAM_TIME→늦은 타임스탬프 레코드) ✅ → 연속 끊김, 유지. 질문: 토폴로지가 뭐냐 → 공장 설계도(source→processor→sink, store), 태스크=파티션별 복사본 / D30 아침 Q11 Don't know ❌ → 브로커 없이 메모리 실행·상태 저장 연산도 테스트 가능, 변형 Q11'(count() CI 테스트) ✅ → 유지"
     },
     {
-      "topic": "rest-proxy-consumer-instance-affinity",
-      "source": "2026-12-11-evening Q10",
-      "curriculum_day": 25,
-      "note": "LB 뒤 REST Proxy 컨슈머 404 Don't know, 설명 후 Q10'(sticky/base_uri)·Q10''(node-2 base_uri) 모두 Don't know → 은행 창구 번호표 비유. 다음 아침 맨 앞 재출제. 질문: REST Proxy 유료? → Confluent Community License(자체 사용 무료, SaaS 경쟁 금지), Apache Kafka엔 없음 / 오답 해설 세션 확인 ⑤ ✅(LB·base_uri 처음부터 재설명 후). 질문: node-2 죽으면? → 인스턴스·미커밋 진행분은 잃고 커밋 오프셋은 __consumer_offsets에 남음, 다른 노드에 새로 만들어 이어 읽기(중복 가능) / D26 저녁 Q6 base_uri 고정 ✅(연속 1회)"
-    },
-    {
       "topic": "idempotence-default-on-4x",
       "source": "2026-12-11-evening Q12",
       "curriculum_day": 4,
@@ -3005,12 +3038,6 @@
       "source": "2026-12-14-morning 카드 Q4",
       "curriculum_day": 15,
       "note": "의미 ✅, 기본값을 2(실무 권장)로 ❌ → Apache 기본 1, 기본값 삼총사 1·1·1. 변형 Q4'(기본값에서 ISR=리더만 + acks=all → 성공) ✅ / D28 저녁 카드 Q1 기본 1 ✅(연속 1회)"
-    },
-    {
-      "topic": "streams-standby-interactive-queries",
-      "source": "2026-12-15-morning Q14·Q15",
-      "curriculum_day": 22,
-      "note": "num.standby.replicas(예비 메모장, 기본 0)·application.server(내 명함, IQ용 host:port) 둘 다 Don't know, 설명 후 변형 Q14'·Q15'도 Don't know → '서버 A·B + 고객별 메모장' 장면으로 재설명. Streams 상태 기초가 약함. 요령: standby=남의 메모장 복사본(복구 빠름), application.server=내 주소(다른 서버의 값 찾아가기) / 질문 'changelog 토픽?' → 메모장 백업 일기장(compact, <app.id>-<store>-changelog, 복원·standby 원천) 설명 후 Q14' ✅ Q15' ✅ Q14''(changelog) ✅ → 유지(다음 회차 재확인) / D30 아침 모의 Q26 standby ✅, Q27 queryMetadataForKey·application.server ✅(연속 1회)"
     },
     {
       "topic": "cleanup-policy-default-delete",
@@ -3040,13 +3067,43 @@
       "topic": "consumer-max-poll-vs-session",
       "source": "2026-12-18-morning Q28 (모의 7회)",
       "curriculum_day": 7,
-      "note": "처리 느려서 쫓겨남 → session.timeout.ms 늘리기로 ❌. 하트비트는 백그라운드 스레드라 살아 있음, 걸리는 건 max.poll.interval.ms(5분) → max.poll.records 줄이기/interval 늘리기. 요령 '죽었나?=session, 멍때리나?=poll'. 변형 Q28' ✅"
+      "note": "처리 느려서 쫓겨남 → session.timeout.ms 늘리기로 ❌. 하트비트는 백그라운드 스레드라 살아 있음, 걸리는 건 max.poll.interval.ms(5분) → max.poll.records 줄이기/interval 늘리기. 요령 '죽었나?=session, 멍때리나?=poll'. 변형 Q28' ✅ / D33 저녁 Q36 poll 초과 ✅, 그러나 모의 Q11 60초 GC 정지를 max.poll.interval.ms로 ❌(GC=모든 스레드 정지→하트비트도 멈춤→session 45초) → 요령 '온몸이 멈춤=심장도 멈춤→session / 손만 느림→poll', 변형 Q11' ✅ → 유지"
     },
     {
       "topic": "compact-topic-null-key-rejected",
       "source": "2026-12-18-morning Q35 (모의 7회)",
       "curriculum_day": 10,
-      "note": "압축 토픽에 key=null → '저장되고 영원히 남음'으로 ❌. 브로커가 InvalidRecordException으로 거부(키 없으면 컴팩션 기준 없음). 톰스톤=키 있음+값 null. 요령 '압축 토픽 = 키 없으면 입장 불가'. 변형 Q35' ✅"
+      "note": "압축 토픽에 key=null → '저장되고 영원히 남음'으로 ❌. 브로커가 InvalidRecordException으로 거부(키 없으면 컴팩션 기준 없음). 톰스톤=키 있음+값 null. 요령 '압축 토픽 = 키 없으면 입장 불가'. 변형 Q35' ✅ / D33 저녁 Q37 톰스톤 ✅·모의 Q12 압축 읽기 ✅(연속 1회)"
+    },
+    {
+      "topic": "producer-metadata-wait-max-block",
+      "source": "D33 저녁 모의 Q7",
+      "curriculum_day": 33,
+      "note": "없는 토픽 send()를 '즉시 UnknownTopicOrPartition 예외'로 ❌ → 메타데이터 재요청하며 max.block.ms(60s) 블록 후 TimeoutException(not present in metadata). 타임아웃 표(max.block=send 호출 줄, delivery=콜백 Expiring, request=요청 1회) 설명 후 변형 Q7' ✅ → 유지"
+    },
+    {
+      "topic": "hopping-window-count",
+      "source": "D33 저녁 모의 Q13",
+      "curriculum_day": 33,
+      "note": "호핑(5분/1분) 창 수를 1개로 ❌(텀블링과 혼동) → size÷advance=5. 변형 Q13'(10/2=5) ✅ → 유지"
+    },
+    {
+      "topic": "num-partitions-vs-create-partitions",
+      "source": "D33 저녁 모의 Q21",
+      "curriculum_day": 33,
+      "note": "파티션 늘리기를 alterConfigs num.partitions로 ❌ → num.partitions는 자동 생성 토픽 기본값(브로커), 기존 토픽은 createPartitions/--alter --partitions. 변형 Q21' ✅ → 유지"
+    },
+    {
+      "topic": "mtls-principal-full-dn",
+      "source": "D33 저녁 복습 Q29",
+      "curriculum_day": 33,
+      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증"
+    },
+    {
+      "topic": "record-headers-duplicate-keys",
+      "source": "D33 저녁 복습 Q32",
+      "curriculum_day": 33,
+      "note": "같은 키 헤더 2개 모름 → 순서 있는 리스트, 둘 다 유지, lastHeader=마지막, headers(key)=전부. send 후 수정은 IllegalStateException"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -3077,7 +3134,7 @@
       "[보충] 모의고사 5회 19/20 + 전 범위 최종 정리·시험 당일 체크리스트 + 4회 오답(standby·IQ·commit.interval.ms) 재설명 (D30 아침 완료)",
       "[보충] 모의고사 6회 18/20 + 30일 결산·5회 오답(ACL DENY)·카드 오답(commit.interval.ms·cleanup.policy) 재설명 (D31 아침 완료)"
     ],
-    "next": "D32(12-18)~: 모의고사 7회~ 계속(사용자가 그만할 때까지). 6회 오답: Connect 싱크 오프셋=__consumer_offsets(connect-<name>), --reset-offsets 기본 dry run. 복습 오답: 자동 커밋+스레드 풀=유실, auto.offset.reset=none 예외, onPartitionsLost."
+    "next": "D34(12-20)~: 모의고사 9회~ 계속(사용자가 그만할 때까지). 8회 오답: send() 메타데이터 대기=max.block.ms, GC 정지=session.timeout.ms, 호핑 창 수=size÷advance, 파티션 늘리기=createPartitions(num.partitions는 자동 생성 기본값). 복습 오답: mTLS principal=인증서 DN 전체, 헤더 같은 키 여러 개 허용(lastHeader)."
   },
   "config_cards": {
     "num.partitions": {
@@ -3424,8 +3481,8 @@
     },
     "partitioner.class": {
       "learned": "2026-11-26",
-      "stage": 1,
-      "next_due": "2026-11-28",
+      "stage": 2,
+      "next_due": "2026-12-21",
       "history": [
         {
           "date": "2026-11-22",
@@ -3446,6 +3503,11 @@
           "date": "2026-11-27",
           "slot": "evening",
           "result": "✅"
+        },
+        {
+          "date": "2026-12-19",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -3463,13 +3525,18 @@
     },
     "partitioner.adaptive.partitioning.enable": {
       "learned": "2026-11-21",
-      "stage": 3,
-      "next_due": "2026-11-28",
+      "stage": 4,
+      "next_due": "2026-12-26",
       "history": [
         {
           "date": "2026-12-05",
           "slot": "morning",
           "result": "correct"
+        },
+        {
+          "date": "2026-12-19",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -3582,8 +3649,8 @@
     },
     "partition.assignment.strategy": {
       "learned": "2026-11-27",
-      "stage": 1,
-      "next_due": "2026-11-28",
+      "stage": 2,
+      "next_due": "2026-12-21",
       "history": [
         {
           "date": "2026-11-25",
@@ -3604,13 +3671,18 @@
           "date": "2026-11-27",
           "slot": "evening",
           "result": "✅"
+        },
+        {
+          "date": "2026-12-19",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
     "session.timeout.ms": {
       "learned": "2026-11-25",
-      "stage": 2,
-      "next_due": "2026-11-28",
+      "stage": 3,
+      "next_due": "2026-12-23",
       "history": [
         {
           "date": "2026-11-25",
@@ -3624,6 +3696,11 @@
         },
         {
           "date": "2026-12-13",
+          "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-19",
           "slot": "evening",
           "result": "✅"
         }
@@ -3756,8 +3833,8 @@
     },
     "enable.auto.commit": {
       "learned": "2026-11-27",
-      "stage": 1,
-      "next_due": "2026-11-28",
+      "stage": 2,
+      "next_due": "2026-12-21",
       "history": [
         {
           "date": "2026-11-27",
@@ -3766,6 +3843,11 @@
         },
         {
           "date": "2026-11-27",
+          "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-19",
           "slot": "evening",
           "result": "✅"
         }
@@ -4745,17 +4827,7 @@
     "(사용자 요청 2026-12-20) 채점 메시지에서 틀린(❌)·부분 정답(🔺) 문항을 해설할 때는 항상 먼저 ① 문제 원문 전체(영어 그대로) ② 보기 A~D 전부 ③ 내가 고른 보기(라벨+내용) ④ 정답 보기(라벨+내용)를 블록으로 보여 준 다음 해설한다. '고른 답 A → 정답 B'처럼 라벨만 쓰지 않는다. 변형 문제 팝업 앞의 원문 재표시도 같은 형식.",
     "(사용자 요청 2026-12-20) 채점 메시지 뒤에 변형 문제를 바로 내지 않는다. 채점·오답 해설을 보낸 뒤 '틀린 문제 복습하고 준비되면 ㄱ'이라고 하고 턴을 끝낸다. 사용자가 ㄱ(준비 신호)을 보내면 그때 변형 문제 팝업을 낸다."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D33-mock8-consumer-timers-compact-keys.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D33-mock8-consumer-timers-compact-keys/",
-    "created": "2026-12-19",
-    "topics": [
-      "mock-exam-8"
-    ],
-    "questions": 20,
-    "question_numbers": "Q6-Q25",
-    "answered": []
-  },
+  "pending_lesson": null,
   "book_summary": {
     "rule": "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판 1장씩 요약 페이지(book/kafka/chNN-*.md, 5분 분량) + book/kafka/index.md 표 갱신. 문제 없음·게이트 없음. 14장까지 끝나면 중단.",
     "done": [

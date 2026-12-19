@@ -611,3 +611,8 @@ flowchart LR
 - KIP-219 (throttle 동작): https://cwiki.apache.org/confluence/display/KAFKA/KIP-219+-+Improve+quota+communication
 - Schema Registry wire format: https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#wire-format
 - Avro serializer configs (auto.register.schemas): https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/serdes-avro.html
+
+## 내가 헷갈렸던 점 (모의고사·복습)
+
+- (D33 저녁 모의 Q7) 없는 토픽에 send() → 즉시 예외가 아니라 메타데이터를 기다리며 max.block.ms(60s) 블록 후 TimeoutException('not present in metadata'). 버퍼(RecordAccumulator)에 들어가기 전 단계. 콜백으로 오는 'Expiring … since batch creation'은 delivery.timeout.ms.
+- (D33 저녁 복습 Q32) 같은 키 헤더 2개 → 둘 다 남음(순서 있는 리스트), lastHeader()는 두 번째.

@@ -275,6 +275,7 @@
 - SCRAM 사용자 추가(재시작 X): `kafka-configs --alter --add-config 'SCRAM-SHA-512=[password=..]' --entity-type users --entity-name alice`
 - TLS는 zero-copy(sendfile) 불가 → CPU↑. MSK 포트: 9092 평문 / 9094 TLS / 9096 SCRAM / 9098 IAM
 
+- ssl.principal.mapping.rules (기본 DEFAULT): mTLS principal = 인증서 Subject DN 전체(User:CN=app1,OU=data,O=acme). 짧게: RULE:^CN=([^,]+),.*$/$1/,DEFAULT → User:app1. client.id는 인증 아님, ANONYMOUS는 무인증 리스너
 ## Schema Registry 심화 (D19)
 | 항목 | 기본값 | 메모 |
 |---|---|---|
@@ -359,6 +360,7 @@
 | 항목 | 값 | 메모 |
 |---|---|---|
 | Record Header | (String key, byte[] value) | 같은 키 여러 개 허용, 파티셔닝·컴팩션에 영향 없음, KIP-82(0.11) |
+| headers().lastHeader(k) / headers(k) | 마지막 1개 / 전부(Iterable) | 헤더는 순서 있는 리스트(Map 아님) — add는 덮어쓰지 않고 뒤에 붙음, send 후 수정 시 IllegalStateException |
 | REST Proxy v2 Content-Type | application/vnd.kafka.{binary\|json\|avro\|protobuf\|jsonschema}.v2+json | binary 값은 base64 |
 | REST Proxy v3 | /v3/clusters/{id}/topics/{t}/records, application/json | 컨슈머 엔드포인트 없음 |
 | REST Proxy 컨슈머 인스턴스 | 만든 노드에 고정 | base_uri로 호출(LB sticky), 다 쓰면 DELETE |
@@ -497,3 +499,4 @@
 - 쫓겨날 때 원인 가르기: "죽었나? = session.timeout.ms(45초, 하트비트 끊김) / 멍때리나? = max.poll.interval.ms(5분, poll 사이 처리 너무 김)" → 처리 느림이면 max.poll.records 줄이기
 - 압축 토픽 = 키 없으면 입장 불가(key=null → 브로커가 InvalidRecordException으로 거부). 톰스톤은 키 있음 + 값 null
 - 프로듀서 버퍼 가득: 넣는 속도 > 빼는 속도(브로커 다운·느린 네트워크·쿼터·버스트) → send()가 max.block.ms(60초) 막힌 뒤 TimeoutException(BufferExhaustedException)
+- (D33 저녁) 타임아웃 3형제: 예외가 send() 줄에서 = max.block.ms(60s, 메타데이터·버퍼 꽉) / 콜백 'Expiring' = delivery.timeout.ms(120s, 전체 기한) / 요청 1회 = request.timeout.ms(30s, 재시도됨). GC 정지 = 온몸이 멈춤 → 심장(하트비트)도 멈춤 → session.timeout.ms / 손만 느림 → max.poll.interval.ms. 호핑 창 수 = size ÷ advance. 파티션 '만들기'=createPartitions, '설정'=alterConfigs(num.partitions는 새 토픽 기본값). 인증서=여권 → 풀네임(DN)이 이름

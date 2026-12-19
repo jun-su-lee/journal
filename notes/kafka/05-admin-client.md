@@ -219,3 +219,7 @@ kafka-consumer-groups.sh ... --reset-offsets --to-earliest --execute   # 적용
 - KIP-1011: https://cwiki.apache.org/confluence/display/KAFKA/KIP-1011:+Use+incrementalAlterConfigs+when+updating+broker+configs+by+kafka-configs.sh
 - Apache Kafka 4.0 Consumer Configs: https://kafka.apache.org/40/configuration/consumer-configs/
 - Confluent, manage consumer groups: https://docs.confluent.io/kafka/operations-tools/manage-consumer-groups.html
+
+## 내가 헷갈렸던 점 (모의고사·복습)
+
+- (D33 저녁 모의 Q21) 기존 토픽 파티션 늘리기 = createPartitions(NewPartitions.increaseTo(n)). alterConfigs로 num.partitions를 바꾸는 게 아님(num.partitions는 자동 생성 토픽 기본값인 브로커 설정).
