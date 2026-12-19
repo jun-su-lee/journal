@@ -1648,6 +1648,18 @@
       "graded": false,
       "lesson_done": false,
       "note": "미참여 — 카드 5·복습 12 미출제, D33 아침으로 이월(재사용)"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 33,
+      "slot": "morning",
+      "topics": [],
+      "file": "sessions/2026-12-19-morning.md",
+      "lesson": "lessons/kafka/D33-mock8-consumer-timers-compact-keys.md",
+      "book_chapter": 4,
+      "graded": false,
+      "lesson_done": false,
+      "note": "미참여 — 카드 5·복습 12·모의고사 8회 20 미채점, 같은 날 저녁으로 이월(번호 재배치: 모의 Q6–Q25, 복습 Q26–Q37)"
     }
   ],
   "topics": {
@@ -4739,7 +4751,7 @@
       "mock-exam-8"
     ],
     "questions": 20,
-    "question_numbers": "Q18-Q37",
+    "question_numbers": "Q6-Q25",
     "answered": []
   },
   "book_summary": {
