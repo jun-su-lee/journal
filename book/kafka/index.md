@@ -8,7 +8,7 @@
 | 2 | Installing Kafka | [요약](ch02-installing-kafka.md) | 2026-12-17 |
 | 3 | Kafka Producers | [요약](ch03-kafka-producers.md) | 2026-12-18 |
 | 4 | Kafka Consumers | [요약](ch04-kafka-consumers.md) | 2026-12-19 |
-| 5 | Managing Apache Kafka Programmatically | 예정 | 2026-12-20 |
+| 5 | Managing Apache Kafka Programmatically | [요약](ch05-managing-kafka-programmatically.md) | 2026-12-20 |
 | 6 | Kafka Internals | 예정 | 2026-12-21 |
 | 7 | Reliable Data Delivery | 예정 | 2026-12-22 |
 | 8 | Exactly-Once Semantics | 예정 | 2026-12-23 |
