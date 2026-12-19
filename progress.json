@@ -1692,17 +1692,17 @@
       "mock_score": "16/20",
       "review_score": "10/12",
       "config_drill": "5/5",
-      "variants": "4/4 (Q7' Q11' Q13' Q21'), Q29'·Q32' 대기",
+      "variants": "6/6 (Q7' Q11' Q13' Q21' Q29' Q32')",
       "questions": [
         "오답 해설에 문제·보기·내 답 표시해 달라(규칙 업데이트)",
         "변형은 내가 ㄱ 할 때",
         "해설 다시",
         "Q7 버퍼는 메모리? 자료구조?",
-        "각 타임아웃을 명확히"
+        "각 타임아웃을 명확히",
+        "Q29 mTLS가 뭔데? Subject DN이 뭔데?"
       ],
-      "incomplete": [
-        "Q29' Q32' 변형(ㄱ 대기)"
-      ]
+      "incomplete": [],
+      "score_with_variants": "37/43"
     }
   ],
   "topics": {
@@ -3097,13 +3097,13 @@
       "topic": "mtls-principal-full-dn",
       "source": "D33 저녁 복습 Q29",
       "curriculum_day": 33,
-      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증"
+      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지"
     },
     {
       "topic": "record-headers-duplicate-keys",
       "source": "D33 저녁 복습 Q32",
       "curriculum_day": 33,
-      "note": "같은 키 헤더 2개 모름 → 순서 있는 리스트, 둘 다 유지, lastHeader=마지막, headers(key)=전부. send 후 수정은 IllegalStateException"
+      "note": "같은 키 헤더 2개 모름 → 순서 있는 리스트, 둘 다 유지, lastHeader=마지막, headers(key)=전부. send 후 수정은 IllegalStateException / 변형 Q32'(lastHeader=db2, headers=[db1,db2]) ✅ → 유지"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
