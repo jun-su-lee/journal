@@ -1736,14 +1736,17 @@
       "book_chapter": 5,
       "graded": true,
       "lesson_done": true,
-      "note": "07:49 준비 → 사용자 ㄱㄱ. 카드 5/5, 복습 10/10, 모의고사 9회 20/20(자료 완료) — 전 문항 정답, 변형 없음. 약점 해제 4, 신규 0",
+      "note": "07:49 준비 → 사용자 ㄱㄱ. 카드 5/5, 복습 10/10, 모의고사 9회 20/20(자료 완료) — 전 문항 정답, 변형 없음. 약점 해제 4, 신규 0 / 사용자 피드백 후 보너스 8(주관식·Select two·계산·코드) 5/8",
       "score": "35/35",
       "mock_score": "20/20",
       "review_score": "10/10",
       "config_drill": "5/5",
       "variants": "없음(오답 0)",
-      "questions": [],
-      "incomplete": []
+      "questions": [
+        "다 맞으면 의미가 없다 → 난이도 상향·유형 다양화·오답 위주 규칙 추가, 보너스 8문항"
+      ],
+      "incomplete": [],
+      "bonus": "5/8 (B2 B3 B8 ❌, 변형 대기)"
     }
   ],
   "topics": {
@@ -2983,13 +2986,13 @@
       "topic": "kafka-topics-describe-filters",
       "source": "2026-11-25-lunch S1",
       "curriculum_day": 12,
-      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회)"
+      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회) / D34 아침 보너스 B2 주관식 --under-min-isr-partitions Don't know ❌ → 연속 끊김, 신호등 재설명"
     },
     {
       "topic": "metadata-quorum-tool-vs-kafka-topics",
       "source": "2026-11-25-lunch S6",
       "curriculum_day": 12,
-      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회)"
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명"
     },
     {
       "topic": "isr-time-based-reason",
@@ -3019,7 +3022,7 @@
       "topic": "fetch-bytes-partition-vs-total",
       "source": "2026-12-02-morning 설정 카드 C2·C3",
       "curriculum_day": 7,
-      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅ / D31 아침 Q15 max.partition.fetch.bytes 1MB ✅(연속 1회)"
+      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅ / D31 아침 Q15 max.partition.fetch.bytes 1MB ✅(연속 1회) / D34 아침 보너스 B5 ✅"
     },
     {
       "topic": "kip890-transactions-v2",
@@ -3061,7 +3064,7 @@
       "topic": "rebalance-revoked-vs-lost",
       "source": "2026-12-07-evening Q9",
       "curriculum_day": 8,
-      "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅ / D28 아침 Q9 ✅(연속 1회) / D31 아침 Q14 이미 재할당된 경우를 onPartitionsRevoked·커밋으로 ❌ → 연속 끊김. Revoked=아직 내 것(커밋 OK), Lost=이미 남의 것(커밋 금지), 변형 Q14'(cooperative 정상 반납 → Revoked 커밋 OK) ✅ → 유지"
+      "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅ / D28 아침 Q9 ✅(연속 1회) / D31 아침 Q14 이미 재할당된 경우를 onPartitionsRevoked·커밋으로 ❌ → 연속 끊김. Revoked=아직 내 것(커밋 OK), Lost=이미 남의 것(커밋 금지), 변형 Q14'(cooperative 정상 반납 → Revoked 커밋 OK) ✅ → 유지 / D34 아침 보너스 B6 ✅"
     },
     {
       "topic": "streams-eos-commit-interval-latency",
@@ -3097,7 +3100,7 @@
       "topic": "auto-commit-async-processing-loss",
       "source": "2026-12-17-morning Q6",
       "curriculum_day": 7,
-      "note": "자동 커밋 + 스레드 풀에 넘기고 바로 poll() → '중복만'으로 ❌. 다음 poll()이 처리 중인 것까지 커밋 → 유실. 질문: 두 번째 poll 처리 중 죽으면? → 그 묶음은 미커밋이라 재읽기=중복(루프 안 처리면 유실 없음). 변형 Q6' ✅"
+      "note": "자동 커밋 + 스레드 풀에 넘기고 바로 poll() → '중복만'으로 ❌. 다음 poll()이 처리 중인 것까지 커밋 → 유실. 질문: 두 번째 poll 처리 중 죽으면? → 그 묶음은 미커밋이라 재읽기=중복(루프 안 처리면 유실 없음). 변형 Q6' ✅ / D34 아침 보너스 B4 ✅"
     },
     {
       "topic": "auto-offset-reset-none-exception",
@@ -3109,7 +3112,7 @@
       "topic": "consumer-max-poll-vs-session",
       "source": "2026-12-18-morning Q28 (모의 7회)",
       "curriculum_day": 7,
-      "note": "처리 느려서 쫓겨남 → session.timeout.ms 늘리기로 ❌. 하트비트는 백그라운드 스레드라 살아 있음, 걸리는 건 max.poll.interval.ms(5분) → max.poll.records 줄이기/interval 늘리기. 요령 '죽었나?=session, 멍때리나?=poll'. 변형 Q28' ✅ / D33 저녁 Q36 poll 초과 ✅, 그러나 모의 Q11 60초 GC 정지를 max.poll.interval.ms로 ❌(GC=모든 스레드 정지→하트비트도 멈춤→session 45초) → 요령 '온몸이 멈춤=심장도 멈춤→session / 손만 느림→poll', 변형 Q11' ✅ → 유지"
+      "note": "처리 느려서 쫓겨남 → session.timeout.ms 늘리기로 ❌. 하트비트는 백그라운드 스레드라 살아 있음, 걸리는 건 max.poll.interval.ms(5분) → max.poll.records 줄이기/interval 늘리기. 요령 '죽었나?=session, 멍때리나?=poll'. 변형 Q28' ✅ / D33 저녁 Q36 poll 초과 ✅, 그러나 모의 Q11 60초 GC 정지를 max.poll.interval.ms로 ❌(GC=모든 스레드 정지→하트비트도 멈춤→session 45초) → 요령 '온몸이 멈춤=심장도 멈춤→session / 손만 느림→poll', 변형 Q11' ✅ → 유지 / D34 아침 보너스 B1 Select two ✅"
     },
     {
       "topic": "compact-topic-null-key-rejected",
@@ -3139,13 +3142,13 @@
       "topic": "mtls-principal-full-dn",
       "source": "D33 저녁 복습 Q29",
       "curriculum_day": 33,
-      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지"
+      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체"
     },
     {
       "topic": "record-headers-duplicate-keys",
       "source": "D33 저녁 복습 Q32",
       "curriculum_day": 33,
-      "note": "같은 키 헤더 2개 모름 → 순서 있는 리스트, 둘 다 유지, lastHeader=마지막, headers(key)=전부. send 후 수정은 IllegalStateException / 변형 Q32'(lastHeader=db2, headers=[db1,db2]) ✅ → 유지"
+      "note": "같은 키 헤더 2개 모름 → 순서 있는 리스트, 둘 다 유지, lastHeader=마지막, headers(key)=전부. send 후 수정은 IllegalStateException / 변형 Q32'(lastHeader=db2, headers=[db1,db2]) ✅ → 유지 / D34 아침 보너스 B7 remove 포함 ✅"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
