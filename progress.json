@@ -1752,12 +1752,35 @@
       "date": "2026-12-20",
       "day": 34,
       "slot": "evening",
-      "topics": [],
+      "topics": [
+        "unclean-leader-election",
+        "min-insync-replicas",
+        "flush-persistence",
+        "reliability-guarantees",
+        "isr-replica-lag",
+        "eos-read-committed-lso",
+        "eos-transactional-id-fencing",
+        "eos-kafka4-changes",
+        "streams-join-copartitioning",
+        "streams-window-grace-suppress",
+        "streams-windowing",
+        "follower-fetching-rack",
+        "replication-factor-rack"
+      ],
       "file": "sessions/2026-12-20-evening.md",
       "lesson": null,
-      "graded": false,
+      "graded": true,
       "lesson_done": null,
-      "note": "18:49 준비 — 카드 5·복습 12 출제 대기(사용자 답장 시 팝업 시작)"
+      "note": "18:49 준비 → 사용자 질문(KIP 번호·발제자) 답변 후 팝업. 카드 4.5/5, 복습 6.5/12. 신규 약점 3",
+      "score": "11/17",
+      "review_score": "6.5/12",
+      "config_drill": "4.5/5",
+      "questions": [
+        "KIP는 몇 번까지 있어?",
+        "KIP는 누가 주로 발제해?"
+      ],
+      "incomplete": [],
+      "variants": "ㄱ 대기"
     }
   ],
   "topics": {
@@ -2278,7 +2301,8 @@
         "2026-11-25",
         "2026-12-02",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-20"
       ]
     },
     "hw-leo": {
@@ -2296,7 +2320,8 @@
         "2026-11-25",
         "2026-12-02",
         "2026-12-10",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-20"
       ]
     },
     "request-processing": {
@@ -2359,7 +2384,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-12-06",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-20"
       ]
     },
     "replication-factor-rack": {
@@ -2367,7 +2393,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-12-06",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-20"
       ]
     },
     "unclean-leader-election": {
@@ -2375,7 +2402,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-12-06",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-20"
       ]
     },
     "min-insync-replicas": {
@@ -2384,7 +2412,8 @@
         "2026-11-27",
         "2026-12-06",
         "2026-12-11",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-20"
       ]
     },
     "flush-persistence": {
@@ -2392,7 +2421,8 @@
       "reviews_done": [
         "2026-11-27",
         "2026-12-06",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-20"
       ]
     },
     "eos-idempotent-producer-limits": {
@@ -2419,7 +2449,8 @@
         "2026-11-29",
         "2026-12-02",
         "2026-12-07",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-20"
       ]
     },
     "eos-transaction-api-flow": {
@@ -2438,7 +2469,8 @@
         "2026-11-29",
         "2026-12-02",
         "2026-12-06",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-20"
       ]
     },
     "reliable-producer-config": {
@@ -2519,7 +2551,8 @@
         "2026-12-01",
         "2026-12-05",
         "2026-12-07",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-20"
       ]
     },
     "streams-eos-v2": {
@@ -2816,7 +2849,8 @@
       "reviews_done": [
         "2026-12-09",
         "2026-12-11",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-20"
       ]
     },
     "streams-windowing": {
@@ -2824,7 +2858,8 @@
       "reviews_done": [
         "2026-12-09",
         "2026-12-11",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-20"
       ]
     },
     "streams-window-grace-suppress": {
@@ -2832,7 +2867,8 @@
       "reviews_done": [
         "2026-12-09",
         "2026-12-11",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-20"
       ]
     },
     "streams-state-store-changelog": {
@@ -2997,19 +3033,19 @@
       "topic": "kafka-topics-describe-filters",
       "source": "2026-11-25-lunch S1",
       "curriculum_day": 12,
-      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회) / D34 아침 보너스 B2 주관식 --under-min-isr-partitions Don't know ❌ → 연속 끊김, 신호등 재설명 / 변형 B2' Select two(under-replicated+under-min-isr, at-min-isr 함정) ✅"
+      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회) / D34 아침 보너스 B2 주관식 --under-min-isr-partitions Don't know ❌ → 연속 끊김, 신호등 재설명 / 변형 B2' Select two(under-replicated+under-min-isr, at-min-isr 함정) ✅ / D34 저녁 Q6 주관식 --under-min-isr-partitions Don't know ❌ → 신호등 4단(at-min-isr 포함) 재설명"
     },
     {
       "topic": "metadata-quorum-tool-vs-kafka-topics",
       "source": "2026-11-25-lunch S6",
       "curriculum_day": 12,
-      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인"
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인 / D34 저녁 Q7 describe --status·Q8 describe --replication 주관식 둘 다 Don't know ❌ → '대장?=status, 누가 뒤처졌나?=replication' 출력 예시 재설명"
     },
     {
       "topic": "isr-time-based-reason",
       "source": "2026-11-25-lunch S7",
       "curriculum_day": 12,
-      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회) / D25 저녁 모의 Q25 ISR 제외 기준 Don't know → replica.lag.time.max.ms 30초(개수 아님), 변형 Q25' ✅ → 연속 끊김, 유지 / 확인 ⑧(저트래픽 팔로워 크래시 → 30초) ✅"
+      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회) / D25 저녁 모의 Q25 ISR 제외 기준 Don't know → replica.lag.time.max.ms 30초(개수 아님), 변형 Q25' ✅ → 연속 끊김, 유지 / 확인 ⑧(저트래픽 팔로워 크래시 → 30초) ✅ / D34 저녁 Q12 replica.lag.time.max.ms 30000 주관식 Don't know ❌ → replica·lag·time·max 요령"
     },
     {
       "topic": "idempotence-explicit-vs-implicit-conflict",
@@ -3039,13 +3075,13 @@
       "topic": "kip890-transactions-v2",
       "source": "2026-12-05-evening Q5",
       "curriculum_day": 17,
-      "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅ / D21 저녁 Q11 목적 Don't know(2회째) → 회차 번호표 비유 재설명, 변형 Q11'(늦은 옛 요청→old epoch 거부) ✅ → 유지 / D28 저녁 Q9 Don't know(3회째) → 트랜잭션 절차 전체(트랜잭션 코디네이터 vs 그룹 코디네이터 명시)·실제 로그 예시(타임아웃→abort→늦은 쓰기→LSO 정지) 재설명, 사용자 \"이해 못하겠음\" → 3단계(read_committed는 미정에서 멈춤 / 장부 없는 미정=hanging / 890=문 앞 확인+번호 새로) 재설명. 정정: 재시도분 먼저 도착 시나리오는 시퀀스로 중복 거절돼 hanging 아님 → 유지 → 장바구니 비유·전체 절차 재정리 후 Q9'(hanging→LSO 정지) ✅, Q9''(마커=트랜잭션 코디네이터→등록 파티션 전부) ✅ → 유지(다음 복습에서 재확인)"
+      "note": "KIP-890(4.0 Transactions V2) 목적 모름 → 트랜잭션마다 epoch+1로 늦은 옛 요청 거부, hanging 트랜잭션 서버 쪽 방어(KIP-447=인스턴스당 transactional.id 하나와 구분). 비유: 회차 번호 바뀐 표는 입장 불가. 변형 Q5'(늦은 옛 요청→epoch 낡아 거부) ✅ / D21 저녁 Q11 목적 Don't know(2회째) → 회차 번호표 비유 재설명, 변형 Q11'(늦은 옛 요청→old epoch 거부) ✅ → 유지 / D28 저녁 Q9 Don't know(3회째) → 트랜잭션 절차 전체(트랜잭션 코디네이터 vs 그룹 코디네이터 명시)·실제 로그 예시(타임아웃→abort→늦은 쓰기→LSO 정지) 재설명, 사용자 \"이해 못하겠음\" → 3단계(read_committed는 미정에서 멈춤 / 장부 없는 미정=hanging / 890=문 앞 확인+번호 새로) 재설명. 정정: 재시도분 먼저 도착 시나리오는 시퀀스로 중복 거절돼 hanging 아님 → 유지 → 장바구니 비유·전체 절차 재정리 후 Q9'(hanging→LSO 정지) ✅, Q9''(마커=트랜잭션 코디네이터→등록 파티션 전부) ✅ → 유지(다음 복습에서 재확인) / D34 저녁 Q13 V2 거절·옛 프로토콜 hanging 비교 ✅(연속 1회)"
     },
     {
       "topic": "acks-all-page-cache-not-fsync",
       "source": "2026-12-06-evening R3",
       "curriculum_day": 16,
-      "note": "acks=all 응답 시점을 ISR 전체 fsync로 ❌ → ISR 페이지 캐시, 내구성은 복제. 변형 R3'(전원 손실 방어=복제) ✅ / D25 저녁 Q27 ✅(연속 1회) / D28 저녁 카드 Q5 log.flush.interval.messages Don't know → 기본 Long.MAX(fsync 안 함)·OS write-back(dirty 30초)·복제로 내구성 설명, 변형 Q5' ✅ → 연속 끊김, 유지"
+      "note": "acks=all 응답 시점을 ISR 전체 fsync로 ❌ → ISR 페이지 캐시, 내구성은 복제. 변형 R3'(전원 손실 방어=복제) ✅ / D25 저녁 Q27 ✅(연속 1회) / D28 저녁 카드 Q5 log.flush.interval.messages Don't know → 기본 Long.MAX(fsync 안 함)·OS write-back(dirty 30초)·복제로 내구성 설명, 변형 Q5' ✅ → 연속 끊김, 유지 / D34 저녁 Q11 ISR 페이지 캐시 ✅(연속 1회)"
     },
     {
       "topic": "delegation-token-scram",
@@ -3153,13 +3189,31 @@
       "topic": "mtls-principal-full-dn",
       "source": "D33 저녁 복습 Q29",
       "curriculum_day": 33,
-      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체 / 변형 B8' /$1/L 규칙에 'acme'로 ❌ — 캡처 그룹(괄호 안만 남음) 이해 부족 / 변형 B8''(매칭→$1-fin) ✅·B8'''(불일치→DEFAULT) ✅ → 저녁 주관식 재확인"
+      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체 / 변형 B8' /$1/L 규칙에 'acme'로 ❌ — 캡처 그룹(괄호 안만 남음) 이해 부족 / 변형 B8''(매칭→$1-fin) ✅·B8'''(불일치→DEFAULT) ✅ → 저녁 주관식 재확인 / D34 저녁 Q9 $2-$1 치환은 정답(ETL-Loader), /L 소문자·User: 접두어 누락 🔺 → 세 칸(정규식/치환/대소문자) 재설명"
     },
     {
       "topic": "record-headers-duplicate-keys",
       "source": "D33 저녁 복습 Q32",
       "curriculum_day": 33,
       "note": "같은 키 헤더 2개 모름 → 순서 있는 리스트, 둘 다 유지, lastHeader=마지막, headers(key)=전부. send 후 수정은 IllegalStateException / 변형 Q32'(lastHeader=db2, headers=[db1,db2]) ✅ → 유지 / D34 아침 보너스 B7 remove 포함 ✅"
+    },
+    {
+      "topic": "streams-copartitioning-topology-exception",
+      "source": "D34 저녁 Q15",
+      "curriculum_day": 34,
+      "note": "KStream(6)–KTable(4) 조인 결과 Don't know → 시작 시 TopologyException(not co-partitioned). 해결 repartition()/selectKey 또는 GlobalKTable. 자동 repartition은 키 변경 후에만"
+    },
+    {
+      "topic": "suppress-until-window-closes-grace",
+      "source": "D34 저녁 Q16",
+      "curriculum_day": 34,
+      "note": "tumbling 5m+grace 1m+suppress 출력 Don't know → 창 끝+grace 지나면 최종값 1회 방출, 그 뒤 늦은 레코드 drop"
+    },
+    {
+      "topic": "buffer-memory-default",
+      "source": "D34 저녁 카드 Q4",
+      "curriculum_day": 34,
+      "note": "buffer.memory 이름 ✅, 기본을 1MB로 🔺 → 32MB(33554432). 1MB는 max.request.size·max.partition.fetch.bytes. 주차장 32MB / 차 한 대 1MB"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -3434,9 +3488,9 @@
       ]
     },
     "buffer.memory": {
-      "learned": "2026-11-23",
-      "stage": 3,
-      "next_due": "2026-11-30",
+      "learned": "2026-12-20",
+      "stage": 0,
+      "next_due": "2026-12-21",
       "history": [
         {
           "date": "2026-11-23",
@@ -3457,6 +3511,11 @@
           "date": "2026-12-12",
           "slot": "evening",
           "result": "✅"
+        },
+        {
+          "date": "2026-12-20",
+          "slot": "evening",
+          "result": "🔺"
         }
       ]
     },
@@ -3978,8 +4037,8 @@
     },
     "fetch.max.wait.ms": {
       "learned": "2026-11-29",
-      "stage": 1,
-      "next_due": "2026-11-30",
+      "stage": 2,
+      "next_due": "2026-12-22",
       "history": [
         {
           "date": "2026-11-29",
@@ -3988,6 +4047,11 @@
         },
         {
           "date": "2026-11-29",
+          "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-20",
           "slot": "evening",
           "result": "✅"
         }
@@ -4469,9 +4533,15 @@
     },
     "transactional.id": {
       "learned": "2026-11-29",
-      "stage": 0,
-      "next_due": "2026-11-29",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-12-21",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "transaction.timeout.ms": {
       "learned": "2026-12-14",
@@ -4522,9 +4592,15 @@
     },
     "transaction.state.log.replication.factor": {
       "learned": "2026-11-30",
-      "stage": 0,
-      "next_due": "2026-11-30",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-12-21",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "transaction.state.log.min.isr": {
       "learned": "2026-11-30",
@@ -4540,9 +4616,15 @@
     },
     "processing.guarantee": {
       "learned": "2026-11-30",
-      "stage": 0,
-      "next_due": "2026-11-30",
-      "history": []
+      "stage": 1,
+      "next_due": "2026-12-21",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "slot": "evening",
+          "result": "✅"
+        }
+      ]
     },
     "commit.interval.ms": {
       "learned": "2026-12-16",
