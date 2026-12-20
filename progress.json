@@ -1746,7 +1746,7 @@
         "다 맞으면 의미가 없다 → 난이도 상향·유형 다양화·오답 위주 규칙 추가, 보너스 8문항"
       ],
       "incomplete": [],
-      "bonus": "5/8 (B2 B3 B8 ❌, 변형 대기)"
+      "bonus": "5/8, 변형 1/3 (B3' B8' ❌, 추가 변형 대기)"
     }
   ],
   "topics": {
@@ -2986,13 +2986,13 @@
       "topic": "kafka-topics-describe-filters",
       "source": "2026-11-25-lunch S1",
       "curriculum_day": 12,
-      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회) / D34 아침 보너스 B2 주관식 --under-min-isr-partitions Don't know ❌ → 연속 끊김, 신호등 재설명"
+      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회) / D34 아침 보너스 B2 주관식 --under-min-isr-partitions Don't know ❌ → 연속 끊김, 신호등 재설명 / 변형 B2' Select two(under-replicated+under-min-isr, at-min-isr 함정) ✅"
     },
     {
       "topic": "metadata-quorum-tool-vs-kafka-topics",
       "source": "2026-11-25-lunch S6",
       "curriculum_day": 12,
-      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명"
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag)"
     },
     {
       "topic": "isr-time-based-reason",
@@ -3142,7 +3142,7 @@
       "topic": "mtls-principal-full-dn",
       "source": "D33 저녁 복습 Q29",
       "curriculum_day": 33,
-      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체"
+      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체 / 변형 B8' /$1/L 규칙에 'acme'로 ❌ — 캡처 그룹(괄호 안만 남음) 이해 부족"
     },
     {
       "topic": "record-headers-duplicate-keys",
