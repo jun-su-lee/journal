@@ -229,3 +229,5 @@ consumer lag 보는 3가지 방법:
 - [6장 내부 메커니즘](06-internals.md) — ISR, 컨트롤러, 요청 처리 스레드
 - [7장 신뢰성](07-reliability.md) — `min.insync.replicas`, under-min-isr
 - [학습자료 D20](../../lessons/kafka/D20-operations-monitoring.md)
+- (D34 저녁 Q6·V3) under-min-isr 옵션을 주관식에서 또 못 씀, V3에서 metadata-quorum의 'replication'과 섞음 → Isr 개수를 RF·min 두 기준선에 대는 표로 재정리, 실제 출력 예시(필터 시 토픽 요약 줄 없음, 건강하면 빈 화면). V2(Isr=min → under-replicated+at-min-isr) ✅
+- (D34 저녁 Q7·Q8·V5) metadata-quorum은 `describe --status`/`describe --replication` — 'status'만 쓰고 describe·-- 누락(🔺). Voter·Leader·Observer = 회의록 위원·서기·직원 비유

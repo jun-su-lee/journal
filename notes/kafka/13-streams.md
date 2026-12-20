@@ -508,3 +508,5 @@ flowchart LR
 ## 내가 헷갈렸던 점 (모의고사·복습)
 
 - (D33 저녁 모의 Q13) 호핑 윈도우(size 5분, advance 1분) → 레코드 1건이 창 5개에 들어감(size÷advance). 1개는 텀블링.
+- (D34 저녁 Q15) KStream(6)–KTable(4) 조인 → 시작 시 **TopologyException(not co-partitioned)**. 같은 키가 hash%6, hash%4로 다른 번호에 가서 태스크가 로컬 조인을 못 함. 해결: `repartition(numberOfPartitions(4))` 또는 GlobalKTable. 자동 repartition은 selectKey/map/groupBy 뒤에만. 변형 V8 ✅
+- (D34 저녁 Q16·V9) suppress(untilWindowCloses) 출력: 닫힘 = 창 끝 + grace. 늦은 레코드는 **도착 순간의 stream time**으로 판정 — Q16(10:07 뒤 10:04 → 닫힌 뒤라 drop, count 2), V9(09:11 뒤 09:08 → 닫힘 09:12 전이라 받아 줌, count 3)을 반대로 답함. 질문: 윈도우로 뭘 하나 → 끝없는 스트림 집계에 "기간"을 붙임(SQL WHERE dt + GROUP BY 시간대). 윈도우 5종·suppress 두 모드·emitStrategy 설명

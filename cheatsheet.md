@@ -500,3 +500,9 @@
 - 압축 토픽 = 키 없으면 입장 불가(key=null → 브로커가 InvalidRecordException으로 거부). 톰스톤은 키 있음 + 값 null
 - 프로듀서 버퍼 가득: 넣는 속도 > 빼는 속도(브로커 다운·느린 네트워크·쿼터·버스트) → send()가 max.block.ms(60초) 막힌 뒤 TimeoutException(BufferExhaustedException)
 - (D33 저녁) 타임아웃 3형제: 예외가 send() 줄에서 = max.block.ms(60s, 메타데이터·버퍼 꽉) / 콜백 'Expiring' = delivery.timeout.ms(120s, 전체 기한) / 요청 1회 = request.timeout.ms(30s, 재시도됨). GC 정지 = 온몸이 멈춤 → 심장(하트비트)도 멈춤 → session.timeout.ms / 손만 느림 → max.poll.interval.ms. 호핑 창 수 = size ÷ advance. 파티션 '만들기'=createPartitions, '설정'=alterConfigs(num.partitions는 새 토픽 기본값). 인증서=여권 → 풀네임(DN)이 이름
+- (D34 저녁) describe 필터 = **Isr 개수를 두 기준선에 대기**: Isr<RF → under-replicated / Isr=min → at-min-isr / Isr<min → under-min-isr(NotEnoughReplicas) / 리더 없음 → unavailable. 끝은 다 `-partitions`. "replication"은 metadata-quorum 쪽 옵션이니 섞지 말 것
+- (D34 저녁) metadata-quorum은 **동사+옵션**: `describe --status`(대장·epoch·HW 요약 한 장) / `describe --replication`(노드별 LogEndOffset·Lag 표)
+- (D34 저녁) 매핑 규칙 = 세 칸 그대로 읽기: 정규식 / 치환($숫자=괄호 번호, 쓰인 순서대로) / L·U. 앞에 User: 붙이기
+- (D34 저녁) grace 판정 = 늦은 레코드가 **도착한 순간의 stream time** < 창 끝+grace 이면 받음. suppress(untilWindowCloses)는 닫힐 때 1번만
+- (D34 저녁) 오프셋 순서 LogStart ≤ LSO(Last Stable) ≤ HW ≤ LEO. read_uncommitted→HW, read_committed→LSO까지
+- (D34 저녁) buffer.memory 32 MB = 주차장 / max.request.size 1 MB = 트럭 한 대(브로커 1곳, 파티션당 배치 1개) / 브로커 socket.request.max.bytes 100 MB = 모든 요청의 문

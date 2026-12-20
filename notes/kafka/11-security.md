@@ -300,3 +300,4 @@ kafka-acls --bootstrap-server b:9092 --command-config admin.properties \
 ## 내가 헷갈렸던 점 (모의고사·복습)
 
 - (D33 저녁 복습 Q29) mTLS, 매핑 규칙 없음 → principal = User:인증서 Subject DN 전체. 짧게 하려면 ssl.principal.mapping.rules.
+- (D34 저녁 Q9·V6) 매핑 규칙: Q9 `$2-$1/L` → ETL-Loader로 답(소문자·User: 누락 🔺), V6 `$1.$2/U` → PAY.SVC로 순서 뒤집음 ❌(정답 SVC.PAY). $숫자 = 괄호 번호, 치환 칸에 쓰인 순서 그대로

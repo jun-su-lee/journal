@@ -1771,16 +1771,29 @@
       "lesson": null,
       "graded": true,
       "lesson_done": null,
-      "note": "18:49 준비 → 사용자 질문(KIP 번호·발제자) 답변 후 팝업. 카드 4.5/5, 복습 6.5/12. 신규 약점 3",
+      "note": "18:49 준비 → 사용자 질문(KIP 번호·발제자) 답변 후 팝업. 카드 4.5/5, 복습 6.5/12. 신규 약점 3 / 질문 12개 답변 후 ㄱ → 변형 9 5.5/9. 다음 아침 복습 맨 앞: V3(under-min-isr 주관식), V6(매핑 순서), V9(grace 판정). 사용자 피드백: 코드블록 안 한글로 표 정렬 깨짐 → 진짜 표·영문 코드블록으로 대응(향후 규칙화 여부 질문함, 미답)",
       "score": "11/17",
       "review_score": "6.5/12",
       "config_drill": "4.5/5",
       "questions": [
         "KIP는 몇 번까지 있어?",
-        "KIP는 누가 주로 발제해?"
+        "KIP는 누가 주로 발제해?",
+        "max.request.size 요청은 몇 파티션?",
+        "socket.request.max.bytes?",
+        "Q6 개념 다시(정렬 깨짐 → 진짜 표로)",
+        "describe 필터 실제 출력",
+        "Q7·Q8 개념",
+        "LogEndOffset·LSO 정리",
+        "ISR 정의",
+        "Q15 실제 데이터",
+        "Q16 실제 데이터",
+        "윈도우 종류",
+        "suppress?",
+        "윈도우로 뭐 하나"
       ],
       "incomplete": [],
-      "variants": "ㄱ 대기"
+      "variants": "5.5/9 (V1 V2 V4 V7 V8 ✅ / V5 🔺 / V3 V6 V9 ❌)",
+      "score_with_variants": "16.5/26"
     }
   ],
   "topics": {
@@ -3033,19 +3046,19 @@
       "topic": "kafka-topics-describe-filters",
       "source": "2026-11-25-lunch S1",
       "curriculum_day": 12,
-      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회) / D34 아침 보너스 B2 주관식 --under-min-isr-partitions Don't know ❌ → 연속 끊김, 신호등 재설명 / 변형 B2' Select two(under-replicated+under-min-isr, at-min-isr 함정) ✅ / D34 저녁 Q6 주관식 --under-min-isr-partitions Don't know ❌ → 신호등 4단(at-min-isr 포함) 재설명"
+      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회) / D34 아침 보너스 B2 주관식 --under-min-isr-partitions Don't know ❌ → 연속 끊김, 신호등 재설명 / 변형 B2' Select two(under-replicated+under-min-isr, at-min-isr 함정) ✅ / D34 저녁 Q6 주관식 --under-min-isr-partitions Don't know ❌ → 신호등 4단(at-min-isr 포함) 재설명 / 변형 V2(Isr=min → under-replicated+at-min-isr Select two) ✅, V3 주관식 'replication' ❌(metadata-quorum 옵션과 혼동) → 기준선 표·실제 출력 재설명"
     },
     {
       "topic": "metadata-quorum-tool-vs-kafka-topics",
       "source": "2026-11-25-lunch S6",
       "curriculum_day": 12,
-      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인 / D34 저녁 Q7 describe --status·Q8 describe --replication 주관식 둘 다 Don't know ❌ → '대장?=status, 누가 뒤처졌나?=replication' 출력 예시 재설명"
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인 / D34 저녁 Q7 describe --status·Q8 describe --replication 주관식 둘 다 Don't know ❌ → '대장?=status, 누가 뒤처졌나?=replication' 출력 예시 재설명 / 변형 V4 --replication 객관식 ✅, V5 주관식 'status'(describe·-- 누락) 🔺"
     },
     {
       "topic": "isr-time-based-reason",
       "source": "2026-11-25-lunch S7",
       "curriculum_day": 12,
-      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회) / D25 저녁 모의 Q25 ISR 제외 기준 Don't know → replica.lag.time.max.ms 30초(개수 아님), 변형 Q25' ✅ → 연속 끊김, 유지 / 확인 ⑧(저트래픽 팔로워 크래시 → 30초) ✅ / D34 저녁 Q12 replica.lag.time.max.ms 30000 주관식 Don't know ❌ → replica·lag·time·max 요령"
+      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회) / D25 저녁 모의 Q25 ISR 제외 기준 Don't know → replica.lag.time.max.ms 30초(개수 아님), 변형 Q25' ✅ → 연속 끊김, 유지 / 확인 ⑧(저트래픽 팔로워 크래시 → 30초) ✅ / D34 저녁 Q12 replica.lag.time.max.ms 30000 주관식 Don't know ❌ → replica·lag·time·max 요령 / 변형 V7 replica.lag.time.max.ms 30 s 객관식 ✅"
     },
     {
       "topic": "idempotence-explicit-vs-implicit-conflict",
@@ -3189,7 +3202,7 @@
       "topic": "mtls-principal-full-dn",
       "source": "D33 저녁 복습 Q29",
       "curriculum_day": 33,
-      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체 / 변형 B8' /$1/L 규칙에 'acme'로 ❌ — 캡처 그룹(괄호 안만 남음) 이해 부족 / 변형 B8''(매칭→$1-fin) ✅·B8'''(불일치→DEFAULT) ✅ → 저녁 주관식 재확인 / D34 저녁 Q9 $2-$1 치환은 정답(ETL-Loader), /L 소문자·User: 접두어 누락 🔺 → 세 칸(정규식/치환/대소문자) 재설명"
+      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체 / 변형 B8' /$1/L 규칙에 'acme'로 ❌ — 캡처 그룹(괄호 안만 남음) 이해 부족 / 변형 B8''(매칭→$1-fin) ✅·B8'''(불일치→DEFAULT) ✅ → 저녁 주관식 재확인 / D34 저녁 Q9 $2-$1 치환은 정답(ETL-Loader), /L 소문자·User: 접두어 누락 🔺 → 세 칸(정규식/치환/대소문자) 재설명 / 변형 V6 `$1.$2/U` → PAY.SVC 순서 뒤집음 ❌(정답 User:SVC.PAY) — $숫자=괄호 번호, 쓰인 순서대로"
     },
     {
       "topic": "record-headers-duplicate-keys",
@@ -3201,19 +3214,19 @@
       "topic": "streams-copartitioning-topology-exception",
       "source": "D34 저녁 Q15",
       "curriculum_day": 34,
-      "note": "KStream(6)–KTable(4) 조인 결과 Don't know → 시작 시 TopologyException(not co-partitioned). 해결 repartition()/selectKey 또는 GlobalKTable. 자동 repartition은 키 변경 후에만"
+      "note": "KStream(6)–KTable(4) 조인 결과 Don't know → 시작 시 TopologyException(not co-partitioned). 해결 repartition()/selectKey 또는 GlobalKTable. 자동 repartition은 키 변경 후에만 / 변형 V8 repartition(4)+GlobalKTable ✅(연속 1회)"
     },
     {
       "topic": "suppress-until-window-closes-grace",
       "source": "D34 저녁 Q16",
       "curriculum_day": 34,
-      "note": "tumbling 5m+grace 1m+suppress 출력 Don't know → 창 끝+grace 지나면 최종값 1회 방출, 그 뒤 늦은 레코드 drop"
+      "note": "tumbling 5m+grace 1m+suppress 출력 Don't know → 창 끝+grace 지나면 최종값 1회 방출, 그 뒤 늦은 레코드 drop / 변형 V9 grace 안에 온 늦은 레코드(09:08, stream time 09:11 < 닫힘 09:12)를 버린다고 ❌(정답 count 3) — 도착 순간 stream time으로 판정"
     },
     {
       "topic": "buffer-memory-default",
       "source": "D34 저녁 카드 Q4",
       "curriculum_day": 34,
-      "note": "buffer.memory 이름 ✅, 기본을 1MB로 🔺 → 32MB(33554432). 1MB는 max.request.size·max.partition.fetch.bytes. 주차장 32MB / 차 한 대 1MB"
+      "note": "buffer.memory 이름 ✅, 기본을 1MB로 🔺 → 32MB(33554432). 1MB는 max.request.size·max.partition.fetch.bytes. 주차장 32MB / 차 한 대 1MB / 변형 V1 buffer.memory 32 MB ✅(연속 1회)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
