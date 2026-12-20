@@ -3258,7 +3258,7 @@
       "[보충] 모의고사 6회 18/20 + 30일 결산·5회 오답(ACL DENY)·카드 오답(commit.interval.ms·cleanup.policy) 재설명 (D31 아침 완료)",
       "[보충] 모의고사 9회 20/20 + 8회 오답(max.block·GC=session·호핑 창 수·createPartitions)·복습 오답(mTLS DN·헤더 중복 키) 재설명 (D34 아침 완료)"
     ],
-    "next": "D35(12-21)~: 모의고사 10회~ 계속(사용자가 그만할 때까지). 9회 20/20 만점 — 오답 없음. 10회 자료는 밀린 복습 중 오래 안 본 영역(EOS 코디네이터·2단계 커밋, Connect EOS 소스·오프셋 관리, Streams Processor API·TopologyTestDriver, 보안 위임 토큰) 재정리. 아직 안 낸 영역 위주로 출제."
+    "next": "D35(12-21)~: 모의고사 10회~ 계속(사용자가 그만할 때까지). 9회 20/20 만점 — 오답 없음. 10회 자료는 밀린 복습 중 오래 안 본 영역(EOS 코디네이터·2단계 커밋, Connect EOS 소스·오프셋 관리, Streams Processor API·TopologyTestDriver, 보안 위임 토큰) 재정리. 아직 안 낸 영역 위주로 출제. + D34 저녁 오답(describe --under-min-isr 주관식, metadata-quorum describe --status/--replication, 매핑 규칙 $순서·L/U, grace 안 늦은 레코드 판정, co-partitioning)도 10회 자료에 짧게 재정리·출제."
   },
   "config_cards": {
     "num.partitions": {
