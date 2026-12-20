@@ -506,3 +506,4 @@
 - (D34 저녁) grace 판정 = 늦은 레코드가 **도착한 순간의 stream time** < 창 끝+grace 이면 받음. suppress(untilWindowCloses)는 닫힐 때 1번만
 - (D34 저녁) 오프셋 순서 LogStart ≤ LSO(Last Stable) ≤ HW ≤ LEO. read_uncommitted→HW, read_committed→LSO까지
 - (D34 저녁) buffer.memory 32 MB = 주차장 / max.request.size 1 MB = 트럭 한 대(브로커 1곳, 파티션당 배치 1개) / 브로커 socket.request.max.bytes 100 MB = 모든 요청의 문
+- (D34 저녁) 경계는 **send() 리턴**: 호출→리턴 = max.block.ms 60s(넘으면 send() 줄에서 예외) / 리턴→콜백 = delivery.timeout.ms 120s(넘으면 콜백으로 예외). delivery ≥ linger + request.timeout
