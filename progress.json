@@ -1793,7 +1793,8 @@
       ],
       "incomplete": [],
       "variants": "5.5/9 (V1 V2 V4 V7 V8 ✅ / V5 🔺 / V3 V6 V9 ❌)",
-      "score_with_variants": "16.5/26"
+      "score_with_variants": "18/30",
+      "retry": "1.5/4 (R3 ✅ / R2 🔺 / R1 R4 ❌)"
     }
   ],
   "topics": {
@@ -3046,13 +3047,13 @@
       "topic": "kafka-topics-describe-filters",
       "source": "2026-11-25-lunch S1",
       "curriculum_day": 12,
-      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회) / D34 아침 보너스 B2 주관식 --under-min-isr-partitions Don't know ❌ → 연속 끊김, 신호등 재설명 / 변형 B2' Select two(under-replicated+under-min-isr, at-min-isr 함정) ✅ / D34 저녁 Q6 주관식 --under-min-isr-partitions Don't know ❌ → 신호등 4단(at-min-isr 포함) 재설명 / 변형 V2(Isr=min → under-replicated+at-min-isr Select two) ✅, V3 주관식 'replication' ❌(metadata-quorum 옵션과 혼동) → 기준선 표·실제 출력 재설명"
+      "note": "--under-replicated-partitions 주관식 모름, 변형(리더 없음→--unavailable-partitions)도 under-replicated로 오답 — 신호등: 🟡under-replicated 🟠under-min-isr 🔴unavailable / D11 저녁 Q1 리더 없음을 --under-min-isr로 오답(객관식) → 변형(리더 있음·ISR<min.isr→under-min-isr) 정답 → 유지 / D15 저녁 Q9 주관식 --under-min-isr-partitions 모름 → 신호등+'min.insync에서 min-isr' 요령, 변형 ✅ → 유지 / D24 아침 Q15 --under-min-isr-partitions ✅(연속 1회) / D34 아침 보너스 B2 주관식 --under-min-isr-partitions Don't know ❌ → 연속 끊김, 신호등 재설명 / 변형 B2' Select two(under-replicated+under-min-isr, at-min-isr 함정) ✅ / D34 저녁 Q6 주관식 --under-min-isr-partitions Don't know ❌ → 신호등 4단(at-min-isr 포함) 재설명 / 변형 V2(Isr=min → under-replicated+at-min-isr Select two) ✅, V3 주관식 'replication' ❌(metadata-quorum 옵션과 혼동) → 기준선 표·실제 출력 재설명 / 재도전 R1 '--min-insync-replicas'(설정 이름을 옵션으로) ❌ → under-/min-isr-/partitions 3조각 조립"
     },
     {
       "topic": "metadata-quorum-tool-vs-kafka-topics",
       "source": "2026-11-25-lunch S6",
       "curriculum_day": 12,
-      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인 / D34 저녁 Q7 describe --status·Q8 describe --replication 주관식 둘 다 Don't know ❌ → '대장?=status, 누가 뒤처졌나?=replication' 출력 예시 재설명 / 변형 V4 --replication 객관식 ✅, V5 주관식 'status'(describe·-- 누락) 🔺"
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인 / D34 저녁 Q7 describe --status·Q8 describe --replication 주관식 둘 다 Don't know ❌ → '대장?=status, 누가 뒤처졌나?=replication' 출력 예시 재설명 / 변형 V4 --replication 객관식 ✅, V5 주관식 'status'(describe·-- 누락) 🔺 / 재도전 R2 '--status'(describe 누락) 🔺 → 동사+옵션 구조"
     },
     {
       "topic": "isr-time-based-reason",
@@ -3202,7 +3203,7 @@
       "topic": "mtls-principal-full-dn",
       "source": "D33 저녁 복습 Q29",
       "curriculum_day": 33,
-      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체 / 변형 B8' /$1/L 규칙에 'acme'로 ❌ — 캡처 그룹(괄호 안만 남음) 이해 부족 / 변형 B8''(매칭→$1-fin) ✅·B8'''(불일치→DEFAULT) ✅ → 저녁 주관식 재확인 / D34 저녁 Q9 $2-$1 치환은 정답(ETL-Loader), /L 소문자·User: 접두어 누락 🔺 → 세 칸(정규식/치환/대소문자) 재설명 / 변형 V6 `$1.$2/U` → PAY.SVC 순서 뒤집음 ❌(정답 User:SVC.PAY) — $숫자=괄호 번호, 쓰인 순서대로"
+      "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체 / 변형 B8' /$1/L 규칙에 'acme'로 ❌ — 캡처 그룹(괄호 안만 남음) 이해 부족 / 변형 B8''(매칭→$1-fin) ✅·B8'''(불일치→DEFAULT) ✅ → 저녁 주관식 재확인 / D34 저녁 Q9 $2-$1 치환은 정답(ETL-Loader), /L 소문자·User: 접두어 누락 🔺 → 세 칸(정규식/치환/대소문자) 재설명 / 변형 V6 `$1.$2/U` → PAY.SVC 순서 뒤집음 ❌(정답 User:SVC.PAY) — $숫자=괄호 번호, 쓰인 순서대로 / 재도전 R3 $3_$1/L → User:acme_batch ✅(연속 1회)"
     },
     {
       "topic": "record-headers-duplicate-keys",
@@ -3220,7 +3221,7 @@
       "topic": "suppress-until-window-closes-grace",
       "source": "D34 저녁 Q16",
       "curriculum_day": 34,
-      "note": "tumbling 5m+grace 1m+suppress 출력 Don't know → 창 끝+grace 지나면 최종값 1회 방출, 그 뒤 늦은 레코드 drop / 변형 V9 grace 안에 온 늦은 레코드(09:08, stream time 09:11 < 닫힘 09:12)를 버린다고 ❌(정답 count 3) — 도착 순간 stream time으로 판정"
+      "note": "tumbling 5m+grace 1m+suppress 출력 Don't know → 창 끝+grace 지나면 최종값 1회 방출, 그 뒤 늦은 레코드 drop / 변형 V9 grace 안에 온 늦은 레코드(09:08, stream time 09:11 < 닫힘 09:12)를 버린다고 ❌(정답 count 3) — 도착 순간 stream time으로 판정 / 재도전 R4 닫힌 뒤(stream time 10:08 ≥ 10:07) 온 10:03을 받는다고 ❌ → 레코드별 3단계 판정표"
     },
     {
       "topic": "buffer-memory-default",
