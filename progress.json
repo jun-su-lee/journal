@@ -1747,6 +1747,17 @@
       ],
       "incomplete": [],
       "bonus": "5/8, 변형 4/6 (B2' B3'' B8'' B8''' ✅ / B3' B8' ❌)"
+    },
+    {
+      "date": "2026-12-20",
+      "day": 34,
+      "slot": "evening",
+      "topics": [],
+      "file": "sessions/2026-12-20-evening.md",
+      "lesson": null,
+      "graded": false,
+      "lesson_done": null,
+      "note": "18:49 준비 — 카드 5·복습 12 출제 대기(사용자 답장 시 팝업 시작)"
     }
   ],
   "topics": {
