@@ -1,5 +1,7 @@
 # 7장 · Reliable Data Delivery — 믿을 수 있는 데이터 전달
 
+🎬 [영상](https://claude.ai/artifact/3Lt7Xkum3gQ8LcpedLDmwU) · 🃏 [그림카드](https://claude.ai/artifact/7tXY69RSGQzvpmWforA761) — claude.ai에서 열려요
+
 !!! abstract "이 장 한 줄"
     신뢰성은 카프카가 혼자 주는 게 아니라 **브로커 설정 · 프로듀서 설정 · 컨슈머 코드** 세 군데가 함께 만드는 것이에요. 이 장은 "카프카가 무엇을 약속하나 → 브로커·프로듀서·컨슈머가 각자 무엇을 해야 하나 → 정말 되는지 어떻게 확인하나" 순서로 가요.
 
