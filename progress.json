@@ -1836,6 +1836,19 @@
         "그룹 코디네이터는 뭐하는데?"
       ],
       "incomplete": []
+    },
+    {
+      "date": "2026-12-21",
+      "day": 35,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-10"
+      ],
+      "file": "sessions/2026-12-21-evening.md",
+      "lesson": null,
+      "graded": false,
+      "lesson_done": null,
+      "note": "18:49 준비(카드 5 + 모의 10회 오답 변형 5 + 복습 12). 사용자 입장 대기"
     }
   ],
   "topics": {
