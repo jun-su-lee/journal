@@ -446,6 +446,10 @@ read_committed   컨슈머 → 99까지 읽음  (LSO 직전, T가 끝나야 전�
 - Streams EOS(`processing.guarantee`)와 Connect 소스 EOS(`exactly.once.source.support`, KIP-618)는 **서로 다른 설정**이다. Connect 워커 기본값은 disabled이고, 기존 클러스터는 preparing → enabled 순서로 두 번 롤링한다.
 - 싱크 EOS(예: Iceberg sink)는 두 설정 모두와 관계없다. 커넥터가 대상 시스템에서 직접 구현한다.
 
+## 복습에서 새로 헷갈린 점
+
+- **(D35 아침 카드) `transaction.state.log.num.partitions` 50, `transactional.id.expiration.ms` 7일을 모름** → 내부 토픽 쌍둥이 50·3·2(`__consumer_offsets`와 같음). 시간 3형제: 트랜잭션 1개 `transaction.timeout.ms` 60 s / 상한 `transaction.max.timeout.ms` 15 min / ID 비활성 만료 `transactional.id.expiration.ms` 7일.
+
 ## 관련 노트
 
 - [03-producer.md](03-producer.md): 멱등 프로듀서, acks, max.in.flight

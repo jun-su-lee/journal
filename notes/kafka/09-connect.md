@@ -439,6 +439,8 @@ kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group co
 
 ## 복습에서 새로 헷갈린 점
 
+- **(D35 아침 모의고사 10회 Q21) EOS 소스를 켜는 워커 설정을 쓰지 못함** → `exactly.once.source.support=enabled`(분산 워커, 기본 disabled, 기존 클러스터는 preparing을 거침). 커넥터 쪽은 `exactly.once.support`(requested/required)·`transaction.boundary`. 요령: 워커=source.support, 커넥터=support.
+
 - **(D31 아침 모의고사 6회 Q23) 싱크 커넥터의 오프셋 저장 위치를 `offset.storage.topic`으로 고름** → 싱크는 컨슈머 그룹 `connect-<커넥터 이름>`이라 **`__consumer_offsets`**. `offset.storage.topic`(connect-offsets)은 **소스** 커넥터의 "Kafka 밖" 위치(Debezium binlog 위치 등). 싱크 진도 확인: `kafka-consumer-groups --describe --group connect-<name>`.
 
 - (D20 저녁 복습) 레코드→바이트 구성요소를 'Serializer, 프로듀서 설정'으로, 커넥터별 Avro를 `value.serializer`로 2번 고름 → Connect에는 serializer 설정이 없음. **Converter**(`key.converter`/`value.converter`)를 워커에 두고 커넥터 설정에서 덮어씀. 순서: Task → SMT → Converter → Kafka.

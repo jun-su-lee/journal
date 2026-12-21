@@ -507,3 +507,4 @@
 - (D34 저녁) 오프셋 순서 LogStart ≤ LSO(Last Stable) ≤ HW ≤ LEO. read_uncommitted→HW, read_committed→LSO까지
 - (D34 저녁) buffer.memory 32 MB = 주차장 / max.request.size 1 MB = 트럭 한 대(브로커 1곳, 파티션당 배치 1개) / 브로커 socket.request.max.bytes 100 MB = 모든 요청의 문
 - (D34 저녁) 경계는 **send() 리턴**: 호출→리턴 = max.block.ms 60s(넘으면 send() 줄에서 예외) / 리턴→콜백 = delivery.timeout.ms 120s(넘으면 콜백으로 예외). delivery ≥ linger + request.timeout
+- (D35 아침) 내부 토픽 쌍둥이 = **50·3·2**: offsets.topic.num.partitions 50 / transaction.state.log.num.partitions 50, RF 3, transaction.state.log.min.isr 2. 트랜잭션 시간 3형제: 1개 = transaction.timeout.ms 60 s / 상한 = transaction.max.timeout.ms 15 min / **ID 비활성** = transactional.id.expiration.ms 7일. Connect EOS: **워커=source.support, 커넥터=support**. 위임 토큰 = 카프카 직접 발급·SCRAM+tokenauth·브로커 secret.key·토큰 연결로 새 토큰 불가. metadata-quorum: 한 덩어리=status / 표(every node·Lag)=replication. 매핑 규칙은 슬래시 세 칸 — 마지막 /L·/U 확인
