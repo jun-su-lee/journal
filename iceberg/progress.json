@@ -181,6 +181,15 @@
       "graded": false,
       "lesson_done": false,
       "file": "iceberg/sessions/2026-12-20-I5-evening.md"
+    },
+    {
+      "date": "2026-12-21",
+      "unit": "review",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "file": "iceberg/sessions/2026-12-21-review-morning.md"
     }
   ],
   "topics": {
