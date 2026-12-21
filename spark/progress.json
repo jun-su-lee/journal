@@ -189,11 +189,16 @@
     "unit": "SP3",
     "created": "2026-12-16",
     "questions": 8,
-    "answered": []
+    "answered": [],
+    "media": {
+      "video": "https://claude.ai/artifact/Mauf2bhYTctrSm6gJ9ytoc",
+      "cards": "https://claude.ai/artifact/GHPAjz9qPZhjFtUrNR3fWF"
+    }
   },
   "tutor_rules": [
     "(사용자 요청 2026-12-12) 교재는 『러닝 스파크』 2판(Learning Spark 2nd ed.) 목차를 따르고, 공식 문서(GitHub apache/spark 최신 릴리스 태그의 docs/)로 Spark 4.x 기준을 보충한다. 비중은 내부 동작·튜닝 위주, MLlib은 짧게.",
     "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 한 메시지에 묶어서 한 번에.",
-    "(사용자 요청 2026-12-13) 문제는 항상 팝업(AskUserQuestion, 4문항씩)으로 낸다. 예약 실행 시점엔 안내 메시지만 보내고, 사용자가 메시지를 보내면 팝업으로 출제. 도구가 없으면 한 메시지 묶음 방식으로 대체."
+    "(사용자 요청 2026-12-13) 문제는 항상 팝업(AskUserQuestion, 4문항씩)으로 낸다. 예약 실행 시점엔 안내 메시지만 보내고, 사용자가 메시지를 보내면 팝업으로 출제. 도구가 없으면 한 메시지 묶음 방식으로 대체.",
+    "(필수, 사용자 요청 2026-12-22) 아침에 새 학습자료를 만든 날은 영상(Motion 아티팩트)과 그림카드(HTML 아티팩트)도 만들어 학습자료 맨 위·회차 노트·시작 메시지에 링크한다. 만드는 법·순서·스포일러 금지·과목별 팔레트는 ops/lesson-media.md를 따른다."
   ]
 }

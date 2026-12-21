@@ -2,6 +2,8 @@
 
 책: 3장 *Apache Spark's Structured APIs* — Spark: What's Underneath an RDD? · Structuring Spark · The DataFrame API(Spark's Basic/Structured Data Types · Schemas and Creating DataFrames · Columns and Expressions · Rows · Common DataFrame Operations) · The Dataset API · DataFrames Versus Datasets · When to Use RDDs
 
+🎬 [영상](https://claude.ai/artifact/Mauf2bhYTctrSm6gJ9ytoc) · 🃏 [그림카드](https://claude.ai/artifact/GHPAjz9qPZhjFtUrNR3fWF) — claude.ai에서 열려요
+
 **오늘 목표**
 
 1. **RDD의 세 가지 구성 요소**(의존성·파티션·compute 함수)와, 그 구조 때문에 Spark가 "안을 들여다볼 수 없다"는 한계를 말할 수 있다.

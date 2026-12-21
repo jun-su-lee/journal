@@ -13,3 +13,5 @@ claude.ai 예약 작업(scheduled task) 설정을 백업해 둔 폴더예요. �
 - 공통 설정: 알림 push, 권한 자동 승인, 저장소 `jun-su-lee/journal` (2026-12-05 `healingpaper-owl/ccdak`에서 이전)
 - **저장소를 옮기면** 프롬프트 안의 `jun-su-lee/journal` 주소(clone URL 포함)를 새 저장소 주소로 바꿔서 다시 만들어야 해요.
 - 점심 회차는 2026-12-01 폐지(프롬프트 본문도 아침·저녁 기준으로 정리, 2026-12-05). 실제 스케줄은 아침·저녁 두 번이에요.
+
+- 2026-12-22: 네 과목 공통으로 아침 새 학습자료에 영상·그림카드를 추가(사용자 요청). 프롬프트는 그대로 두고 각 `progress.json`의 `tutor_rules`가 [../lesson-media.md](../lesson-media.md)를 가리켜요.
