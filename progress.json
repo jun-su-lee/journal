@@ -1861,6 +1861,19 @@
       "graded": false,
       "lesson_done": false,
       "note": "07:49 준비(카드 5 + 모의10 변형 5 + 복습 8 + 모의 11회 20). D35 저녁 미참여분 이월. 7장 영상·그림카드 첫 제작. 사용자 입장 대기"
+    },
+    {
+      "date": "2026-12-22",
+      "day": 36,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-11"
+      ],
+      "file": "sessions/2026-12-22-evening.md",
+      "lesson": "lessons/kafka/D36-mock11-connect-eos-token-admin-reset.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "18:49 준비(카드 5 + 모의 11회 20 + 복습 8: 모의10 변형 5 + 약점 3). D35 저녁·D36 아침 미참여 → 아침 문제 은행 이월. 사용자 입장 대기"
     }
   ],
   "topics": {
