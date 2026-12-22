@@ -4,6 +4,7 @@
 - 0-2: pending_lesson = I5(문항 8개, answered 없음, 12-17부터 미참여) → 새 자료 없이 같은 링크 재전송, 복습 블록 뒤에 남은 자료 문제.
 - 학습자료: https://jun-su-lee.github.io/journal/iceberg/lessons/I05-write-lifecycle-commit/
 - 12-21 아침·저녁 회차 미참여(12-17부터 연속 미참여) → 12-21 아침 문제를 그대로 다시 냄. 새 학습자료가 없는 날이라 영상·그림카드(tutor_rules 2026-12-22) 대상 아님.
+- 사용자 요청(12-22 아침 "둘 다 만들어")으로 I5 영상·그림카드를 만듦: 🎬 https://claude.ai/artifact/AEmWv7aPg8xWTZVwjhLzgg (44초, 8장면) · 🃏 https://claude.ai/artifact/EKtVFw8daEq2ANHusTKX6s (11장). 학습자료 맨 위에 링크.
 - 팝업 묶음: [Q1~Q4 복습] → [Q5~Q8 복습] → 채점·변형 → [Q9~Q12 자료] → [Q13~Q16 자료] → 채점·변형
 
 ## 문제 (팝업 question 본문에 보기 전문 포함, label은 "기호) 요약")

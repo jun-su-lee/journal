@@ -2,6 +2,8 @@
 
 책: 3장 *Lifecycle of Write and Read Queries* — Writing Queries in Apache Iceberg(Create the Table · Insert the Query · Merge Query) + 공식 스펙 *Optimistic Concurrency · Commit Conflict Resolution and Retry*
 
+🎬 [영상](https://claude.ai/artifact/AEmWv7aPg8xWTZVwjhLzgg) · 🃏 [그림카드](https://claude.ai/artifact/EKtVFw8daEq2ANHusTKX6s) — claude.ai에서 열려요
+
 **오늘 목표**
 
 1. 모든 쓰기가 따르는 **5단계 골격**(엔진 → 카탈로그 조회 → 데이터 파일 → 메타데이터 파일 → 카탈로그 CAS)을 순서대로 말할 수 있다.

@@ -249,7 +249,11 @@
     "unit": "I5",
     "created": "2026-12-17",
     "questions": 8,
-    "answered": []
+    "answered": [],
+    "media": {
+      "video": "https://claude.ai/artifact/AEmWv7aPg8xWTZVwjhLzgg",
+      "cards": "https://claude.ai/artifact/EKtVFw8daEq2ANHusTKX6s"
+    }
   },
   "tutor_rules": [
     "(사용자 요청 2026-12-11) 교재는 『Apache Iceberg: The Definitive Guide』(사용자 표기 『아파치 아이스버그 완벽 가이드』) 목차를 따르고, 공식 문서(GitHub apache/iceberg의 docs/docs·format)로 최신 버전·스펙을 보충한다.",
