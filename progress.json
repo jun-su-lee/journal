@@ -1874,6 +1874,18 @@
       "graded": false,
       "lesson_done": false,
       "note": "18:49 준비(카드 5 + 모의 11회 20 + 복습 8: 모의10 변형 5 + 약점 3). D35 저녁·D36 아침 미참여 → 아침 문제 은행 이월. 사용자 입장 대기"
+    },
+    {
+      "date": "2026-12-23",
+      "day": 37,
+      "slot": "morning",
+      "topics": [],
+      "file": "sessions/2026-12-23-morning.md",
+      "lesson": "lessons/kafka/D36-mock11-connect-eos-token-admin-reset.md",
+      "book_chapter": 8,
+      "graded": false,
+      "lesson_done": false,
+      "note": "07:49 준비(카드 5 + 모의10 변형 5 + 복습 8 + 모의 11회 20). D35 저녁~D36 저녁 미참여 → D36 아침 은행 이월. 8장 영상·그림카드. 사용자 입장 대기"
     }
   ],
   "topics": {
@@ -5183,9 +5195,18 @@
           "video": "https://claude.ai/artifact/3Lt7Xkum3gQ8LcpedLDmwU",
           "cards": "https://claude.ai/artifact/7tXY69RSGQzvpmWforA761"
         }
+      },
+      {
+        "ch": 8,
+        "file": "book/kafka/ch08-exactly-once-semantics.md",
+        "date": "2026-12-23",
+        "media": {
+          "video": "https://claude.ai/artifact/DyMKZk4npBEgBVgPBdK4AS",
+          "cards": "https://claude.ai/artifact/BfZDQqZ2svhY1dVS49n6B5"
+        }
       }
     ],
-    "next_chapter": 8,
+    "next_chapter": 9,
     "chapters": {
       "1": "Meet Kafka",
       "2": "Installing Kafka",

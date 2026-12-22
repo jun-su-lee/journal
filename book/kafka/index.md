@@ -11,7 +11,7 @@
 | 5 | Managing Apache Kafka Programmatically | [요약](ch05-managing-kafka-programmatically.md) | 2026-12-20 |
 | 6 | Kafka Internals | [요약](ch06-kafka-internals.md) | 2026-12-21 |
 | 7 | Reliable Data Delivery | [요약](ch07-reliable-data-delivery.md) | 2026-12-22 |
-| 8 | Exactly-Once Semantics | 예정 | 2026-12-23 |
+| 8 | Exactly-Once Semantics | [요약](ch08-exactly-once-semantics.md) | 2026-12-23 |
 | 9 | Building Data Pipelines | 예정 | 2026-12-24 |
 | 10 | Cross-Cluster Data Mirroring | 예정 | 2026-12-25 |
 | 11 | Securing Kafka | 예정 | 2026-12-26 |
