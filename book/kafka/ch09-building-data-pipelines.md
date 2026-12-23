@@ -1,5 +1,7 @@
 # 9장 · Building Data Pipelines — 데이터 파이프라인 구축
 
+🎬 [영상](https://claude.ai/artifact/37FNTeQsq7j6k7iiQyE5XK) · 🃏 [그림카드](https://claude.ai/artifact/DPb2BVAcQ6QURPAxT4jWXm) — claude.ai에서 열려요
+
 !!! abstract "이 장 한 줄"
     카프카를 가운데 둔 파이프라인을 만들 때 **무엇을 고려해야 하는지**(적시성·신뢰성·처리량·형식·변환·보안·장애·결합도)를 먼저 짚고, 그 일을 표준화한 **Kafka Connect**(워커·커넥터·태스크·컨버터·오프셋)를 해부해요. 마지막엔 Connect 말고 다른 선택지도 비교해요.
 
@@ -68,7 +70,7 @@ distributed 내부 토픽 3개(모두 compact): config(**1** 파티션), offset(
 [MySQL]──JDBC/Debezium 소스──▶ 토픽 ──Elasticsearch 싱크──▶ [ES] (책의 실전 예)
 ```
 
-- 커넥터 플러그인(jar)을 `plugin.path`에 넣고 → `GET /connector-plugins`로 확인 → `POST /connectors`(또는 `PUT /connectors/{이름}/config`)로 생성 → `GET .../status`로 커넥터·태스크 상태 확인.
+- 커넥터 플러그인(jar)을 `plugin.path`에 넣고 → `GET /connector-plugins`로 확인 → `POST /connectors`로 생성 → `GET .../status`로 커넥터·태스크 상태 확인.
 - 소스 설정은 `topic`(단수), 싱크는 `topics`(복수)나 `topics.regex`.
 
 ## ⑤ SMT — 한 건씩 가볍게 바꾸기
@@ -99,7 +101,7 @@ distributed 내부 토픽 3개(모두 compact): config(**1** 파티션), offset(
 
 | 구성 | 요점 |
 |---|---|
-| 커넥터 | 데이터를 옮기지 않음. 몇 조각으로 나눌지 정함(테이블 3개면 태스크 최대 3개) |
+| 커넥터 | 데이터를 옮기지 않음. 일을 몇 조각으로 나눌지 정함 |
 | 태스크 | 실제 일꾼. 실패해도 **자동 재시작 안 됨** → REST로 restart |
 | 워커 | 커넥터·태스크를 실행하는 프로세스. REST·오프셋 저장·리밸런스 담당 |
 | 컨버터 | `key.converter`/`value.converter`. 워커 기본값을 커넥터별로 덮어씀. JsonConverter는 `schemas.enable=true`(기본)면 schema+payload 봉투 |
