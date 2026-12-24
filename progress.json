@@ -1921,9 +1921,11 @@
       ],
       "file": "sessions/2026-12-24-evening.md",
       "lesson": "lessons/kafka/D36-mock11-connect-eos-token-admin-reset.md",
-      "graded": false,
-      "lesson_done": false,
-      "note": "18:49 준비(카드 5 + 모의 11회 20 + 복습 12: 모의10 변형 5 + 밀린 4 + 아침 약점 3). D35 저녁~D38 아침 미참여 → 은행 이월. 사용자 입장 대기"
+      "graded": true,
+      "lesson_done": true,
+      "note": "18:49 준비(카드 5 + 모의 11회 20 + 복습 12: 모의10 변형 5 + 밀린 4 + 아침 약점 3). D35 저녁~D38 아침 미참여 → 은행 이월. 사용자 입장 대기 → 12-25 00시대 입장: 카드 5/5, 모의 11회 13/20(65%) 완료. 변형·복습 진행 중",
+      "score_mock": "13/20",
+      "config_drill": "5/5"
     }
   ],
   "topics": {
@@ -3168,6 +3170,10 @@
     "mock-exam-10": {
       "learned": "2026-12-21",
       "reviews_done": []
+    },
+    "mock-exam-11": {
+      "learned": "2026-12-24",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -3368,6 +3374,48 @@
       "source": "D35 아침 모의 Q29",
       "curriculum_day": 35,
       "note": "1시간 전으로 리셋 옵션 주관식 Don't know ❌ → --by-duration PT1H(또는 --to-datetime), 옵션 6종 표, --execute 없으면 dry-run, 그룹 비어 있어야"
+    },
+    {
+      "topic": "connect-dlq-context-headers",
+      "source": "D38 저녁 모의11 Q7",
+      "curriculum_day": 38,
+      "note": "DLQ 에러 맥락 헤더 설정 주관식 Don't know ❌ → errors.deadletterqueue.context.headers.enable=true(기본 false, __connect.errors.* 헤더). 요령: DLQ 3형제 topic.name / topic.replication.factor / context.headers.enable"
+    },
+    {
+      "topic": "consumer-records-lag-max",
+      "source": "D38 저녁 모의11 Q12",
+      "curriculum_day": 38,
+      "note": "컨슈머 최대 lag 지표 주관식 Don't know ❌ → records-lag-max(짝 records-lead-min, 파티션별 records-lag)"
+    },
+    {
+      "topic": "mockconsumer-setup",
+      "source": "D38 저녁 모의11 Q15",
+      "curriculum_day": 38,
+      "note": "MockConsumer 준비 Select two에서 embedded broker 고름 🔺 → assign + updateBeginningOffsets(브로커 없음이 Mock의 핵심)"
+    },
+    {
+      "topic": "ttd-output-per-record",
+      "source": "D38 저녁 모의11 Q16",
+      "curriculum_day": 38,
+      "note": "TTD count 출력을 [b=1,a=2](최종값)로 ❌ → TTD는 레코드마다 처리·커밋 → [a=1,b=1,a=2]"
+    },
+    {
+      "topic": "sr-serializer-converter-class-names",
+      "source": "D38 저녁 모의11 Q17·Q20",
+      "curriculum_day": 38,
+      "note": "KafkaProtobufSerializer·io.confluent.connect.avro.AvroConverter 둘 다 Don't know ❌ → 클라이언트 Kafka<포맷>Serializer / Connect io.confluent.connect.<포맷>.<포맷>Converter 표"
+    },
+    {
+      "topic": "auto-offset-reset-latest-loss",
+      "source": "D38 저녁 모의11 Q21",
+      "curriculum_day": 38,
+      "note": "at-least-once Select two에 auto.offset.reset=latest 고름 🔺 → latest는 유실 방향, 정답 수동 커밋 + onPartitionsRevoked commitSync"
+    },
+    {
+      "topic": "ttd-get-kv-store",
+      "source": "D38 저녁 모의11 Q22",
+      "curriculum_day": 38,
+      "note": "TTD 상태 저장소 조회 Don't know ❌ → driver.getKeyValueStore(\"counts\")(윈도 getWindowStore)"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -3398,9 +3446,10 @@
       "[보충] 모의고사 5회 19/20 + 전 범위 최종 정리·시험 당일 체크리스트 + 4회 오답(standby·IQ·commit.interval.ms) 재설명 (D30 아침 완료)",
       "[보충] 모의고사 6회 18/20 + 30일 결산·5회 오답(ACL DENY)·카드 오답(commit.interval.ms·cleanup.policy) 재설명 (D31 아침 완료)",
       "[보충] 모의고사 9회 20/20 + 8회 오답(max.block·GC=session·호핑 창 수·createPartitions)·복습 오답(mTLS DN·헤더 중복 키) 재설명 (D34 아침 완료)",
-      "[보충] 모의고사 10회 15/20 + CLI 신호등·매핑 규칙·grace 판정·EOS/Connect/Processor API/위임 토큰 재정리 (D35 아침 완료)"
+      "[보충] 모의고사 10회 15/20 + CLI 신호등·매핑 규칙·grace 판정·EOS/Connect/Processor API/위임 토큰 재정리 (D35 아침 완료)",
+      "[보충] 모의고사 11회 13/20(65%) + 10회 오답(Connect EOS 워커·위임 토큰·createPartitions·--by-duration·--replication)·카드 오답 재설명 (D38 저녁 완료, 실제 12-25 새벽)"
     ],
-    "next": "D36(12-22)~: 모의고사 11회 계속(사용자가 그만할 때까지). 11회 자료 = 10회 오답(Connect EOS 워커 설정, 위임 토큰 Select two, createPartitions, --by-duration 리셋 옵션, metadata-quorum --replication) + 카드 오답(내부 토픽 50·3·2, transactional.id.expiration.ms) 재설명. 10회 정답률 75% → 난이도 유지. 주관식(설정·CLI·API 이름 직접 쓰기)이 계속 약함 → 주관식 비중 유지."
+    "next": "D39~: 모의고사 12회(사용자가 그만할 때까지). 12회 자료 = 11회 오답(DLQ context.headers, records-lag-max, MockConsumer assign+beginningOffsets, TTD 레코드별 출력·getKeyValueStore, SR serializer/converter 클래스 이름, latest=유실) 재설명. 11회 정답률 65% → 난이도 한 단계 낮춤(객관식 비중↑, 주관식은 이름 패턴 위주). 주관식 클래스·지표 이름이 계속 약함."
   },
   "config_cards": {
     "num.partitions": {
@@ -4070,8 +4119,8 @@
     },
     "group.instance.id": {
       "learned": "2026-11-29",
-      "stage": 1,
-      "next_due": "2026-11-30",
+      "stage": 2,
+      "next_due": "2026-12-26",
       "history": [
         {
           "date": "2026-11-29",
@@ -4080,6 +4129,11 @@
         },
         {
           "date": "2026-11-29",
+          "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-24",
           "slot": "evening",
           "result": "✅"
         }
@@ -4722,11 +4776,16 @@
     },
     "isolation.level": {
       "learned": "2026-11-29",
-      "stage": 1,
-      "next_due": "2026-11-30",
+      "stage": 2,
+      "next_due": "2026-12-26",
       "history": [
         {
           "date": "2026-12-14",
+          "slot": "evening",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-24",
           "slot": "evening",
           "result": "✅"
         }
@@ -4734,25 +4793,35 @@
     },
     "transaction.max.timeout.ms": {
       "learned": "2026-11-29",
-      "stage": 1,
-      "next_due": "2026-11-30",
+      "stage": 2,
+      "next_due": "2026-12-26",
       "history": [
         {
           "date": "2026-12-15",
           "slot": "morning",
+          "result": "✅"
+        },
+        {
+          "date": "2026-12-24",
+          "slot": "evening",
           "result": "✅"
         }
       ]
     },
     "transaction.state.log.num.partitions": {
       "learned": "2026-12-21",
-      "stage": 0,
-      "next_due": "2026-12-21",
+      "stage": 1,
+      "next_due": "2026-12-25",
       "history": [
         {
           "date": "2026-12-21",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-24",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -4782,13 +4851,18 @@
     },
     "transactional.id.expiration.ms": {
       "learned": "2026-12-21",
-      "stage": 0,
-      "next_due": "2026-12-21",
+      "stage": 1,
+      "next_due": "2026-12-25",
       "history": [
         {
           "date": "2026-12-21",
           "slot": "morning",
           "result": "❌"
+        },
+        {
+          "date": "2026-12-24",
+          "slot": "evening",
+          "result": "✅"
         }
       ]
     },
@@ -5177,21 +5251,7 @@
     "(사용자 요청 2026-12-20, D34 아침 35/35 후 '다 맞으면 의미가 없다') 난이도 상향·유형 다양화·오답 위주로 바꾼다. ① 보기 공정성: 정답 보기만 길거나 설명(이유)이 붙어 있으면 안 됨 — 모든 보기를 같은 길이·같은 형식(설정 이름/값/짧은 동작)으로, 오답 보기도 실제 존재하는 설정 이름·그럴듯한 동작으로 만든다(가짜 이름·극단 보기 금지). label에 정답 힌트가 될 단어를 넣지 않는다. ② 출제 구성(모의고사·복습 공통): 절반 이상을 오답 이력(weak_points, 과거 sessions의 ❌·🔺 개념, 모의고사 오답)에서 다른 각도로 다시 낸다. 단순 정의 문제는 20% 이하. ③ 유형 섞기(모의고사 20문항 기준 대략): 시나리오 원인 분석 6~8, 'Select two' multiSelect 3~4, 주관식 직접 입력(Other로 설정 이름·기본값·CLI 옵션·API 메서드 쓰기) 4~5, 순서 배열(보기 조합) 1~2, 코드/CLI 빈칸·출력 예측 2~3. 주관식은 보기에 '자신 없음/Don't know' 등 2개만 두고 Other 입력을 받는다. ④ 적응형: 직전 회차 정답률 ≥ 90%면 한 단계 더 어렵게(조건 두 개 이상 결합, 4.x 변경점·기본값 함정, 숫자 계산), ≤ 70%면 한 단계 낮춘다. 설정 카드는 stage 2 이상이면 무조건 직접 입력. ⑤ 회차 기록에 문항별 유형·난이도 단계를 적어 다음 회차에서 조절 근거로 쓴다.",
     "(필수, 사용자 요청 2026-12-22) 아침 회차마다 그날 책 1장 요약(새 단원 학습자료가 있으면 그것)으로 영상(Motion 아티팩트)과 그림카드(HTML 아티팩트)를 만들어 해당 페이지 맨 위·회차 노트·시작 메시지에 링크한다. 만드는 법·순서·스포일러 금지·팔레트는 ops/lesson-media.md를 따른다."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D36-mock11-connect-eos-token-admin-reset.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D36-mock11-connect-eos-token-admin-reset/",
-    "created": "2026-12-22",
-    "topics": [
-      "mock-exam-11",
-      "connect-error-handling-dlq",
-      "connect-converters-smt",
-      "client-testing-mocks",
-      "client-metrics"
-    ],
-    "questions": 20,
-    "answered": [],
-    "session_qnums": "Q19-Q38"
-  },
+  "pending_lesson": null,
   "book_summary": {
     "rule": "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판 1장씩 요약 페이지(book/kafka/chNN-*.md, 5분 분량) + book/kafka/index.md 표 갱신. 문제 없음·게이트 없음. 14장까지 끝나면 중단.",
     "done": [
