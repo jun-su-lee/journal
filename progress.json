@@ -3403,7 +3403,8 @@
       "topic": "sr-serializer-converter-class-names",
       "source": "D38 저녁 모의11 Q17·Q20",
       "curriculum_day": 38,
-      "note": "KafkaProtobufSerializer·io.confluent.connect.avro.AvroConverter 둘 다 Don't know ❌ → 클라이언트 Kafka<포맷>Serializer / Connect io.confluent.connect.<포맷>.<포맷>Converter 표"
+      "note": "KafkaProtobufSerializer·io.confluent.connect.avro.AvroConverter 둘 다 Don't know ❌ → 클라이언트 Kafka<포맷>Serializer / Connect io.confluent.connect.<포맷>.<포맷>Converter 표 / 사용자: '별로 중요하지 않다' → 우선순위 낮춤, 변형 생략. 전체 패키지명 주관식은 내지 않고, 필요하면 '클라이언트=Serializer vs Connect=Converter' 구분 객관식으로만",
+      "priority": "low"
     },
     {
       "topic": "auto-offset-reset-latest-loss",
