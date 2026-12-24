@@ -3409,7 +3409,7 @@
       "topic": "auto-offset-reset-latest-loss",
       "source": "D38 저녁 모의11 Q21",
       "curriculum_day": 38,
-      "note": "at-least-once Select two에 auto.offset.reset=latest 고름 🔺 → latest는 유실 방향, 정답 수동 커밋 + onPartitionsRevoked commitSync"
+      "note": "at-least-once Select two에 auto.offset.reset=latest 고름 🔺 → latest는 유실 방향. 정정(사용자 지적): 보기 D(onPartitionsRevoked commitSync)는 유실 방지가 아니라 중복 축소 — 유실 방지는 '처리 후 커밋'만으로 충분. 문항 표현 부정확, 점수는 B 오답이라 🔺 유지"
     },
     {
       "topic": "ttd-get-kv-store",
