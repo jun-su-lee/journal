@@ -1928,6 +1928,20 @@
       "config_drill": "5/5",
       "score": "모의 13/20 · 변형 6/6 · 복습 8.5/12 · 복습 변형 3/5 · 재도전 1.5/2",
       "score_review": "8.5/12"
+    },
+    {
+      "date": "2026-12-25",
+      "day": 39,
+      "slot": "morning",
+      "topics": [
+        "mock-exam-12"
+      ],
+      "file": "sessions/2026-12-25-morning.md",
+      "lesson": "lessons/kafka/D39-mock12-dlq-lag-test-tools-partition.md",
+      "book_chapter": 10,
+      "graded": false,
+      "lesson_done": false,
+      "note": "07:49 준비(카드 5 + 복습 8 + 모의 12회 20). 11회 65% → 난이도 한 단계 낮춤. 10장 요약·영상·그림카드. 사용자 입장 대기"
     }
   ],
   "topics": {
@@ -5282,7 +5296,16 @@
     "(필수, 사용자 요청 2026-12-22) 아침 회차마다 그날 책 1장 요약(새 단원 학습자료가 있으면 그것)으로 영상(Motion 아티팩트)과 그림카드(HTML 아티팩트)를 만들어 해당 페이지 맨 위·회차 노트·시작 메시지에 링크한다. 만드는 법·순서·스포일러 금지·팔레트는 ops/lesson-media.md를 따른다.",
     "(사용자 요청 2026-12-25) 주관식(직접 입력)은 설정 이름·기본값만 낸다. 클래스 전체 이름(패키지 포함)·CLI 옵션·API 메서드는 객관식으로만. SR serializer/converter는 'Serializer vs Converter' 구분 정도만."
   ],
-  "pending_lesson": null,
+  "pending_lesson": {
+    "file": "lessons/kafka/D39-mock12-dlq-lag-test-tools-partition.md",
+    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D39-mock12-dlq-lag-test-tools-partition/",
+    "created": "2026-12-25",
+    "topics": [
+      "mock-exam-12"
+    ],
+    "questions": 20,
+    "answered": []
+  },
   "book_summary": {
     "rule": "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판 1장씩 요약 페이지(book/kafka/chNN-*.md, 5분 분량) + book/kafka/index.md 표 갱신. 문제 없음·게이트 없음. 14장까지 끝나면 중단.",
     "done": [
@@ -5342,9 +5365,18 @@
           "video": "https://claude.ai/artifact/37FNTeQsq7j6k7iiQyE5XK",
           "cards": "https://claude.ai/artifact/DPb2BVAcQ6QURPAxT4jWXm"
         }
+      },
+      {
+        "ch": 10,
+        "file": "book/kafka/ch10-cross-cluster-data-mirroring.md",
+        "date": "2026-12-25",
+        "media": {
+          "video": "https://claude.ai/artifact/JTurF12e7CadmJ6NT2RLJo",
+          "cards": "https://claude.ai/artifact/U7wTfkNrkcFcu4G2gHgV2Y"
+        }
       }
     ],
-    "next_chapter": 10,
+    "next_chapter": 11,
     "chapters": {
       "1": "Meet Kafka",
       "2": "Installing Kafka",

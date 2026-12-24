@@ -13,7 +13,7 @@
 | 7 | Reliable Data Delivery | [요약](ch07-reliable-data-delivery.md) | 2026-12-22 |
 | 8 | Exactly-Once Semantics | [요약](ch08-exactly-once-semantics.md) | 2026-12-23 |
 | 9 | Building Data Pipelines | [요약](ch09-building-data-pipelines.md) | 2026-12-24 |
-| 10 | Cross-Cluster Data Mirroring | 예정 | 2026-12-25 |
+| 10 | Cross-Cluster Data Mirroring | [요약](ch10-cross-cluster-data-mirroring.md) | 2026-12-25 |
 | 11 | Securing Kafka | 예정 | 2026-12-26 |
 | 12 | Administering Kafka | 예정 | 2026-12-27 |
 | 13 | Monitoring Kafka | 예정 | 2026-12-28 |
