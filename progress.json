@@ -1923,9 +1923,11 @@
       "lesson": "lessons/kafka/D36-mock11-connect-eos-token-admin-reset.md",
       "graded": true,
       "lesson_done": true,
-      "note": "18:49 준비(카드 5 + 모의 11회 20 + 복습 12: 모의10 변형 5 + 밀린 4 + 아침 약점 3). D35 저녁~D38 아침 미참여 → 은행 이월. 사용자 입장 대기 → 12-25 00시대 입장: 카드 5/5, 모의 11회 13/20(65%) 완료. 변형·복습 진행 중",
+      "note": "12-25 00~01시 진행: 카드 5/5, 모의 11회 13/20(65%) 완료, 변형 6/6, 복습 8.5/12, 복습 변형 3/5, 재도전 1.5/2. 질문 4(Q21 정정, SR 클래스 이름 중요도, mapValues, metadata-quorum 3연속). 규칙 추가: 주관식=설정 이름·기본값만",
       "score_mock": "13/20",
-      "config_drill": "5/5"
+      "config_drill": "5/5",
+      "score": "모의 13/20 · 변형 6/6 · 복습 8.5/12 · 복습 변형 3/5 · 재도전 1.5/2",
+      "score_review": "8.5/12"
     }
   ],
   "topics": {
@@ -2185,7 +2187,8 @@
         "2026-11-22",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-24"
       ]
     },
     "producer-serializers": {
@@ -2227,7 +2230,8 @@
         "2026-11-22",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-24"
       ]
     },
     "producer-socket-buffers": {
@@ -2237,7 +2241,8 @@
         "2026-11-22",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-24"
       ]
     },
     "producer-quotas-throttling": {
@@ -2247,7 +2252,8 @@
         "2026-11-22",
         "2026-11-24",
         "2026-12-05",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-24"
       ]
     },
     "consumer-group-ownership": {
@@ -2462,7 +2468,8 @@
         "2026-11-25",
         "2026-12-02",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-24"
       ]
     },
     "follower-fetching-rack": {
@@ -2972,7 +2979,8 @@
         "2026-12-07",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-24"
       ]
     },
     "streams-kstream-ktable-globalktable": {
@@ -2990,7 +2998,8 @@
         "2026-12-07",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-24"
       ]
     },
     "streams-join-types": {
@@ -3169,7 +3178,9 @@
     },
     "mock-exam-10": {
       "learned": "2026-12-21",
-      "reviews_done": []
+      "reviews_done": [
+        "2026-12-24"
+      ]
     },
     "mock-exam-11": {
       "learned": "2026-12-24",
@@ -3199,7 +3210,7 @@
       "topic": "metadata-quorum-tool-vs-kafka-topics",
       "source": "2026-11-25-lunch S6",
       "curriculum_day": 12,
-      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인 / D34 저녁 Q7 describe --status·Q8 describe --replication 주관식 둘 다 Don't know ❌ → '대장?=status, 누가 뒤처졌나?=replication' 출력 예시 재설명 / 변형 V4 --replication 객관식 ✅, V5 주관식 'status'(describe·-- 누락) 🔺 / 재도전 R2 '--status'(describe 누락) 🔺 → 동사+옵션 구조 / S2 describe --status 주관식 ✅(연속 1회) / D35 아침 Q7 출력→describe --status ✅(연속 2회), 그러나 모의 Q36 노드별 LEO·Lag 주관식을 'describe --status'로 ❌(정답 --replication, 동사+옵션 구조는 맞음) → 한 덩어리=status / 표(every node·Lag)=replication"
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인 / D34 저녁 Q7 describe --status·Q8 describe --replication 주관식 둘 다 Don't know ❌ → '대장?=status, 누가 뒤처졌나?=replication' 출력 예시 재설명 / 변형 V4 --replication 객관식 ✅, V5 주관식 'status'(describe·-- 누락) 🔺 / 재도전 R2 '--status'(describe 누락) 🔺 → 동사+옵션 구조 / S2 describe --status 주관식 ✅(연속 1회) / D35 아침 Q7 출력→describe --status ✅(연속 2회), 그러나 모의 Q36 노드별 LEO·Lag 주관식을 'describe --status'로 ❌(정답 --replication, 동사+옵션 구조는 맞음) → 한 덩어리=status / 표(every node·Lag)=replication / D38 저녁 Q30 노드별 열 → --status ❌(3회째) + '명령 자체가 뭘 하는지 모르겠다' → 장부(__cluster_metadata-0)·현황판 vs 출석부·Raft 과반 처음부터 설명, 변형 V7 status ✅·V8 replication ✅(연속 1회)"
     },
     {
       "topic": "isr-time-based-reason",
@@ -3247,7 +3258,7 @@
       "topic": "delegation-token-scram",
       "source": "2026-12-06-evening R9",
       "curriculum_day": 21,
-      "note": "위임 토큰 SASL 메커니즘을 OAUTHBEARER로 ❌ → SCRAM(토큰 ID+HMAC, tokenauth=true). 변형 ✅ / D21 저녁 Q13 OAUTHBEARER ❌(2회째), 변형 Q13' JAAS 옵션을 oauth.token으로 ❌ → 임시 출입증 비유(같은 SCRAM 게이트+tokenauth=\"true\" 스티커, 카프카가 직접 발급), Q13'' ✅ → 유지 / D33 저녁 Q30 SCRAM+tokenauth ✅(연속 1회) / D35 아침 모의 Q25 Select two Don't know ❌(두 번 건너뜀 후) → 정답 SCRAM+tokenauth, delegation.token.secret.key / 카프카 직접 발급, 토큰 연결로 새 토큰 생성 불가 → 연속 끊김"
+      "note": "위임 토큰 SASL 메커니즘을 OAUTHBEARER로 ❌ → SCRAM(토큰 ID+HMAC, tokenauth=true). 변형 ✅ / D21 저녁 Q13 OAUTHBEARER ❌(2회째), 변형 Q13' JAAS 옵션을 oauth.token으로 ❌ → 임시 출입증 비유(같은 SCRAM 게이트+tokenauth=\"true\" 스티커, 카프카가 직접 발급), Q13'' ✅ → 유지 / D33 저녁 Q30 SCRAM+tokenauth ✅(연속 1회) / D35 아침 모의 Q25 Select two Don't know ❌(두 번 건너뜀 후) → 정답 SCRAM+tokenauth, delegation.token.secret.key / 카프카 직접 발급, 토큰 연결로 새 토큰 생성 불가 → 연속 끊김 / D38 저녁 Q27 SCRAM+tokenauth ✅(연속 1회)"
     },
     {
       "topic": "consumer-retry-pause-or-retry-topic",
@@ -3271,7 +3282,7 @@
       "topic": "rebalance-revoked-vs-lost",
       "source": "2026-12-07-evening Q9",
       "curriculum_day": 8,
-      "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅ / D28 아침 Q9 ✅(연속 1회) / D31 아침 Q14 이미 재할당된 경우를 onPartitionsRevoked·커밋으로 ❌ → 연속 끊김. Revoked=아직 내 것(커밋 OK), Lost=이미 남의 것(커밋 금지), 변형 Q14'(cooperative 정상 반납 → Revoked 커밋 OK) ✅ → 유지 / D34 아침 보너스 B6 ✅"
+      "note": "리밸런스 전 커밋 위치를 onPartitionsLost로 ❌ + 문제 이해 못함 → 이사 비유(Revoked=나가기 전 검침 기록, Lost=이미 쫓겨남·커밋 금지, Assigned=새 집에서 seek), 변형 Q9' ✅ / D28 아침 Q9 ✅(연속 1회) / D31 아침 Q14 이미 재할당된 경우를 onPartitionsRevoked·커밋으로 ❌ → 연속 끊김. Revoked=아직 내 것(커밋 OK), Lost=이미 남의 것(커밋 금지), 변형 Q14'(cooperative 정상 반납 → Revoked 커밋 OK) ✅ → 유지 / D34 아침 보너스 B6 ✅ / D38 저녁 Q36 Lost·커밋 금지 ✅, 모의 Q21 정정 논의(Revoked 커밋=중복 축소)"
     },
     {
       "topic": "streams-eos-commit-interval-latency",
@@ -3343,7 +3354,7 @@
       "topic": "num-partitions-vs-create-partitions",
       "source": "D33 저녁 모의 Q21",
       "curriculum_day": 33,
-      "note": "파티션 늘리기를 alterConfigs num.partitions로 ❌ → num.partitions는 자동 생성 토픽 기본값(브로커), 기존 토픽은 createPartitions/--alter --partitions. 변형 Q21' ✅ → 유지 / D35 아침 모의 Q27 주관식 Admin 메서드 Don't know ❌ → createPartitions(NewPartitions.increaseTo), '늘리기=새로 만들기'"
+      "note": "파티션 늘리기를 alterConfigs num.partitions로 ❌ → num.partitions는 자동 생성 토픽 기본값(브로커), 기존 토픽은 createPartitions/--alter --partitions. 변형 Q21' ✅ → 유지 / D35 아침 모의 Q27 주관식 Admin 메서드 Don't know ❌ → createPartitions(NewPartitions.increaseTo), '늘리기=새로 만들기' / D38 저녁 Q28 createPartitions ✅(연속 1회)"
     },
     {
       "topic": "mtls-principal-full-dn",
@@ -3367,37 +3378,37 @@
       "topic": "connect-eos-worker-config",
       "source": "D35 아침 모의 Q21",
       "curriculum_day": 35,
-      "note": "워커 EOS 소스 설정 주관식 Don't know ❌ → exactly.once.source.support=enabled(disabled→preparing→enabled), 커넥터 exactly.once.support·transaction.boundary. 요령 '워커=source.support, 커넥터=support'"
+      "note": "워커 EOS 소스 설정 주관식 Don't know ❌ → exactly.once.source.support=enabled(disabled→preparing→enabled), 커넥터 exactly.once.support·transaction.boundary. 요령 '워커=source.support, 커넥터=support' / D38 저녁 Q26 exactly.once.source.support=enabled ✅(연속 1회)"
     },
     {
       "topic": "reset-offsets-by-duration",
       "source": "D35 아침 모의 Q29",
       "curriculum_day": 35,
-      "note": "1시간 전으로 리셋 옵션 주관식 Don't know ❌ → --by-duration PT1H(또는 --to-datetime), 옵션 6종 표, --execute 없으면 dry-run, 그룹 비어 있어야"
+      "note": "1시간 전으로 리셋 옵션 주관식 Don't know ❌ → --by-duration PT1H(또는 --to-datetime), 옵션 6종 표, --execute 없으면 dry-run, 그룹 비어 있어야 / D38 저녁 Q29 --by-duration PT30M ✅(연속 1회)"
     },
     {
       "topic": "connect-dlq-context-headers",
       "source": "D38 저녁 모의11 Q7",
       "curriculum_day": 38,
-      "note": "DLQ 에러 맥락 헤더 설정 주관식 Don't know ❌ → errors.deadletterqueue.context.headers.enable=true(기본 false, __connect.errors.* 헤더). 요령: DLQ 3형제 topic.name / topic.replication.factor / context.headers.enable"
+      "note": "DLQ 에러 맥락 헤더 설정 주관식 Don't know ❌ → errors.deadletterqueue.context.headers.enable=true(기본 false, __connect.errors.* 헤더). 요령: DLQ 3형제 topic.name / topic.replication.factor / context.headers.enable / 변형 V1 ✅(연속 1회)"
     },
     {
       "topic": "consumer-records-lag-max",
       "source": "D38 저녁 모의11 Q12",
       "curriculum_day": 38,
-      "note": "컨슈머 최대 lag 지표 주관식 Don't know ❌ → records-lag-max(짝 records-lead-min, 파티션별 records-lag)"
+      "note": "컨슈머 최대 lag 지표 주관식 Don't know ❌ → records-lag-max(짝 records-lead-min, 파티션별 records-lag) / 변형 V2 ✅(연속 1회)"
     },
     {
       "topic": "mockconsumer-setup",
       "source": "D38 저녁 모의11 Q15",
       "curriculum_day": 38,
-      "note": "MockConsumer 준비 Select two에서 embedded broker 고름 🔺 → assign + updateBeginningOffsets(브로커 없음이 Mock의 핵심)"
+      "note": "MockConsumer 준비 Select two에서 embedded broker 고름 🔺 → assign + updateBeginningOffsets(브로커 없음이 Mock의 핵심) / 변형 V3 ✅(연속 1회)"
     },
     {
       "topic": "ttd-output-per-record",
       "source": "D38 저녁 모의11 Q16",
       "curriculum_day": 38,
-      "note": "TTD count 출력을 [b=1,a=2](최종값)로 ❌ → TTD는 레코드마다 처리·커밋 → [a=1,b=1,a=2]"
+      "note": "TTD count 출력을 [b=1,a=2](최종값)로 ❌ → TTD는 레코드마다 처리·커밋 → [a=1,b=1,a=2] / 변형 V4 ✅(연속 1회)"
     },
     {
       "topic": "sr-serializer-converter-class-names",
@@ -3410,13 +3421,31 @@
       "topic": "auto-offset-reset-latest-loss",
       "source": "D38 저녁 모의11 Q21",
       "curriculum_day": 38,
-      "note": "at-least-once Select two에 auto.offset.reset=latest 고름 🔺 → latest는 유실 방향. 정정(사용자 지적): 보기 D(onPartitionsRevoked commitSync)는 유실 방지가 아니라 중복 축소 — 유실 방지는 '처리 후 커밋'만으로 충분. 문항 표현 부정확, 점수는 B 오답이라 🔺 유지"
+      "note": "at-least-once Select two에 auto.offset.reset=latest 고름 🔺 → latest는 유실 방향. 정정(사용자 지적): 보기 D(onPartitionsRevoked commitSync)는 유실 방지가 아니라 중복 축소 — 유실 방지는 '처리 후 커밋'만으로 충분. 문항 표현 부정확, 점수는 B 오답이라 🔺 유지 / 변형 V5(Revoked=중복 축소) ✅"
     },
     {
       "topic": "ttd-get-kv-store",
       "source": "D38 저녁 모의11 Q22",
       "curriculum_day": 38,
-      "note": "TTD 상태 저장소 조회 Don't know ❌ → driver.getKeyValueStore(\"counts\")(윈도 getWindowStore)"
+      "note": "TTD 상태 저장소 조회 Don't know ❌ → driver.getKeyValueStore(\"counts\")(윈도 getWindowStore) / 변형 V6 ✅(연속 1회)"
+    },
+    {
+      "topic": "producer-explicit-partition-wins",
+      "source": "D38 저녁 복습 Q31·V9",
+      "curriculum_day": 38,
+      "note": "명시 partition + 커스텀 partitioner.class → 파티셔너 선택으로 2회 연속 ❌ → KafkaProducer.partition() 코드로 설명(record.partition() 먼저 return), 재도전 R1 ✅(연속 1회)"
+    },
+    {
+      "topic": "producer-socket-buffer-default",
+      "source": "D38 저녁 복습 Q33",
+      "curriculum_day": 38,
+      "note": "send.buffer.bytes 기본·-1 주관식 Don't know ❌ → 131072(128 KB), -1=OS 기본(프로듀서 receive 32 KB). 변형 V10 객관식 ✅(연속 1회)"
+    },
+    {
+      "topic": "streams-application-id-derived-names",
+      "source": "D38 저녁 복습 Q35·V11·R2",
+      "curriculum_day": 38,
+      "note": "client.id를 application.id 그대로로 🔺, V11 Don't know ❌, R2 Select two에서 group.id만 🔺 → 그대로=group.id, 접두어=내부 토픽, 파생=client.id·transactional.id"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",

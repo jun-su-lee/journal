@@ -469,3 +469,4 @@ kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group co
 - KIP-298 Error Handling in Connect: https://cwiki.apache.org/confluence/spaces/KAFKA/pages/80453065/KIP-298+Error+Handling+in+Connect
 - KIP-618 Exactly-Once Support for Source Connectors: https://cwiki.apache.org/confluence/display/KAFKA/KIP-618:+Exactly-Once+Support+for+Source+Connectors
 - KIP-875 First-class offsets support in Kafka Connect: https://cwiki.apache.org/confluence/display/KAFKA/KIP-875%3A+First-class+offsets+support+in+Kafka+Connect
+- (D38 저녁 모의 Q7) DLQ 3형제: errors.deadletterqueue.topic.name / .topic.replication.factor / .context.headers.enable(기본 false, __connect.errors.* 헤더). 변형 V1 ✅

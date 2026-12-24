@@ -616,3 +616,4 @@ flowchart LR
 
 - (D33 저녁 모의 Q7) 없는 토픽에 send() → 즉시 예외가 아니라 메타데이터를 기다리며 max.block.ms(60s) 블록 후 TimeoutException('not present in metadata'). 버퍼(RecordAccumulator)에 들어가기 전 단계. 콜백으로 오는 'Expiring … since batch creation'은 delivery.timeout.ms.
 - (D33 저녁 복습 Q32) 같은 키 헤더 2개 → 둘 다 남음(순서 있는 리스트), lastHeader()는 두 번째.
+- (D38 저녁 복습 Q31·변형 V9) ProducerRecord에 partition을 직접 적으면 partitioner.class가 있어도 파티셔너는 호출조차 안 됨(KafkaProducer.partition()이 record.partition()부터 확인). 순서: 손으로 쓴 주소 > 분류기(커스텀) > 우편번호(키 해시) > 아무 칸(sticky). 재도전 R1 ✅

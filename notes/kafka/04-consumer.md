@@ -531,3 +531,5 @@ consumer.seek(new TopicPartition("orders", 0), 42L);
 ## 내가 헷갈렸던 점 (모의고사·복습)
 
 - (D33 저녁 모의 Q11) stop-the-world GC 60초 → 하트비트 스레드도 멈춤 → session.timeout.ms(45s)가 먼저 만료. max.poll.interval.ms는 '처리만 느리고 하트비트는 정상'일 때.
+- (D38 저녁 모의 Q21) at-least-once '유실 방지'는 처리 후 커밋만으로 충분. onPartitionsRevoked commitSync는 중복 줄이기용(사용자 지적으로 정정). auto.offset.reset=latest는 커밋 없을 때 쌓인 걸 건너뛰는 유실 쪽.
+- (D38 저녁 모의 Q12) 최대 lag 지표 = records-lag-max(짝 records-lead-min).

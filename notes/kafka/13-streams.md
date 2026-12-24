@@ -510,3 +510,6 @@ flowchart LR
 - (D33 저녁 모의 Q13) 호핑 윈도우(size 5분, advance 1분) → 레코드 1건이 창 5개에 들어감(size÷advance). 1개는 텀블링.
 - (D34 저녁 Q15) KStream(6)–KTable(4) 조인 → 시작 시 **TopologyException(not co-partitioned)**. 같은 키가 hash%6, hash%4로 다른 번호에 가서 태스크가 로컬 조인을 못 함. 해결: `repartition(numberOfPartitions(4))` 또는 GlobalKTable. 자동 repartition은 selectKey/map/groupBy 뒤에만. 변형 V8 ✅
 - (D34 저녁 Q16·V9) suppress(untilWindowCloses) 출력: 닫힘 = 창 끝 + grace. 늦은 레코드는 **도착 순간의 stream time**으로 판정 — Q16(10:07 뒤 10:04 → 닫힌 뒤라 drop, count 2), V9(09:11 뒤 09:08 → 닫힘 09:12 전이라 받아 줌, count 3)을 반대로 답함. 질문: 윈도우로 뭘 하나 → 끝없는 스트림 집계에 "기간"을 붙임(SQL WHERE dt + GROUP BY 시간대). 윈도우 5종·suppress 두 모드·emitStrategy 설명
+- (D38 저녁 모의 Q16·Q22) TopologyTestDriver는 레코드마다 처리·커밋 → count 출력이 갱신마다 한 줄([a=1,b=1,a=2]). 상태 직접 조회는 driver.getKeyValueStore("counts")(윈도 getWindowStore).
+- (D38 저녁 복습 Q35·V11·R2) application.id 그대로 = group.id 하나, 앞에 붙임 = 내부 토픽(<app.id>-<store>-changelog, -repartition). client.id·transactional.id는 뒤에 UUID·스레드가 붙는 파생('exactly/as-is' 보기는 함정). R2 Select two에서 group.id만 고름 🔺.
+- (D38 저녁 Q34 질문) mapValues = 값만 변환(키 유지) → repartition 없음. map/selectKey/flatMap은 키 변경 가능 → 다음 groupByKey에서 repartition. …Values 짝(flatMapValues, processValues).
