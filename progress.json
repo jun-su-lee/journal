@@ -1942,6 +1942,19 @@
       "graded": false,
       "lesson_done": false,
       "note": "07:49 준비(카드 5 + 복습 8 + 모의 12회 20). 11회 65% → 난이도 한 단계 낮춤. 10장 요약·영상·그림카드. 사용자 입장 대기"
+    },
+    {
+      "date": "2026-12-25",
+      "day": 39,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-12"
+      ],
+      "file": "sessions/2026-12-25-evening.md",
+      "lesson": "lessons/kafka/D39-mock12-dlq-lag-test-tools-partition.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "18:49 준비(카드 5 + 모의 12회 20 + 복습 12: 아침 8 이월 + 30/14일 밀린 4). 아침 미참여 → 이월. 사용자 입장 대기"
     }
   ],
   "topics": {
