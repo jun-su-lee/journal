@@ -1955,6 +1955,20 @@
       "graded": false,
       "lesson_done": false,
       "note": "18:49 준비(카드 5 + 모의 12회 20 + 복습 12: 아침 8 이월 + 30/14일 밀린 4). 아침 미참여 → 이월. 사용자 입장 대기"
+    },
+    {
+      "date": "2026-12-26",
+      "day": 40,
+      "slot": "morning",
+      "topics": [
+        "mock-exam-12"
+      ],
+      "file": "sessions/2026-12-26-morning.md",
+      "lesson": "lessons/kafka/D39-mock12-dlq-lag-test-tools-partition.md",
+      "book_chapter": 11,
+      "graded": false,
+      "lesson_done": false,
+      "note": "07:49 준비(카드 5 + 복습 13 + 모의 12회 20). D39 아침·저녁 미참여 → 이월. mTLS 복습은 11장 요약과 겹쳐 제외, 30일 단계 2문항 추가. 11장 요약·영상·그림카드. 사용자 입장 대기"
     }
   ],
   "topics": {
@@ -5387,9 +5401,18 @@
           "video": "https://claude.ai/artifact/JTurF12e7CadmJ6NT2RLJo",
           "cards": "https://claude.ai/artifact/U7wTfkNrkcFcu4G2gHgV2Y"
         }
+      },
+      {
+        "ch": 11,
+        "file": "book/kafka/ch11-securing-kafka.md",
+        "date": "2026-12-26",
+        "media": {
+          "video": "https://claude.ai/artifact/V3NY5kgPD9tKumMqtHnQKE",
+          "cards": "https://claude.ai/artifact/QzVmPF9TduasHzcbJvaBpK"
+        }
       }
     ],
-    "next_chapter": 11,
+    "next_chapter": 12,
     "chapters": {
       "1": "Meet Kafka",
       "2": "Installing Kafka",

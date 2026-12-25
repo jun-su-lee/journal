@@ -1,5 +1,7 @@
 # 11장 · Securing Kafka — 카프카 보안
 
+🎬 [영상](https://claude.ai/artifact/V3NY5kgPD9tKumMqtHnQKE) · 🃏 [그림카드](https://claude.ai/artifact/QzVmPF9TduasHzcbJvaBpK) — claude.ai에서 열려요
+
 !!! abstract "이 장 한 줄"
     카프카 보안은 세 질문으로 나뉘어요: **엿들리나?**(암호화·TLS), **누구냐?**(인증·TLS 인증서 또는 SASL), **해도 되나?**(인가·ACL). 여기에 위임 토큰·재인증·감사 로그, 그리고 저장 데이터 보호와 운영 보안을 얹어요. 이 장은 "리스너 하나 = 보안 프로토콜 하나"라는 구조에서 출발해요.
 
