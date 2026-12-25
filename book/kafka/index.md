@@ -14,7 +14,7 @@
 | 8 | Exactly-Once Semantics | [요약](ch08-exactly-once-semantics.md) | 2026-12-23 |
 | 9 | Building Data Pipelines | [요약](ch09-building-data-pipelines.md) | 2026-12-24 |
 | 10 | Cross-Cluster Data Mirroring | [요약](ch10-cross-cluster-data-mirroring.md) | 2026-12-25 |
-| 11 | Securing Kafka | 예정 | 2026-12-26 |
+| 11 | Securing Kafka | [요약](ch11-securing-kafka.md) | 2026-12-26 |
 | 12 | Administering Kafka | 예정 | 2026-12-27 |
 | 13 | Monitoring Kafka | 예정 | 2026-12-28 |
 | 14 | Stream Processing | 예정 | 2026-12-29 |
