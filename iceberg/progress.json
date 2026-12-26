@@ -1,6 +1,6 @@
 {
   "start_date": "2026-12-11",
-  "next_unit": "I5",
+  "next_unit": "I6",
   "sessions": [
     {
       "date": "2026-12-11",
@@ -318,24 +318,17 @@
       "reviews_done": [
         "2026-12-17"
       ]
+    },
+    "I5-write-lifecycle-commit": {
+      "learned": "2026-12-26",
+      "reviews_done": []
     }
   },
   "weak_points": [
     "I3: position delete·DV는 데이터 seq ≤ 삭제 seq(같은 커밋 적용), equality는 <(먼저 있던 데이터에만 — 새로 INSERT된 같은 키는 남음)"
   ],
   "watch": [],
-  "pending_lesson": {
-    "file": "iceberg/lessons/I05-write-lifecycle-commit.md",
-    "url": "https://jun-su-lee.github.io/journal/iceberg/lessons/I05-write-lifecycle-commit/",
-    "unit": "I5",
-    "created": "2026-12-17",
-    "questions": 8,
-    "answered": [],
-    "media": {
-      "video": "https://claude.ai/artifact/AEmWv7aPg8xWTZVwjhLzgg",
-      "cards": "https://claude.ai/artifact/EKtVFw8daEq2ANHusTKX6s"
-    }
-  },
+  "pending_lesson": null,
   "tutor_rules": [
     "(사용자 요청 2026-12-11) 교재는 『Apache Iceberg: The Definitive Guide』(사용자 표기 『아파치 아이스버그 완벽 가이드』) 목차를 따르고, 공식 문서(GitHub apache/iceberg의 docs/docs·format)로 최신 버전·스펙을 보충한다.",
     "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 AskUserQuestion 팝업으로 4문항씩 묶어서(사용자 요청 2026-12-12, 한 메시지 묶음 방식 대체).",
