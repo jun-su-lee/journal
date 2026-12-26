@@ -364,6 +364,7 @@
 | REST Proxy v2 Content-Type | application/vnd.kafka.{binary\|json\|avro\|protobuf\|jsonschema}.v2+json | binary 값은 base64 |
 | REST Proxy v3 | /v3/clusters/{id}/topics/{t}/records, application/json | 컨슈머 엔드포인트 없음 |
 | REST Proxy 컨슈머 인스턴스 | 만든 노드에 고정 | base_uri로 호출(LB sticky), 다 쓰면 DELETE |
+| REST Proxy v2 읽기 순서 | POST /consumers/{g} → POST …/instances/{c}/subscription → GET …/instances/{c}/records | /topics/{t}에서 바로 읽는 API 없음(POST /topics/{t} = produce) |
 | replica.lag.time.max.ms | 30000 | ISR 제외 기준 = 시간(개수 아님) |
 | records-lag / records-lag-max | — (컨슈머 JMX) | 파티션별 뒤처진 레코드 수 / 그 최댓값(알람용) |
 | segment.index.bytes (토픽) | 10485760 | 브로커 log.index.size.max.bytes의 토픽 이름 |
@@ -509,3 +510,4 @@
 - (D34 저녁) 경계는 **send() 리턴**: 호출→리턴 = max.block.ms 60s(넘으면 send() 줄에서 예외) / 리턴→콜백 = delivery.timeout.ms 120s(넘으면 콜백으로 예외). delivery ≥ linger + request.timeout
 - (D35 아침) 내부 토픽 쌍둥이 = **50·3·2**: offsets.topic.num.partitions 50 / transaction.state.log.num.partitions 50, RF 3, transaction.state.log.min.isr 2. 트랜잭션 시간 3형제: 1개 = transaction.timeout.ms 60 s / 상한 = transaction.max.timeout.ms 15 min / **ID 비활성** = transactional.id.expiration.ms 7일. Connect EOS: **워커=source.support, 커넥터=support**. 위임 토큰 = 카프카 직접 발급·SCRAM+tokenauth·브로커 secret.key·토큰 연결로 새 토큰 불가. metadata-quorum: 한 덩어리=status / 표(every node·Lag)=replication. 매핑 규칙은 슬래시 세 칸 — 마지막 /L·/U 확인
 - (D38 저녁) metadata-quorum: 대장 누구?=--status(현황판 한 장) / 누가 뒤처졌나?=--replication(출석부, 노드별 Lag). 파티션 결정: 손으로 쓴 주소(record.partition) > 분류기 > 우편번호 > 아무 칸. application.id: 그대로=group.id, 앞에 붙임=내부 토픽, 뒤에 붙음=client.id·transactional.id. TTD=레코드마다 출력. …Values = 키 안 건드림 = repartition 없음.
+- (D40 저녁) Connect: **컨슈머 오토커밋 5초, Connect 오프셋 플러시 1분**(offset.flush.interval.ms 60000). JsonConverter schemas.enable = **기본은 무겁게**(true, schema+payload 봉투). offsets.retention.minutes 10080 = **오프셋도 로그도 7일** → 7일 넘게 빈 그룹은 auto.offset.reset으로 시작. Streams 내부 토픽 `<app.id>-<이름>-changelog/repartition`(접미사는 맨 뒤). commit.interval.ms **EOS는 자주 100 ms, ALO는 느긋하게 30 s**. hopping 창 개수 = size ÷ advance. REST Proxy 컨슈머 = **만들고 → 구독 → 읽고 → 지운다**

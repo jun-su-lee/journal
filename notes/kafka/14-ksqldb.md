@@ -77,6 +77,7 @@ flowchart LR
 
 - (D25 저녁 Q33) pull 쿼리에 EMIT CHANGES가 필요하다고 ❌ → EMIT CHANGES가 붙으면 push. pull은 지금 값 한 번·종료. 변형 ✅.
 - (D25 저녁 Q10) REST Proxy 컨슈머 404 원인·해결 모름(변형 2번도 모름) → 번호표 받은 창구(base_uri)로 가야 함.
+- (D40 저녁 복습 Q27·변형) 토픽에서 바로 GET으로 읽는다고 2번 연속 고름 → v2는 컨슈머 인스턴스 생성 → subscription → GET /consumers/{g}/instances/{c}/records. /topics/{t}는 produce(POST)·메타데이터(GET)용.
 - (D25 저녁 질문) REST Proxy는 유료? → Community License, 자체 사용 무료.
 
 ## 관련 노트 · 출처
