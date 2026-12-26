@@ -1,5 +1,7 @@
 # 12장 · Administering Kafka — 카프카 관리하기
 
+🎬 [영상](https://claude.ai/artifact/LC9mvimnjRJQ1Z3KeZdqZi) · 🃏 [그림카드](https://claude.ai/artifact/LniqaEAW4m5nTjfTdVCuhY) — claude.ai에서 열려요
+
 !!! abstract "이 장 한 줄"
     운영자가 매일 쓰는 CLI 도구 모음이에요. **토픽**(만들기·늘리기·지우기) → **컨슈머 그룹**(조회·오프셋 리셋) → **동적 설정**(재시작 없이 바꾸기·쿼터) → **콘솔 프로듀서/컨슈머** → **파티션 관리**(선호 리더·재할당·로그 덤프) → 마지막으로 **위험한 작업**까지. "어떤 문제에 어떤 `kafka-*.sh`를 꺼내나"를 잡는 장이에요.
 

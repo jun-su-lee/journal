@@ -1984,6 +1984,20 @@
       "note": "18:49 준비 → 사용자 입장. 모의 12회 완료(80%, 11회 65%에서 상승). 사용자 지적: 채점 메시지에 문제 원문·보기·답·해설 블록 누락 + 변형 바로 출제 → 사과 후 재정리, tutor_rules 강조 추가.",
       "score": "카드 3/5 · 모의12 16/20(80%) · 변형 4/6 · 복습 12/13 · 복습 변형 0/1",
       "config_drill": "3/5"
+    },
+    {
+      "date": "2026-12-27",
+      "day": 41,
+      "slot": "morning",
+      "topics": [
+        "mock-exam-13"
+      ],
+      "file": "sessions/2026-12-27-morning.md",
+      "lesson": "lessons/kafka/D41-mock13-offset-expiry-converter-windows-names.md",
+      "book_chapter": 12,
+      "graded": false,
+      "lesson_done": false,
+      "note": "07:49 준비(카드 5 + 복습 11 + 모의 13회 20). 12회 80% → 난이도 유지. 12장 요약·영상·그림카드. 사용자 입장 대기"
     }
   ],
   "topics": {
@@ -5393,7 +5407,17 @@
     "(사용자 요청 2026-12-25) 주관식(직접 입력)은 설정 이름·기본값만 낸다. 클래스 전체 이름(패키지 포함)·CLI 옵션·API 메서드는 객관식으로만. SR serializer/converter는 'Serializer vs Converter' 구분 정도만.",
     "(사용자 재지적 2026-12-26 D40 저녁 '몇 번을 이야기했는데') 2026-12-20 규칙 2개를 회차 시작 전에 반드시 다시 읽고 지킨다: ① 채점 메시지의 ❌·🔺 문항은 문제 원문(영어)·보기 전부·내가 고른 보기(라벨+내용)·정답 보기(라벨+내용)를 인용 블록으로 먼저 보여 준 뒤 해설 ② 채점 뒤 변형 팝업을 바로 내지 말고 'ㄱ'을 기다린다."
   ],
-  "pending_lesson": null,
+  "pending_lesson": {
+    "file": "lessons/kafka/D41-mock13-offset-expiry-converter-windows-names.md",
+    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D41-mock13-offset-expiry-converter-windows-names/",
+    "created": "2026-12-27",
+    "topics": [
+      "mock-exam-13"
+    ],
+    "questions": 20,
+    "answered": [],
+    "session_map": "D41 아침 Q17–Q36 = 1–20"
+  },
   "book_summary": {
     "rule": "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판 1장씩 요약 페이지(book/kafka/chNN-*.md, 5분 분량) + book/kafka/index.md 표 갱신. 문제 없음·게이트 없음. 14장까지 끝나면 중단.",
     "done": [
@@ -5471,9 +5495,18 @@
           "video": "https://claude.ai/artifact/V3NY5kgPD9tKumMqtHnQKE",
           "cards": "https://claude.ai/artifact/QzVmPF9TduasHzcbJvaBpK"
         }
+      },
+      {
+        "ch": 12,
+        "file": "book/kafka/ch12-administering-kafka.md",
+        "date": "2026-12-27",
+        "media": {
+          "video": "https://claude.ai/artifact/LC9mvimnjRJQ1Z3KeZdqZi",
+          "cards": "https://claude.ai/artifact/LniqaEAW4m5nTjfTdVCuhY"
+        }
       }
     ],
-    "next_chapter": 12,
+    "next_chapter": 13,
     "chapters": {
       "1": "Meet Kafka",
       "2": "Installing Kafka",
