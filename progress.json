@@ -1969,6 +1969,19 @@
       "graded": false,
       "lesson_done": false,
       "note": "07:49 준비(카드 5 + 복습 13 + 모의 12회 20). D39 아침·저녁 미참여 → 이월. mTLS 복습은 11장 요약과 겹쳐 제외, 30일 단계 2문항 추가. 11장 요약·영상·그림카드. 사용자 입장 대기"
+    },
+    {
+      "date": "2026-12-26",
+      "day": 40,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-12"
+      ],
+      "file": "sessions/2026-12-26-evening.md",
+      "lesson": "lessons/kafka/D39-mock12-dlq-lag-test-tools-partition.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "18:49 준비(카드 5 + 모의 12회 20 + 복습 13). D39 아침~D40 아침 미참여 → 아침 은행 이월. 사용자 입장 대기"
     }
   ],
   "topics": {
