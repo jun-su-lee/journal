@@ -123,6 +123,7 @@ flowchart LR
 - (2026-12-13 저녁 복습, Q6 ❌) 셔플 뒤 스테이지 태스크 수 — 입력 크기로 정해지는 건 **읽기 스테이지**(`maxPartitionBytes` 128MB → 1GB면 ≈8)뿐이고, 셔플 뒤는 입력 크기와 무관하게 `spark.sql.shuffle.partitions`(기본 200). 코어 총합은 RDD의 `spark.default.parallelism` 이야기. UI에선 `Stage 0 8/8 → Stage 1 200/200`. 변형 문제(4GB → 32/200)는 ✅.
 - (2026-12-15 저녁 복습, R5 ❌) 동시 실행 슬롯 — `task.cpus`는 **나눈다**: 5 × ⌊4÷2⌋ = 10 (40은 곱한 오답). 웨이브 = ⌈파티션 ÷ 슬롯⌉. 변형(4×⌊6÷3⌋=8슬롯, 40파티션 → 5웨이브)은 ✅.
 - (2026-12-27 복습, R2 모름) 셔플 뒤 태스크 수를 다시 놓침 — 1GB/128MB ≈ 8은 읽기 스테이지, groupBy 뒤는 `spark.sql.shuffle.partitions` 기본 200. 같은 회차 R7(64)과 변형(50GB → 200)은 ✅.
+- (2026-12-27 질문) `shuffle.partitions`와 `spark.sql.shuffle.partitions`가 다른지 — 같은 설정(채점에서 줄여 쓴 것). `spark.shuffle.partitions`라는 설정은 없음. RDD 셔플은 `spark.default.parallelism`, `spark.shuffle.*`은 셔플 방식(압축 등) 설정.
 - (2026-12-27 복습, R3 모름) YARN `--deploy-mode cluster`의 드라이버 위치 — **클러스터 안 컨테이너(ApplicationMaster)**. 노트북에서 도는 건 client 모드, ResourceManager는 자원 배분만. 변형(노트북을 닫아도 계속 돌려면 cluster)은 ✅.
 
 ## 관련 노트·출처
