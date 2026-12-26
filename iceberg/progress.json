@@ -285,9 +285,9 @@
       "date": "2026-12-26",
       "unit": "I5",
       "slot": "evening",
-      "score": null,
-      "graded": false,
-      "lesson_done": false,
+      "score": "15/16",
+      "graded": true,
+      "lesson_done": true,
       "file": "iceberg/sessions/2026-12-26-I5-evening.md"
     }
   ],
@@ -297,26 +297,30 @@
       "reviews_done": [
         "2026-12-12",
         "2026-12-13",
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-26"
       ]
     },
     "I2-architecture-features": {
       "learned": "2026-12-13",
       "reviews_done": [
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-26"
       ]
     },
     "I3-data-layer-delete-files": {
       "learned": "2026-12-16",
       "reviews_done": [
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-26"
       ]
     },
     "I4-metadata-layer": {
       "learned": "2026-12-16",
       "reviews_done": [
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-26"
       ]
     },
     "I5-write-lifecycle-commit": {
@@ -325,7 +329,8 @@
     }
   },
   "weak_points": [
-    "I3: position delete·DV는 데이터 seq ≤ 삭제 seq(같은 커밋 적용), equality는 <(먼저 있던 데이터에만 — 새로 INSERT된 같은 키는 남음)"
+    "I3: position delete·DV는 데이터 seq ≤ 삭제 seq(같은 커밋 적용), equality는 <(먼저 있던 데이터에만 — 새로 INSERT된 같은 키는 남음)",
+    "I4: manifest 병합 시 예전에 추가된 살아 있는 파일 status = EXISTING(0), ADDED는 이번 스냅샷 추가분만"
   ],
   "watch": [],
   "pending_lesson": null,
