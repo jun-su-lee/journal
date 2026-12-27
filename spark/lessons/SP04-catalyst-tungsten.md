@@ -2,6 +2,8 @@
 
 책: 3장 *Apache Spark's Structured APIs* — Spark SQL and the Underlying Engine(The Catalyst Optimizer: Analysis · Logical optimization · Physical planning · Code generation) · 보충: 공식 문서 EXPLAIN, Performance Tuning(Leveraging Statistics), Web UI(SQL 탭)
 
+🎬 [영상](https://claude.ai/artifact/NgGdA4ho73jTTSN7bE7TUB) · 🃏 [그림카드](https://claude.ai/artifact/SC7FNfgn5ArWPMvxxHGCbT) — claude.ai에서 열려요
+
 **오늘 목표**
 
 1. 쿼리가 **분석 → 논리 최적화 → 물리 계획 → 코드 생성** 4단계를 거친다는 것과, 각 단계가 `EXPLAIN EXTENDED`의 어느 블록에 해당하는지 짚을 수 있다.

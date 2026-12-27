@@ -253,6 +253,15 @@
       "graded": true,
       "lesson_done": true,
       "file": "spark/sessions/2026-12-26-SP3-evening.md"
+    },
+    {
+      "date": "2026-12-27",
+      "unit": "SP4",
+      "slot": "morning",
+      "score": "0/0",
+      "graded": false,
+      "lesson_done": false,
+      "file": "spark/sessions/2026-12-27-SP4-morning.md"
     }
   ],
   "topics": {
@@ -282,7 +291,18 @@
     "SP1: YARN --deploy-mode cluster의 드라이버 = 클러스터 안 컨테이너(ApplicationMaster), client 모드 = 제출한 머신"
   ],
   "watch": [],
-  "pending_lesson": null,
+  "pending_lesson": {
+    "file": "spark/lessons/SP04-catalyst-tungsten.md",
+    "url": "https://jun-su-lee.github.io/journal/spark/lessons/SP04-catalyst-tungsten/",
+    "unit": "SP4",
+    "created": "2026-12-27",
+    "questions": 8,
+    "answered": [],
+    "media": {
+      "video": "https://claude.ai/artifact/NgGdA4ho73jTTSN7bE7TUB",
+      "cards": "https://claude.ai/artifact/SC7FNfgn5ArWPMvxxHGCbT"
+    }
+  },
   "tutor_rules": [
     "(사용자 요청 2026-12-12) 교재는 『러닝 스파크』 2판(Learning Spark 2nd ed.) 목차를 따르고, 공식 문서(GitHub apache/spark 최신 릴리스 태그의 docs/)로 Spark 4.x 기준을 보충한다. 비중은 내부 동작·튜닝 위주, MLlib은 짧게.",
     "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 한 메시지에 묶어서 한 번에.",
