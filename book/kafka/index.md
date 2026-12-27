@@ -16,5 +16,5 @@
 | 10 | Cross-Cluster Data Mirroring | [요약](ch10-cross-cluster-data-mirroring.md) | 2026-12-25 |
 | 11 | Securing Kafka | [요약](ch11-securing-kafka.md) | 2026-12-26 |
 | 12 | Administering Kafka | [요약](ch12-administering-kafka.md) | 2026-12-27 |
-| 13 | Monitoring Kafka | 예정 | 2026-12-28 |
+| 13 | Monitoring Kafka | [요약](ch13-monitoring-kafka.md) | 2026-12-28 |
 | 14 | Stream Processing | 예정 | 2026-12-29 |

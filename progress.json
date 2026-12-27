@@ -2011,6 +2011,20 @@
       "graded": false,
       "lesson_done": false,
       "note": "18:49 준비(카드 5 + 모의 13회 20 + 복습 11). 아침 미참여 → 그대로 이월. 사용자 입장 대기"
+    },
+    {
+      "date": "2026-12-28",
+      "day": 42,
+      "slot": "morning",
+      "topics": [
+        "mock-exam-13"
+      ],
+      "file": "sessions/2026-12-28-morning.md",
+      "lesson": "lessons/kafka/D41-mock13-offset-expiry-converter-windows-names.md",
+      "book_chapter": 13,
+      "graded": false,
+      "lesson_done": false,
+      "note": "07:49 준비(카드 5 + 복습 11 + 모의 13회 20, D41 이월). 13장 요약·영상·그림카드. 사용자 입장 대기"
     }
   ],
   "topics": {
@@ -5517,9 +5531,18 @@
           "video": "https://claude.ai/artifact/LC9mvimnjRJQ1Z3KeZdqZi",
           "cards": "https://claude.ai/artifact/LniqaEAW4m5nTjfTdVCuhY"
         }
+      },
+      {
+        "ch": 13,
+        "file": "book/kafka/ch13-monitoring-kafka.md",
+        "date": "2026-12-28",
+        "media": {
+          "video": "https://claude.ai/artifact/4MPudasHiAvEgBeQ3yvhqJ",
+          "cards": "https://claude.ai/artifact/6HwGt4SkrJF4u7ejMgyZzK"
+        }
       }
     ],
-    "next_chapter": 13,
+    "next_chapter": 14,
     "chapters": {
       "1": "Meet Kafka",
       "2": "Installing Kafka",
