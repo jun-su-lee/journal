@@ -47,6 +47,7 @@ flowchart LR
 
 ## 내가 헷갈렸던 점
 - (I5 자료 문제는 8/8로 오답 없음)
+- (12-28 복습) `commit.retry.num-retries` 기본값 4를 10으로 착각, 변형에서 총 시도 횟수를 4로 답함. **num-retries는 재시도 횟수** → 첫 시도 포함 최대 5번(`Tasks.retry(n)`이 `maxAttempts = n + 1`).
 
 ## 관련 노트·출처
 - [2장 데이터·메타데이터 레이어](ch02-architecture.md)

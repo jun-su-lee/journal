@@ -104,6 +104,7 @@ nav:
           - 1장 레이크하우스·Iceberg 아키텍처: iceberg/notes/ch01-introduction.md
           - 2장 데이터·메타데이터 레이어: iceberg/notes/ch02-architecture.md
           - 3장 쓰기 생애주기·커밋: iceberg/notes/ch03-writing-commit.md
+          - 3장 읽기 생명주기·타임 트래블: iceberg/notes/ch03-reading-time-travel.md
       - 회차 기록: iceberg/sessions/index.md
   - Spark:
       - 개요: spark/index.md
