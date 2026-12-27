@@ -1998,6 +1998,19 @@
       "graded": false,
       "lesson_done": false,
       "note": "07:49 준비(카드 5 + 복습 11 + 모의 13회 20). 12회 80% → 난이도 유지. 12장 요약·영상·그림카드. 사용자 입장 대기"
+    },
+    {
+      "date": "2026-12-27",
+      "day": 41,
+      "slot": "evening",
+      "topics": [
+        "mock-exam-13"
+      ],
+      "file": "sessions/2026-12-27-evening.md",
+      "lesson": "lessons/kafka/D41-mock13-offset-expiry-converter-windows-names.md",
+      "graded": false,
+      "lesson_done": false,
+      "note": "18:49 준비(카드 5 + 모의 13회 20 + 복습 11). 아침 미참여 → 그대로 이월. 사용자 입장 대기"
     }
   ],
   "topics": {
