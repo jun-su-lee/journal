@@ -289,6 +289,15 @@
       "graded": true,
       "lesson_done": true,
       "file": "iceberg/sessions/2026-12-26-I5-evening.md"
+    },
+    {
+      "date": "2026-12-27",
+      "unit": "I6",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "file": "iceberg/sessions/2026-12-27-I6-morning.md"
     }
   ],
   "topics": {
@@ -333,7 +342,18 @@
     "I4: manifest 병합 시 예전에 추가된 살아 있는 파일 status = EXISTING(0), ADDED는 이번 스냅샷 추가분만"
   ],
   "watch": [],
-  "pending_lesson": null,
+  "pending_lesson": {
+    "file": "iceberg/lessons/I06-read-lifecycle-time-travel.md",
+    "url": "https://jun-su-lee.github.io/journal/iceberg/lessons/I06-read-lifecycle-time-travel/",
+    "unit": "I6",
+    "created": "2026-12-27",
+    "questions": 8,
+    "answered": [],
+    "media": {
+      "video": "https://claude.ai/artifact/3ZyHYdwzDxUTzkg9jaArNH",
+      "cards": "https://claude.ai/artifact/PL5GNoKuKKSu9qiUwcLTCv"
+    }
+  },
   "tutor_rules": [
     "(사용자 요청 2026-12-11) 교재는 『Apache Iceberg: The Definitive Guide』(사용자 표기 『아파치 아이스버그 완벽 가이드』) 목차를 따르고, 공식 문서(GitHub apache/iceberg의 docs/docs·format)로 최신 버전·스펙을 보충한다.",
     "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 AskUserQuestion 팝업으로 4문항씩 묶어서(사용자 요청 2026-12-12, 한 메시지 묶음 방식 대체).",

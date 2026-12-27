@@ -2,6 +2,8 @@
 
 책: 3장 *Lifecycle of Write and Read Queries* — Reading Queries in Apache Iceberg(The SELECT Query · The Time-Travel Query) + 공식 문서 *Performance(Scan planning)* · 스펙 *Scan Planning · Point in Time Reads*
 
+🎬 [영상](https://claude.ai/artifact/3ZyHYdwzDxUTzkg9jaArNH) · 🃏 [그림카드](https://claude.ai/artifact/PL5GNoKuKKSu9qiUwcLTCv) — claude.ai에서 열려요
+
 
 **오늘 목표**
 
