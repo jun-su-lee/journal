@@ -1,5 +1,7 @@
 # 14장 · Stream Processing — 스트림 처리
 
+🎬 [영상](https://claude.ai/artifact/Ncou7v5MyS7vbSu2Yu6UsP) · 🃏 [그림카드](https://claude.ai/artifact/XUHcLTvADcEUdoaDgN1S3z) — claude.ai에서 열려요
+
 !!! abstract "이 장 한 줄"
     책의 마지막 장이에요. "카프카에 쌓인 이벤트를 **흐르는 그대로** 계산한다"는 생각을 다뤄요. **스트림 처리란?** → **개념**(토폴로지·시간·상태·스트림-테이블 이중성·창·처리 보장) → **디자인 패턴** 8가지 → **Kafka Streams 예제** 3개 → **아키텍처**(토폴로지 만들기·확장·장애 견디기) → **쓰임새와 프레임워크 고르기** 순서로 가요.
 

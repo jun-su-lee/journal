@@ -2038,6 +2038,20 @@
       "graded": false,
       "lesson_done": false,
       "note": "18:49 준비(카드 5 + 모의 13회 20 + 복습 11). D41·D42 아침 미참여 → 그대로 이월. 사용자 입장 대기"
+    },
+    {
+      "date": "2026-12-29",
+      "day": 43,
+      "slot": "morning",
+      "topics": [
+        "mock-exam-13"
+      ],
+      "file": "sessions/2026-12-29-morning.md",
+      "lesson": "lessons/kafka/D41-mock13-offset-expiry-converter-windows-names.md",
+      "book_chapter": 14,
+      "graded": false,
+      "lesson_done": false,
+      "note": "07:49 준비(카드 5 + 복습 11 + 모의 13회 20, D41 이월 — D41~D42 4회차 미참여). 14장 요약·영상·그림카드 = 책 요약 완주. 14장은 Streams라 이월 문항(창·조인·펑추에이션·내부 토픽 이름·커밋 주기) 힌트를 모두 뺌. 사용자 입장 대기"
     }
   ],
   "topics": {
@@ -5553,9 +5567,18 @@
           "video": "https://claude.ai/artifact/4MPudasHiAvEgBeQ3yvhqJ",
           "cards": "https://claude.ai/artifact/6HwGt4SkrJF4u7ejMgyZzK"
         }
+      },
+      {
+        "ch": 14,
+        "file": "book/kafka/ch14-stream-processing.md",
+        "date": "2026-12-29",
+        "media": {
+          "video": "https://claude.ai/artifact/Ncou7v5MyS7vbSu2Yu6UsP",
+          "cards": "https://claude.ai/artifact/XUHcLTvADcEUdoaDgN1S3z"
+        }
       }
     ],
-    "next_chapter": 14,
+    "next_chapter": null,
     "chapters": {
       "1": "Meet Kafka",
       "2": "Installing Kafka",
@@ -5571,6 +5594,7 @@
       "12": "Administering Kafka",
       "13": "Monitoring Kafka",
       "14": "Stream Processing"
-    }
+    },
+    "completed": "2026-12-29 (1~14장 완주)"
   }
 }
