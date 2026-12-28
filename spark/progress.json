@@ -271,6 +271,15 @@
       "graded": false,
       "lesson_done": false,
       "file": "spark/sessions/2026-12-27-SP4-evening.md"
+    },
+    {
+      "date": "2026-12-28",
+      "unit": "SP4",
+      "slot": "morning",
+      "score": "0/0",
+      "graded": false,
+      "lesson_done": false,
+      "file": "spark/sessions/2026-12-28-SP4-morning.md"
     }
   ],
   "topics": {
