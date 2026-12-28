@@ -2,7 +2,7 @@
 
 책: 4장 *Optimizing the Performance of Iceberg Tables* — Compaction(Hands-on with Compaction · Compaction Strategies · Automating Compaction) + 공식 문서 *Maintenance · Spark Procedures(rewrite_data_files) · Flink Maintenance*
 
-<!-- MEDIA -->
+🎬 [영상](https://claude.ai/artifact/6GMknNWVFgrYqv3afML9nr) · 🃏 [그림카드](https://claude.ai/artifact/3rN5cViGBtoLeHkTfgcStZ) — claude.ai에서 열려요
 
 **오늘 목표**
 
