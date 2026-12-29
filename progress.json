@@ -2050,10 +2050,10 @@
       "lesson": "lessons/kafka/D41-mock13-offset-expiry-converter-windows-names.md",
       "book_chapter": 14,
       "graded": true,
-      "lesson_done": false,
-      "note": "07:49 준비(카드 5 + 복습 11 + 모의 13회 20, D41 이월 — D41~D42 4회차 미참여). 14장 요약·영상·그림카드 = 책 요약 완주. 14장은 Streams라 이월 문항(창·조인·펑추에이션·내부 토픽 이름·커밋 주기) 힌트를 모두 뺌. 사용자 입장 대기 / 사용자 참여: 묶음①(카드 3/5, 복습 9/11)만 풀고 변형·묶음② 미진행",
-      "partial": true,
-      "score": "복습 9/11 (모의 13회 20문항 미응답)",
+      "lesson_done": true,
+      "note": "07:49 준비(카드 5 + 복습 11 + 모의 13회 20, D41 이월 — D41~D42 4회차 미참여). 14장 요약·영상·그림카드 = 책 요약 완주. 14장은 Streams라 이월 문항(창·조인·펑추에이션·내부 토픽 이름·커밋 주기) 힌트를 모두 뺌. 사용자 입장 대기 / 사용자 참여: 묶음①(카드 3/5, 복습 9/11)만 풀고 변형·묶음② 미진행 / 이어서 같은 대화에서(12-29 밤~12-30 새벽) 변형 V1–V4 4/4, 모의 13회 20문항 완료 14/20. 질문 2개(Q27 status vs replication, 쿼럼 LEO 단위)",
+      "partial": false,
+      "score": "카드 3/5 · 복습 9/11 · 변형 4/4 · 모의13 14/20(70%)",
       "config_drill": "3/5"
     },
     {
@@ -2067,7 +2067,7 @@
       "lesson": "lessons/kafka/D41-mock13-offset-expiry-converter-windows-names.md",
       "graded": false,
       "lesson_done": false,
-      "note": "18:49 준비(카드 5 + 모의 13회 20 + 복습 10). 아침 묶음① 결과를 progress에 반영. 사용자 입장 대기"
+      "note": "18:49 준비(카드 5 + 모의 13회 20 + 복습 10). 아침 묶음① 결과를 progress에 반영. 사용자 입장 대기 / 저녁 회차에는 미입장. 모의 13회는 아침 대화에서 완료 → 저녁 문항 중 모의 Q6–25는 무효, 카드·복습은 다음 회차로 이월"
     }
   ],
   "topics": {
@@ -3366,6 +3366,10 @@
     "mock-exam-12": {
       "learned": "2026-12-26",
       "reviews_done": []
+    },
+    "mock-exam-13": {
+      "learned": "2026-12-30",
+      "reviews_done": []
     }
   },
   "weak_points": [
@@ -3385,19 +3389,19 @@
       "topic": "broker-session-vs-heartbeat",
       "source": "2026-11-25-morning Q2",
       "curriculum_day": 12,
-      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회) / D20 저녁 카드 C3 broker.heartbeat.interval.ms 기본값을 9초(session)로 ❌ → 2초 보내고 9초면 끊김 → 유지 / D21 아침 카드 C2 broker.heartbeat.interval.ms를 또 9초로 ❌ → '2초마다 살아있어요, 9초 조용하면 아웃', 변형(9초=broker.session.timeout.ms) ✅ → 유지 / D21 저녁 카드 C1 기본 2000 ms ✅(연속 1회)"
+      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회) / D20 저녁 카드 C3 broker.heartbeat.interval.ms 기본값을 9초(session)로 ❌ → 2초 보내고 9초면 끊김 → 유지 / D21 아침 카드 C2 broker.heartbeat.interval.ms를 또 9초로 ❌ → '2초마다 살아있어요, 9초 조용하면 아웃', 변형(9초=broker.session.timeout.ms) ✅ → 유지 / D21 저녁 카드 C1 기본 2000 ms ✅(연속 1회) / D43 모의13 Q29 'session.timeout.ms'(broker. 접두사·9초 누락) 🔺 → 컨슈머 45 s/3 s vs 브로커 9 s/2 s 표"
     },
     {
       "topic": "metadata-quorum-tool-vs-kafka-topics",
       "source": "2026-11-25-lunch S6",
       "curriculum_day": 12,
-      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인 / D34 저녁 Q7 describe --status·Q8 describe --replication 주관식 둘 다 Don't know ❌ → '대장?=status, 누가 뒤처졌나?=replication' 출력 예시 재설명 / 변형 V4 --replication 객관식 ✅, V5 주관식 'status'(describe·-- 누락) 🔺 / 재도전 R2 '--status'(describe 누락) 🔺 → 동사+옵션 구조 / S2 describe --status 주관식 ✅(연속 1회) / D35 아침 Q7 출력→describe --status ✅(연속 2회), 그러나 모의 Q36 노드별 LEO·Lag 주관식을 'describe --status'로 ❌(정답 --replication, 동사+옵션 구조는 맞음) → 한 덩어리=status / 표(every node·Lag)=replication / D38 저녁 Q30 노드별 열 → --status ❌(3회째) + '명령 자체가 뭘 하는지 모르겠다' → 장부(__cluster_metadata-0)·현황판 vs 출석부·Raft 과반 처음부터 설명, 변형 V7 status ✅·V8 replication ✅(연속 1회) / D40 저녁 모의12 ✅(연속 1회)"
+      "note": "active controller/컨트롤러 Lag 확인을 kafka-topics로 2회 오답 — controller·quorum·voter·metadata log 단어 → kafka-metadata-quorum.sh describe --status/--replication / D16 저녁 Q10 kafka-topics __cluster_metadata ❌, Q10'(active controller) kafka-configs ❌, Q10''(--replication) ✅ → 유지. 요령: controller 단어 → metadata-quorum, 리더?=--status / lag?=--replication / D27 저녁 Q25 ✅(연속 1회) / D34 아침 보너스 B3 주관식 Don't know ❌ → describe --status(리더)/--replication(lag) 출력 예시로 재설명 / 변형 B3' describe --replication Don't know ❌ (status=요약·리더, replication=노드별 lag) / 변형 B3'' 객관식 ✅ → 저녁 주관식 재확인 / D34 저녁 Q7 describe --status·Q8 describe --replication 주관식 둘 다 Don't know ❌ → '대장?=status, 누가 뒤처졌나?=replication' 출력 예시 재설명 / 변형 V4 --replication 객관식 ✅, V5 주관식 'status'(describe·-- 누락) 🔺 / 재도전 R2 '--status'(describe 누락) 🔺 → 동사+옵션 구조 / S2 describe --status 주관식 ✅(연속 1회) / D35 아침 Q7 출력→describe --status ✅(연속 2회), 그러나 모의 Q36 노드별 LEO·Lag 주관식을 'describe --status'로 ❌(정답 --replication, 동사+옵션 구조는 맞음) → 한 덩어리=status / 표(every node·Lag)=replication / D38 저녁 Q30 노드별 열 → --status ❌(3회째) + '명령 자체가 뭘 하는지 모르겠다' → 장부(__cluster_metadata-0)·현황판 vs 출석부·Raft 과반 처음부터 설명, 변형 V7 status ✅·V8 replication ✅(연속 1회) / D40 저녁 모의12 ✅(연속 1회) / D43 모의13 Q27 '뭐가 다른지 아직도 모르겠음' ❌ → status=반장 보고서 한 장(LeaderId·Epoch·HW·voters), replication=출석부(노드마다 LEO·Lag). 추가 질문 'LEO는 토픽마다 아님?' → 쿼럼 로그는 __cluster_metadata 하나라 노드마다 LEO 하나"
     },
     {
       "topic": "isr-time-based-reason",
       "source": "2026-11-25-lunch S7",
       "curriculum_day": 12,
-      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회) / D25 저녁 모의 Q25 ISR 제외 기준 Don't know → replica.lag.time.max.ms 30초(개수 아님), 변형 Q25' ✅ → 연속 끊김, 유지 / 확인 ⑧(저트래픽 팔로워 크래시 → 30초) ✅ / D34 저녁 Q12 replica.lag.time.max.ms 30000 주관식 Don't know ❌ → replica·lag·time·max 요령 / 변형 V7 replica.lag.time.max.ms 30 s 객관식 ✅"
+      "note": "부분 정답: 저트래픽 멈춘 팔로워 방향만, 폭주 시 건강한 팔로워 flapping 요소 누락 / D16 저녁 Q11 주관식 🔺 — 저트래픽 멈춤 미탐지만, 폭주 시 flapping 또 누락 → 걷기 비유, 변형 Q11' flapping ✅ → 유지 / D24 아침 Q7 객관식 ✅(연속 1회) / D25 저녁 모의 Q25 ISR 제외 기준 Don't know → replica.lag.time.max.ms 30초(개수 아님), 변형 Q25' ✅ → 연속 끊김, 유지 / 확인 ⑧(저트래픽 팔로워 크래시 → 30초) ✅ / D34 저녁 Q12 replica.lag.time.max.ms 30000 주관식 Don't know ❌ → replica·lag·time·max 요령 / 변형 V7 replica.lag.time.max.ms 30 s 객관식 ✅ / D43 모의13 Q28 replica.lag.time.max.ms 이름 Don't know ❌ → replica·lag·time·max 뜯어 읽기, 기본 30 s"
     },
     {
       "topic": "idempotence-explicit-vs-implicit-conflict",
@@ -3421,7 +3425,7 @@
       "topic": "fetch-bytes-partition-vs-total",
       "source": "2026-12-02-morning 설정 카드 C2·C3",
       "curriculum_day": 7,
-      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅ / D31 아침 Q15 max.partition.fetch.bytes 1MB ✅(연속 1회) / D34 아침 보너스 B5 ✅"
+      "note": "max.partition.fetch.bytes 의미에서 \"파티션당\"·기본 1MB 누락(❌), fetch.max.bytes 모름(❌). 요령: 트럭(fetch.max.bytes 50MB) vs 상자(max.partition.fetch.bytes 1MB), partition 들어가면 상자 / D16 저녁 카드 max.partition.fetch.bytes를 max.fetch., 4MB로 ❌ / fetch.max.bytes 의미 ✅·기본 50MB 누락 🔺 → 유지 / D17 아침 카드: max.partition.fetch.bytes 이름을 max.fetch.bytes로(1MB 정답, 🔺) — partition 단어 누락 반복, fetch.max.bytes 의미+50MB ✅ / D31 아침 Q15 max.partition.fetch.bytes 1MB ✅(연속 1회) / D34 아침 보너스 B5 ✅ / D43 모의13 Q36 fetch.max.bytes ❌ → per partition = max.partition.fetch.bytes(1 MB), 전체 = fetch.max.bytes(50 MB)"
     },
     {
       "topic": "kip890-transactions-v2",
@@ -3620,31 +3624,37 @@
       "topic": "offsets-retention-minutes",
       "source": "D40 저녁 모의12 Q9·Q9'",
       "curriculum_day": 40,
-      "note": "빈 그룹 오프셋 보관 Don't know ❌ → offsets.retention.minutes 10080(7일). 변형: 10일 비운 그룹 재시작에 '마지막 커밋' ❌ → 만료돼 auto.offset.reset 적용"
+      "note": "빈 그룹 오프셋 보관 Don't know ❌ → offsets.retention.minutes 10080(7일). 변형: 10일 비운 그룹 재시작에 '마지막 커밋' ❌ → 만료돼 auto.offset.reset 적용 / D43 모의13 Q18 주관식 Don't know ❌(Q17 만료 동작은 ✅) → 10080분 = 7×24×60, '만 팔십 분 = 일주일'"
     },
     {
       "topic": "jsonconverter-schemas-enable-default",
       "source": "D40 저녁 카드 Q3·Q3'",
       "curriculum_day": 40,
-      "note": "schemas.enable 기본 false로 ❌, 변형에서도 plain JSON ❌ → 기본 true(schema+payload 봉투)"
+      "note": "schemas.enable 기본 false로 ❌, 변형에서도 plain JSON ❌ → 기본 true(schema+payload 봉투) / D43 아침 변형 V1(봉투 없는 JSON → DataException) ✅, 모의13 Q19 ✅"
     },
     {
       "topic": "rest-proxy-consumer-instance-flow",
       "source": "D40 저녁 복습 Q27·Q27'",
       "curriculum_day": 40,
-      "note": "REST Proxy v2 컨슈머: 토픽에서 바로 GET 고름 ❌, 변형에서도 GET /topics/orders ❌ → 인스턴스 생성 POST /consumers/{g} → subscription → GET /consumers/{g}/instances/{c}/records. /topics/{t}는 produce(POST)·메타데이터(GET)용"
+      "note": "REST Proxy v2 컨슈머: 토픽에서 바로 GET 고름 ❌, 변형에서도 GET /topics/orders ❌ → 인스턴스 생성 POST /consumers/{g} → subscription → GET /consumers/{g}/instances/{c}/records. /topics/{t}는 produce(POST)·메타데이터(GET)용 / D43 모의13 Q25 Don't know ❌ → 인스턴스 생성 → subscription → records (자바의 new → subscribe → poll)"
     },
     {
       "topic": "rebalance-listener-seek",
       "source": "2026-12-29-morning Q11",
       "curriculum_day": 8,
-      "note": "외부 DB 오프셋 복원 seek() 위치를 onPartitionsRevoked로 ❌ → 정답 onPartitionsAssigned(새로 받은 파티션에서 DB 오프셋으로 seek). 변형 미실시"
+      "note": "외부 DB 오프셋 복원 seek() 위치를 onPartitionsRevoked로 ❌ → 정답 onPartitionsAssigned(새로 받은 파티션에서 DB 오프셋으로 seek).  / D43 아침 변형 V3·V4 ✅(연속 1회)"
     },
     {
       "topic": "admin-config-management",
       "source": "2026-12-29-morning Q13",
       "curriculum_day": 15,
-      "note": "retention.ms 하나만 바꾸기를 alterConfigs()로 ❌ → 정답 incrementalAlterConfigs()(바꿀 키만, alterConfigs는 전체 교체·deprecated). 변형 미실시"
+      "note": "retention.ms 하나만 바꾸기를 alterConfigs()로 ❌ → 정답 incrementalAlterConfigs()(바꿀 키만, alterConfigs는 전체 교체·deprecated).  / D43 아침 변형 V3·V4 ✅(연속 1회)"
+    },
+    {
+      "topic": "tombstone-delete-retention-default",
+      "source": "2026-12-29-morning 모의13",
+      "curriculum_day": 43,
+      "note": "D43 모의13 Q34 delete.retention.ms 이름 ✅, 기본값(1일) 누락 🔺 → '툼스톤은 하루 묘비'"
     }
   ],
   "weak_points_rule": "복습 회차 2번 연속으로 해당 주제 문항을 전부 맞히면 제거(문항 단위가 아니라 회차 단위)",
@@ -3676,9 +3686,10 @@
       "[보충] 모의고사 6회 18/20 + 30일 결산·5회 오답(ACL DENY)·카드 오답(commit.interval.ms·cleanup.policy) 재설명 (D31 아침 완료)",
       "[보충] 모의고사 9회 20/20 + 8회 오답(max.block·GC=session·호핑 창 수·createPartitions)·복습 오답(mTLS DN·헤더 중복 키) 재설명 (D34 아침 완료)",
       "[보충] 모의고사 10회 15/20 + CLI 신호등·매핑 규칙·grace 판정·EOS/Connect/Processor API/위임 토큰 재정리 (D35 아침 완료)",
-      "[보충] 모의고사 11회 13/20(65%) + 10회 오답(Connect EOS 워커·위임 토큰·createPartitions·--by-duration·--replication)·카드 오답 재설명 (D38 저녁 완료, 실제 12-25 새벽)"
+      "[보충] 모의고사 11회 13/20(65%) + 10회 오답(Connect EOS 워커·위임 토큰·createPartitions·--by-duration·--replication)·카드 오답 재설명 (D38 저녁 완료, 실제 12-25 새벽)",
+      "[보충] 모의고사 13회 14/20(70%) + 12회 오답(오프셋 만료·changelog 이름·EOS 커밋 주기·호핑 개수) 재설명 — 12회 오답 4개 모두 해결 (D43 아침 대화에서 완료, 실제 12-30 새벽)"
     ],
-    "next": "D41~: 모의고사 13회(사용자가 그만할 때까지). 12회 80%(16/20) → 난이도 원래 단계로 복귀. 13회 자료 = 12회 오답(offsets.retention.minutes 7일·만료 후 reset, Streams 내부 토픽 이름 <app.id>-<name>-changelog/repartition, commit.interval.ms ALO 30s vs EOS 100ms, hopping 창 개수 size/advance) + 카드 오답(JsonConverter schemas.enable 기본 true, offset.flush.interval.ms 60s) 재설명."
+    "next": "D44~: 모의고사 14회(사용자가 그만할 때까지). 13회 70% → 한 단계 낮춤(주관식 줄이고 객관식 시나리오 위주). 14회 자료 = 13회 오답(offsets.retention.minutes 10080, REST Proxy 컨슈머 순서, metadata-quorum --status vs --replication(쿼럼 로그 1개), replica.lag.time.max.ms 30 s, broker.session.timeout.ms 9 s, delete.retention.ms 1일, max.partition.fetch.bytes vs fetch.max.bytes) 재설명."
   },
   "config_cards": {
     "num.partitions": {
@@ -5515,6 +5526,12 @@
       "stage": 0,
       "next_due": "2026-12-16",
       "history": []
+    },
+    "offsets.retention.minutes": {
+      "learned": "2026-12-30",
+      "stage": 0,
+      "next_due": "2026-12-30",
+      "history": []
     }
   },
   "config_cards_rule": "회차마다 설정 주관식 3문항. 우선순위: ①직전 오답·부분 카드 ②next_due<=오늘(오래 밀린 순) ③그날 새로 배운 설정. 정답→stage+1, next_due=learned+[0,1,3,7,14,30][stage]. 오답·부분→stage=0, learned=오늘, next_due=다음 회차(같은 날 다음 슬롯 또는 다음날)",
@@ -5539,17 +5556,7 @@
     "(사용자 요청 2026-12-25) 주관식(직접 입력)은 설정 이름·기본값만 낸다. 클래스 전체 이름(패키지 포함)·CLI 옵션·API 메서드는 객관식으로만. SR serializer/converter는 'Serializer vs Converter' 구분 정도만.",
     "(사용자 재지적 2026-12-26 D40 저녁 '몇 번을 이야기했는데') 2026-12-20 규칙 2개를 회차 시작 전에 반드시 다시 읽고 지킨다: ① 채점 메시지의 ❌·🔺 문항은 문제 원문(영어)·보기 전부·내가 고른 보기(라벨+내용)·정답 보기(라벨+내용)를 인용 블록으로 먼저 보여 준 뒤 해설 ② 채점 뒤 변형 팝업을 바로 내지 말고 'ㄱ'을 기다린다."
   ],
-  "pending_lesson": {
-    "file": "lessons/kafka/D41-mock13-offset-expiry-converter-windows-names.md",
-    "url": "https://jun-su-lee.github.io/journal/lessons/kafka/D41-mock13-offset-expiry-converter-windows-names/",
-    "created": "2026-12-27",
-    "topics": [
-      "mock-exam-13"
-    ],
-    "questions": 20,
-    "answered": [],
-    "session_map": "D41 아침 Q17–Q36 = 1–20"
-  },
+  "pending_lesson": null,
   "book_summary": {
     "rule": "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판 1장씩 요약 페이지(book/kafka/chNN-*.md, 5분 분량) + book/kafka/index.md 표 갱신. 문제 없음·게이트 없음. 14장까지 끝나면 중단.",
     "done": [
