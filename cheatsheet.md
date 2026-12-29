@@ -95,7 +95,7 @@
 | replica.lag.time.max.ms | 30000 (30초) | 이 시간 안에 리더 LEO까지 못 따라오면 ISR 제외. 개수 아닌 시간 기준 |
 | auto.leader.rebalance.enable | true | 선호 리더(복제본 목록 첫 번째)로 자동 복귀 |
 | leader.imbalance.check.interval.seconds | 300 (5분) | 리더 쏠림 점검 주기 |
-| leader.imbalance.per.broker.percentage | 10 (%) | 브로커별 불균형이 이 비율 넘을 때만 자동 선호 리더 선출 |
+| ~~leader.imbalance.per.broker.percentage~~ | ~~10 (%)~~ | **ZooKeeper 모드 전용이었고 Kafka 4.0에서 없어짐** ([출처](https://kafka.apache.org/44/getting-started/zk2kraft/)). KRaft에서는 auto.leader.rebalance.enable + leader.imbalance.check.interval.seconds만 |
 | replica.fetch.max.bytes | 1048576 (1MB) | 팔로워 복제 fetch 파티션당 크기(절대 상한 아님) |
 | num.replica.fetchers | 1 | 소스 브로커별 복제 스레드 수 |
 | unclean.leader.election.enable | false | ISR 밖 복제본 리더 허용(유실 위험) |
@@ -290,7 +290,7 @@
 | 토픽 설정 동적 변경 | — | `kafka-configs --alter --entity-type topics --add-config retention.ms=…` (재시작 없음). 파티션 수는 kafka-topics |
 | `--reset-offsets` | dry run | `--execute` 있어야 실제 변경, 그룹 비활성 필요 |
 | auto.leader.rebalance.enable | true | 선호 리더(레플리카 목록 첫 번째)로 자동 복귀 |
-| leader.imbalance.per.broker.percentage | 10 | 브로커별 리더 불균형 허용 % |
+| ~~leader.imbalance.per.broker.percentage~~ | ~~10~~ | ZooKeeper 모드 전용, Kafka 4.0에서 없어짐 |
 | leader.imbalance.check.interval.seconds | 300 | 불균형 점검 주기 |
 | 새 브로커 추가 | 자동 이동 없음 | `kafka-reassign-partitions` (generate → execute → verify) |
 | UnderReplicatedPartitions / OfflinePartitionsCount / UnderMinIsrPartitionCount | 정상 0 | Offline이 가장 심각(읽기·쓰기 불가) |
@@ -483,7 +483,7 @@
 - (D21 저녁) 브로커 지표 신호등: 🔴 OfflinePartitionsCount(리더 없음) > 🟠 UnderMinIsrPartitionCount(리더 있음·ISR 부족) > 🟡 UnderReplicatedPartitions(팔로워 지연)
 - (D21 저녁) 리밸런스 콜백 = 이사: Revoked(나가기 전, 커밋 O) / Lost(이미 쫓겨남, 커밋 X) / Assigned(새 집, seek)
 - (D21 저녁) Streams 태스크 수 = 입력 파티션 수 (작업표 수 = 일감 수, 직원 수 무관 → 남는 스레드는 논다)
-- (D21 저녁) leader.imbalance.per.broker.percentage=10: "10% 넘으면 300초마다 완장 회수"
+- ~~(D21 저녁) leader.imbalance.per.broker.percentage=10: "10% 넘으면 300초마다 완장 회수"~~ → ZooKeeper 모드 전용, 4.0에서 없어짐(2026-12-30 정정)
 - (D21 저녁) 위임 토큰 = 임시 출입증: 같은 SCRAM 게이트(ScramLoginModule) + tokenauth="true" 스티커, 카프카가 직접 발급(OAuth 서버 X)
 - (D28 아침) 기본값 삼총사는 전부 1: num.partitions=1, default.replication.factor=1, min.insync.replicas=1 (2는 실무 권장, 3/2는 MSK)
 - (D28 아침) 키 없는 메시지 = "한 바구니 꽉 채우고 다음 바구니"(sticky). 레코드별 round-robin은 2.3 이전 또는 RoundRobinPartitioner 명시

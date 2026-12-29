@@ -2068,6 +2068,21 @@
       "graded": false,
       "lesson_done": false,
       "note": "18:49 준비(카드 5 + 모의 13회 20 + 복습 10). 아침 묶음① 결과를 progress에 반영. 사용자 입장 대기 / 저녁 회차에는 미입장. 모의 13회는 아침 대화에서 완료 → 저녁 문항 중 모의 Q6–25는 무효, 카드·복습은 다음 회차로 이월"
+    },
+    {
+      "date": "2026-12-30",
+      "day": 44,
+      "slot": "morning",
+      "topics": [
+        "config-master-producer"
+      ],
+      "file": "sessions/2026-12-30-morning.md",
+      "lesson": "lessons/kafka/D44-config-producer.md",
+      "graded": false,
+      "media": {
+        "cards": "https://claude.ai/artifact/J5A3BHFxcBx4uZZLFkWanJ"
+      },
+      "note": "07:49 준비. 새 방식 첫 회차(config_master 전환, 프로듀서 묶음 open). 복습 12(밀린 100) + 프로듀서 설정 15. 그림카드만(영상 못 만듦). 사용자 입장 대기"
     }
   ],
   "topics": {
@@ -3702,7 +3717,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "1",
+      "mastered": null,
+      "rechecks": []
     },
     "default.replication.factor": {
       "learned": "2026-12-07",
@@ -3719,7 +3738,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "1",
+      "mastered": null,
+      "rechecks": []
     },
     "auto.create.topics.enable": {
       "learned": "2026-11-18",
@@ -3731,7 +3754,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "true",
+      "mastered": null,
+      "rechecks": []
     },
     "log.retention.hours": {
       "learned": "2026-11-18",
@@ -3743,7 +3770,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "168 (7일)",
+      "mastered": null,
+      "rechecks": []
     },
     "retention.bytes": {
       "learned": "2026-12-08",
@@ -3760,7 +3791,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "-1 (무제한)",
+      "mastered": null,
+      "rechecks": []
     },
     "log.segment.bytes": {
       "learned": "2026-11-18",
@@ -3772,7 +3807,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "1073741824 (1GB)",
+      "mastered": null,
+      "rechecks": []
     },
     "message.max.bytes": {
       "learned": "2026-12-09",
@@ -3794,7 +3833,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "1048588 (~1MB)",
+      "mastered": null,
+      "rechecks": []
     },
     "advertised.listeners": {
       "learned": "2026-11-18",
@@ -3806,7 +3849,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": null,
+      "mastered": null,
+      "rechecks": []
     },
     "process.roles": {
       "learned": "2026-12-06",
@@ -3823,7 +3870,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": null,
+      "mastered": null,
+      "rechecks": []
     },
     "acks": {
       "learned": "2026-11-19",
@@ -3835,7 +3886,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "all",
+      "mastered": null,
+      "rechecks": []
     },
     "retries": {
       "learned": "2026-11-19",
@@ -3847,7 +3902,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "2147483647",
+      "mastered": null,
+      "rechecks": []
     },
     "request.timeout.ms": {
       "learned": "2026-11-19",
@@ -3859,7 +3918,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "30000 (30초)",
+      "mastered": null,
+      "rechecks": []
     },
     "delivery.timeout.ms": {
       "learned": "2026-11-19",
@@ -3871,7 +3934,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "120000 (2분)",
+      "mastered": null,
+      "rechecks": []
     },
     "max.in.flight.requests.per.connection": {
       "learned": "2026-11-19",
@@ -3883,7 +3950,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "5",
+      "mastered": null,
+      "rechecks": []
     },
     "linger.ms": {
       "learned": "2026-11-19",
@@ -3895,7 +3966,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "5 (4.0+)",
+      "mastered": null,
+      "rechecks": []
     },
     "enable.idempotence": {
       "learned": "2026-11-20",
@@ -3912,7 +3987,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "true",
+      "mastered": null,
+      "rechecks": []
     },
     "batch.size": {
       "learned": "2026-11-20",
@@ -3929,7 +4008,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "16384 (16KB)",
+      "mastered": null,
+      "rechecks": []
     },
     "buffer.memory": {
       "learned": "2026-12-20",
@@ -3966,7 +4049,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "33554432 (32MB)",
+      "mastered": null,
+      "rechecks": []
     },
     "max.block.ms": {
       "learned": "2026-11-22",
@@ -3998,7 +4085,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "60000 (60초)",
+      "mastered": null,
+      "rechecks": []
     },
     "compression.type": {
       "learned": "2026-11-20",
@@ -4015,7 +4106,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "none",
+      "mastered": null,
+      "rechecks": []
     },
     "max.request.size": {
       "learned": "2026-11-25",
@@ -4047,7 +4142,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "1048576 (1MB)",
+      "mastered": null,
+      "rechecks": []
     },
     "partitioner.class": {
       "learned": "2026-11-26",
@@ -4079,7 +4178,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": null,
+      "mastered": null,
+      "rechecks": []
     },
     "partitioner.ignore.keys": {
       "learned": "2026-11-21",
@@ -4220,7 +4323,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "classic",
+      "mastered": null,
+      "rechecks": []
     },
     "partition.assignment.strategy": {
       "learned": "2026-11-27",
@@ -4252,7 +4359,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "[RangeAssignor, CooperativeStickyAssignor]",
+      "mastered": null,
+      "rechecks": []
     },
     "session.timeout.ms": {
       "learned": "2026-11-25",
@@ -4279,7 +4390,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "45000 (45초)",
+      "mastered": null,
+      "rechecks": []
     },
     "heartbeat.interval.ms": {
       "learned": "2026-12-01",
@@ -4301,7 +4416,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "3000 (3초)",
+      "mastered": null,
+      "rechecks": []
     },
     "max.poll.interval.ms": {
       "learned": "2026-12-11",
@@ -4338,7 +4457,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "300000 (5분)",
+      "mastered": null,
+      "rechecks": []
     },
     "max.poll.records": {
       "learned": "2026-12-01",
@@ -4355,7 +4478,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "500",
+      "mastered": null,
+      "rechecks": []
     },
     "group.instance.id": {
       "learned": "2026-11-29",
@@ -4377,7 +4504,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": null,
+      "mastered": null,
+      "rechecks": []
     },
     "group.consumer.session.timeout.ms": {
       "learned": "2026-12-03",
@@ -4431,7 +4562,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "true",
+      "mastered": null,
+      "rechecks": []
     },
     "auto.commit.interval.ms": {
       "learned": "2026-11-30",
@@ -4458,7 +4593,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "5000 (5초)",
+      "mastered": null,
+      "rechecks": []
     },
     "auto.offset.reset": {
       "learned": "2026-11-23",
@@ -4475,7 +4614,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "latest",
+      "mastered": null,
+      "rechecks": []
     },
     "fetch.min.bytes": {
       "learned": "2026-11-23",
@@ -4492,7 +4635,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "1",
+      "mastered": null,
+      "rechecks": []
     },
     "fetch.max.wait.ms": {
       "learned": "2026-11-29",
@@ -4514,7 +4661,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "500",
+      "mastered": null,
+      "rechecks": []
     },
     "max.partition.fetch.bytes": {
       "learned": "2026-12-04",
@@ -4546,7 +4697,11 @@
           "slot": "bonus",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "1048576 (1MB)",
+      "mastered": null,
+      "rechecks": []
     },
     "fetch.max.bytes": {
       "learned": "2026-12-02",
@@ -4568,7 +4723,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "52428800 (50MB)",
+      "mastered": null,
+      "rechecks": []
     },
     "broker.session.timeout.ms": {
       "learned": "2026-11-25",
@@ -4580,7 +4739,11 @@
           "slot": "bonus",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "9000 (9초)",
+      "mastered": null,
+      "rechecks": []
     },
     "broker.heartbeat.interval.ms": {
       "learned": "2026-12-07",
@@ -4602,7 +4765,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "2000 (2초)",
+      "mastered": null,
+      "rechecks": []
     },
     "replica.lag.time.max.ms": {
       "learned": "2026-11-25",
@@ -4614,7 +4781,11 @@
           "slot": "bonus",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "30000 (30초)",
+      "mastered": null,
+      "rechecks": []
     },
     "auto.leader.rebalance.enable": {
       "learned": "2026-11-25",
@@ -4626,7 +4797,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "true",
+      "mastered": null,
+      "rechecks": []
     },
     "replica.selector.class": {
       "learned": "2026-11-25",
@@ -4638,7 +4813,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": null,
+      "mastered": null,
+      "rechecks": []
     },
     "client.rack": {
       "learned": "2026-11-25",
@@ -4660,7 +4839,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "\"\" (빈 값)",
+      "mastered": null,
+      "rechecks": []
     },
     "broker.rack": {
       "learned": "2026-11-25",
@@ -4672,7 +4855,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": null,
+      "mastered": null,
+      "rechecks": []
     },
     "leader.imbalance.per.broker.percentage": {
       "learned": "2026-12-07",
@@ -4689,7 +4876,8 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "retired": true
     },
     "num.io.threads": {
       "learned": "2026-11-26",
@@ -4706,7 +4894,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "8",
+      "mastered": null,
+      "rechecks": []
     },
     "num.network.threads": {
       "learned": "2026-11-26",
@@ -4723,7 +4915,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "3",
+      "mastered": null,
+      "rechecks": []
     },
     "queued.max.requests": {
       "learned": "2026-11-26",
@@ -4791,7 +4987,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "604800000 (7일)",
+      "mastered": null,
+      "rechecks": []
     },
     "log.index.interval.bytes": {
       "learned": "2026-12-13",
@@ -4852,7 +5052,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "delete",
+      "mastered": null,
+      "rechecks": []
     },
     "min.cleanable.dirty.ratio": {
       "learned": "2026-11-26",
@@ -4869,7 +5073,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "0.5",
+      "mastered": null,
+      "rechecks": []
     },
     "delete.retention.ms": {
       "learned": "2026-11-26",
@@ -4886,7 +5094,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "86400000 (1일)",
+      "mastered": null,
+      "rechecks": []
     },
     "min.compaction.lag.ms": {
       "learned": "2026-12-11",
@@ -4903,7 +5115,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "0",
+      "mastered": null,
+      "rechecks": []
     },
     "max.compaction.lag.ms": {
       "learned": "2026-11-26",
@@ -4937,7 +5153,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "false",
+      "mastered": null,
+      "rechecks": []
     },
     "min.insync.replicas": {
       "learned": "2026-12-14",
@@ -4954,7 +5174,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "1",
+      "mastered": null,
+      "rechecks": []
     },
     "log.flush.interval.messages": {
       "learned": "2026-12-14",
@@ -5000,7 +5224,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": null,
+      "mastered": null,
+      "rechecks": []
     },
     "transaction.timeout.ms": {
       "learned": "2026-12-14",
@@ -5017,7 +5245,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "60000 (1분)",
+      "mastered": null,
+      "rechecks": []
     },
     "isolation.level": {
       "learned": "2026-11-29",
@@ -5034,7 +5266,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "read_uncommitted",
+      "mastered": null,
+      "rechecks": []
     },
     "transaction.max.timeout.ms": {
       "learned": "2026-11-29",
@@ -5051,7 +5287,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 2,
+      "default": "900000 (15분)",
+      "mastered": null,
+      "rechecks": []
     },
     "transaction.state.log.num.partitions": {
       "learned": "2026-12-21",
@@ -5080,7 +5320,11 @@
           "slot": "evening",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "3",
+      "mastered": null,
+      "rechecks": []
     },
     "transaction.state.log.min.isr": {
       "learned": "2026-11-30",
@@ -5092,7 +5336,11 @@
           "slot": "morning",
           "result": "✅"
         }
-      ]
+      ],
+      "level": 1,
+      "default": "2",
+      "mastered": null,
+      "rechecks": []
     },
     "transactional.id.expiration.ms": {
       "learned": "2026-12-21",
@@ -5531,10 +5779,14 @@
       "learned": "2026-12-30",
       "stage": 0,
       "next_due": "2026-12-30",
-      "history": []
+      "history": [],
+      "level": 1,
+      "default": "10080 (7일)",
+      "mastered": null,
+      "rechecks": []
     }
   },
-  "config_cards_rule": "회차마다 설정 주관식 3문항. 우선순위: ①직전 오답·부분 카드 ②next_due<=오늘(오래 밀린 순) ③그날 새로 배운 설정. 정답→stage+1, next_due=learned+[0,1,3,7,14,30][stage]. 오답·부분→stage=0, learned=오늘, next_due=다음 회차(같은 날 다음 슬롯 또는 다음날)",
+  "config_cards_rule": "(2026-12-30~) 1부 기본 설정 마스터: config_master.groups 4묶음(프로듀서15·컨슈머16·토픽·로그14·브로커·복제·트랜잭션14=59). 카드별 level 1 객관식(하는 일/이름) → 2 객관식(기본값·비슷한 설정 구분) → 3 주관식(이름→기본값) → 4 주관식(하는 일·상황→이름+기본값). ✅ +1, 🔺 유지, ❌·Don't know −1(최저 1), 회차당 1번만 변경, 변형 결과는 미반영. level 4 ✅ = mastered(날짜) + rechecks [+7, +30] (level 4 형식, 맞으면 날짜 삭제, 틀리면 level 3). 회차당 16문항: 재확인 최대 4 → 열린 묶음 미마스터(직전 오답 → 오래된 순). 묶음 미마스터 ≤4면 다음 묶음 open. 59개 모두 mastered → part 2(동작 원리). stage·next_due·history는 이전 기록(이제 출제는 level로).",
   "tutor_rules": [
     "(사용자 요청 2026-11-23) 턴을 끝낼 때 쓰는 최종 텍스트(요약)에는 문제 번호만 쓰고 문제 내용·주제·설정 이름·정답 힌트를 절대 쓰지 않는다. 예: 'Q7/8을 보냈고 답장을 기다리고 있어요.' (최종 텍스트가 사용자에게 보여 스포일러가 됨)",
     "(사용자 요청 2026-12-01) 점심 회차 폐지 — 예약은 아침 07:47·저녁 18:47만. 점심 실습·함정·시나리오는 따로 하지 않고, 아침 개념 설명 중 짧은 CLI/코드 예시와 함정 1줄로 흡수, 시나리오 문제는 저녁 복습에 섞는다. 하루 요약에서 점심은 표시하지 않는다(미참여 아님). 설정 카드 '다음 회차'는 아침→저녁→다음날 아침.",
@@ -5542,8 +5794,8 @@
     "(사용자 요청 2026-12-05) 아침마다 학습자료 페이지(lessons/kafka/)를 github.io에 올리고 링크를 준다. 자료 문제를 다 풀어야 다음 진도(pending_lesson 게이트). 난이도는 신규/복습 숙련도로 조절, 객관식·주관식 비율은 맞추지 않음.",
     "(사용자 요청 2026-12-06) 문제는 팝업(AskUserQuestion)으로 하나씩 내지 않고 한 메시지에 묶어서 한 번에 낸다. 사용자는 한 메시지로 모아 답하고, 채점·변형 문제도 한 메시지로.",
     "(사용자 요청 2026-12-07) 문제는 다시 팝업(AskUserQuestion)으로 — 한 번 호출에 4문항씩 묶어서 내고, 채점·해설은 묶음이 끝난 뒤 한 메시지로. 예약 직후 팝업 도구가 없으면 순서·링크·문항 수만 알리고 사용자가 답장하면 팝업 시작. 12-06 '한 메시지 일괄' 규칙은 팝업이 없을 때만 대체 수단.",
-    "(사용자 요청 2026-12-10) 모의고사(D25~)는 CCDAK 문제 은행·자료(ops/ccdak-mock-sources.md 목록)를 회차마다 1~2곳 WebFetch로 읽고 출제 경향·함정·형식을 참고해 만든다. 문항은 그대로 옮기지 않고 새로 쓰며, 옛 ZooKeeper/옛 기본값 문항은 Kafka 4.x 기준으로 고치고 해설에서 차이를 짚는다. 지금의 문제 형태(영어 문제·짧은 label·팝업 4문항·Don't know·한국어 해설)는 그대로 유지(사용자 만족). 참고한 출처는 sessions 기록에 남긴다.",
-    "(사용자 요청 2026-12-13) D30 이후에도 종료하지 않고, 사용자가 마음에 들 때까지(그만하자고 할 때까지) 모의고사를 계속한다. D31~: 아침 = 설정 카드 + 복습 블록 + 모의고사 20문항(자료 = 직전 모의고사 오답 개념 재설명, pending_lesson 게이트 동일), 저녁 = 미완료 모의고사 문항 + 복습. '예약 작업을 꺼도 됨' 알림은 사용자가 끝내겠다고 할 때만.",
+    "[보류 2026-12-30] (사용자 요청 2026-12-10) 모의고사(D25~)는 CCDAK 문제 은행·자료(ops/ccdak-mock-sources.md 목록)를 회차마다 1~2곳 WebFetch로 읽고 출제 경향·함정·형식을 참고해 만든다. 문항은 그대로 옮기지 않고 새로 쓰며, 옛 ZooKeeper/옛 기본값 문항은 Kafka 4.x 기준으로 고치고 해설에서 차이를 짚는다. 지금의 문제 형태(영어 문제·짧은 label·팝업 4문항·Don't know·한국어 해설)는 그대로 유지(사용자 만족). 참고한 출처는 sessions 기록에 남긴다.",
+    "[보류 2026-12-30] (사용자 요청 2026-12-13) D30 이후에도 종료하지 않고, 사용자가 마음에 들 때까지(그만하자고 할 때까지) 모의고사를 계속한다. D31~: 아침 = 설정 카드 + 복습 블록 + 모의고사 20문항(자료 = 직전 모의고사 오답 개념 재설명, pending_lesson 게이트 동일), 저녁 = 미완료 모의고사 문항 + 복습. '예약 작업을 꺼도 됨' 알림은 사용자가 끝내겠다고 할 때만.",
     "(사용자 요청 2026-12-14) 채점 메시지에서 오답·부분 정답 문항은 '고른 답 → 정답' 형식으로 사용자가 고른 보기를 반드시 함께 적는다(Don't know 포함).",
     "(사용자 피드백 2026-12-14) 채팅 메시지(SendUserMessage)에서는 Mermaid가 렌더링되지 않는다 → 대화에서는 코드블록 텍스트 그림·표로 그린다. Mermaid는 학습자료 페이지에서만.",
     "(사용자 요청 2026-12-14) '코디네이터'를 쓸 때는 항상 트랜잭션 코디네이터 / 그룹 코디네이터 / (KRaft) 컨트롤러 중 무엇인지 이름을 붙인다.",
@@ -5551,10 +5803,11 @@
     "(사용자 요청 2026-12-16) 매일 아침 『카프카 핵심 가이드』 2판을 1장씩 요약한 페이지를 book/kafka/에 올리고 링크를 준다(progress.json book_summary 참고). 모의고사·복습과 별개, 문제 없음.",
     "(사용자 요청 2026-12-20) 채점 메시지에서 틀린(❌)·부분 정답(🔺) 문항을 해설할 때는 항상 먼저 ① 문제 원문 전체(영어 그대로) ② 보기 A~D 전부 ③ 내가 고른 보기(라벨+내용) ④ 정답 보기(라벨+내용)를 블록으로 보여 준 다음 해설한다. '고른 답 A → 정답 B'처럼 라벨만 쓰지 않는다. 변형 문제 팝업 앞의 원문 재표시도 같은 형식.",
     "(사용자 요청 2026-12-20) 채점 메시지 뒤에 변형 문제를 바로 내지 않는다. 채점·오답 해설을 보낸 뒤 '틀린 문제 복습하고 준비되면 ㄱ'이라고 하고 턴을 끝낸다. 사용자가 ㄱ(준비 신호)을 보내면 그때 변형 문제 팝업을 낸다.",
-    "(사용자 요청 2026-12-20, D34 아침 35/35 후 '다 맞으면 의미가 없다') 난이도 상향·유형 다양화·오답 위주로 바꾼다. ① 보기 공정성: 정답 보기만 길거나 설명(이유)이 붙어 있으면 안 됨 — 모든 보기를 같은 길이·같은 형식(설정 이름/값/짧은 동작)으로, 오답 보기도 실제 존재하는 설정 이름·그럴듯한 동작으로 만든다(가짜 이름·극단 보기 금지). label에 정답 힌트가 될 단어를 넣지 않는다. ② 출제 구성(모의고사·복습 공통): 절반 이상을 오답 이력(weak_points, 과거 sessions의 ❌·🔺 개념, 모의고사 오답)에서 다른 각도로 다시 낸다. 단순 정의 문제는 20% 이하. ③ 유형 섞기(모의고사 20문항 기준 대략): 시나리오 원인 분석 6~8, 'Select two' multiSelect 3~4, 주관식 직접 입력(Other로 설정 이름·기본값·CLI 옵션·API 메서드 쓰기) 4~5, 순서 배열(보기 조합) 1~2, 코드/CLI 빈칸·출력 예측 2~3. 주관식은 보기에 '자신 없음/Don't know' 등 2개만 두고 Other 입력을 받는다. ④ 적응형: 직전 회차 정답률 ≥ 90%면 한 단계 더 어렵게(조건 두 개 이상 결합, 4.x 변경점·기본값 함정, 숫자 계산), ≤ 70%면 한 단계 낮춘다. 설정 카드는 stage 2 이상이면 무조건 직접 입력. ⑤ 회차 기록에 문항별 유형·난이도 단계를 적어 다음 회차에서 조절 근거로 쓴다.",
+    "[보류 2026-12-30: ②~④ 보류, ① 보기 공정성은 유지] (사용자 요청 2026-12-20, D34 아침 35/35 후 '다 맞으면 의미가 없다') 난이도 상향·유형 다양화·오답 위주로 바꾼다. ① 보기 공정성: 정답 보기만 길거나 설명(이유)이 붙어 있으면 안 됨 — 모든 보기를 같은 길이·같은 형식(설정 이름/값/짧은 동작)으로, 오답 보기도 실제 존재하는 설정 이름·그럴듯한 동작으로 만든다(가짜 이름·극단 보기 금지). label에 정답 힌트가 될 단어를 넣지 않는다. ② 출제 구성(모의고사·복습 공통): 절반 이상을 오답 이력(weak_points, 과거 sessions의 ❌·🔺 개념, 모의고사 오답)에서 다른 각도로 다시 낸다. 단순 정의 문제는 20% 이하. ③ 유형 섞기(모의고사 20문항 기준 대략): 시나리오 원인 분석 6~8, 'Select two' multiSelect 3~4, 주관식 직접 입력(Other로 설정 이름·기본값·CLI 옵션·API 메서드 쓰기) 4~5, 순서 배열(보기 조합) 1~2, 코드/CLI 빈칸·출력 예측 2~3. 주관식은 보기에 '자신 없음/Don't know' 등 2개만 두고 Other 입력을 받는다. ④ 적응형: 직전 회차 정답률 ≥ 90%면 한 단계 더 어렵게(조건 두 개 이상 결합, 4.x 변경점·기본값 함정, 숫자 계산), ≤ 70%면 한 단계 낮춘다. 설정 카드는 stage 2 이상이면 무조건 직접 입력. ⑤ 회차 기록에 문항별 유형·난이도 단계를 적어 다음 회차에서 조절 근거로 쓴다.",
     "(필수, 사용자 요청 2026-12-22) 아침 회차마다 그날 책 1장 요약(새 단원 학습자료가 있으면 그것)으로 영상(Motion 아티팩트)과 그림카드(HTML 아티팩트)를 만들어 해당 페이지 맨 위·회차 노트·시작 메시지에 링크한다. 만드는 법·순서·스포일러 금지·팔레트는 ops/lesson-media.md를 따른다.",
     "(사용자 요청 2026-12-25) 주관식(직접 입력)은 설정 이름·기본값만 낸다. 클래스 전체 이름(패키지 포함)·CLI 옵션·API 메서드는 객관식으로만. SR serializer/converter는 'Serializer vs Converter' 구분 정도만.",
-    "(사용자 재지적 2026-12-26 D40 저녁 '몇 번을 이야기했는데') 2026-12-20 규칙 2개를 회차 시작 전에 반드시 다시 읽고 지킨다: ① 채점 메시지의 ❌·🔺 문항은 문제 원문(영어)·보기 전부·내가 고른 보기(라벨+내용)·정답 보기(라벨+내용)를 인용 블록으로 먼저 보여 준 뒤 해설 ② 채점 뒤 변형 팝업을 바로 내지 말고 'ㄱ'을 기다린다."
+    "(사용자 재지적 2026-12-26 D40 저녁 '몇 번을 이야기했는데') 2026-12-20 규칙 2개를 회차 시작 전에 반드시 다시 읽고 지킨다: ① 채점 메시지의 ❌·🔺 문항은 문제 원문(영어)·보기 전부·내가 고른 보기(라벨+내용)·정답 보기(라벨+내용)를 인용 블록으로 먼저 보여 준 뒤 해설 ② 채점 뒤 변형 팝업을 바로 내지 말고 'ㄱ'을 기다린다.",
+    "(사용자 요청 2026-12-30) 모의고사 대신 기본 설정값부터 차근차근. 설정마다 객관식 → 주관식으로 올리고, 다 마스터하면 동작 원리로. 밀린 복습은 버리지 않는다. 월·수·금·일 하루 1회."
   ],
   "pending_lesson": null,
   "book_summary": {
@@ -5681,5 +5934,97 @@
       "14": "Stream Processing"
     },
     "completed": "2026-12-29 (1~14장 완주)"
+  },
+  "config_master": {
+    "started": "2026-12-30",
+    "part": 1,
+    "open": [
+      1
+    ],
+    "groups": [
+      {
+        "id": 1,
+        "name": "프로듀서",
+        "configs": [
+          "acks",
+          "retries",
+          "request.timeout.ms",
+          "delivery.timeout.ms",
+          "max.in.flight.requests.per.connection",
+          "linger.ms",
+          "batch.size",
+          "enable.idempotence",
+          "buffer.memory",
+          "max.block.ms",
+          "compression.type",
+          "max.request.size",
+          "partitioner.class",
+          "transactional.id",
+          "transaction.timeout.ms"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "컨슈머",
+        "configs": [
+          "group.protocol",
+          "partition.assignment.strategy",
+          "session.timeout.ms",
+          "heartbeat.interval.ms",
+          "max.poll.interval.ms",
+          "max.poll.records",
+          "group.instance.id",
+          "enable.auto.commit",
+          "auto.commit.interval.ms",
+          "auto.offset.reset",
+          "fetch.min.bytes",
+          "fetch.max.wait.ms",
+          "max.partition.fetch.bytes",
+          "fetch.max.bytes",
+          "client.rack",
+          "isolation.level"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "토픽·로그",
+        "configs": [
+          "num.partitions",
+          "default.replication.factor",
+          "auto.create.topics.enable",
+          "log.retention.hours",
+          "retention.bytes",
+          "log.segment.bytes",
+          "segment.ms",
+          "message.max.bytes",
+          "cleanup.policy",
+          "min.cleanable.dirty.ratio",
+          "delete.retention.ms",
+          "min.compaction.lag.ms",
+          "min.insync.replicas",
+          "unclean.leader.election.enable"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "브로커·복제·트랜잭션",
+        "configs": [
+          "advertised.listeners",
+          "process.roles",
+          "broker.rack",
+          "replica.selector.class",
+          "replica.lag.time.max.ms",
+          "auto.leader.rebalance.enable",
+          "broker.session.timeout.ms",
+          "broker.heartbeat.interval.ms",
+          "num.io.threads",
+          "num.network.threads",
+          "offsets.retention.minutes",
+          "transaction.max.timeout.ms",
+          "transaction.state.log.replication.factor",
+          "transaction.state.log.min.isr"
+        ]
+      }
+    ]
   }
 }
