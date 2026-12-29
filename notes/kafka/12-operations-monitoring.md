@@ -232,3 +232,6 @@ consumer lag 보는 3가지 방법:
 - (D34 저녁 Q6·V3) under-min-isr 옵션을 주관식에서 또 못 씀, V3에서 metadata-quorum의 'replication'과 섞음 → Isr 개수를 RF·min 두 기준선에 대는 표로 재정리, 실제 출력 예시(필터 시 토픽 요약 줄 없음, 건강하면 빈 화면). V2(Isr=min → under-replicated+at-min-isr) ✅
 - (D34 저녁 Q7·Q8·V5) metadata-quorum은 `describe --status`/`describe --replication` — 'status'만 쓰고 describe·-- 누락(🔺). Voter·Leader·Observer = 회의록 위원·서기·직원 비유
 - (D38 저녁 복습 Q30) kafka-metadata-quorum.sh = KRaft 컨트롤러 쿼럼(장부 __cluster_metadata-0) 점검. describe --status = 현황판(ClusterId, LeaderId=active controller, LeaderEpoch=임기, HighWatermark=과반 확정 위치, CurrentVoters, MaxFollowerLag) / describe --replication = 출석부(NodeId·LogEndOffset·Lag·Status 노드별 한 줄, Observer=브로커). 장부 리더는 Raft 과반 투표, 일반 파티션 리더는 장부 내용. 변형 V7·V8 ✅
+
+### D43 모의 13회에서 헷갈린 점
+- `kafka-metadata-quorum.sh describe --status`와 `--replication`의 차이를 몰랐음 → status = 쿼럼 요약 한 장(LeaderId·LeaderEpoch·HighWatermark·CurrentVoters), replication = 노드마다 한 줄(NodeId·LogEndOffset·Lag·Status). "LEO는 토픽마다 아님?" → 쿼럼이 보는 로그는 `__cluster_metadata` 파티션 하나뿐이라 노드마다 LEO 하나.
