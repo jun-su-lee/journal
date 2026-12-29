@@ -6,6 +6,7 @@
 - 홈(index.md)은 Kafka·StarRocks 개요, kafka.md는 Kafka 진도 대시보드
 - progress.json으로 복습 일정, 약점 페이지를 생성
 - starrocks/, iceberg/, spark/ 는 TRACKS에 따라 별도 섹션으로 복사(학습자료 목록·복습 일정·약점·회차 기록 자동 생성)
+- til/ — 직접 쓴 글(목록 페이지 자동 생성, README와 _로 시작하는 양식 파일은 제외)
 
 사용: python3 scripts/build_site.py && mkdocs build
 """
@@ -247,6 +248,23 @@ def lessons_index(src: Path, title: str, pending: dict | None) -> str:
     return "\n".join(out) + "\n"
 
 
+def til_index(src: Path) -> str:
+    """직접 쓴 글 목록(과목별 최신순). 질문 후보(questions.md)와 _로 시작하는 파일은 목록에서 뺀다"""
+    names = {"kafka": "Kafka", **{key: title for key, title, _, _ in TRACKS}}
+    out = ["# 내가 쓴 글", "", "질문 하나에 자료를 보지 않고 먼저 답해 본 짧은 글이에요.", ""]
+    for sub in sorted(x for x in src.iterdir() if x.is_dir()):
+        out += [f"## {names.get(sub.name, sub.name)}", ""]
+        if (sub / "questions.md").exists():
+            out += [f"[질문 후보 보기]({sub.name}/questions.md)", ""]
+        posts = sorted((f for f in sub.glob("*.md") if f.name != "questions.md" and not f.name.startswith("_")), reverse=True)
+        for f in posts:
+            title = next((l[2:].strip() for l in f.read_text().splitlines() if l.startswith("# ")), f.stem)
+            day = re.match(r"\d{4}-\d{2}-\d{2}", f.name)
+            out.append(f"- {day[0] + ' · ' if day else ''}[{title}]({sub.name}/{f.name})")
+        out += [""] if posts else ["- 아직 없음", ""]
+    return "\n".join(out)
+
+
 def latest_lesson(src: Path) -> str | None:
     files = sorted((f for f in src.glob("*.md") if f.name != "index.md"), reverse=True) if src.exists() else []
     return files[0].stem if files else None
@@ -312,6 +330,8 @@ def main() -> None:
     copy_tree(ROOT / "sessions", OUT / "sessions")
     copy_tree(ROOT / "lessons", OUT / "lessons")
     copy_tree(ROOT / "book", OUT / "book")
+    shutil.copytree(ROOT / "til", OUT / "til", ignore=shutil.ignore_patterns("_*", "README.md"))
+    (OUT / "til" / "index.md").write_text(til_index(ROOT / "til"))
     (OUT / "lessons" / "kafka").mkdir(parents=True, exist_ok=True)
     (OUT / "lessons" / "kafka" / "index.md").write_text(lessons_index(ROOT / "lessons" / "kafka", "Kafka 학습자료", p.get("pending_lesson")))
     for f in ("cheatsheet.md", "curriculum.md"):

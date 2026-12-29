@@ -44,6 +44,9 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 nav:
   - 홈: index.md
+  - 내가 쓴 글:
+      - 글 목록: til/index.md
+      - Iceberg 질문 후보: til/iceberg/questions.md
   - Kafka:
       - 개요: kafka.md
       - 학습자료: lessons/kafka/index.md

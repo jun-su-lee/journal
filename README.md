@@ -16,6 +16,7 @@ Confluent Certified Developer for Apache Kafka(CCDAK) 준비 기록.
 
 - `lessons/kafka/DNN-주제.md` — 아침 학습자료(그림·표 위주, 문제는 대화에서)
 - `notes/kafka/` — 장별 개념 노트(그림 포함). 목차는 `notes/README.md`
+- `til/` — 직접 쓰는 짧은 글(질문 하나에 10~20줄). 쓰는 방법은 `til/README.md`
 - `cheatsheet.md` — 설정·기본값 치트시트
 - `scripts/build_site.py` + `mkdocs.yml` — GitHub Pages 사이트(홈·개념 노트·복습 일정·약점) 생성, `.github/workflows/pages.yml`이 push마다·매일 00:05 KST 배포
 - `curriculum.md` — 30일 커리큘럼
