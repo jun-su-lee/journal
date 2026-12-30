@@ -343,6 +343,15 @@
       "graded": false,
       "lesson_done": false,
       "file": "iceberg/sessions/2026-12-29-I7-evening.md"
+    },
+    {
+      "date": "2026-12-30",
+      "unit": "I7",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "file": "iceberg/sessions/2026-12-30-I7-morning.md"
     }
   ],
   "topics": {
