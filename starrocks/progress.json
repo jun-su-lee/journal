@@ -860,6 +860,16 @@
       "lesson_done": false,
       "note": "S18 자료 5(pending 0/5) 먼저 + 복습 16(밀린 S1~S8 +30, S11~S16b +14, S17 +7, weak 3). 12-17 저녁부터 미응답 이월, 보기 순서 섞음. 문서 조회 없음. 팝업 4·4·4·4·4·1",
       "file": "starrocks/sessions/2026-12-29-S18-evening.md"
+    },
+    {
+      "date": "2026-12-31",
+      "unit": "review",
+      "slot": "morning",
+      "score": null,
+      "graded": false,
+      "lesson_done": false,
+      "note": "밀린 복습 16(S1~S8 +30, S11~S16b +14, S17 +7)+오늘 S9 +30·S17 +14 → 복습 17 + S18 자료 5(pending 0/5 이월). 새 자료·문서 조회 없음. 12-29 아침 문항 이월+S9 Q17 추가. 팝업 4·4·4·4·4·2",
+      "file": "starrocks/sessions/2026-12-31-review-morning.md"
     }
   ],
   "topics": {
