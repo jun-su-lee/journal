@@ -514,3 +514,4 @@
 - 7일짜리는 '보존' 둘(retention.ms·offsets.retention.minutes=10080분), 하루짜리는 '묘비' 하나(delete.retention.ms) (D43)
 - metadata-quorum: --status = 반장 보고서 한 장(LeaderId·Epoch·HW·voters), --replication = 출석부(노드마다 LEO·Lag). 쿼럼 로그는 __cluster_metadata 하나라 LEO도 노드마다 하나 (D43)
 - REST Proxy: 쓰기는 /topics/{t}, 읽기·구독·커밋은 내 이름표 주소 /consumers/{g}/instances/{c}/ 아래 (D43)
+- (D44) 멱등성은 기본 장착(3.0+ true, transactional.id 없어도 ON), 트랜잭션은 이름표 달면 추가 장착 — 트랜잭션 → 멱등성 필요, 반대 아님. 리더 아닌 브로커 = "여기 아니에요" 창구(NOT_LEADER_OR_FOLLOWER), 다른 창구로 가는 건 클라이언트

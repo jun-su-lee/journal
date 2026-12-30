@@ -2,7 +2,7 @@
 
 🃏 [그림카드](https://claude.ai/artifact/J5A3BHFxcBx4uZZLFkWanJ) — claude.ai에서 열려요 (영상은 이번 회차에 못 만들었어요)
 
-**진행 현황**: 마스터 0/15 · 주관식 단계 0 · 객관식 단계 15 (2026-12-30 시작)
+**진행 현황**: 마스터 0/15 · 주관식 단계 11 · 객관식 단계 4 (2026-12-30 D44 기준)
 
 오늘부터 모의고사 대신 **기본 설정값을 하나씩 마스터**해요. 설정마다 객관식(하는 일 → 기본값)으로 시작해서, 익히면 주관식(기본값 쓰기 → 상황 보고 이름+기본값 쓰기)으로 올라가요. 이 페이지는 프로듀서 묶음 15개의 표예요. 폰에서 5~10분.
 
@@ -35,7 +35,7 @@ flowchart LR
 | `max.in.flight.requests.per.connection` | 한 연결에서 응답을 안 받은 요청을 몇 개까지 보내 두나 | **5** | 멱등성이 켜져 있으면 ≤5에서 순서 보장. 6 이상이면 멱등성과 충돌 | "다섯 손가락" |
 | `linger.ms` | 배치를 더 채우려고 기다리는 시간 | **5** (4.0+, 이전 0) | 처리량↑이면 10~100, 지연 최소화면 0 | 4.0부터 "5ms 숨 고르기" |
 | `batch.size` | 파티션별 배치 하나의 최대 바이트 | **16384** (16KB) | 처리량↑이면 64KB~1MB. 가득 차거나 linger가 지나면 보냄 | 16KB 배치 |
-| `enable.idempotence` | 재시도해도 중복·순서 뒤바뀜이 없게(PID+시퀀스) | **true** (3.0+) | 충돌 설정(acks≠all, retries=0, in-flight>5)만 넣으면 조용히 꺼짐, 명시 true+충돌이면 ConfigException | acks=all과 같이 3.0부터 기본 ON |
+| `enable.idempotence` | 재시도해도 중복·순서 뒤바뀜이 없게(PID+시퀀스) | **true** (3.0+) | 충돌 설정(acks≠all, retries=0, in-flight>5)만 넣으면 조용히 꺼짐, 명시 true+충돌이면 ConfigException | 멱등성은 **기본 장착**, 트랜잭션은 이름표(transactional.id) 달면 추가 장착 — 화살표는 트랜잭션 → 멱등성 한 방향 |
 | `buffer.memory` | 아직 못 보낸 레코드를 쌓아 두는 **전체** 메모리 | **33554432** (32MB) | 파티션이 많거나 브로커가 느리면 늘림. 가득 차면 send()가 블록 | 32MB = 16KB 배치 2048개 |
 | `max.block.ms` | 버퍼가 가득 차거나 메타데이터가 없을 때 `send()`·`partitionsFor()`가 호출 스레드를 막는 최대 시간 | **60000** (60초) | 지나면 TimeoutException. 이벤트 루프에서 쓰면 줄임 | "막히는(block) 건 1분" |
 | `compression.type` | 배치를 압축하는 코덱 | **none** | gzip / snappy / lz4 / zstd. 처리량·저장 비용을 줄일 때 lz4·zstd | 프로듀서 none, **토픽** 쪽 기본은 producer |
