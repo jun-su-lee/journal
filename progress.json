@@ -2094,8 +2094,16 @@
       ],
       "file": "sessions/2027-01-01-morning.md",
       "lesson": "lessons/kafka/D44-config-producer.md",
-      "graded": false,
-      "note": "07:49 준비. 복습 12(밀린 46) + 프로듀서 설정 15(L1 1·L2 3·L3 11). 사용자 입장 대기"
+      "graded": true,
+      "note": "07:49 준비 → 사용자 ㄱ. 복습 11/12(Q7 ❌, Q10 팝업에 메모만 전달돼 처음 ❌ 처리 → 사용자가 B 선택했다고 알려 ✅로 정정), 설정 10/15(L3 주관식 첫 회차: 타임아웃·크기 혼동 4 + transaction.timeout Don't know), 변형 5/6. 약점 해제 8. 회차 완료",
+      "score": "21/27 · 복습 11/12 · 설정 10/15",
+      "review_score": "11/12",
+      "config_score": "10/15",
+      "variants": "5/6 (V1 ✅ V2 ✅ V3 ✅ V4 ❌ V5 ✅ V6 ✅)",
+      "questions": [
+        "max.poll.interval.ms 기본이 1분이었나?"
+      ],
+      "incomplete": []
     }
   ],
   "topics": {
@@ -2524,7 +2532,8 @@
         "2026-12-08",
         "2026-12-14",
         "2026-12-17",
-        "2026-12-21"
+        "2026-12-21",
+        "2027-01-01"
       ]
     },
     "commitsync-vs-commitasync": {
@@ -2574,7 +2583,8 @@
         "2026-12-05",
         "2026-12-08",
         "2026-12-14",
-        "2026-12-17"
+        "2026-12-17",
+        "2027-01-01"
       ]
     },
     "admin-client-basics": {
@@ -2595,7 +2605,8 @@
         "2026-11-25",
         "2026-11-27",
         "2026-12-01",
-        "2026-12-09"
+        "2026-12-09",
+        "2027-01-01"
       ]
     },
     "admin-config-management": {
@@ -2616,7 +2627,8 @@
         "2026-11-25",
         "2026-11-27",
         "2026-12-01",
-        "2026-12-09"
+        "2026-12-09",
+        "2027-01-01"
       ]
     },
     "admin-cluster-metadata-advanced": {
@@ -2626,7 +2638,8 @@
         "2026-11-25",
         "2026-11-27",
         "2026-12-01",
-        "2026-12-09"
+        "2026-12-09",
+        "2027-01-01"
       ]
     },
     "kraft-controller-metadata": {
@@ -2635,7 +2648,8 @@
         "2026-11-25",
         "2026-12-02",
         "2026-12-10",
-        "2026-12-14"
+        "2026-12-14",
+        "2027-01-01"
       ]
     },
     "replication-leader-follower": {
@@ -2656,7 +2670,8 @@
         "2026-12-02",
         "2026-12-10",
         "2026-12-14",
-        "2026-12-20"
+        "2026-12-20",
+        "2027-01-01"
       ]
     },
     "hw-leo": {
@@ -2769,7 +2784,8 @@
         "2026-11-27",
         "2026-12-06",
         "2026-12-11",
-        "2026-12-20"
+        "2026-12-20",
+        "2027-01-01"
       ]
     },
     "unclean-leader-election": {
@@ -2789,7 +2805,8 @@
         "2026-12-06",
         "2026-12-11",
         "2026-12-15",
-        "2026-12-20"
+        "2026-12-20",
+        "2027-01-01"
       ]
     },
     "flush-persistence": {
@@ -2798,7 +2815,8 @@
         "2026-11-27",
         "2026-12-06",
         "2026-12-11",
-        "2026-12-20"
+        "2026-12-20",
+        "2027-01-01"
       ]
     },
     "eos-idempotent-producer-limits": {
@@ -3291,7 +3309,8 @@
       "reviews_done": [
         "2026-12-10",
         "2026-12-12",
-        "2026-12-16"
+        "2026-12-16",
+        "2027-01-01"
       ]
     },
     "ksqldb-stream-table-runtime": {
@@ -3321,7 +3340,8 @@
         "2026-12-10",
         "2026-12-11",
         "2026-12-13",
-        "2026-12-18"
+        "2026-12-18",
+        "2027-01-01"
       ]
     },
     "ccdak-exam-strategy": {
@@ -3329,7 +3349,8 @@
       "reviews_done": [
         "2026-12-12",
         "2026-12-14",
-        "2026-12-19"
+        "2026-12-19",
+        "2027-01-01"
       ]
     },
     "record-headers": {
@@ -3337,7 +3358,8 @@
       "reviews_done": [
         "2026-12-12",
         "2026-12-14",
-        "2026-12-19"
+        "2026-12-19",
+        "2027-01-01"
       ]
     },
     "rest-proxy": {
@@ -3389,18 +3411,22 @@
     "mock-exam-7": {
       "learned": "2026-12-18",
       "reviews_done": [
-        "2026-12-19"
+        "2026-12-19",
+        "2027-01-01"
       ]
     },
     "mock-exam-8": {
       "learned": "2026-12-19",
       "reviews_done": [
-        "2026-12-20"
+        "2026-12-20",
+        "2027-01-01"
       ]
     },
     "mock-exam-9": {
       "learned": "2026-12-20",
-      "reviews_done": []
+      "reviews_done": [
+        "2027-01-01"
+      ]
     },
     "mock-exam-10": {
       "learned": "2026-12-21",
@@ -3438,7 +3464,7 @@
       "topic": "broker-session-vs-heartbeat",
       "source": "2026-11-25-morning Q2",
       "curriculum_day": 12,
-      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회) / D20 저녁 카드 C3 broker.heartbeat.interval.ms 기본값을 9초(session)로 ❌ → 2초 보내고 9초면 끊김 → 유지 / D21 아침 카드 C2 broker.heartbeat.interval.ms를 또 9초로 ❌ → '2초마다 살아있어요, 9초 조용하면 아웃', 변형(9초=broker.session.timeout.ms) ✅ → 유지 / D21 저녁 카드 C1 기본 2000 ms ✅(연속 1회) / D43 모의13 Q29 'session.timeout.ms'(broker. 접두사·9초 누락) 🔺 → 컨슈머 45 s/3 s vs 브로커 9 s/2 s 표 / D43 아침 모의 변형 V9 2 s/9 s ✅(연속 1회)"
+      "note": "broker.session.timeout.ms 대신 broker.heartbeat.interval.ms로 씀, 9초는 맞음(부분) — interval=보내는 간격, session.timeout=끊김 판정 / D9 저녁 Q2 두 이름 ✅(연속 1회) / D20 저녁 카드 C3 broker.heartbeat.interval.ms 기본값을 9초(session)로 ❌ → 2초 보내고 9초면 끊김 → 유지 / D21 아침 카드 C2 broker.heartbeat.interval.ms를 또 9초로 ❌ → '2초마다 살아있어요, 9초 조용하면 아웃', 변형(9초=broker.session.timeout.ms) ✅ → 유지 / D21 저녁 카드 C1 기본 2000 ms ✅(연속 1회) / D43 모의13 Q29 'session.timeout.ms'(broker. 접두사·9초 누락) 🔺 → 컨슈머 45 s/3 s vs 브로커 9 s/2 s 표 / D43 아침 모의 변형 V9 2 s/9 s ✅(연속 1회) / D46 아침 Q7 KRaft 브로커 펜싱을 45초(컨슈머 session)로 ❌ → 브로커 2 s/9 s vs 컨슈머 3 s/45 s 표, 변형 V1 broker.heartbeat 2 s ✅ → 유지"
     },
     {
       "topic": "metadata-quorum-tool-vs-kafka-topics",
@@ -3501,12 +3527,6 @@
       "note": "일시적 DB 오류 처리 패턴 Don't know + 문제 이해 못함 → poll 루프에서 sleep하면 max.poll.interval.ms 초과로 쫓겨남, 재시작은 같은 레코드 무한 실패 → ①마지막 성공 오프셋 커밋+재시도 토픽 ②pause()+poll 계속+resume(). 식당 '나중에 바구니'/'주문 잠깐 멈춤 팻말' 비유, 변형 Q10'(pause) ✅ / D27 저녁 Q29 ✅(연속 1회)"
     },
     {
-      "topic": "default-replication-factor-name",
-      "source": "2026-12-07-morning C5",
-      "curriculum_day": 2,
-      "note": "자동 생성 토픽 RF 브로커 설정을 replication.factor=3으로 ❌ → default.replication.factor=1(3은 MSK 기본, replication.factor는 Streams/Connect/MM2 이름). 요령: 브로커 기본값은 default. 접두어, num.partitions와 함께 둘 다 1. 변형 Q5' ✅ / D21 저녁 카드 C2 default.replication.factor=1 ✅(연속 1회)"
-    },
-    {
       "topic": "broker-metric-offline-vs-underminisr",
       "source": "2026-12-07-evening Q6",
       "curriculum_day": 22,
@@ -3528,7 +3548,7 @@
       "topic": "streams-topology-test-driver",
       "source": "2026-12-09-morning Q23",
       "curriculum_day": 23,
-      "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅ / D24 아침 Q18 test-utils·브로커 없음 ✅(연속 1회) / D26 저녁 Q16 WALL_CLOCK 펑추에이터 트리거를 '개념 다시 공부'(❌) → 번호표 vs 벽시계 재설명, 재질문 advanceWallClockTime ✅, 변형 Q16'(STREAM_TIME→늦은 타임스탬프 레코드) ✅ → 연속 끊김, 유지. 질문: 토폴로지가 뭐냐 → 공장 설계도(source→processor→sink, store), 태스크=파티션별 복사본 / D30 아침 Q11 Don't know ❌ → 브로커 없이 메모리 실행·상태 저장 연산도 테스트 가능, 변형 Q11'(count() CI 테스트) ✅ → 유지"
+      "note": "브로커 없는 테스트를 EmbeddedKafka로 ❌ → kafka-streams-test-utils TopologyTestDriver + TestOutputTopic.readKeyValue(). 변형 Q23'(벽시계 펑추에이터 트리거) 모름 → 설명 후 Q23'' advanceWallClockTime ✅ / D24 아침 Q18 test-utils·브로커 없음 ✅(연속 1회) / D26 저녁 Q16 WALL_CLOCK 펑추에이터 트리거를 '개념 다시 공부'(❌) → 번호표 vs 벽시계 재설명, 재질문 advanceWallClockTime ✅, 변형 Q16'(STREAM_TIME→늦은 타임스탬프 레코드) ✅ → 연속 끊김, 유지. 질문: 토폴로지가 뭐냐 → 공장 설계도(source→processor→sink, store), 태스크=파티션별 복사본 / D30 아침 Q11 Don't know ❌ → 브로커 없이 메모리 실행·상태 저장 연산도 테스트 가능, 변형 Q11'(count() CI 테스트) ✅ → 유지 / D46 아침 Q3 브로커 없이 메모리·스토어 조회 ✅(연속 1회)"
     },
     {
       "topic": "log-index-interval-vs-size",
@@ -3537,34 +3557,16 @@
       "note": "log.index.interval.bytes(4KB 간격)·log.index.size.max.bytes(10MB 상한, 꽉 차면 roll) 둘 다 Don't know. 질문: 로그 하나당 인덱스 하나? → 세그먼트당 .index/.timeindex 세트. 10MB 미리 할당·꽉 차면 roll·닫힐 때 trim 이해 못함 → 목차 공책 비유·숫자(1GB÷4KB≈26만 줄×8B≈2MB) 재설명 후 확인 2문제 ✅ / D28 아침 카드 Q1 interval 4096 ✅, Q2 index 상한을 log.segment.bytes로 ❌ → 본문 공책 vs 목차 공책 해설, 변형 Q2' ✅ → 유지 / D28 저녁 카드 Q2 10MB·roll ✅(연속 1회) / D44 아침 복습 Q3 ✅"
     },
     {
-      "topic": "min-insync-replicas-default",
-      "source": "2026-12-14-morning 카드 Q4",
-      "curriculum_day": 15,
-      "note": "의미 ✅, 기본값을 2(실무 권장)로 ❌ → Apache 기본 1, 기본값 삼총사 1·1·1. 변형 Q4'(기본값에서 ISR=리더만 + acks=all → 성공) ✅ / D28 저녁 카드 Q1 기본 1 ✅(연속 1회) / D40 저녁 모의12 ✅(연속 1회)"
-    },
-    {
       "topic": "cleanup-policy-default-delete",
       "source": "2026-12-16-morning Q4",
       "curriculum_day": 13,
       "note": "cleanup.policy 이름은 맞혔으나 기본값을 compact로 ❌ → 기본 delete(청소 기본은 버리기, compact는 따로 신청), 변형 Q4'(설정 없이 만든 토픽 → 7일 지나면 세그먼트 삭제) ✅ → 유지 / D31 아침 카드 Q2 delete ✅(연속 1회) / D40 저녁 모의12 ✅(연속 1회)"
     },
     {
-      "topic": "auto-commit-async-processing-loss",
-      "source": "2026-12-17-morning Q6",
-      "curriculum_day": 7,
-      "note": "자동 커밋 + 스레드 풀에 넘기고 바로 poll() → '중복만'으로 ❌. 다음 poll()이 처리 중인 것까지 커밋 → 유실. 질문: 두 번째 poll 처리 중 죽으면? → 그 묶음은 미커밋이라 재읽기=중복(루프 안 처리면 유실 없음). 변형 Q6' ✅ / D34 아침 보너스 B4 ✅ / D40 저녁 모의12 ✅(연속 1회)"
-    },
-    {
       "topic": "auto-offset-reset-none-exception",
       "source": "2026-12-17-morning Q7",
       "curriculum_day": 7,
       "note": "auto.offset.reset=none을 latest로 ❌ → none=예외(NoOffsetForPartitionException), '알아서 하지 마'. 변형 Q7' ✅ / D34 아침 Q19 none→NoOffsetForPartitionException ✅(연속 1회) / D40 저녁 모의12 ✅(연속 1회) / D44 아침 복습 Q1 ✅"
-    },
-    {
-      "topic": "consumer-max-poll-vs-session",
-      "source": "2026-12-18-morning Q28 (모의 7회)",
-      "curriculum_day": 7,
-      "note": "처리 느려서 쫓겨남 → session.timeout.ms 늘리기로 ❌. 하트비트는 백그라운드 스레드라 살아 있음, 걸리는 건 max.poll.interval.ms(5분) → max.poll.records 줄이기/interval 늘리기. 요령 '죽었나?=session, 멍때리나?=poll'. 변형 Q28' ✅ / D33 저녁 Q36 poll 초과 ✅, 그러나 모의 Q11 60초 GC 정지를 max.poll.interval.ms로 ❌(GC=모든 스레드 정지→하트비트도 멈춤→session 45초) → 요령 '온몸이 멈춤=심장도 멈춤→session / 손만 느림→poll', 변형 Q11' ✅ → 유지 / D34 아침 보너스 B1 Select two ✅"
     },
     {
       "topic": "compact-topic-null-key-rejected",
@@ -3597,12 +3599,6 @@
       "note": "mTLS principal 모름 → 매핑 규칙 없으면 User:<인증서 Subject DN 전체>(CN=app1,OU=data,O=acme), 짧게는 ssl.principal.mapping.rules. client.id는 인증 아님, ANONYMOUS는 무인증 / 'mTLS가 뭔데? Subject DN이 뭔데?' 질문 → TLS vs mTLS, 인증서=여권·Subject DN=영문 풀네임(CN/OU/O), MSK TLS 클라이언트 인증 연결 설명 후 변형 Q29' ✅ → 유지 / D34 아침 보너스 B8 매핑 규칙 RULE:^CN=(.*?),OU=(.*?),.*$/$1@$2/ → DN 전체로 답 ❌(정답 User:etl@data) — 규칙 있으면 첫 매칭 규칙 적용, 없으면 DEFAULT=DN 전체 / 변형 B8' /$1/L 규칙에 'acme'로 ❌ — 캡처 그룹(괄호 안만 남음) 이해 부족 / 변형 B8''(매칭→$1-fin) ✅·B8'''(불일치→DEFAULT) ✅ → 저녁 주관식 재확인 / D34 저녁 Q9 $2-$1 치환은 정답(ETL-Loader), /L 소문자·User: 접두어 누락 🔺 → 세 칸(정규식/치환/대소문자) 재설명 / 변형 V6 `$1.$2/U` → PAY.SVC 순서 뒤집음 ❌(정답 User:SVC.PAY) — $숫자=괄호 번호, 쓰인 순서대로 / 재도전 R3 $3_$1/L → User:acme_batch ✅(연속 1회) / D35 아침 Q9 $2_$1/U → User:ops_etl로 /U 누락 ❌ → 슬래시 세 칸 마지막 확인 / 변형 V9 $3-$1/L → User:acme-loader ✅(연속 1회)"
     },
     {
-      "topic": "record-headers-duplicate-keys",
-      "source": "D33 저녁 복습 Q32",
-      "curriculum_day": 33,
-      "note": "같은 키 헤더 2개 모름 → 순서 있는 리스트, 둘 다 유지, lastHeader=마지막, headers(key)=전부. send 후 수정은 IllegalStateException / 변형 Q32'(lastHeader=db2, headers=[db1,db2]) ✅ → 유지 / D34 아침 보너스 B7 remove 포함 ✅"
-    },
-    {
       "topic": "internal-topic-transaction-defaults",
       "source": "D35 아침 카드 Q2·Q4",
       "curriculum_day": 35,
@@ -3613,12 +3609,6 @@
       "source": "D35 아침 모의 Q21",
       "curriculum_day": 35,
       "note": "워커 EOS 소스 설정 주관식 Don't know ❌ → exactly.once.source.support=enabled(disabled→preparing→enabled), 커넥터 exactly.once.support·transaction.boundary. 요령 '워커=source.support, 커넥터=support' / D38 저녁 Q26 exactly.once.source.support=enabled ✅(연속 1회)"
-    },
-    {
-      "topic": "reset-offsets-by-duration",
-      "source": "D35 아침 모의 Q29",
-      "curriculum_day": 35,
-      "note": "1시간 전으로 리셋 옵션 주관식 Don't know ❌ → --by-duration PT1H(또는 --to-datetime), 옵션 6종 표, --execute 없으면 dry-run, 그룹 비어 있어야 / D38 저녁 Q29 --by-duration PT30M ✅(연속 1회)"
     },
     {
       "topic": "connect-dlq-context-headers",
@@ -3658,12 +3648,6 @@
       "note": "at-least-once Select two에 auto.offset.reset=latest 고름 🔺 → latest는 유실 방향. 정정(사용자 지적): 보기 D(onPartitionsRevoked commitSync)는 유실 방지가 아니라 중복 축소 — 유실 방지는 '처리 후 커밋'만으로 충분. 문항 표현 부정확, 점수는 B 오답이라 🔺 유지 / 변형 V5(Revoked=중복 축소) ✅ / D40 저녁 모의12 ✅(연속 1회)"
     },
     {
-      "topic": "ttd-get-kv-store",
-      "source": "D38 저녁 모의11 Q22",
-      "curriculum_day": 38,
-      "note": "TTD 상태 저장소 조회 Don't know ❌ → driver.getKeyValueStore(\"counts\")(윈도 getWindowStore) / 변형 V6 ✅(연속 1회)"
-    },
-    {
       "topic": "streams-application-id-derived-names",
       "source": "D38 저녁 복습 Q35·V11·R2",
       "curriculum_day": 38,
@@ -3692,12 +3676,6 @@
       "source": "2026-12-29-morning Q11",
       "curriculum_day": 8,
       "note": "외부 DB 오프셋 복원 seek() 위치를 onPartitionsRevoked로 ❌ → 정답 onPartitionsAssigned(새로 받은 파티션에서 DB 오프셋으로 seek).  / D43 아침 변형 V3·V4 ✅(연속 1회) / D44 아침 복습 Q9 ✅"
-    },
-    {
-      "topic": "admin-config-management",
-      "source": "2026-12-29-morning Q13",
-      "curriculum_day": 15,
-      "note": "retention.ms 하나만 바꾸기를 alterConfigs()로 ❌ → 정답 incrementalAlterConfigs()(바꿀 키만, alterConfigs는 전체 교체·deprecated).  / D43 아침 변형 V3·V4 ✅(연속 1회)"
     },
     {
       "topic": "tombstone-delete-retention-default",
@@ -3931,9 +3909,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "✅"
         }
       ],
-      "level": 3,
+      "level": 4,
       "default": "all",
       "mastered": null,
       "rechecks": []
@@ -3953,9 +3937,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "✅"
         }
       ],
-      "level": 3,
+      "level": 4,
       "default": "2147483647",
       "mastered": null,
       "rechecks": []
@@ -3975,9 +3965,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "❌"
         }
       ],
-      "level": 3,
+      "level": 2,
       "default": "30000 (30초)",
       "mastered": null,
       "rechecks": []
@@ -3997,9 +3993,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "✅"
         }
       ],
-      "level": 3,
+      "level": 4,
       "default": "120000 (2분)",
       "mastered": null,
       "rechecks": []
@@ -4019,9 +4021,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "✅"
         }
       ],
-      "level": 3,
+      "level": 4,
       "default": "5",
       "mastered": null,
       "rechecks": []
@@ -4041,9 +4049,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "✅"
         }
       ],
-      "level": 3,
+      "level": 4,
       "default": "5 (4.0+)",
       "mastered": null,
       "rechecks": []
@@ -4068,9 +4082,15 @@
           "slot": "morning",
           "level": 2,
           "result": "❌"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 1,
+          "result": "✅"
         }
       ],
-      "level": 1,
+      "level": 2,
       "default": "true",
       "mastered": null,
       "rechecks": []
@@ -4095,9 +4115,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "❌"
         }
       ],
-      "level": 3,
+      "level": 2,
       "default": "16384 (16KB)",
       "mastered": null,
       "rechecks": []
@@ -4142,9 +4168,15 @@
           "slot": "morning",
           "level": 1,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 2,
+          "result": "✅"
         }
       ],
-      "level": 2,
+      "level": 3,
       "default": "33554432 (32MB)",
       "mastered": null,
       "rechecks": []
@@ -4184,9 +4216,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "❌"
         }
       ],
-      "level": 3,
+      "level": 2,
       "default": "60000 (60초)",
       "mastered": null,
       "rechecks": []
@@ -4211,9 +4249,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "✅"
         }
       ],
-      "level": 3,
+      "level": 4,
       "default": "none",
       "mastered": null,
       "rechecks": []
@@ -4253,9 +4297,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "❌"
         }
       ],
-      "level": 3,
+      "level": 2,
       "default": "1048576 (1MB)",
       "mastered": null,
       "rechecks": []
@@ -4295,9 +4345,15 @@
           "slot": "morning",
           "level": 2,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 3,
+          "result": "✅"
         }
       ],
-      "level": 3,
+      "level": 4,
       "default": null,
       "mastered": null,
       "rechecks": []
@@ -5347,9 +5403,15 @@
           "slot": "morning",
           "level": 1,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 2,
+          "result": "✅"
         }
       ],
-      "level": 2,
+      "level": 3,
       "default": null,
       "mastered": null,
       "rechecks": []
@@ -5374,9 +5436,15 @@
           "slot": "morning",
           "level": 1,
           "result": "✅"
+        },
+        {
+          "date": "2027-01-01",
+          "slot": "morning",
+          "level": 2,
+          "result": "❌"
         }
       ],
-      "level": 2,
+      "level": 1,
       "default": "60000 (1분)",
       "mastered": null,
       "rechecks": []

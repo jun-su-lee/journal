@@ -243,6 +243,7 @@ flowchart TB
 - "`process.roles`로 역할을 정한다는 게 무슨 뜻?" → 같은 카프카 프로그램을 `server.properties`의 이 한 줄로 창고 직원(broker)·장부 관리자(controller)·둘 다로 띄운다. 설정 이름 자체도 한동안 기억나지 않았다 → **`process.roles`**.
 - "과반이 정확히 뭔지" → 절반 초과. 4대여도 3대가 필요하므로 장애 허용은 1대로 3대와 같다.
 - 컨트롤러·쿼럼 상태를 `kafka-topics`나 `kafka-configs`로 보려 했다 → controller·quorum·voter·metadata log라는 단어가 나오면 `kafka-metadata-quorum.sh`.
+- (D46) KRaft 브로커가 하트비트를 멈추면 45초 뒤 펜싱된다고 답했다 → 45초는 **컨슈머** `session.timeout.ms`. 브로커 ↔ 컨트롤러는 `broker.heartbeat.interval.ms` 2초 / `broker.session.timeout.ms` **9초**. 서버끼리는 빠르게(2·9), 앱은 느긋하게(3·45).
 
 ---
 
