@@ -38,7 +38,7 @@
 - Q7: manifest list는 스냅샷의 전체 manifest 목록 — 바뀌지 않은 manifest는 경로만 다시 적어 재사용(I4 4절).
 - Q8: DV는 Puffin의 `deletion-vector-v1` blob(I3 8절, https://iceberg.apache.org/puffin-spec/).
 - Q9: manifest list의 partitions field_summary(lower/upper)가 조건과 겹치지 않으면 manifest를 열지 않음(I6 2절).
-- Q10: 재시도 검증 — append는 검사 없음, replace는 지울 원본이 아직 있나만 검사 → Sink append는 원본을 안 지웠으니 성공(I5 5절).
+- Q10: 재시도 검증 — append는 검사 없음, replace는 지울 원본이 아직 있나 + 원본에 새 위치 삭제(position delete·DV)가 붙었나를 검사(2027-01-03 정정: 문제 보기의 "있는지만"은 부정확) → Sink append는 원본을 안 지웠으니 성공(I5 5절).
 
 ## 출처
 
@@ -46,3 +46,10 @@
 - https://iceberg.apache.org/spec/ · https://iceberg.apache.org/puffin-spec/ · https://iceberg.apache.org/docs/latest/configuration/ · https://iceberg.apache.org/docs/latest/reliability/
 
 ## 결과
+
+2027-01-03 00:31에 사용자가 풀었다. 복습 9/10.
+
+- ✅ Q1 C · Q2 A · Q3 C · Q4 B · Q5 A · Q7 A · Q8 C · Q9 B · Q10 C
+- ❌ Q6 C) DELETED → B) EXISTING (I4 약점, 두 번째 오답)
+- 받은 질문: use-starting-sequence-number=true의 뜻, 컴팩션과 삭제의 충돌, deletion vector일 때, partial-progress.enabled 기본값(false), rewrite_data_files의 정의
+- 변형: Q6 대기 중. 이어서 I7 자료 문제 7개.

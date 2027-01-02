@@ -354,11 +354,11 @@
       "file": "iceberg/sessions/2026-12-30-I7-morning.md"
     },
     {
-      "date": "2027-01-01",
+      "date": "2027-01-03",
       "unit": "review",
       "slot": "morning",
-      "score": null,
-      "graded": false,
+      "score": "9/10",
+      "graded": true,
       "lesson_done": false,
       "file": "iceberg/sessions/2027-01-01-review-morning.md"
     }
@@ -387,7 +387,8 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-26",
-        "2026-12-28"
+        "2026-12-28",
+        "2027-01-03"
       ]
     },
     "I4-metadata-layer": {
@@ -395,23 +396,27 @@
       "reviews_done": [
         "2026-12-17",
         "2026-12-26",
-        "2026-12-28"
+        "2026-12-28",
+        "2027-01-03"
       ]
     },
     "I5-write-lifecycle-commit": {
       "learned": "2026-12-26",
       "reviews_done": [
-        "2026-12-28"
+        "2026-12-28",
+        "2027-01-03"
       ]
     },
     "I6-read-lifecycle-time-travel": {
       "learned": "2026-12-28",
-      "reviews_done": []
+      "reviews_done": [
+        "2027-01-03"
+      ]
     }
   },
   "weak_points": [
-    "I4: manifest 병합 시 예전에 추가된 살아 있는 파일 status = EXISTING(0), ADDED는 이번 스냅샷 추가분만",
-    "I5: commit.retry.num-retries 기본 4 = 재시도 횟수 → 첫 시도 포함 최대 5번 시도"
+    "I4: manifest 병합 시 예전에 추가된 살아 있는 파일 status = EXISTING(0), ADDED는 이번 스냅샷 추가분만 (2027-01-03 Q6 DELETED로 또 ❌)",
+    "I5: commit.retry.num-retries 기본 4 = 재시도 횟수 → 첫 시도 포함 최대 5번 시도 (2027-01-03 Q5 ✅ 연속 1회)"
   ],
   "watch": [],
   "pending_lesson": {
