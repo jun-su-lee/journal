@@ -1,6 +1,6 @@
 {
   "start_date": "2026-12-11",
-  "next_unit": "I7",
+  "next_unit": "I8",
   "sessions": [
     {
       "date": "2026-12-11",
@@ -355,11 +355,11 @@
     },
     {
       "date": "2027-01-03",
-      "unit": "review",
+      "unit": "I7",
       "slot": "morning",
-      "score": "9/10",
+      "score": "15/17",
       "graded": true,
-      "lesson_done": false,
+      "lesson_done": true,
       "file": "iceberg/sessions/2027-01-01-review-morning.md"
     }
   ],
@@ -412,25 +412,19 @@
       "reviews_done": [
         "2027-01-03"
       ]
+    },
+    "I7-compaction-binpack-sort": {
+      "learned": "2027-01-03",
+      "reviews_done": []
     }
   },
   "weak_points": [
-    "I4: manifest 병합 시 예전에 추가된 살아 있는 파일 status = EXISTING(0), ADDED는 이번 스냅샷 추가분만 (2027-01-03 Q6 DELETED로 또 ❌)",
-    "I5: commit.retry.num-retries 기본 4 = 재시도 횟수 → 첫 시도 포함 최대 5번 시도 (2027-01-03 Q5 ✅ 연속 1회)"
+    "I4: manifest 병합 시 예전에 추가된 살아 있는 파일 status = EXISTING(0), ADDED는 이번 스냅샷 추가분만 (2027-01-03 Q6 DELETED로 또 ❌) · 변형 V1 ✅",
+    "I5: commit.retry.num-retries 기본 4 = 재시도 횟수 → 첫 시도 포함 최대 5번 시도 (2027-01-03 Q5 ✅ 연속 1회)",
+    "I7: binpack도 쪼갠다 — 목표의 180%(512MB면 약 922MB)를 넘는 파일은 쪼개기 후보(2027-01-03 Q13 ❌)"
   ],
   "watch": [],
-  "pending_lesson": {
-    "file": "iceberg/lessons/I07-compaction-binpack-sort.md",
-    "url": "https://jun-su-lee.github.io/journal/iceberg/lessons/I07-compaction-binpack-sort/",
-    "unit": "I7",
-    "created": "2026-12-28",
-    "questions": 7,
-    "answered": [],
-    "media": {
-      "video": "https://claude.ai/artifact/6GMknNWVFgrYqv3afML9nr",
-      "cards": "https://claude.ai/artifact/3rN5cViGBtoLeHkTfgcStZ"
-    }
-  },
+  "pending_lesson": null,
   "tutor_rules": [
     "(사용자 요청 2026-12-11) 교재는 『Apache Iceberg: The Definitive Guide』(사용자 표기 『아파치 아이스버그 완벽 가이드』) 목차를 따르고, 공식 문서(GitHub apache/iceberg의 docs/docs·format)로 최신 버전·스펙을 보충한다.",
     "다른 과목과 같은 규칙: 아침 학습자료 + github.io 링크, 자료 문제를 다 풀어야 다음 단원(pending_lesson), 복습 우선, 난이도는 신규/복습 숙련도로 조절(형식 비율 없음), 문제는 AskUserQuestion 팝업으로 4문항씩 묶어서(사용자 요청 2026-12-12, 한 메시지 묶음 방식 대체).",

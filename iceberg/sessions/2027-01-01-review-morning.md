@@ -52,4 +52,10 @@
 - ✅ Q1 C · Q2 A · Q3 C · Q4 B · Q5 A · Q7 A · Q8 C · Q9 B · Q10 C
 - ❌ Q6 C) DELETED → B) EXISTING (I4 약점, 두 번째 오답)
 - 받은 질문: use-starting-sequence-number=true의 뜻, 컴팩션과 삭제의 충돌, deletion vector일 때, partial-progress.enabled 기본값(false), rewrite_data_files의 정의
-- 변형: Q6 대기 중. 이어서 I7 자료 문제 7개.
+- 변형: V1(Q6: f2 삭제 + f3 옮겨 적기의 status) ✅ C
+
+### I7 자료 문제 6/7 (Q11~Q17 = 문항 1~7)
+- ✅ Q11 A · Q12 B · Q14 A · Q15 B · Q16 C · Q17 A
+- ❌ Q13 A) 그대로 둔다 → C) 후보가 된다(쪼개짐)
+
+점수 15/17(복습 9/10 · 자료 6/7). I7 완료 → next_unit I8. 개념 노트: iceberg/notes/ch04-compaction.md.
