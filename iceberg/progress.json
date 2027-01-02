@@ -421,7 +421,7 @@
   "weak_points": [
     "I4: manifest 병합 시 예전에 추가된 살아 있는 파일 status = EXISTING(0), ADDED는 이번 스냅샷 추가분만 (2027-01-03 Q6 DELETED로 또 ❌) · 변형 V1 ✅",
     "I5: commit.retry.num-retries 기본 4 = 재시도 횟수 → 첫 시도 포함 최대 5번 시도 (2027-01-03 Q5 ✅ 연속 1회)",
-    "I7: binpack도 쪼갠다 — 목표의 180%(512MB면 약 922MB)를 넘는 파일은 쪼개기 후보(2027-01-03 Q13 ❌)"
+    "I7: binpack도 쪼갠다 — 목표의 180%(512MB면 약 922MB)를 넘는 파일은 쪼개기 후보(2027-01-03 Q13 ❌ · 변형 V2 ✅)"
   ],
   "watch": [],
   "pending_lesson": null,
