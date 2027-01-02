@@ -363,6 +363,7 @@ kafka-verifiable-consumer.sh --bootstrap-server localhost:9092 --topic orders --
 ## 복습에서 새로 헷갈린 점
 
 - (D20 저녁 복습) acks=all 응답 시점을 'ISR 전체 fsync'로 고름 → 정답은 **ISR 전체의 OS 페이지 캐시**(fsync는 OS에 맡김). 내구성은 디스크가 아니라 복제로 지킴 → ISR 전체가 동시에 전원을 잃으면 유실 가능.
+- (D47 아침 복습) 파티션을 유지한 채 새 레코드만 멈추는 방법을 '그룹을 나갔다 다시 들어오기'로 고름 → 정답은 **pause() + poll() 계속**. 그룹을 나가면 컨슈머 그룹 리밸런스로 파티션이 넘어간다.
 
 ## 관련 노트
 

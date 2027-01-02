@@ -383,6 +383,7 @@
 - `__consumer_offsets`: compact, 50 파티션, RF 3. 키 (group, topic, partition) → 커밋 오프셋·epoch·metadata·시각 / 키 (group) → generation·assignor·리더·멤버·배정 / KIP-848은 그룹 epoch·멤버·목표/현재 배정 / 값 null = 삭제·만료(offsets.retention.minutes 7일). lag·현재 position은 저장 안 함
 
 ## 외우기
+- (D47) 배치 = 버스: batch.size는 좌석 수(16 KB), linger.ms는 출발 전 기다리는 시간(5 ms), 먼저 되는 쪽에서 출발. pause() = 자리는 지키고 일감만 그만 받기(poll은 계속). 멱등성은 프로듀서가 켜져 있는 동안 스스로 한 재전송만 막는다(send() 두 번·앱 재시작은 못 막음)
 - (D46) 프로듀서 타임아웃 **30 · 60 · 120**: 요청 1번 request.timeout.ms 30 s → 막힘 max.block.ms 60 s → 전체 delivery.timeout.ms 120 s(두 배씩). 300000(5분)은 컨슈머 max.poll.interval.ms. 크기 **16 KB → 1 MB → 32 MB** = 바구니 batch.size → 트럭 max.request.size → 창고 buffer.memory(1 KB짜리는 없음). 트랜잭션: 프로듀서 transaction.timeout.ms 1분을 부탁, 브로커 transaction.max.timeout.ms 15분까지 허락
 - (D31) 싱크 커넥터 = 평범한 컨슈머 그룹 connect-<name> → 진도는 __consumer_offsets / offset.storage.topic은 Kafka 밖 위치(소스: binlog 등). --reset-offsets는 기본 미리보기(dry run) → --execute 도장 + 그룹 비활성. 자동 커밋은 '처리 끝'이 아니라 '받은 것까지' → 다른 스레드로 넘기면 유실. auto.offset.reset=none = '알아서 하지 마' → 예외. Revoked=아직 내 것(커밋 OK) / Lost=이미 남의 것(커밋 금지)
 - (D27 저녁) 인덱스 = 목차 공책: interval 4KB마다 한 줄(간격), size.max 10MB 공책 두께(꽉 차면 새 권=roll), 세그먼트마다 공책 따로(.index/.timeindex). MM2 Source=짐+대응표(재료), Checkpoint=책갈피 번역. small table + no co-partitioning → GlobalKTable. lag=건수(records-lag-max), latency=시간, rate=속도. ksqlDB 판별: CREATE AS→persistent / EMIT CHANGES→push / 둘 다 없음→pull
