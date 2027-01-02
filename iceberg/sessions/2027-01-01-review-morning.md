@@ -7,6 +7,7 @@
   - **밀린 4개 이상 → 오늘 아침은 복습만(10문제)**. I7 자료 문제(7문항)는 저녁 회차 맨 앞(0-2). 사용자가 아침에 원하면 이어서 낼 수 있게 아래에 그대로 둔다(12-30 노트의 Q9~Q15 = 자료 문항 1~7).
 - 학습자료(미완료): https://jun-su-lee.github.io/journal/iceberg/lessons/I07-compaction-binpack-sort/ (영상 https://claude.ai/artifact/6GMknNWVFgrYqv3afML9nr · 그림카드 https://claude.ai/artifact/3rN5cViGBtoLeHkTfgcStZ)
 - Q1~Q8은 12-30 아침에 냈으나 답을 못 받은 문제를 그대로 다시 낸다(보기 순서 동일). Q9·Q10 추가.
+- **2027-01-02로 이어짐**: 1월 1일에 풀지 않아 새 문제를 만들지 않고 같은 10문제를 낸다(I5는 1월 2일이 +7 예정일, I3·I4·I6은 밀린 그대로). 복습이 끝나고 사용자가 원하면 I7 자료 문제 7개를 이어서 낸다. 푼 날짜로 기록한다.
 - 팝업 묶음: [Q1~Q4] → [Q5~Q8] → [Q9~Q10] → 채점·변형. question 본문에 보기 전문, label은 "기호) 요약"(tutor_rules).
 
 ## 문제
